@@ -116,7 +116,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "ether.fi позиционируется как «нативный liquid restaking»: некастодиальный набор валидаторов, eETH/weETH для кроссчейн (Arbitrum и др.), интеграции с Pendle, Morpho, Aave. Токен ETHFI после TGE — governance и fee share. Конкуренция LRT жёсткая: дифференциация через UX, децентрализацию node operator'ов и DeFi-интеграции. Риск slashing наследуется от стека EigenLayer.",
     facts: [
       "Points season гонял миллиарды через ether.fi — Pendle YT-eETH стал метой для leveraged points exposure без удержания полного ETH.",
-      "TGE ETHFI в 2024: драма с FDV и давление немедленных unlock — типичный цикл LRT-токена, но удержание TVL лучше, чем у многих фарминг-only протоколов.",
+      "TGE ETHFI в 2024: драма вокруг оценки и давление сразу разлоченных токенов — типичный цикл LRT-токена, но TVL удержался лучше, чем у многих протоколов, живущих одним фармингом.",
       "Нарратив «первый нативный LRT на нескольких L2» — мосты weETH стали стандартным залогом в новых lending markets за недели.",
     ],
     tips: [
@@ -136,7 +136,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     highlight:
       "Ethereal входит в волну «perp DEX нового поколения» после успеха Hyperliquid: ончейн order book или гибридная модель, реферальные уровни, сезонные кампании. Для трейдеров — альтернатива CEX perp с некастодиальным хранением, но ликвидность на молодом perp DEX часто тонкая до программ стимулов. Проверяй источник oracle, механику funding и insurance fund перед крупными объёмами.",
     facts: [
-      "Эра post-Hyperliquid: десятки perp DEX-клонов запустили поинты в 2024–2025 — Ethereal в когорте «trade for allocation».",
+      "Эпоха после Hyperliquid: в 2024–2025 десятки клонов перп-DEX запустили программы баллов — Ethereal из той же когорты «торгуй ради аллокации».",
       "Войны leaderboard на testnet: топ-трейдеры иногда оказывались фиктивный объём ботами — команды ужесточали anti-множественные аккаунты перед snapshot.",
       "Интеграция с нарративом emerging L1 — perp volume как KPI для TVL-маркетинга chain перед инвесторами.",
     ],
@@ -303,7 +303,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     highlight:
       "Gamma решает сложность concentrated liquidity: пассивные LP кладут USDC/ETH в vault, strategy управляет tick ranges. Используется протоколами и DAO для treasury management. Fee share депозиторам, токен GAMMA для governance. IL всё ещё есть — automation ≠ protection. Популярен на парах Polygon, Arbitrum, Base с глубокой ликвидностью Uniswap.",
     facts: [
-      "Uniswap v3 IL horror stories 2021 — Gamma vaults маркетились как «set and forget» во volatile ranges, некоторые vaults проигрывали простому hold.",
+      "Истории ужасов о непостоянных потерях в Uniswap v3 в 2021: хранилища Gamma продавали как «настроил и забыл» даже в волатильных диапазонах, а часть из них проигрывала простому удержанию активов.",
       "Partnership wave с новыми L2 launches: каждая сеть хотела «professional LP» story для DEX TVL.",
       "MEV на rebalance txs — vault strategies иногда теряли value searchers, публичные audits flagged и fixed.",
     ],
@@ -657,7 +657,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "IMX token −80% от пика — gaming token sector в медведе, но pipeline студий продолжился через grants.",
     ],
     tips: [
-      "Immutable Passport — единый login across games, один аккаунт, отслеживай linked wallets.",
+      "Immutable Passport — единый вход сразу во все игры: один аккаунт, и не забывай следить за привязанными кошельками.",
       "IMX vs zkEVM assets на разных chains — bridge перед listing на wrong marketplace.",
     ],
     warnings: [
@@ -675,7 +675,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     facts: [
       "IDO gold rush 2021: раунды Impossible oversubscribed за минуты — боты и tier staking wars.",
       "IF token staking для allocation — мелкие holders часто получали dust, киты maxed tiers.",
-      "Reputational hit launchpad post-FTX — все платформы faced «is this CeFi 2.0» scrutiny.",
+      "Репутационный удар по лаунчпадам после FTX: каждой площадке пришлось отвечать на вопрос, не второе ли это издание CeFi.",
     ],
     tips: [
       "Legacy IF staking — проверь, поддерживаются ли контракты, перед взаимодействием.",
@@ -716,7 +716,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     facts: [
       "LayerZero airdrop фарминг 2023–2024 — Interport среди top bridge volume sources, вечный спор о множественных аккаунтах.",
       "Stargate vs Interport tribalism — та же L0 infra, разные liquidity networks.",
-      "Эра bridge hack'ов: пользователи относились к Interport как к любому bridge — minimal approve, revoke after.",
+      "Эпоха взломов мостов: к Interport относились как к любому другому мосту — минимальный аппрув и обязательный отзыв после операции.",
     ],
     tips: [
       "Для крупных transfers сравни fee и time vs native canonical bridge.",
@@ -794,7 +794,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Jumper.exchange — frontend для LI.FI: bridge ETH на любой L2, swap по пути, gas refuel. Интегрирует Across, Stargate, Hop и десятки других.",
     tagline: "Один интерфейс для всех bridge — Jumper это LI.Fi для людей.",
     highlight:
-      "Jumper стал популярным wallet embed и standalone site для cross-chain moves: сравнение маршрутов по time, cost, security tier. LI.FI SDK питает многие кошельки behind the scenes. Рекомендации маршрутов обновляются по мере сдвига bridge liquidity. Gas на destination chain через refuel. Essential tool эры multi-chain — bridge risk per underlying provider остаётся.",
+      "Jumper стал популярен и как встроенный в кошельки модуль, и как отдельный сайт для межсетевых переводов: маршруты сравниваются по времени, стоимости и уровню безопасности. Под капотом многих кошельков работает SDK от LI.FI. Рекомендации маршрутов пересчитываются по мере того, как перетекает ликвидность мостов. Газ в сети назначения решается функцией refuel. Незаменимый инструмент мультичейн-эпохи, но риск каждого конкретного моста под ним никуда не девается.",
     facts: [
       "Jumper спасал пользователей во время Arbitrum Odyssey — bridge+swap в один клик vs ад MetaMask network switching.",
       "LI.FI привлёк institutional round — UI Jumper синонимичен категории aggregator наряду с Socket.",
@@ -856,7 +856,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "JustLend.org — money market на TRON: депозит приносит interest, borrow против collateral, governance через токен JST.",
     tagline: "Tron Aave analog — lend USDT там, где живёт объём Tron.",
     highlight:
-      "JustLend якорит TVL Tron DeFi: огромный supply USDT-TRC20 делает stablecoin lending dominant use case. Интеграция с JustStable, JustCryptos wrapped assets. Политика экосистемы Sun влияет на governance. Ставки driven by Tron-specific demand — часто отличаются от кривых Ethereum Aave. Smart contract audits есть, но Tron DeFi менее публично scrutinized, чем ETH mainnet.",
+      "JustLend держит основной TVL в DeFi на Tron: огромное предложение USDT-TRC20 делает кредитование под стейблкоины главным сценарием. Есть интеграции с JustStable и обёрнутыми активами JustCryptos. На управление влияет политика экосистемы Sun. Ставки формирует спрос, характерный именно для Tron, и они часто расходятся с кривыми Aave на Ethereum. Аудиты смарт-контрактов есть, но DeFi на Tron исследуют публично куда менее пристально, чем мейннет Ethereum.",
     facts: [
       "Нарратив Tron USDT > Ethereum USDT supply 2023 — TVL JustLend выиграл от stock TRC20 stablecoin.",
       "Публичный маркетинг Justin Sun — кампании JustLend tied to TRX price cycles и exchange promotions.",
@@ -917,7 +917,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "KLAYswap — dominant AMM на Klaytn blockchain popular в Korea: swap, LP, stake KSP. Enterprise chain DeFi entry point.",
     tagline: "Klaytn DEX — swap по умолчанию для корейской chain.",
     highlight:
-      "KLAYswap anchors Klaytn DeFi: Klaytn Foundation partnerships, stable KLAY/USDT pools, integration Kakao ecosystem narratives. KSP stakers earn fees. Regulatory clarity Korea influences Klaytn flows differently from offshore chains. Liquidity adequate для KLAY majors, thin на long-tail.",
+      "KLAYswap держит на себе DeFi в сети Klaytn: партнёрства с Klaytn Foundation, устойчивые пулы KLAY/USDT и связь с нарративом экосистемы Kakao. Стейкеры KSP получают долю комиссий. Регуляторная определённость в Корее влияет на потоки в Klaytn иначе, чем на офшорные сети. Ликвидности хватает по основным парам с KLAY, а в длинном хвосте она тонкая.",
     facts: [
       "Маркетинг с backing Kakao — KLAYswap выиграл от нарратива «корейский Ethereum».",
       "Contagion Luna 2022 ударил по KLAY — TVL KLAYswap упал с региональным sentiment.",
@@ -957,7 +957,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Kokonut Swap — альтернатива/компаньон KLAYswap на Klaytn: тропический брендинг, LP фарминг, фокус на региональное сообщество.",
     tagline: "Klaytn DEX alt — Kokonut для community фарминг meta.",
     highlight:
-      "Kokonut Swap обслуживает пользователей Klaytn, ищущих фарминг opportunities beyond KLAYswap: нишевые пулы, community token launches, meme culture Klaytn-local. TVL меньше KLAYswap — выше проскальзывание на объёмах. Типичная динамика regional chain DEX.",
+      "Kokonut Swap обслуживает пользователей Klaytn, которым нужен фарминг за пределами KLAYswap: нишевые пулы, запуски токенов сообщества и местная мем-культура. TVL меньше, чем у KLAYswap, поэтому на объёмах сильнее проскальзывание. Типичная картина для DEX региональной сети.",
     facts: [
       "Multi-DEX экосистема Klaytn — Kokonut ловил meme token launches, которые KLAYswap листил медленнее.",
       "Слухи о community airdrop гоняли периодический объём — планы токена mostly unconfirmed.",
@@ -987,7 +987,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Не переплачивай за passport tiers, если не actively используешь LayerZero bridges.",
     ],
     warnings: [
-      "Passport ≠ гарантированная аллокация токена — official L0 criteria never fully disclosed upfront.",
+      "Passport не гарантирует аллокацию токена — официальные критерии LayerZero никогда не раскрывались заранее полностью.",
     ],
   },
   layer3: {
@@ -1018,15 +1018,15 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "LayerBank Finance — бренд cross-chain lending aggregator, быстро разворачивается на новых L2: гонится за инсентивами, наращивает ликвидность, фарминг токена LB.",
     tagline: "L2 lending hopper — LayerBank deploys там, где land grants.",
     highlight:
-      "Стратегия LayerBank: first-mover lending на новых L2 (Linea, Mode, Bob и др.) с усиленными эмиссиями. Пользователи supply stables, earn APY + points. Risk stack: new chain + new lending code + emission token volatility. Audits published, но young deployments less battle-tested than Aave v3 на mainnet.",
+      "Стратегия LayerBank — заходить первым с кредитованием в новые L2 вроде Linea, Mode и Bob и подкреплять это усиленной эмиссией. Пользователи вносят стейблы и получают доходность плюс баллы. Риски складываются: новая сеть, новый код кредитования и волатильность токена эмиссии. Аудиты опубликованы, но молодые развёртывания проверены боем гораздо меньше, чем Aave v3 в мейннете.",
     facts: [
-      "Linea surge 2023 — LayerBank among top TVL lending на new L2 within weeks of launch.",
+      "Всплеск Linea в 2023: LayerBank за считанные недели после запуска вошёл в лидеры по TVL среди кредитных протоколов новой L2.",
       "Mode и L2 incentive wars — LayerBank rotated boosts chain to chain following grant money.",
-      "LB token emission фарминг — APY charts looked triple digit, real yield often negative after дамп токена.",
+      "Фарминг на эмиссии токена LB: графики показывали трёхзначный APY, но после дампа токена реальная доходность нередко уходила в минус.",
     ],
     tips: [
       "Supply stables before native token — lower liquidation complexity.",
-      "Exit when boost ends — APY порог usually announced.",
+      "Выходи, когда заканчивается период усиленных наград — о снижении APY обычно объявляют заранее.",
     ],
     warnings: [
       "New L2 lending exploits happened industry-wide — size limits prudent.",
@@ -1113,7 +1113,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Отслеживай критерии аллокации LXP/LXP-L, если token pending — правила меняются.",
     ],
     warnings: [
-      "Points ≠ гарантия токена — ConsenSys never promised fixed conversion rate.",
+      "Баллы не гарантируют токен — ConsenSys никогда не обещала фиксированный курс их конвертации.",
     ],
   },
   link3: {
@@ -1125,7 +1125,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     highlight:
       "Link3 из стека CyberConnect: креаторы агрегируют Telegram, Twitter, Discord с verification badges, снижая impersonation. Проекты используют как единый official link. Интеграция с social graph CyberConnect. Free tier + premium verification. Помогает избежать fake mint links — если пользователи реально проверяют Link3.",
     facts: [
-      "Эпидемия impersonation в crypto Twitter — Link3 verification стала мантрой «check link3 before mint».",
+      "Эпидемия поддельных аккаунтов в крипто-Twitter превратила верификацию Link3 в мантру «проверь Link3 до минта».",
       "Эра airdrop CyberConnect CC — профили Link3 связаны с дебатами о сборе данных social graph.",
       "Phishing pages теперь подделывают сам Link3 — добавился meta-scam layer.",
     ],

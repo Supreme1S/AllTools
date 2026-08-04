@@ -192,7 +192,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
     facts: [
       "Lit Protocol pivoted от «NFT licensing» к core infra для signing — LitVM часть этой эволюции 2023–2025.",
       "MPC + EVM combo редкость: security audits здесь critical — один bug в key material = total loss.",
-      "Agent economy hype 2025: LitVM позиционируется под AI agents with on-chain wallets — narrative ahead of product-market fit.",
+      "Хайп вокруг экономики агентов в 2025: LitVM позиционируется под ИИ-агентов с собственными ончейн-кошельками — нарратив пока опережает реальный спрос.",
     ],
     tips: [
       "При интеграции PKP читай scope permissions — over-permissive Lit Actions = attack surface.",
@@ -232,7 +232,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
     facts: [
       "BTCFi summer 2024: Lombard, Babylon, Solv конкурировали за «canonical Bitcoin LST» — TVL race до $1B+ за месяцы.",
       "LBTC integrations с EigenLayer-style restaking — nested risk: BTC → LST → restaking → points, три слоя trust.",
-      "Custody transparency debates: каждый BTC LST проходил через «show me the reserves» Twitter threads после FTX trauma.",
+      "Споры о прозрачности хранения: после травмы FTX каждый BTC-LST прошёл через треды в духе «покажите резервы».",
     ],
     tips: [
       "Сравни LBTC peg с native BTC price на DEX — persistent discount = red flag liquidity or trust.",
@@ -310,15 +310,15 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
     highlight:
       "Mahojin позиционируется на пересечении AI agents и Web3: пользователи строят workflows, подключают модели и могут монетизировать или токенизировать результаты. app.mahojin.ai/workflows — интерфейс конструктора. Для creators и разработчиков, экспериментирующих с AI-автоматизацией. Token/crypto слой может включать credits, NFT outputs или points — следи за актуальной моделью в официальной документации.",
     facts: [
-      "AI x Web3 2024–2025: десятки платформ обещали «agents with wallets» — Mahojin в одной когорте с MyShell, Virtuals — победитель пока не ясен.",
+      "ИИ и Web3 в 2024–2025: десятки платформ обещали «агентов с кошельками» — Mahojin в одной когорте с MyShell и Virtuals, и победитель пока не определился.",
       "Workflow-платформы живут или умирают на ценах model API — субсидированные credits заканчиваются, пользователи уходят, когда pricing становится реальным.",
-      "On-chain AI outputs (NFT mint генераций) пикнули в 2024 — utility beyond speculation ограничена.",
+      "Ончейн-результаты работы ИИ — минты сгенерированных NFT — достигли пика в 2024, но польза за пределами спекуляции остаётся ограниченной.",
     ],
     tips: [
       "Тестируй workflows на free tier перед оплатой credits — quality varies по model routing.",
     ],
     warnings: [
-      "AI-generated content может нарушать copyright — commercial use на свой legal risk.",
+      "Сгенерированный ИИ контент может нарушать авторские права — коммерческое использование на твой юридический риск.",
     ],
   },
   manta: {
@@ -330,7 +330,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
     highlight:
       "Manta Pacific — OP Stack L2 с акцентом на privacy и modular deployment. Эра New Parachain эволюционировала в более широкий modular narrative. Пользователи bridge ассеты, используют privacy pools (где legal), участвуют в ecosystem DeFi и NFT. MANTA token — governance и incentives. Post-airdrop chain конкурирует за sticky TVL, не только farmers. Privacy features под глобальным regulatory scrutiny.",
     facts: [
-      "MANTA airdrop январь 2024: farmers получили allocation, token dumped 60%+ from open — textbook «farm → TGE → exit» на new L2.",
+      "Эйрдроп MANTA в январе 2024: фармеры получили аллокацию, а токен упал более чем на 60% от цены открытия — хрестоматийный цикл «нафармил, дождался TGE, вышел» на новой L2.",
       "Manta Atlantic vs Pacific rebrand confusion: users bridged wrong network — support tickets flooded Discord месяцами.",
       "Privacy pool regulatory pressure 2024: projects с privacy features дистанцировались от sanctioned flows — compliance стал marketing talking point.",
     ],
@@ -338,7 +338,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "Проверяй bridge destination — у Manta несколько network names; wrong chain = stuck funds until support.",
     ],
     warnings: [
-      "Privacy tools не exempt from local laws — использование mixers/privacy pools может иметь legal implications.",
+      "Инструменты приватности не выведены из-под местных законов — использование миксеров и приватных пулов может иметь юридические последствия.",
     ],
   },
   mantrachain: {
@@ -350,12 +350,12 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
     highlight:
       "MANTRA (ex- MANTRA DAO) pivot к RWA chain: licensed frameworks, institutional partnerships, Cosmos IBC connectivity. Целевая аудитория — issuers и investors в tokenized real estate, funds, bonds. Retail участвует через OM staking, ecosystem dApps и potential RWA products. Regulatory clarity как selling point vs pure degen chains. Due diligence на каждый RWA product отдельно.",
     facts: [
-      "RWA narrative 2024–2025: MANTRA, Ondo, Centrifuge конкурировали за «trillion dollar TAM» slides — on-chain RWA still single-digit billions.",
-      "Cosmos RWA hub ambition: MANTRA vs Noble vs Osmosis RWA modules — fragmentation ликвидности across IBC.",
-      "OM token rebrand from legacy MANTRA DAO DeFi — long-term holders прошли multiple tokenomics pivots.",
+      "Нарратив реальных активов в 2024–2025: MANTRA, Ondo и Centrifuge соревновались слайдами о триллионном рынке, тогда как ончейн-объём RWA измеряется единицами миллиардов.",
+      "Амбиции стать RWA-хабом в Cosmos: MANTRA против Noble и RWA-модулей Osmosis — ликвидность дробится по всей сети IBC.",
+      "Токен OM достался в наследство от старого MANTRA DAO из мира DeFi — долгосрочные держатели пережили несколько разворотов токеномики.",
     ],
     tips: [
-      "Каждый RWA product on MANTRA имеет own prospectus — читай перед invest, не только chain marketing.",
+      "У каждого продукта с реальными активами на MANTRA свой проспект эмиссии — читай именно его, а не только маркетинг сети.",
     ],
     warnings: [
       "Tokenized securities могут быть restricted by jurisdiction — geo-blocks apply.",
@@ -368,7 +368,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "Mavryk (mavryk.org) строит blockchain на Tezos technology stack для RWA tokenization, smart contracts и institutional adoption.",
     tagline: "Tezos DNA для RWA и on-chain finance.",
     highlight:
-      "Mavryk опирается на экспертизу Tezos ecosystem: formal verification culture, on-chain upgrade mechanism, RWA use cases. Платформа для asset issuers, developers и validators в сети Mavryk. Early stage относительно Ethereum RWA giants — ставка на Tezos-aligned community и compliance tooling. Staking, governance и builder grants — типичные точки входа.",
+      "Mavryk опирается на наработки экосистемы Tezos: культуру формальной верификации, механизм ончейн-обновлений и сценарии с реальными активами. Платформа рассчитана на эмитентов активов, разработчиков и валидаторов сети Mavryk. По сравнению с гигантами RWA на Ethereum стадия ранняя, и ставка сделана на близкое к Tezos сообщество и инструменты соответствия требованиям. Типичные точки входа — стейкинг, участие в управлении и гранты для билдеров.",
     facts: [
       "Tezos RWA revival attempt: после лет «NFT art chain» identity, форки вроде Mavryk гонятся за institutional narrative.",
       "Formal verification marketing vs реальность: не все deployed contracts formally verified — читай audit reports per app.",
@@ -383,7 +383,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
   },
   mawari: {
     short:
-      "Spatial streaming infra — decentralized CDN для XR, gaming и immersive content delivery at the edge.",
+      "Инфраструктура пространственного стриминга — децентрализованный CDN для XR, игр и доставки иммерсивного контента на границе сети.",
     long:
       "Mawari (mawari.net) — DePIN проект для spatial computing: distributed nodes стримят 3D/XR контент с низкой задержкой и token incentives.",
     tagline: "Децентрализованный стриминг для XR и immersive media.",
@@ -463,15 +463,15 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
   },
   metri: {
     short:
-      "DeFi portfolio dashboard — трекинг позиций, yield и health metrics across chains в unified UI.",
+      "Дашборд DeFi-портфеля — отслеживание позиций, доходности и показателей здоровья по всем сетям в одном интерфейсе.",
     long:
       "Metri (app.metri.xyz) — analytics и portfolio app для Web3: wallet aggregation, DeFi position tracking, alerts и insights.",
     tagline: "Единый дашборд DeFi-позиций и yield.",
     highlight:
-      "Metri подключает wallets read-only и показывает DeFi exposure: lending health, LP IL estimates, staking rewards across supported chains. Конкурирует с Zapper, DeBank, Rotki. Ценность для пользователей с разбросанными позициями, которым нужен single-pane view перед ребалансировкой. Не кастодиальное решение — подключай кошелёк осторожно, проверяй domain app.metri.xyz. Premium features могут включать advanced analytics или tax exports.",
+      "Metri подключает кошельки в режиме чтения и показывает экспозицию в DeFi: здоровье кредитных позиций, оценку непостоянных потерь по пулам, награды за стейкинг во всех поддерживаемых сетях. Конкурирует с Zapper, DeBank и Rotki. Полезен тем, у кого позиции разбросаны и нужен единый экран перед ребалансировкой. Решение некастодиальное, но кошелёк подключай осмотрительно и сверяй домен app.metri.xyz. В платный тариф обычно входят продвинутая аналитика и выгрузки для налоговой отчётности.",
     facts: [
       "Portfolio tracker sector post-DeFi summer: Metri и конкуренты борются за default bookmark — integrations важнее UI polish.",
-      "Read-only wallet connect всё ещё рискует malicious signature requests, если UI compromised — всегда проверяй transaction preview.",
+      "Даже подключение кошелька только на чтение не спасает от вредоносных запросов подписи, если интерфейс скомпрометирован — всегда просматривай предварительный вид транзакции.",
       "Tax season вызывает spikes трафика в 3x — трекеры падают под нагрузкой, stale prices вводят в заблуждение при ребалансировке.",
     ],
     tips: [
@@ -488,7 +488,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "Mezo (mezo.org) — Bitcoin-aligned L1/L2 из Thesis ecosystem: tBTC integration, borrowing, earning на BTC без продажи.",
     tagline: "Bitcoin economic layer для yield и apps.",
     highlight:
-      "Mezo расширяет Bitcoin beyond store of value: залочь BTC (через tBTC и партнёров), доступ к DeFi примитивам под Bitcoin culture — longer time preference, другой UX чем Ethereum degen defaults. Thesis pedigree (Keep tBTC) добавляет credibility против случайных BTC L2. Early mainnet/testnet phases с incentives для BTC depositors. Custody и bridge assumptions наследуют tBTC model — читай документацию.",
+      "Mezo расширяет роль Bitcoin за пределы средства сбережения: блокируешь BTC через tBTC и партнёров и получаешь доступ к примитивам DeFi, но в биткоин-культуре — с более длинным горизонтом и совсем другим UX, чем у дегень-стандартов Ethereum. Происхождение проекта из Keep и tBTC добавляет доверия на фоне случайных BTC-L2. Сейчас идут ранние фазы тестнета и мейннета со стимулами для тех, кто вносит BTC. Модель хранения и допущения по мосту унаследованы от tBTC — читай документацию.",
     facts: [
       "Bitcoin L2/L1 explosion 2024–2025: Mezo, Stacks, Core, Bitlayer — «real Bitcoin DeFi» marketing war за одних и тех же HODL-еров.",
       "Thesis tBTC history: годы разработки до scale — Mezo делает ставку, что community доверяет бренду больше новых BTC wrappers.",
@@ -505,10 +505,10 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
     short:
       "Miden rollup — ZK-optimized execution environment для high-throughput apps с privacy-friendly design.",
     long:
-      "Miden (miden.xyz) — ZK rollup stack originally from Polygon lineage, focused on client-side proving и scalable private execution.",
+      "Miden (miden.xyz) — стек ZK-роллапа, выросший из наработок Polygon, с упором на генерацию пруфов на стороне клиента и масштабируемое приватное исполнение.",
     tagline: "Client-side proofs и scalable execution на ZK rollup.",
     highlight:
-      "Miden использует STARK-based VM для efficient proving: пользователи могут генерировать proofs client-side, снижая server bottleneck. Целится в payments, gaming и enterprise workflows, которым нужны scale + auditability. Developer-focused stage: testnet, Miden Assembly language, grants. Для ZK-инженеров и ранних testnet-участников. Evolution from Polygon Miden до independent roadmap — следи за официальными каналами для network status.",
+      "Miden использует виртуальную машину на STARK для эффективного доказательства: пруфы можно генерировать прямо на клиенте, снимая нагрузку с серверов. Целевые сценарии — платежи, игры и корпоративные процессы, где нужны одновременно масштаб и проверяемость. Стадия ориентирована на разработчиков: тестнет, язык Miden Assembly, гранты. Аудитория — ZK-инженеры и ранние участники тестнета. Проект прошёл путь от Polygon Miden к самостоятельной дорожной карте, так что статус сети смотри в официальных каналах.",
     facts: [
       "Polygon выделила multiple ZK projects 2023–2024 — Miden identity отделена от zkEVM, confusing для экосистемных аутсайдеров.",
       "Client-side proving снижает server costs, но переносит вычисления на user device — mobile proving всё ещё immature.",
@@ -545,7 +545,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
     short:
       "Liquid staking hub — restaking и LST aggregation для modular Cosmos и emerging PoS ecosystems.",
     long:
-      "MilkyWay (milkyway.zone) — liquid staking protocol across modular blockchains: стейкай, получай milk* LST токены, используй в DeFi и restaking modules.",
+      "MilkyWay (milkyway.zone) — протокол ликвидного стейкинга для модульных блокчейнов: стейкаешь, получаешь LST-токены семейства milk* и используешь их в DeFi и модулях рестейкинга.",
     tagline: "Liquid staking для modular PoS chains.",
     highlight:
       "MilkyWay таргетирует interchain staking: депозит на поддерживаемых chains, liquid receipt token, участие в restaking narratives (EigenLayer-style на Cosmos). Zone hub для нескольких network deployments. Points и TGE speculation разогнали early TVL. Slashing cascades и depeg risks на молодых LST — стандартные предупреждения применимы. Для natives экосистем Cosmos/modular.",
@@ -570,7 +570,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
     highlight:
       "Minara оборачивает LLM-возможности для crypto natives: спрашивай про tokens, narratives, risks; получай синтезированные ответы с optional data hooks. Referral codes в URL (напр. home?code=...) — типичная петля роста. Не financial advice — риски галлюцинаций модели и stale data. Конкурирует с Kaito, Cookie, специализированными Telegram-ботами. Полезен для ускорения research, опасен при слепом копировании trade ideas.",
     facts: [
-      "AI crypto assistants 2024–2025: поток продуктов, у единиц — proprietary data moats — Minara в переполненном пространстве «ChatGPT for crypto».",
+      "ИИ-ассистенты для крипты в 2024–2025: продуктов поток, а собственные данные как барьер есть у единиц — Minara играет в переполненной нише «ChatGPT для крипты».",
       "Referral code войны: инфлюенсеры толкают Minara codes — рост платформы привязан к выплатам KOL, а не к organic product love.",
       "LLM давали wrong token addresses во множестве crypto bots по всей индустрии — одна опечатка = необратимая отправка.",
     ],
@@ -603,16 +603,16 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
   },
   moca: {
     short:
-      "Moca Network — identity и reputation layer от Animoca для interoperable digital ID across games и Web3.",
+      "Moca Network — слой идентичности и репутации от Animoca: совместимый цифровой ID, работающий сразу в играх и Web3.",
     long:
-      "Moca Network (moca.network) — AIR (Account, Identity, Reputation) инфраструктура: portable credentials, loyalty и verification across Animoca ecosystem и partners.",
+      "Moca Network (moca.network) — инфраструктура AIR (аккаунт, идентичность, репутация): переносимые удостоверения, программы лояльности и верификация в экосистеме Animoca и у её партнёров.",
     tagline: "Portable identity для gaming Web3.",
     highlight:
-      "При поддержке Animoca Brands, Moca стремится быть identity rails для gaming и open metaverse: одна репутация across titles, KYC-lite опции для compliant apps, партнёрские интеграции. MOCA token для governance и incentives. Realm Points и partner quests разогнали adoption pre-TGE. Для gamers и NFT collectors уже в орбите Animoca. Privacy и data portability компромиссы — читай policy.",
+      "При поддержке Animoca Brands проект Moca метит в роль рельсов идентичности для игр и открытой метавселенной: единая репутация во всех тайтлах, облегчённые варианты KYC для приложений, соблюдающих требования, и партнёрские интеграции. Токен MOCA отвечает за управление и стимулы. Realm Points и партнёрские квесты разогнали аудиторию ещё до выпуска токена. Продукт для геймеров и коллекционеров NFT, уже находящихся на орбите Animoca. С приватностью и переносимостью данных есть компромиссы — читай политику.",
     facts: [
       "Animoca identity play: Moca vs традиционные gaming accounts — ставка на monetary value cross-game репутации.",
       "MOCA token launch 2024: держатели Animoca ecosystem ожидали allocation — дебаты о insider vs community split.",
-      "Identity networks cold start problem: ценность пропорциональна партнёрским приложениям — chicken and egg до онбординга AAA.",
+      "Проблема холодного старта у сетей идентичности: ценность растёт вместе с числом приложений-партнёров — замкнутый круг, пока не подключится кто-то уровня AAA.",
     ],
     tips: [
       "Привязывай только wallets, которые хочешь связать с public reputation — identity permanent on-chain.",
@@ -628,7 +628,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "Mode (app.mode.network) — Ethereum L2 на OP Stack: low fees, sequencer revenue sharing, airdrop campaigns и ecosystem grants.",
     tagline: "OP Stack с rewards для ecosystem growth.",
     highlight:
-      "Mode отличился sequencer fee sharing для приложений и агрессивными points-программами (Early Mode). DeFi, NFT и social apps деплоятся ради дешёвого газа. MODE token post-airdrop: governance и incentives. Bridge from Ethereum, используй ecosystem dApps, фарми ответственно, зная что мерценарный капитал вращается быстро. Стандартизация OP Stack = лёгкий dev onboarding, но и copy-paste конкуренты.",
+      "Mode выделился тем, что делится комиссиями секвенсера с приложениями, и агрессивными программами баллов вроде Early Mode. Проекты из DeFi, NFT и социального сегмента деплоятся сюда ради дешёвого газа. После эйрдропа токен MODE отвечает за управление и стимулы. Схема простая: переводишь средства из Ethereum, пользуешься dApps экосистемы и фармишь с холодной головой, помня, что наёмный капитал утекает так же быстро, как приходит. Стандартизация на OP Stack упрощает вход разработчикам, но ровно так же плодит конкурентов, собранных копированием.",
     facts: [
       "Mode airdrop March 2024: активные пользователи получили MODE — post-TGE TVL упал, когда farmers мигрировали на следующий L2 points season.",
       "Sequencer revenue sharing — новинка при запуске; немногие приложения заработали meaningful share без top-tier volume.",
@@ -688,7 +688,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "Morph (morph.network) — Ethereum L2 с акцентом на consumer UX: дешёвые транзакции, партнёрства с fiat on-ramps, дружественный онбординг для non-crypto natives.",
     tagline: "Ethereum scaling для mainstream UX.",
     highlight:
-      "Morph дифференцируется на consumer positioning против pure DeFi L2: payments, social, gaming сценарии с упрощёнными wallet flows. Tech stack гибридный — проверяй документацию для current architecture (Optimistic/ZK components развивались). Ecosystem incentives для разработчиков, строящих consumer apps. Конкурирует с Base, Scroll на narrative «easy Web3». Bridge from Ethereum, исследуй dApp store.",
+      "Morph отстраивается от чисто DeFi-ориентированных L2 через потребительское позиционирование: платежи, социальные сценарии и игры с упрощённой работой кошелька. Технический стек гибридный, а оптимистические и ZK-компоненты со временем менялись — актуальную архитектуру сверяй по документации. Для разработчиков потребительских приложений есть экосистемные стимулы. Конкурирует с Base и Scroll на нарративе «Web3 без боли». Переводишь средства из Ethereum и изучаешь каталог dApps.",
     facts: [
       "Consumer L2 positioning 2024: Morph, Base, LightLink — борются за slogan «next billion users».",
       "Morph mainnet milestones отслеживались против funding — задержка в consumer apps = сдвиг narrative к infra-only.",
@@ -752,7 +752,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
     facts: [
       "Yield aggregator sector post-2022: выжившие акцентируют risk grading — Multipli в когорте, восстанавливающей trust после Celsius/BlockFi trauma.",
       "Structured product yields часто включают token emissions — real yield fraction раскрывается редко в headline APY.",
-      "Vault strategy changes без user vote — governance trust issue, повторяющееся across aggregators.",
+      "Стратегия хранилища меняется без голосования пользователей — типичная проблема доверия к управлению, которая повторяется у всех агрегаторов.",
     ],
     tips: [
       "Проверяй, какие протоколы использует vault — если одна нога obscure fork, treat APY as risk premium.",
@@ -768,7 +768,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "MultiVM Labs (multivmlabs.com) — строит инфраструктуру, позволяющую multiple VM types на shared blockchain security и state layer.",
     tagline: "Одна chain, много virtual machines.",
     highlight:
-      "MultiVM thesis: разработчики выбирают лучшую VM для use case без фрагментации ликвидности между цепями. Technical research intensive — testnets, grants, developer docs. Early stage infra play для sophisticated builders и VC, ставящих на VM abstraction trend. Synergy с Movement, Polygon multi-VM narratives. Участие через dev programs, не consumer app.",
+      "Идея MultiVM в том, чтобы разработчик выбирал виртуальную машину под задачу, не дробя при этом ликвидность между сетями. Проект исследовательский и тяжёлый технически: тестнеты, гранты, документация. Это ранняя инфраструктурная ставка для опытных билдеров и фондов, верящих в тренд абстракции виртуальных машин. Перекликается с нарративами Movement и мульти-VM у Polygon. Участвуют здесь через программы для разработчиков, а не через приложение для конечного пользователя.",
     facts: [
       "Multi-VM narrative 2024–2025: каждая L1 заявляет «VM agnostic» — execution fragmentation problem не решена индустрией.",
       "Cross-VM contract calls latency выше маркетинговых слайдов — composability tradeoffs реальны.",
@@ -868,7 +868,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "Nexira (nexira.ai) — AI x crypto продукт: generative features, agent workflows, потенциальный tokenized access или contributor rewards.",
     tagline: "Generative AI с Web3 incentives.",
     highlight:
-      "Nexira позиционируется в насыщенном AI+crypto рынке: differentiated features TBD — изучи platform docs для текущего состояния. Может включать text/image generation, crypto-specific fine-tuning, points for usage. Ранний продукт — ожидай быстрой итерации. Сравни с MyShell, Minara, Kaito перед инвестицией времени. Не financial advice от AI outputs.",
+      "Nexira играет на насыщенном рынке ИИ и крипты, и чем именно он отличается, пока не устоялось — текущее состояние смотри в документации платформы. В наборе могут быть генерация текста и изображений, дообучение под крипто-задачи и баллы за использование. Продукт ранний, так что готовься к частым изменениям. Прежде чем вкладывать время, сравни с MyShell, Minara и Kaito. И помни: то, что выдаёт ИИ, не является финансовой рекомендацией.",
     facts: [
       "AI platform launch rate 2024: сотни — Nexira конкурирует за внимание без Big Tech бюджетов.",
       "Crypto AI tokens в среднем -80% от ATH post-TGE — общесекторально, не обязательно project-specific.",
@@ -903,16 +903,16 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
   },
   noble: {
     short:
-      "Noble Chain — Cosmos appchain для native stablecoin issuance и RWA dollars across IBC ecosystem.",
+      "Noble Chain — приложенческая сеть в Cosmos для нативного выпуска стейблкоинов и долларовых реальных активов внутри экосистемы IBC.",
     long:
-      "Noble (noble.xyz) — Cosmos SDK chain, purpose-built для tokenized dollars (USDC native issuance) и asset forwarding over IBC.",
+      "Noble (noble.xyz) — сеть на Cosmos SDK, созданная специально под токенизированные доллары с нативным выпуском USDC и пересылку активов через IBC.",
     tagline: "Native stablecoins для Cosmos IBC.",
     highlight:
       "Noble решил fragmented bridged USDC на Cosmos: native mint через Circle partnership, IBC forwarding к Osmosis, Celestia, dYdX chain и другим. Essential infra для Cosmos DeFi — ликвидность заходит через Noble. NOBL token опционален для governance/fees в зависимости от roadmap. Для Cosmos пользователей Noble — plumbing, не speculation — но token traders существуют. Доверяй Circle + Noble validator set для целостности USDC.",
     facts: [
       "Noble USDC launch transformed Cosmos DeFi 2023 — до Noble bridged stablecoins доминировали с худшим UX.",
       "IBC channel failures во время upgrades замораживают USDC — CosmWasm/Osmosis инциденты научили пользователей держать buffer gas tokens.",
-      "RWA expansion на Noble 2024–2025: tokenized assets beyond USDC — regulatory framing careful.",
+      "Расширение линейки реальных активов на Noble в 2024–2025: токенизированные активы уже не только USDC, и юридическая обвязка проработана осторожно.",
     ],
     tips: [
       "При IBC transferring USDC проверяй channel status на mintscan — paused channels временно strand funds.",
@@ -923,7 +923,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
   },
   nodeops: {
     short:
-      "NodeOps Network — marketplace и инструментарий для деплоя blockchain nodes across multiple networks с одним интерфейсом.",
+      "NodeOps Network — маркетплейс и набор инструментов для развёртывания нод в разных блокчейнах из одного интерфейса.",
     long:
       "NodeOps (nodeops.network) — упрощает запуск validator, RPC и testnet нод: monitoring, updates, multi-chain dashboard для operators.",
     tagline: "Управление blockchain-нодами из одного hub.",
