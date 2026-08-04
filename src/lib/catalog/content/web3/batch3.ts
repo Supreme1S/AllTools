@@ -48,7 +48,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Gensyn — протокол децентрализованных вычислений для машина learning. Владельцы GPU и поставщики данных объединяются в trustless-сеть для training и inference.",
     tagline: "Децентрализованные вычисления для ML без Big Tech.",
     highlight:
-      "Gensyn.ai строит marketplace ML compute: исследователи отправляют задания, провайдеры исполняют на распределённом железе, верификация через криптографические доказательства. Конкурирует с io.net, Render, Bittensor в DePIN-AI секторе. Ранняя стадия с сильной академической базой. баллы/testnet кампании привлекли добытчиков; внедрение реальных ML-нагрузок — ключевой metric для долгосрочности.",
+      "Gensyn.ai строит marketplace ML compute: исследователи отправляют задания, провайдеры исполняют на распределённом железе, верификация через криптографические доказательства. Конкурирует с io.net, Render, Bittensor в DePIN-AI секторе. Ранняя стадия с сильной академической базой. баллы/testnet кампании привлекли фармеров; внедрение реальных ML-нагрузок — ключевой metric для долгосрочности.",
     facts: [
       "Gensyn привлекла $43M+ от a16z и других — один из крупнейших раундов в DePIN-AI 2023.",
       "Testnet queue: тысячи GPU-провайдеров зарегистрировались, но реальные training задача отставали от хайпа — классическая DePIN chicken-and-egg.",
@@ -58,7 +58,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "GPU-провайдерам: проверь время работы requirements и slashing rules перед подключением железа.",
     ],
     warnings: [
-      "DePIN баллы ≠ гарантированный токен — добывай ответственно, амортизация железа — реальная статья расходов.",
+      "DePIN баллы ≠ гарантированный токен — фарми ответственно, амортизация железа — реальная статья расходов.",
     ],
   },
   getgrass: {
@@ -68,7 +68,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Grass (getgrass.io) — сеть, где пользователи делятся пропускная способность для web scraping и сбора данных для AI training. Browser extension или desktop приложения, нарратив пассивного заработка.",
     tagline: "Grass DePIN — продай пропускная способность AI-компаниям.",
     highlight:
-      "Getgrass.io взорвался в 2024 через реферальный program и маркетинг «пассивного дохода»: установи extension, делись неиспользуемым пропускная способность, зарабатывай Grass баллы. Поддержка Wynd Labs. приватность concerns обсуждались в сообщество — что именно роутится через твой IP. Связи с Solana ecosystem для potential токены. Миллионы нод зарегистрированы; устойчивость зависит от реального B2B-спроса на пропускная способность vs реферальный добыча.",
+      "Getgrass.io взорвался в 2024 через реферальный program и маркетинг «пассивного дохода»: установи extension, делись неиспользуемым пропускная способность, зарабатывай Grass баллы. Поддержка Wynd Labs. приватность concerns обсуждались в сообщество — что именно роутится через твой IP. Связи с Solana ecosystem для potential токены. Миллионы нод зарегистрированы; устойчивость зависит от реального B2B-спроса на пропускная способность vs реферальный фарминг.",
     facts: [
       "Grass реферальный ссылки залили crypto Twitter 2024 — «sign up with my ссылка» стал мемом наравне с Hamster Kombat.",
       "приватность debate: sharing residential IP для scraping — legal и ethical gray zone; пользователи часто не читают ToS.",
@@ -88,10 +88,10 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "GetOptimum — проект в DePIN/инфраструктура space с фокусом на оптимизацию distributed resources. Testnet и баллы programs для ранних участников.",
     tagline: "Optimum маршрутизация — эффективная DePIN-инфраструктура.",
     highlight:
-      "Getoptimum.xyz позиционируется в переполненном DePIN-рынке: optimization слой для compute, пропускная способность или данные маршрутизация. Ранняя стадия — сайт и приложения заточены на onboarding операторы нод и добытчиков. Конкретный tech stack и tokenomics требуют проверки актуальных docs. Типичный playbook 2024: testnet → баллы → надежда на TGE.",
+      "Getoptimum.xyz позиционируется в переполненном DePIN-рынке: optimization слой для compute, пропускная способность или данные маршрутизация. Ранняя стадия — сайт и приложения заточены на onboarding операторы нод и фармеров. Конкретный tech stack и tokenomics требуют проверки актуальных docs. Типичный playbook 2024: testnet → баллы → надежда на TGE.",
     facts: [
       "DePIN naming explosion 2024: «Optimum», «Gradient», «Hyperbolic» — битва за mindshare в одном нарративе.",
-      "баллы programs без раскрытия revenue — розница добывает спекулятивно, VC ставят на TAM сектора.",
+      "баллы programs без раскрытия revenue — розница фармит спекулятивно, VC ставят на TAM сектора.",
       "DePIN-инфраструктура выживет в 2025 только с реальными корпоративный-контрактами, а не счётчиком нод.",
     ],
     tips: [
@@ -108,7 +108,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "GetOro — Web3-приложение с фокусом на доходность opportunities, квесты и сообщество награды. Точка входа для подключения кошелька и участия в программах ранней активности.",
     tagline: "GetOro — доходность-квесты для ранних пользователей.",
     highlight:
-      "app.getoro.xyz предлагает типичный ранний-stage crypto UX: подключение кошелёк, выполняй задания, получай баллы или boosted доходность на поддерживаемых активах. Модель зависит от партнёрских протоколов и emissions — проверяй актуальные pools перед депозитом. Для добытчиков airdrop meta и доходность chasers, готовых к smart контракт риск на молодых платформах. Не blue-chip DeFi — due diligence обязателен.",
+      "app.getoro.xyz предлагает типичный ранний-stage crypto UX: подключение кошелёк, выполняй задания, получай баллы или boosted доходность на поддерживаемых активах. Модель зависит от партнёрских протоколов и emissions — проверяй актуальные pools перед депозитом. Для фармеров airdrop meta и доходность chasers, готовых к smart контракт риск на молодых платформах. Не blue-chip DeFi — due diligence обязателен.",
     facts: [
       "доходность aggregator приложения 2024–2025: десятки «oro/gold» брендов конкурировали за кошелёк подключение — удержание решает реальный APR, не реферальный.",
       "баллы + доходность combo: пользователи часто не различают organic доходность и inflationary токены награды.",
@@ -148,7 +148,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Glacier сеть — инфраструктура данных для Web3 и AI: decentralized indexing, верифицируемый storage и данные availability для dApps и ML pipelines.",
     tagline: "Glacier — данные слой для AI × Web3.",
     highlight:
-      "Glacier.io позиционируется на пересечении данных для обучения AI и блокчейн-верифицируемости: провайдеры хранят и индексируют наборы данных, клиенты получают доказательства целостности. Конкурирует с Filecoin, Arweave, Celestia-adjacent narratives в данные availability. Тестнет-кампании и программы нод для ранних операторов. Для dev teams, которым нужен trustless данные pipeline, и DePIN добытчики с storage capacity. Revenue модели ещё формируется — баллы сезон ≠ sustainable business.",
+      "Glacier.io позиционируется на пересечении данных для обучения AI и блокчейн-верифицируемости: провайдеры хранят и индексируют наборы данных, клиенты получают доказательства целостности. Конкурирует с Filecoin, Arweave, Celestia-adjacent narratives в данные availability. Тестнет-кампании и программы нод для ранних операторов. Для dev teams, которым нужен trustless данные pipeline, и DePIN фармеры с storage capacity. Revenue модели ещё формируется — баллы сезон ≠ sustainable business.",
     facts: [
       "AI данные licensing 2024: Glacier и аналоги пытались monetize «consented datasets» — legal framework отстаёт от crypto speed.",
       "Modular DA stack: данные layers multiply — победят те, у кого реальные платящие AI-клиенты, а не счётчик нод.",
@@ -168,11 +168,11 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Glob (Shaga) — decentralized cloud игровой сеть: операторы нод предоставляют GPU для streaming, игроки получают низкий-latency сессии через P2P/edge маршрутизация.",
     tagline: "Shaga GLOB — cloud игровой без центрального DC.",
     highlight:
-      "Glob.shaga.xyz — игровой-focused DePIN от Shaga: операторы запускают nodes с GPU, игроки подключаются к сессии без классического Stadia-style central DC. Latency и качество зависят от geographic дистрибуция nodes — ранние сети patchy. баллы и реферальный programs привлекли добытчиков; реальный тест — тянет ли AAA-titles стабильно. Для любопытных геймеров и владельцев GPU с idle capacity. приватность: игровой traffic через third-party nodes — читай ToS.",
+      "Glob.shaga.xyz — игровой-focused DePIN от Shaga: операторы запускают nodes с GPU, игроки подключаются к сессии без классического Stadia-style central DC. Latency и качество зависят от geographic дистрибуция nodes — ранние сети patchy. баллы и реферальный programs привлекли фармеров; реальный тест — тянет ли AAA-titles стабильно. Для любопытных геймеров и владельцев GPU с idle capacity. приватность: игровой traffic через third-party nodes — читай ToS.",
     facts: [
       "Cloud игровой DePIN 2024: Shaga, Aethir, LiquidSky — «Netflix для игры on blockchain» на каждом слайде.",
       "Latency убивает cloud игровой: decentralized nodes без dense coverage проигрывают GeForce NOW в metro areas.",
-      "Пересечение GPU DePIN: один RTX 4090 добывают на io.net, Render, Shaga — двойной добыча может нарушать ToS.",
+      "Пересечение GPU DePIN: один RTX 4090 фармят на io.net, Render, Shaga — двойной фарминг может нарушать ToS.",
     ],
     tips: [
       "Операторам нод: измерь upload пропускная способность и ping — cloud игровой требует stable низкий-latency uplink.",
@@ -215,7 +215,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "партнёрские приложения churn: если партнёры уходят, credential graph теряет utility для end пользователи.",
     ],
     tips: [
-      "Разделяй кошелёк для identity добыча и основной savings — sybil и партнёрские leaks случаются.",
+      "Разделяй кошелёк для identity фарминг и основной savings — sybil и партнёрские leaks случаются.",
     ],
     warnings: [
       "Identity платформы агрегируют кошелёк history — приватность trade-off vs награды.",
@@ -228,7 +228,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "GoKite / Kite AI — L1 с фокусом на AI нагрузки и on-chain inference. Testnet для транзакций, faucet и разработчики onboarding.",
     tagline: "Kite AI testnet — blockchain для AI-нативный приложения.",
     highlight:
-      "Testnet.gokite.ai — точка входа в AI × blockchain meta: faucet токены, развёртыва контракт, возможные квесты за on-chain activity. Kite позиционируется как chain, оптимизированная под AI agent транзакции и модели-related primitives. Конкуренция с GenLayer, Ritual, Sentient за тот же нарратив. газ из faucet бесплатный, но время фarmera — реальная цена. Проверяй официальные каналы — testnet phishing UI распространён.",
+      "Testnet.gokite.ai — точка входа в AI × blockchain meta: faucet токены, развёртыва контракт, возможные квесты за on-chain activity. Kite позиционируется как chain, оптимизированная под AI agent транзакции и модели-related primitives. Конкуренция с GenLayer, Ritual, Sentient за тот же нарратив. газ из faucet бесплатный, но время фармера — реальная цена. Проверяй официальные каналы — testnet phishing UI распространён.",
     facts: [
       "AI L1 testnet сезон 2024–2025: Kite среди десятков chains hunting «100k активный кошельки» metric.",
       "Faucet бот drain testnet токены — captcha и social auth стали standard anti-sybil.",
@@ -308,14 +308,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "GPU.net — decentralized сеть GPU поставщики: rent compute для ML, rendering, игровой and blockchain validation tasks.",
     tagline: "GPU.net — decentralized GPU marketplace.",
     highlight:
-      "Gpu.net соединяет supply (GPU owners) и demand (AI startups, miners, render farms). токены incentives bootstrap сеть; реальный sustainability needs paying customers vs баллы добытчики. Конкурирует с io.net, Akash, Render в crowded DePIN-GPU sector. поставщики check оборудование whitelist, время работы SLAs, выплата in native токены vs stable. Buyers compare latency, reliability and цена vs AWS/GCP — DePIN wins on margin sometimes, loses on поддержка.",
+      "Gpu.net соединяет supply (GPU owners) и demand (AI startups, miners, render farms). токены incentives bootstrap сеть; реальный sustainability needs paying customers vs баллы фармеры. Конкурирует с io.net, Akash, Render в crowded DePIN-GPU sector. поставщики check оборудование whitelist, время работы SLAs, выплата in native токены vs stable. Buyers compare latency, reliability and цена vs AWS/GCP — DePIN wins on margin sometimes, loses on поддержка.",
     facts: [
       "GPU.net токены запуск 2024 amid io.net хайп — sector TVL and токены prices highly correlated to AI narrative news cycle.",
-      "Consumer GPU добыча: electricity цена часто exceeds токены награды after halving хайп — spreadsheet before rig.",
-      "Double-добыча same GPU across multiple DePIN приложения may violate ToS on all платформы.",
+      "Consumer GPU фарминг: electricity цена часто exceeds токены награды after halving хайп — spreadsheet before rig.",
+      "Double-фарминг same GPU across multiple DePIN приложения may violate ToS on all платформы.",
     ],
     tips: [
-      "Провайдерам: мониторь GPU temperature и power draw — 24/7 добыча сокращает lifespan железа.",
+      "Провайдерам: мониторь GPU temperature и power draw — 24/7 фарминг сокращает lifespan железа.",
     ],
     warnings: [
       "токены-denominated payouts volatile — считай breakeven в USD, не по токены ATH.",
@@ -328,7 +328,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Gradient — DePIN сеть где пользователи run lightweight nodes (часто browser extension) contributing compute/пропускная способность для AI and Web3 инфраструктура.",
     tagline: "Gradient — edge nodes в browser для DePIN.",
     highlight:
-      "app.gradient.network exploded in реферальный сезон: install extension, stay online, earn Gradient баллы. модели similar to Grass — passive participation narrative. корпоративный demand для edge compute still proving; добытчики dominate ранний metrics. Multi-tier реферальный boosted growth; sustainability depends on B2B контракт. Для тех, кто готов делиться browser resources — читай политика приватности carefully.",
+      "app.gradient.network exploded in реферальный сезон: install extension, stay online, earn Gradient баллы. модели similar to Grass — passive participation narrative. корпоративный demand для edge compute still proving; фармеры dominate ранний metrics. Multi-tier реферальный boosted growth; sustainability depends on B2B контракт. Для тех, кто готов делиться browser resources — читай политика приватности carefully.",
     facts: [
       "Browser DePIN 2024: Gradient and Grass led «install extension get rich» meme — antivirus vendors flagged some extensions.",
       "реферальный MLM dynamics: top referrers capture disproportionate баллы — розничные late joiners get crumbs.",
@@ -348,7 +348,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Group.mantle.xyz — официальный сообщество hub Mantle: discussions, события, ecosystem discovery и coordination для MNT holders и разработчики.",
     tagline: "Mantle Group — сообщество hub L2 экосистемы.",
     highlight:
-      "Mantle Group на group.mantle.xyz собирает участников экосystemы Mantle: форумы, кампании, ссылки на dApps. Это не протокол, а social/coordination слой для Mantle L2 (наследие BitDAO). Удобно следить за гранты, hackathons и управление MNT. Сверяй внешние ссылки — сообщество hubs часто отстают после ухода партнёров.",
+      "Mantle Group на group.mantle.xyz собирает участников экосистемы Mantle: форумы, кампании, ссылки на dApps. Это не протокол, а social/coordination слой для Mantle L2 (наследие BitDAO). Удобно следить за гранты, hackathons и управление MNT. Сверяй внешние ссылки — сообщество hubs часто отстают после ухода партнёров.",
     facts: [
       "Mantle rebrand из BitDAO L2 2023: сообщество платформы rebuilt to match new identity — old ссылки still confuse пользователи.",
       "L2 сообщество hubs compete with Discord для attention — on-chain reputation интеграции still immature.",
@@ -388,11 +388,11 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "GTE — decentralized биржа tied to MegaETH/high-speed L2 ecosystem: свопы, ликвидность and trading primitives on gte.xyz.",
     tagline: "GTE — native DEX для speed-focused L2.",
     highlight:
-      "Gte.xyz — native ликвидность слой для производительность L2 (MegaETH alliance): низкий latency trading, on-chain order book или advanced AMM. ранний TVL на incentives и хайп партнёрские chain. Для degens уже на target L2 с airdrop добыча — не межсетевой hub. Тонкая ликвидность на запуск pairs — slippage и IL elevated. Следи за audit status и связью команды с MegaETH.",
+      "Gte.xyz — native ликвидность слой для производительность L2 (MegaETH alliance): низкий latency trading, on-chain order book или advanced AMM. ранний TVL на incentives и хайп партнёрские chain. Для degens уже на target L2 с airdrop фарминг — не межсетевой hub. Тонкая ликвидность на запуск pairs — slippage и IL elevated. Следи за audit status и связью команды с MegaETH.",
     facts: [
       "MegaETH ecosystem DEX race 2024–2025: GTE launches alongside dozen «нативная биржа» brands — большинство TVL is mercenary.",
       "производительность L2 DEX marketing emphasizes latency — розничные swappers still care about depth, not milliseconds.",
-      "Incentive добыча exit: TVL -80% within недели of emissions drop — pattern repeated on Blast, Mode, etc.",
+      "Incentive фарминг exit: TVL -80% within недели of emissions drop — pattern repeated on Blast, Mode, etc.",
     ],
     tips: [
       "Сравни маршрутизация с aggregators — native DEX редко даёт лучшую цену на thin pairs.",
@@ -428,10 +428,10 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Hamster Kombat — вирусное Telegram-мини-приложение: тапай хомяка, улучшай статы CEO биржи, зарабатывай внутриигровые монеты, конвертируемые в токен HMSTR.",
     tagline: "Hamster Kombat — Telegram тап-игра и HMSTR.",
     highlight:
-      "Hamsterkombatgame.io оседлал волну Telegram Open Network 2024: сотни миллионов тапов, реферальные деревья, ежедневные шифр-квесты. Модель «клон Notcoin» — огромная база пользователей, спорное распределение токенов. Бенефициар экосистемы TON; пользователи добывали через ботов, вызывая античит-меры команды. Ценовое поведение после TGE типично для тап-игр — пик хайпа, долгий спад. Для казуальных пользователей Telegram; серьёзные инвесторы относятся как к высокорискованной мем-экспозиции.",
+      "Hamsterkombatgame.io оседлал волну Telegram Open Network 2024: сотни миллионов тапов, реферальные деревья, ежедневные шифр-квесты. Модель «клон Notcoin» — огромная база пользователей, спорное распределение токенов. Бенефициар экосистемы TON; пользователи фармили через ботов, вызывая античит-меры команды. Ценовое поведение после TGE типично для тап-игр — пик хайпа, долгий спад. Для казуальных пользователей Telegram; серьёзные инвесторы относятся как к высокорискованной мем-экспозиции.",
     facts: [
       "Hamster Kombat заявил 300M+ игроков до TGE — одно из крупнейших Telegram-криптоприложений; конверсия в активных ончейн-пользователей значительно ниже.",
-      "Бот-добыча вынудил команду дисквалифицировать аккаунты — дебаты о «справедливом раздаче» доминировали в сообществе TON неделями.",
+      "Бот-фарминг вынудил команду дисквалифицировать аккаунты — дебаты о «справедливом эйрдропе» доминировали в сообществе TON неделями.",
       "Кладбище тап-to-earn: Notcoin — исключение, большинство клонов около нуля через месяцы после запуска.",
     ],
     tips: [
@@ -466,7 +466,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Helios Chain app.helioschain.network — L1/блокчейн-платформа с тестнетом и dApps экосистемы для ранних пользователей.",
     long:
       "Helios Chain — блокчейн-проект с порталом приложений на app.helioschain.network: подключение кошелька, кран, приложения экосистемы и кампании сообщества.",
-    tagline: "Helios Chain — portal новой L1 экосystemы.",
+    tagline: "Helios Chain — portal новой L1 экосистемы.",
     highlight:
       "App.helioschain.network служит панелью управления экосистемы Helios: отслеживание ончейн-активности, задания тестнета, ссылки на нативные dApps. Типичный GTM нового L1 — привлечь кошельки до зрелости мейннета. Фармеры накапливают транзакции для потенциальных ретро-наград; разработчики развёртывают тестовые контракты. Сверяй официальные домены — распространённое имя Helios порождает клоны. Газ из крана; реальная цена — время и опсек гигиены кошелька.",
     facts: [
@@ -488,7 +488,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Hemi — сеть, соединяющая миры Bitcoin и Ethereum: программируемость, межсетевая передача сообщений и единая модель безопасности на hemi.xyz.",
     tagline: "Hemi — Bitcoin meets Ethereum programmability.",
     highlight:
-      "Hemi.xyz promotes dual-stack дизайн: тап Bitcoin ликвидность and безопасность narrative while enabling EVM-compatible приложения. Portal для testnet/мейннет activities, вклад, and ecosystem dApps. Part of crowded BTC L2 / hybrid chain sector post-Ordinals boom. мост риск and wrapped asset assumptions standard. баллы and node programs для ранний participants. Для BTC maxis exploring DeFi и EVM devs targeting Bitcoin holders.",
+      "Hemi.xyz promotes dual-stack дизайн: тап Bitcoin ликвидность and безопасность narrative while enabling EVM-compatible приложения. Portal для testnet/мейннет activities, стейкинг, and ecosystem dApps. Part of crowded BTC L2 / hybrid chain sector post-Ordinals boom. мост риск and wrapped asset assumptions standard. баллы and node programs для ранний participants. Для BTC maxis exploring DeFi и EVM devs targeting Bitcoin holders.",
     facts: [
       "Hemi raised из tier VCs in BTC L2 wave 2024 — sector funding outpaced actual bridged BTC volume.",
       "Bitcoin renaissance marketing: dozens of chains claim «first реальный BTC DeFi» — differentiation is tech, not slogans.",
@@ -571,7 +571,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Humanity.org решает sybil problem для airdrops и UBI: один раз подтверди человека — portable credential across приложения. Palm scan и privacy-preserving proofs — спорный biometrics trade-off. Конкурирует с Worldcoin, Gitcoin Passport, Civic. Всплеск signup в airdrop seasons; долгий-term ценность зависит от интеграции, принимающих Humanity credential. Читай данные удержание policy — biometrics чувствительны.",
     facts: [
       "подтверждение of personhood wars 2024: Humanity vs Worldcoin — orb vs palm scan optics доминировали headlines.",
-      "Airdrop добытчики hate PoP до it excludes their sybil farms — then they hate exclusion.",
+      "Airdrop фармеры hate PoP до it excludes their sybil farms — then they hate exclusion.",
       "Biometric данные breach риск: centralized storage of scans = honeypot — decentralization клеймы need technical audit.",
     ],
     tips: [
@@ -588,11 +588,11 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Hyli (formerly Hylé) — L1 focused on provable applications: разработчики write приложения with нативная подтверждение generation, chain verifies efficiently.",
     tagline: "Hyli — blockchain для provable applications.",
     highlight:
-      "Hyli.org — infra, где приложения natively produce proofs: дешевле верифицируемый computation vs generic EVM loops. Цели — игры, finance, identity с масштабируемый verification. Testnet для разработчики; narrative пересекается с ZK приложения chains и приложения-specific rollups. Ранняя экосystemа — гранты и hackathons для разработчики. Для разработчиков provable приложения paradigm, не розничные trading.",
+      "Hyli.org — infra, где приложения natively produce proofs: дешевле верифицируемый computation vs generic EVM loops. Цели — игры, finance, identity с масштабируемый verification. Testnet для разработчики; narrative пересекается с ZK приложения chains и приложения-specific rollups. Ранняя экосистема — гранты и hackathons для разработчики. Для разработчиков provable приложения paradigm, не розничные trading.",
     facts: [
       "Hyli rebrand из Hylé 2024: name change confused ранний followers — verify docs on hyli.org только.",
       "Provable приложения meta competes with Cairo/Starknet, Risc ноль приложения chains — разработчики mindshare battle.",
-      "New L1 without consumer приложения: airdrop добытчики развёртыва hello-world контракт — teams filter sybil через complexity gates.",
+      "New L1 without consumer приложения: airdrop фармеры развёртыва hello-world контракт — teams filter sybil через complexity gates.",
     ],
     tips: [
       "Разработчикам: начни с официальный Hyli tutorials — подтверждение patterns отличаются от standard Solidity.",
@@ -628,7 +628,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Hyperbolic — decentralized GPU cloud платформа on app.hyperbolic.ai: rent GPUs для AI нагрузки or supply оборудование to сеть.",
     tagline: "Hyperbolic — GPU cloud marketplace для AI.",
     highlight:
-      "app.hyperbolic.ai joins DePIN-GPU cluster: researchers and startups rent H100/A100-class compute cheaper than hyperscalers when supply available. поставщики stake оборудование, earn токены/баллы. Конкурирует с io.net, Lambda, CoreWeave розничные narrative. Reliability and поддержка below AWS — acceptable для batch задача, risky для production гарантии сервиса. баллы seasons привлечь добытчики; verify задача completion and выплата history before big оборудование investment.",
+      "app.hyperbolic.ai joins DePIN-GPU cluster: researchers and startups rent H100/A100-class compute cheaper than hyperscalers when supply available. поставщики stake оборудование, earn токены/баллы. Конкурирует с io.net, Lambda, CoreWeave розничные narrative. Reliability and поддержка below AWS — acceptable для batch задача, risky для production гарантии сервиса. баллы seasons привлечь фармеры; verify задача completion and выплата history before big оборудование investment.",
     facts: [
       "Hyperbolic naming sits in DePIN cluster with Gradient, Optimum — marketers love calculus terms для GPU brands.",
       "H100 supply crunch 2023–2024: DePIN GPU networks promised access — списки ожидания still долгий для premium SKUs.",
@@ -668,10 +668,10 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Incentiv — blockchain сеть designing tokenomics around soulbound токены and behavioral incentives on incentiv.net.",
     tagline: "Incentiv — L1 с soulbound incentive дизайн.",
     highlight:
-      "Incentiv.net экспериментирует с non-transferable токены и reward loops за on-chain actions — anti-sybil и pro-engagement дизайн. Testnet кампании награждают consistent behavior vs wash txs. Для исследователей tokenomics и фarmerов новых L1 narratives. Soulbound mechanics — ошибки permanent, unwanted SBT не продать. дорожная карта управление и мейннет — типичный для новой chain.",
+      "Incentiv.net экспериментирует с non-transferable токены и reward loops за on-chain actions — anti-sybil и pro-engagement дизайн. Testnet кампании награждают consistent behavior vs wash txs. Для исследователей tokenomics и фармеров новых L1 narratives. Soulbound mechanics — ошибки permanent, unwanted SBT не продать. дорожная карта управление и мейннет — типичный для новой chain.",
     facts: [
       "Soulbound токены хайп 2022–2024: Incentiv builds chain-level SBT — UX friction high для normies.",
-      "Anti-sybil через SBT: добытчики create one identity per person constraint — рынки для verified аккаунты emerge illegally.",
+      "Anti-sybil через SBT: фармеры create one identity per person constraint — рынки для verified аккаунты emerge illegally.",
       "New L1 incentive дизайн: game theory looks elegant in whitepaper, breaks under mercenary capital.",
     ],
     tips: [
@@ -792,7 +792,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     facts: [
       "Io.net TGE 2024: IO среди крупнейших запусков DePIN — колебания FDV двигали настроение сектора еженедельно.",
       "Заявленное количество GPU против активных задач: скептики указывают на низкую утилизацию — команда публикует дашборды.",
-      "Токен IO на базе Solana — перегрузка сети редко влияет на вычислительные задачи, но на выплаты и вклад.",
+      "Токен IO на базе Solana — перегрузка сети редко влияет на вычислительные задачи, но на выплаты и стейкинг.",
     ],
     tips: [
       "Провайдерам: изолируй машины для майнинга/аренды GPU — клиенты io.net запускают произвольные нагрузки.",
@@ -931,7 +931,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Kamino.finance became core Solana DeFi after FTX collapse recovery: auto-compounding хранилища, leveraged LP, kmno управление токены. свопы subdomain handles маршрутизация; main приложения для хранилища and lending. High yields on volatile pairs = high IL and liquidation риск on multiply. интеграции with Jupiter, Sanctum, restaking narratives. Для experienced Solana DeFi пользователи — monitor health factor on leveraged positions.",
     facts: [
       "Kamino TVL billions пик 2024 Solana сезон — multiply хранилища amplified both gains and liquidations in memecoin volatility.",
-      "KMNO токены запуск followed баллы сезон — добытчики debated sybil rules and allocation fairness.",
+      "KMNO токены запуск followed баллы сезон — фармеры debated sybil rules and allocation fairness.",
       "Solana congestion March 2024: liquidations failed to land — пользователи lost more than expected in stress test.",
     ],
     tips: [
@@ -948,7 +948,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Katana — оптимизированный под DeFi блокчейн от Sushi Labs на katana.network: нативная доходность, хранилища и dApp экосистемы с дистрибуцией бренда Sushi.",
     tagline: "Katana — DeFi-цепочка от экосистемы Sushi.",
     highlight:
-      "Katana.network запускается как appchain/L2-площадка для экосистемы Sushi: концентрированная ликвидность, стратегии хранилищ, партнёрские протоколы мигрируют ради стимулов. Привязан к токеномике Sushi и казначейству — кросс-промо из пользовательской базы DEX Sushi. Ранний наёмный TVL от эмиссий типичен. Для лоялистов Sushi и добытчиков доходности, гоняющихся за бустом новых цепочек. Мост только через официальный мост Katana; проверяй chain ID в кошельке.",
+      "Katana.network запускается как appchain/L2-площадка для экосистемы Sushi: концентрированная ликвидность, стратегии хранилищ, партнёрские протоколы мигрируют ради стимулов. Привязан к токеномике Sushi и казначейству — кросс-промо из пользовательской базы DEX Sushi. Ранний наёмный TVL от эмиссий типичен. Для лоялистов Sushi и фармеров доходности, гоняющихся за бустом новых цепочек. Мост только через официальный мост Katana; проверяй chain ID в кошельке.",
     facts: [
       "Нарратив appchain Sushi 2024–2025: Katana присоединяется к тренду DEX-брендов, запускающих собственные цепочки — накопление ценности токенов обсуждается.",
       "Коллизия имён с исторической «Katana» от Ronin — проверь, что katana.network не несвязанный проект.",
@@ -968,7 +968,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Kernel DAO управляет протоколом Kelp на kerneldao.com/kelp: liquid restaking токены rsETH, restaking на EigenLayer AVSs с DeFi composability.",
     tagline: "Kelp rsETH — liquid restaking от Kernel DAO.",
     highlight:
-      "Kerneldao.com/kelp — портал liquid restaking Kelp DAO: вкладывай ETH, получай rsETH для DeFi и restaking награды с баллы. Конкурирует с Ether.fi, Renzo, Puffer в LRT-секторе post-EigenLayer. Restaking добавляет AVS slashing риск поверх Ethereum вклад и smart контракт слой. баллы seasons разогнали TVL; post-TGE доходность сжимается. Для держателей ETH, принимающих layered риск ради incremental доходность.",
+      "Kerneldao.com/kelp — портал liquid restaking Kelp DAO: стейкай ETH, получай rsETH для DeFi и restaking награды с баллы. Конкурирует с Ether.fi, Renzo, Puffer в LRT-секторе post-EigenLayer. Restaking добавляет AVS slashing риск поверх Ethereum стейкинг и smart контракт слой. баллы seasons разогнали TVL; post-TGE доходность сжимается. Для держателей ETH, принимающих layered риск ради incremental доходность.",
     facts: [
       "LRT wars 2024: Kelp TVL billions пик — EigenLayer баллы meta гнала депозиты до snapshot rumors.",
       "Restaking slashing пока theoretical для большинства AVSs — первый major slash пересчитает все LRT.",

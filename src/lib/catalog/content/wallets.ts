@@ -12,7 +12,7 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
     facts: [
       "2021: Phantom обогнал Solflare по загрузкам через несколько месяцев после NFT-бума на Magic Eden — кошелёк стал входной дверью в SOL, а не наоборот.",
       "Крах Serum и драма с FTX не убили Phantom — наоборот, нарратив о самохранении поднял установки, пока CEX горели.",
-      "Охотники за раздачами гоняли связку «Phantom + Jupiter» сезон за сезоном — кошелёк стал инфраструктурой добычи, а не просто хранилищем.",
+      "Охотники за эйрдропами гоняли связку «Phantom + Jupiter» сезон за сезоном — кошелёк стал инфраструктурой фарминга, а не просто хранилищем.",
     ],
     tips: [
       "На крупных обменах сравни котировку в Phantom с jup.ag — иногда разница в маршруте заметна.",
@@ -50,7 +50,7 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
       "Rabby от DeBank — когда MetaMask уже бесит: показывает, что именно подписываешь, симулирует tx до отправки. Мультичейн из коробки, UX для DeFi-активных пользователей.",
     tagline: "Кошелёк, который объясняет tx до того, как ты нажмёшь Sign.",
     highlight:
-      "Rabby вырос на боли слепого подписания в MetaMask: каждая транзакция разбирается на переводы токенов, вызовы контрактов и риски. Синхронизация портфеля DeBank, переключение сетей без ручного добавления, белый список адресов. Популярен у on-chain-трейдеров и охотников за раздачами, которые подписывают десятки tx в день. Существует open-source форк Rabby — следи за официальным rabby.io.",
+      "Rabby вырос на боли слепого подписания в MetaMask: каждая транзакция разбирается на переводы токенов, вызовы контрактов и риски. Синхронизация портфеля DeBank, переключение сетей без ручного добавления, белый список адресов. Популярен у on-chain-трейдеров и охотников за эйрдропами, которые подписывают десятки tx в день. Существует open-source форк Rabby — следи за официальным rabby.io.",
     facts: [
       "После скандала с ToS MetaMask в 2022 загрузки Rabby взлетели — «объясни перед подписью» стало ключевой фишкой за одну ночь.",
       "Интеграция с DeBank: кошелёк знает историю твоего портфеля — удобно, но осознанный компромисс по приватности.",
@@ -70,7 +70,7 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
       "Ledger Nano — отраслевой стандарт аппаратных кошельков. Приватные ключи не покидают чип. Ledger Live для управления, но можно подключить к MetaMask/Rabby для DeFi.",
     tagline: "Холодные ключи на чипе — когда «not your keys» не лозунг, а железо.",
     highlight:
-      "Ledger продал 8M+ устройств: Nano S Plus, Nano X, Stax. Secure Element хранит seed офлайн, подпись tx только на устройстве после физического подтверждения. Ledger Live — портфель, обмен, вклад без отдачи seed софту. Подключение через WalletConnect или браузерное расширение для DeFi с аппаратной безопасностью. Критичный момент: резервная копия seed phrase только на бумаге/металле — никогда цифровое фото.",
+      "Ledger продал 8M+ устройств: Nano S Plus, Nano X, Stax. Secure Element хранит seed офлайн, подпись tx только на устройстве после физического подтверждения. Ledger Live — портфель, обмен, стейкинг без отдачи seed софту. Подключение через WalletConnect или браузерное расширение для DeFi с аппаратной безопасностью. Критичный момент: резервная копия seed phrase только на бумаге/металле — никогда цифровое фото.",
     facts: [
       "2020: утечка базы Ledger — 270k+ email и адресов утекли, волна фишинга «ваш Ledger скомпрометирован» годами после.",
       "Драма Ledger Recover в 2023: опциональное облачное резервное копирование seed вызвало бойкот — «нам не нужен бэкдор» стало мемом на недели.",
@@ -128,14 +128,14 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
     short:
       "Главный кошелёк TON — UX в духе Telegram, jettons и TON Connect dApps.",
     long:
-      "Tonkeeper — кошелёк по умолчанию для The Open Network: интеграция с Telegram mini-apps, быстрые переводы, вклад. Если живёшь в экосистеме TON — базовый кошелёк.",
+      "Tonkeeper — кошелёк по умолчанию для The Open Network: интеграция с Telegram mini-apps, быстрые переводы, стейкинг. Если живёшь в экосистеме TON — базовый кошелёк.",
     tagline: "TON + Telegram — кошелёк, который ощущается как мессенджер, а не Web3 2019 года.",
     highlight:
-      "Tonkeeper вырос вместе с криptonarrative Telegram: TON Connect для dApps, поддержка jetton, NFT, DNS-домены. UX заточен под мобильные устройства и пользователей Telegram — меньше трения, чем у EVM-кошельков для аудитории СНГ и Азии. Обмен через интегрированные DEX-агрегаторы, вклад валидаторов. Хайп-циклы TON (NOT, DOGS, Hamster) прогоняли миллионы через установки Tonkeeper.",
+      "Tonkeeper вырос вместе с крипто-нарративом Telegram: TON Connect для dApps, поддержка jetton, NFT, DNS-домены. UX заточен под мобильные устройства и пользователей Telegram — меньше трения, чем у EVM-кошельков для аудитории СНГ и Азии. Обмен через интегрированные DEX-агрегаторы, стейкинг валидаторов. Хайп-циклы TON (NOT, DOGS, Hamster) прогоняли миллионы через установки Tonkeeper.",
     facts: [
       "Бум Telegram + TON mini-apps в 2024: Tonkeeper стал «MetaMask для tap-to-earn» — установки коррелировали с вирусными ботами.",
       "Арест Павла Дурова в 2024 кратко обрушил TON — транзакции Tonkeeper упали, но удержание пользователей осталось выше, чем у «призрачных» сетей.",
-      "Поддельные боты «Tonkeeper раздача» в Telegram — отраслевой шаблон скама на каждый запуск jetton.",
+      "Поддельные боты «Tonkeeper эйрдроп» в Telegram — отраслевой шаблон скама на каждый запуск jetton.",
     ],
     tips: [
       "Проверяй контракт jetton перед обменом — скам-токены с похожим тикером часты.",
@@ -146,14 +146,14 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
   },
   keplr: {
     short:
-      "Стандарт экосистемы Cosmos — IBC-переводы, вклад и обмен на Osmosis из одного UI.",
+      "Стандарт экосистемы Cosmos — IBC-переводы, стейкинг и обмен на Osmosis из одного UI.",
     long:
-      "Keplr — необходимый для Cosmos Hub, Osmosis, Celestia, Injective и десятков IBC-сетей. Вклад, голосование в governance, обмен в кошельке через интеграцию с DEX.",
+      "Keplr — необходимый для Cosmos Hub, Osmosis, Celestia, Injective и десятков IBC-сетей. Стейкинг, голосование в governance, обмен в кошельке через интеграцию с DEX.",
     tagline: "MetaMask для Cosmos — IBC без ручного копирования denoms.",
     highlight:
-      "Расширение и мобильное приложение Keplr покрывают экосистему Cosmos от начала до конца: автоопределение сетей, IBC-переводы с понятными предупреждениями о memo, вклад с выбором валидатора. Интеграция обмена Osmosis, NFT на Stargaze, Celestia и новые appchains добавляются быстро. Для вкладчиков ATOM и DeFi на Osmosis/DYDX Cosmos — кошелёк по умолчанию годами.",
+      "Расширение и мобильное приложение Keplr покрывают экосистему Cosmos от начала до конца: автоопределение сетей, IBC-переводы с понятными предупреждениями о memo, стейкинг с выбором валидатора. Интеграция обмена Osmosis, NFT на Stargaze, Celestia и новые appchains добавляются быстро. Для стейкеров ATOM и DeFi на Osmosis/DYDX Cosmos — кошелёк по умолчанию годами.",
     facts: [
-      "Мета раздач Cosmos Hub: «вкладывай ATOM + держи на Keplr» — кошелёк стал проверкой eligibility для десятков раздач.",
+      "Мета эйрдропов Cosmos Hub: «стейкай ATOM + держи на Keplr» — кошелёк стал проверкой eligibility для десятков эйрдропов.",
       "Крах Terra/LUNA в 2022: пользователи Keplr массово выводили IBC-активы — UI кошелька показывал предупреждения о depeg быстрее CEX.",
       "Войны Keplr vs Leap wallet на Celestia — здоровая конкуренция улучшила UX обоих за месяцы.",
     ],
@@ -174,7 +174,7 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
       "UniSat популяризировал UX Bitcoin inscriptions: минт, торговля, переводы BRC-20 без командной строки. Интеграция с маркетплейсами, поддержка Fractal Bitcoin, Runes после halving upgrade. Задержки и комиссии в mainnet BTC — реальные затраты; кошелёк показывает статус mempool. Конкуренция от Xverse и OKX wallet, но UniSat остаётся OG-брендом Ordinals.",
     facts: [
       "Мания Ordinals Q1 2023: загрузки UniSat взорвались — комиссии Bitcoin достигли многолетних максимумов от минтов inscriptions через кошелёк.",
-      "Раздача SATS ранним пользователям UniSat — классический DeFi-плейбук «используй инструмент — получи токен» на BTC.",
+      "Эйрдроп SATS ранним пользователям UniSat — классический DeFi-плейбук «используй инструмент — получи токен» на BTC.",
       "Скам-токены BRC-20 с тикером-клоном «ordi» — предупреждения сообщества UniSat стали ежедневным контентом в CT.",
     ],
     tips: [
@@ -195,7 +195,7 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
     facts: [
       "Апгрейд Stacks Nakamoto в 2024 обновил актуальность Xverse — быстрые блоки = менее мучительный UX dApps.",
       "Конкуренция Ordinals: Xverse vs UniSat = войны кошельков Solana, но на Bitcoin.",
-      "Фишинг seed phrase через поддельные сайты «Xverse раздача» — всплеск на каждый BTC-ралли.",
+      "Фишинг seed phrase через поддельные сайты «Xverse эйрдроп» — всплеск на каждый BTC-ралли.",
     ],
     tips: [
       "Адреса Stacks и Bitcoin разные — проверяй сеть перед отправкой.",
@@ -214,7 +214,7 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
       "Rainbow — отполированное мобильное приложение и расширение: интеграция ENS, отображение NFT, токен RNBW, кампании с баллами. Обмен через агрегаторы, поддержка L2 (Optimism, Arbitrum, Base, Polygon). Бренд от сообщества — сильное присутствие в CT. Не самый функциональный для DeFi-рисковых игроков (там побеждает Rabby), но лучший в классе для розничного UX на ETH.",
     facts: [
       "Rainbow привлёк топовых VC, оставаясь «кошельком для друзей» — редкая тёплая марка в крипто-UX.",
-      "Анонс токена RNBW в 2024 разделил сообщество — «наконец-то» vs «ещё одна добыча баллов».",
+      "Анонс токена RNBW в 2024 разделил сообщество — «наконец-то» vs «ещё один фарминг баллов».",
       "Пользователи MetaMask мигрировали ради одной NFT-галереи — эстетика влияет на удержание.",
     ],
     tips: [
@@ -231,10 +231,10 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
       "Argent — пионер account abstraction: хранители вместо seed phrase, дешёвые транзакции Starknet, интеграции DeFi. Нативен для zkSync и Starknet.",
     tagline: "Смарт-контрактный кошелёк — когда seed phrase не единственный способ восстановления.",
     highlight:
-      "Argent использует смарт-контрактные кошельки на Ethereum L1 (ограниченно) и Starknet (полный функционал): социальное восстановление через хранителей, подписки, session keys для dApps. Встроенный обмен, вклад, Starknet DeFi (JediSwap, Nostra). UX для новичков, боящихся потерять 12 слов. Компромисс: риск смарт-контракта кошелька и меньшая переносимость vs EOA MetaMask.",
+      "Argent использует смарт-контрактные кошельки на Ethereum L1 (ограниченно) и Starknet (полный функционал): социальное восстановление через хранителей, подписки, session keys для dApps. Встроенный обмен, стейкинг, Starknet DeFi (JediSwap, Nostra). UX для новичков, боящихся потерять 12 слов. Компромисс: риск смарт-контракта кошелька и меньшая переносимость vs EOA MetaMask.",
     facts: [
       "Argent был ранним смарт-кошельком с одобрением Vitalik — нарратив AA за годы до хайпа ERC-4337.",
-      "Поворот на Starknet: ребренд Argent X захватил охотников за раздачами STRK — кошелёк снова стал инструментом eligibility.",
+      "Поворот на Starknet: ребренд Argent X захватил охотников за эйрдропами STRK — кошелёк снова стал инструментом eligibility.",
       "Истории неудачного социального восстановления через хранителей — доверенный друг становится вектором атаки в семейных драмах.",
     ],
     tips: [
@@ -248,12 +248,12 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
     short:
       "Ведущий кошелёк Starknet — нативный AA, двухключевая безопасность и хаб Starknet DeFi.",
     long:
-      "Braavos — топ-кошелёк на Starknet: поддержка аппаратного подписанта, DeFi внутри кошелька, NFT. Если добываешь в экосистеме Starknet — стандарт наряду с Argent X.",
+      "Braavos — топ-кошелёк на Starknet: поддержка аппаратного подписанта, DeFi внутри кошелька, NFT. Если фармишь в экосистеме Starknet — стандарт наряду с Argent X.",
     tagline: "Нативный кошелёк Starknet — AA и дешёвые tx без газовой травмы Ethereum.",
     highlight:
-      "Braavos создан для Starknet с первого дня: account abstraction, двухфакторное подписание (мобильное + расширение), интегрированный обмен и вклад. Кампании STRK и NFT экосистемы подтолкнули adoption. Аппаратный подписант через интеграцию Ledger для параноиков. Конкурирует с Argent X за mindshare Starknet — часто держат оба для раздача eligibility.",
+      "Braavos создан для Starknet с первого дня: account abstraction, двухфакторное подписание (мобильное + расширение), интегрированный обмен и стейкинг. Кампании STRK и NFT экосистемы подтолкнули adoption. Аппаратный подписант через интеграцию Ledger для параноиков. Конкурирует с Argent X за mindshare Starknet — часто держат оба для эйрдроп eligibility.",
     facts: [
-      "Раздача STRK в 2024: войны установок Braavos vs Argent X — кошельки как инфраструктура добычи.",
+      "Эйрдроп STRK в 2024: войны установок Braavos vs Argent X — кошельки как инфраструктура фарминга.",
       "Задержки mainnet Starknet годами — Braavos удерживал пользователей, когда сеть была «вечным testnet».",
       "Двухключевая настройка путала новичков — компромисс UX между безопасностью и трением онбординга.",
     ],
@@ -266,16 +266,16 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
   },
   petra: {
     short:
-      "Официальный кошелёк Aptos — dApps экосистемы Move, вклад и Aptos NFT.",
+      "Официальный кошелёк Aptos — dApps экосистемы Move, стейкинг и Aptos NFT.",
     long:
       "Petra от Aptos Labs — кошелёк по умолчанию для сети Aptos. Простой онбординг, Aptos Names, DeFi и gaming dApps на Move VM.",
     tagline: "Кошелёк Aptos Labs — вход в экосистему Move.",
     highlight:
-      "Расширение и мобильное приложение Petra для Aptos: создание аккаунта, пополнение через мост/CEX, подключение к DeFi (Liquidswap, Thala) и NFT-маркетплейсам. Поддержка Aptos Foundation означает first-party интеграции и апгрейды сети в день релиза. Вклад APT в кошельке. Экосистема меньше Solana/EVM, но растёт с gaming и RWA-нарративами.",
+      "Расширение и мобильное приложение Petra для Aptos: создание аккаунта, пополнение через мост/CEX, подключение к DeFi (Liquidswap, Thala) и NFT-маркетплейсам. Поддержка Aptos Foundation означает first-party интеграции и апгрейды сети в день релиза. Стейкинг APT в кошельке. Экосистема меньше Solana/EVM, но растёт с gaming и RWA-нарративами.",
     facts: [
       "Запуск Aptos в 2022 с хайпом «выпускники Facebook Diem» — установки Petra отслеживали здоровье экосистемы больше, чем цену APT.",
       "Эксплойты языка Move отличаются от Solidity — пользователи Petra быстро выучили новый словарь аудита.",
-      "Раздача APT ранним пользователям Petra — установка кошелька снова стала чекпоинтом добычи.",
+      "Эйрдроп APT ранним пользователям Petra — установка кошелька снова стала чекпоинтом фарминга.",
     ],
     tips: [
       "Проверяй домен dApp на Aptos — меньшая экосистема = более очевидные скамы, но и больше слепых зон у жертв.",
@@ -288,10 +288,10 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
     short:
       "Community-кошелёк Sui — быстрый Move L1, object model и Sui DeFi из коробки.",
     long:
-      "Suiet — популярный open-source кошелёк для Sui: вклад, NFT, подключение DApp. Альтернатива официальному Sui Wallet с более сильной community-разработкой.",
+      "Suiet — популярный open-source кошелёк для Sui: стейкинг, NFT, подключение DApp. Альтернатива официальному Sui Wallet с более сильной community-разработкой.",
     tagline: "Кошелёк экосистемы Sui — объекты, не аккаунты, но UX привычный.",
     highlight:
-      "Suiet обрабатывает object-centric модель Sui с читаемым UI: отправка монет, вклад SUI, подключение к Cetus, Turbos, Scallop DeFi. Open-source, активный GitHub, NFT-галерея. Хайп Sui 2024 (gaming, глубокая ликвидность) разжёг конкуренцию с Sui Wallet и Ethos. Хороший выбор для Sui-native, кому нужен community-maintained клиент.",
+      "Suiet обрабатывает object-centric модель Sui с читаемым UI: отправка монет, стейкинг SUI, подключение к Cetus, Turbos, Scallop DeFi. Open-source, активный GitHub, NFT-галерея. Хайп Sui 2024 (gaming, глубокая ликвидность) разжёг конкуренцию с Sui Wallet и Ethos. Хороший выбор для Sui-native, кому нужен community-maintained клиент.",
     facts: [
       "Mainnet Sui в 2023: войны кошельков с первого дня — Suiet vs официальный Sui Wallet повторили историю Petra на Aptos.",
       "Запуск токена SUI накачал TVL экосистемы — число tx Suiet коррелировало со всплесками объёма Cetus.",
@@ -308,12 +308,12 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
     short:
       "Официальный кошелёк Mysten Labs для Sui — базовый для сети от создателей chain.",
     long:
-      "Sui Wallet — first-party клиент от Mysten Labs. Вклад, DApp-браузер, NFT. Если нужен «официальный» вход в Sui — начни здесь.",
+      "Sui Wallet — first-party клиент от Mysten Labs. Стейкинг, DApp-браузер, NFT. Если нужен «официальный» вход в Sui — начни здесь.",
     tagline: "Референсный кошелёк Mysten Labs — Sui как задумали создатели.",
     highlight:
-      "Расширение Sui Wallet от команды блокчейна Sui: нативная поддержка всех функций сети, эксперименты zkLogin с соцлогином, вклад, подключение DApp. Теснее интеграция с апгрейдами сети, чем у сторонних кошельков. Конкурирует с Suiet по UX — многие держат оба для резерва и раздача-снапшотов.",
+      "Расширение Sui Wallet от команды блокчейна Sui: нативная поддержка всех функций сети, эксперименты zkLogin с соцлогином, стейкинг, подключение DApp. Теснее интеграция с апгрейдами сети, чем у сторонних кошельков. Конкурирует с Suiet по UX — многие держат оба для резерва и эйрдроп-снапшотов.",
     facts: [
-      "Функция zkLogin — вход через Google в Sui Wallet разделила пurистов и оптимистов онбординга.",
+      "Функция zkLogin — вход через Google в Sui Wallet разделила пуристов и оптимистов онбординга.",
       "Маркетинг линейки Mysten Labs × Facebook Diem — установки кошелька ехали на волнах нарратива.",
       "Официальный кошелёк иногда отставал по функциям от сторонних — давление сообщества ускоряло roadmap.",
     ],
@@ -471,7 +471,7 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
       "CoolWallet — аппаратный кошелёк размером с карту из Тайваня, Bluetooth-подключение, подтверждение кнопкой, 30+ сетей. Незаметное портативное холодное хранение.",
     tagline: "Холодный кошелёк в кармане — тонкий HW для путешественников.",
     highlight:
-      "Серии CoolWallet Pro/S/S сочетают форму карты с безопасным Bluetooth-подключением к мобильному приложению. Secure element EAL6+, торговля и обмен в приложении, поддержка вклада. Целевая аудитория: аппаратная безопасность без эстетики USB-dongle. Дебаты про Bluetooth — компания публикует ответы по модели безопасности.",
+      "Серии CoolWallet Pro/S/S сочетают форму карты с безопасным Bluetooth-подключением к мобильному приложению. Secure element EAL6+, торговля и обмен в приложении, поддержка стейкинга. Целевая аудитория: аппаратная безопасность без эстетики USB-dongle. Дебаты про Bluetooth — компания публикует ответы по модели безопасности.",
     facts: [
       "CoolWallet — ранний Bluetooth HW — опередил NFC-card хайп Tangem на азиатских рынках.",
       "Тесты гибкости карты стали нишей YouTube — кошелёк пережил стирки, скептиков не переубедили.",
@@ -486,12 +486,12 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
   },
   tronlink: {
     short:
-      "Официальный кошелёк TRON — TRC-20 USDT, вклад, SunSwap и Tron dApps.",
+      "Официальный кошелёк TRON — TRC-20 USDT, стейкинг, SunSwap и Tron dApps.",
     long:
       "TronLink — кошелёк по умолчанию для сети TRON: огромные потоки USDT-TRC20, механика energy/bandwidth, JustSwap/SunSwap DeFi.",
     tagline: "Кошелёк экосистемы TRON — USDT-рельсы для миллионов переводов в день.",
     highlight:
-      "Браузерное расширение и мобильное приложение TronLink для TRX, TRC-20 токенов (доминирует USDT), вклада, голосования SR, подключения DApp. Обращение USDT на TRON делает TronLink практической необходимостью для переводов несмотря на критику сети. Рынки аренды energy интегрируются в UX кошелька. Популярен в регионах, где TRC-20 USDT — рельс для денежных переводов.",
+      "Браузерное расширение и мобильное приложение TronLink для TRX, TRC-20 токенов (доминирует USDT), стейкинга, голосования SR, подключения DApp. Обращение USDT на TRON делает TronLink практической необходимостью для переводов несмотря на критику сети. Рынки аренды energy интегрируются в UX кошелька. Популярен в регионах, где TRC-20 USDT — рельс для денежных переводов.",
     facts: [
       "USDT на TRON часто превышает число переводов USDT на Ethereum — TronLink это инфраструктура remittance.",
       "Публичные акции Justin Sun косвенно двигают установки TronLink — политика ≠ UX кошелька, но коррелирует.",
@@ -506,7 +506,7 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
   },
   "electrum-wallet": {
     short:
-      "Ветерan лёгкий Bitcoin-кошелёк — SPV, подключение аппаратных кошельков, инструмент для BTC-пуристов.",
+      "Ветеран лёгкий Bitcoin-кошелёк — SPV, подключение аппаратных кошельков, инструмент для BTC-пуристов.",
     long:
       "Electrum — Bitcoin-кошелёк с 2011 года: лёгкий, Lightning, multisig, интеграция Ledger/Trezor. Стандарт BTC для продвинутых пользователей.",
     tagline: "Bitcoin-кошелёк до сезона альткоинов — жив, доверен maxis.",
@@ -526,10 +526,10 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
   },
   daedalus: {
     short:
-      "Full-node кошелёк Cardano — официальный клиент IOG, вклад и нативные активы.",
+      "Full-node кошелёк Cardano — официальный клиент IOG, стейкинг и нативные активы.",
     long:
-      "Daedalus — full-node кошелёк Cardano: скачивает блокчейн, нативный вклад ADA, NFT и токены. Тяжёлый, но максимальное выравнивание с децентрализацией.",
-    tagline: "Full-node кошелёк Cardano — синхронизация ночью, вклад годами.",
+      "Daedalus — full-node кошелёк Cardano: скачивает блокчейн, нативный стейкинг ADA, NFT и токены. Тяжёлый, но максимальное выравнивание с децентрализацией.",
+    tagline: "Full-node кошелёк Cardano — синхронизация ночью, стейкинг годами.",
     highlight:
       "Daedalus от Input Output скачивает всю цепь Cardano — медленная синхронизация, много места на диске, сильная этика самопроверки. Делегирование ADA в stake pools, нативные токены, голосование Catalyst. Лёгкая альтернатива Yoroi есть, но Daedalus — «официальный тяжёлый» клиент. Governance Cardano и история hard fork связаны с пользователями Daedalus.",
     facts: [
@@ -538,7 +538,7 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
       "Жалобы на место на диске каждую эпоху — вечные компромиссы full-node кошелька.",
     ],
     tips: [
-      "Yoroi или Lace для быстрых отправок, пока Daedalus синхронизируется — Daedalus для операций со вкладом.",
+      "Yoroi или Lace для быстрых отправок, пока Daedalus синхронизируется — Daedalus для операций со стейкингом.",
     ],
     warnings: [
       "Full node требует обслуживания — сбой синхронизации ≠ потеря средств, но подпись заблокирована.",
@@ -546,12 +546,12 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
   },
   "temple-wallet": {
     short:
-      "Кошелёk экосистемы Tezos — baking, NFT и DeFi на XTZ без трения.",
+      "Кошелёк экосистемы Tezos — baking, NFT и DeFi на XTZ без трения.",
     long:
       "Temple (ранее Thanos) — основной браузерный кошелёк Tezos: подключение к objkt.com NFT, Plenty DeFi, делегирование baking.",
-    tagline: "Кошелёk Tezos — NFT и baking-культура на XTZ.",
+    tagline: "Кошелёк Tezos — NFT и baking-культура на XTZ.",
     highlight:
-      "Расширение Temple для Tezos: простые отправки XTZ, делегирование bakers за награды вклада, подключение Tezos dApps и NFT-платформ. Сильная интеграция NFT стандарта FA2. Ребренд Thanos → Temple убрал путаницу с Marvel. Меньшая экосистема, но лояльное art/NFT-сообщество — связи с objkt.com.",
+      "Расширение Temple для Tezos: простые отправки XTZ, делегирование bakers за награды стейкинга, подключение Tezos dApps и NFT-платформ. Сильная интеграция NFT стандарта FA2. Ребренд Thanos → Temple убрал путаницу с Marvel. Меньшая экосистема, но лояльное art/NFT-сообщество — связи с objkt.com.",
     facts: [
       "NFT-бум Tezos 2021 — установки Temple отслеживали art-сцену XTZ лучше графиков цен.",
       "Ребренд Thanos → Temple, потому что юристы MCU существуют даже в названиях Web3-кошельков.",
@@ -566,12 +566,12 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
   },
   "near-wallet": {
     short:
-      "Официальный кошелёк NEAR — человекочитаемые аккаунты, вклад и NEAR dApps.",
+      "Официальный кошелёк NEAR — человекочитаемые аккаунты, стейкинг и NEAR dApps.",
     long:
-      "NEAR Wallet (wallet.near.org) — веб-кошелёк для NEAR Protocol: именованные аккаунты (name.near), вклад, DeFi на Ref Finance.",
+      "NEAR Wallet (wallet.near.org) — веб-кошелёк для NEAR Protocol: именованные аккаунты (name.near), стейкинг, DeFi на Ref Finance.",
     tagline: "Официальный веб-кошелёк NEAR — username.near вместо hex-ада.",
     highlight:
-      "NEAR Wallet предлагает браузерное хранение с именованными аккаунтами — адреса человекочитаемые. Вклад NEAR валидаторам, подключение Ref Finance, Burrow, NFT-маркетплейсов. В messaging постепенно заменяется новым NEAR wallet stack, но wallet.near.org остаётся знакомым входом. Быстрая финализация сети — UX кошелька ощущается отзывчивым по сравнению с Ethereum.",
+      "NEAR Wallet предлагает браузерное хранение с именованными аккаунтами — адреса человекочитаемые. Стейкинг NEAR валидаторам, подключение Ref Finance, Burrow, NFT-маркетплейсов. В messaging постепенно заменяется новым NEAR wallet stack, но wallet.near.org остаётся знакомым входом. Быстрая финализация сети — UX кошелька ощущается отзывчивым по сравнению с Ethereum.",
     facts: [
       "Именованные аккаунты NEAR (.near) — UX-победа, которую другие сети копировали годами позже.",
       "Кампании пожертвований Украине 2022 использовали NEAR Wallet — быстрые дешёвые tx для гуманитарной крипты.",
@@ -586,12 +586,12 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
   },
   "sender-wallet": {
     short:
-      "Мобильный кошелёк NEAR — community-клиент, обмен и вклад на ходу.",
+      "Мобильный кошелёк NEAR — community-клиент, обмен и стейкинг на ходу.",
     long:
-      "Sender Wallet — популярная мобильная/браузерная альтернатива официальному веб-кошельку NEAR. Обмен, вклад, NFT, гладкий мобильный UX.",
+      "Sender Wallet — популярная мобильная/браузерная альтернатива официальному веб-кошельку NEAR. Обмен, стейкинг, NFT, гладкий мобильный UX.",
     tagline: "NEAR для мобильных — community-кошелёк с полировкой.",
     highlight:
-      "Sender нацелен на пользователей NEAR, желающих mobile-first: обмен токенов через интегрированный DEX routing, вклад, NFT, подключение dApp в стиле WalletConnect. Конкурирует с Meteor Wallet и официальными инструментами. Силён в NEAR community grants — кошелёк как шлюз к Ref, Rhea, social dApps.",
+      "Sender нацелен на пользователей NEAR, желающих mobile-first: обмен токенов через интегрированный DEX routing, стейкинг, NFT, подключение dApp в стиле WalletConnect. Конкурирует с Meteor Wallet и официальными инструментами. Силён в NEAR community grants — кошелёк как шлюз к Ref, Rhea, social dApps.",
     facts: [
       "Sender — получатель гранта NEAR — ecosystem wallets обходят универсальных мультичейн по глубине локального DeFi.",
       "Войны мобильного UX NEAR — Sender vs Meteor разделили лояльность сообщества 2023–2024.",
@@ -626,12 +626,12 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
   },
   "hashpack-wallet": {
     short:
-      "Кошелёk экосистемы Hedera — HBAR, HTS-токены, вклад и SaucerSwap DeFi.",
+      "Кошелёк экосистемы Hedera — HBAR, HTS-токены, стейкинг и SaucerSwap DeFi.",
     long:
       "HashPack — ведущий кошелёк Hedera: быстрые дешёвые HBAR tx, NFT, DeFi на нативных сервисов Hedera.",
-    tagline: "Кошелёk по умолчанию Hedera — корпоративная сеть, розничный UX.",
+    tagline: "Кошелёк по умолчанию Hedera — корпоративная сеть, розничный UX.",
     highlight:
-      "Расширение и мобильное HashPack для Hedera Hashgraph: переводы HBAR, управление HTS-токены, вклад в ноды, подключение SaucerSwap и HeliSwap. Council governance Hedera и низкие комиссии привлекают корпоративных пилотов — HashPack как розничный шлюз. Ребренд и расширение функций отслеживали рост экосистемы HBAR и NFT-эксперименты.",
+      "Расширение и мобильное HashPack для Hedera Hashgraph: переводы HBAR, управление HTS-токены, стейкинг в ноды, подключение SaucerSwap и HeliSwap. Council governance Hedera и низкие комиссии привлекают корпоративных пилотов — HashPack как розничный шлюз. Ребренд и расширение функций отслеживали рост экосистемы HBAR и NFT-эксперименты.",
     facts: [
       "NFT-бум Hedera 2022 — установки HashPack коррелировали с retail-нарративом HBAR.",
       "Enterprise-новости Hedera редко двигают UX HashPack — retail DeFi/NFT отдельный трек.",
@@ -686,7 +686,7 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
   },
   blocto: {
     short:
-      "Кошелёk блокчейна Flow — NBA Top Shot, Flow NFT и мультичейн-экспансия.",
+      "Кошелёк блокчейна Flow — NBA Top Shot, Flow NFT и мультичейн-экспансия.",
     long:
       "Blocto — кошелёк изначально для Flow (слава NBA Top Shot), расширился мультичейн со smart wallet features и экосистемой portto.",
     tagline: "Flow NFT кошелёк — воспоминания NBA Top Shot и не только.",
@@ -766,12 +766,12 @@ export const WALLETS_CONTENT: Record<string, PlatformContent> = {
   },
   "auro-wallet": {
     short:
-      "Кошелёk Mina Protocol — лёгкий zk blockchain, snap-based аккаунты.",
+      "Кошелёк Mina Protocol — лёгкий zk blockchain, snap-based аккаунты.",
     long:
       "Auro Wallet — браузерный/мобильный кошелёк для Mina: участие в «самом лёгком» blockchain, zk-proof staking, Mina snap apps.",
     tagline: "Mina zk-wallet — chain 22kb, полная нода на телефоне как философия.",
     highlight:
-      "Auro включает взаимодействие с Mina Protocol: отправка MINA, делегирование валидаторам, подключение snap-based dApps на recursive zk-proofs. Нарратив фиксированного размера chain Mina привлекает энтузиастов криптографии. Меньшая экосystem — кошелёк основным шлюзом для вкладчиков MINA и zk-экспериментаторов.",
+      "Auro включает взаимодействие с Mina Protocol: отправка MINA, делегирование валидаторам, подключение snap-based dApps на recursive zk-proofs. Нарратив фиксированного размера chain Mina привлекает энтузиастов криптографии. Меньшая экосистема — кошелёк основным шлюзом для стейкеров MINA и zk-экспериментаторов.",
     facts: [
       "Маркетинг Mina «succinct blockchain» — установки Auro отслеживают технического любопытства больше, чем DeFi volume.",
       "Snap-based dApps экспериментальны — пользователи кошелька beta-тестят zk app model.",

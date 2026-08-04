@@ -11,8 +11,8 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "KGeN строит мост между casual gaming и Web3: пользователи выполняют задания, участвуют в ивентах и получают on-chain rewards. Экосистема растёт через интеграции с играми и NFT-коллекциями. Для геймеров, которые хотят монетизировать время в игре без полного погружения в DeFi. Следи за условиями квестов и сроками claim — типичная модель «активность → баллы → токен».",
     facts: [
       "Gaming × Web3 2024–2025: платформы вроде KGeN конкурировали за retention после краха P2E — выжили те, кто сделал награды вторичными, а не основным доходом.",
-      "Партнёрские квесты с game studios часто дают ранний доступ к NFT или whitelist — фермеры гоняют multi-account, команды борются с sybil.",
-      "On-chain rewards без sticky gameplay: классический паттерн «добыча ивента → обвал токена → пустая платформа» повторяется у большинства gaming hubs.",
+      "Партнёрские квесты с game studios часто дают ранний доступ к NFT или whitelist — фармеры гоняют multi-account, команды борются с sybil.",
+      "On-chain rewards без sticky gameplay: классический паттерн «фарминг ивента → обвал токена → пустая платформа» повторяется у большинства gaming hubs.",
     ],
     tips: [
       "Читай правила квеста до старта — часть наград требует минимального on-chain баланса или KYC-партнёра.",
@@ -43,12 +43,12 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
   },
   kintsu: {
     short:
-      "Liquid staking на Monad и смежных сетях — вкладывай нативный токен и получай LST для DeFi без разблокировки.",
+      "Liquid staking на Monad и смежных сетях — стейкай нативный токен и получай LST для DeFi без разблокировки.",
     long:
       "Kintsu (kintsu.xyz/staking) — протокол liquid staking: депозит MON или других поддерживаемых активов, получение receipt-токена для yield и composability в DeFi.",
     tagline: "Стейк без заморозки ликвидности.",
     highlight:
-      "Kintsu позволяет вкладывать в экосистеме Monad без потери ликвидности: LST можно использовать в lending, LP и других протоколах. Модель знакома по Lido и Rocket Pool, но на молодой chain с повышенными рисками smart contract и slashing. APR зависит от network rewards и commission протокола. Для тех, кто уже держит MON и хочет compound без ручного restaking.",
+      "Kintsu позволяет стейкать в экосистеме Monad без потери ликвидности: LST можно использовать в lending, LP и других протоколах. Модель знакома по Lido и Rocket Pool, но на молодой chain с повышенными рисками smart contract и slashing. APR зависит от network rewards и commission протокола. Для тех, кто уже держит MON и хочет compound без ручного restaking.",
     facts: [
       "Liquid staking на pre-mainnet chains: Kintsu и аналоги запускаются до полной зрелости сети — early LST часто торгуются с дисконтом к номиналу.",
       "Monad hype 2024–2025: staking-провайдеры конкурировали за первый billion TVL — marketing APR выше, чем sustainable yield после TGE.",
@@ -58,7 +58,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "Сравни exchange rate LST с 1:1 — persistent depeg сигнализирует о проблемах ликвидности или доверии.",
     ],
     warnings: [
-      "Smart contract риск на новой chain выше, чем у Lido на Ethereum — не вкладывай весь капитал в один протокол.",
+      "Smart contract риск на новой chain выше, чем у Lido на Ethereum — не стейкай весь капитал в один протокол.",
     ],
   },
   kuru: {
@@ -108,7 +108,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "LayerEdge (layeredge.io) — проект на стыке edge computing и blockchain: распределённые ноды ближе к пользователю для быстрого исполнения и verifiable workloads.",
     tagline: "Edge compute для Web3-инфраструктуры.",
     highlight:
-      "LayerEdge позиционируется как infra для приложений, которым нужна скорость edge + guarantees blockchain. Модель может включать node operators, staking и task marketplace. Early stage — testnet, квесты, onboarding разработчиков. Для тех, кто добывает infra-narrative (DePIN, edge, ZK) параллельно с L2 meta. Следи за официальными анонсами tokenomics.",
+      "LayerEdge позиционируется как infra для приложений, которым нужна скорость edge + guarantees blockchain. Модель может включать node operators, staking и task marketplace. Early stage — testnet, квесты, onboarding разработчиков. Для тех, кто фармит infra-narrative (DePIN, edge, ZK) параллельно с L2 meta. Следи за официальными анонсами tokenomics.",
     facts: [
       "DePIN + edge 2024–2025: LayerEdge в одном кластере с io.net и аналогами — «запусти ноду, получи баллы» стало стандартным GTM.",
       "Edge latency promises часто тестируются только в demo — production load на distributed nodes другая история.",
@@ -285,14 +285,14 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
     short:
       "Magma staking — liquid или native staking в экосистеме новой chain с receipt-токенами для DeFi.",
     long:
-      "Magmastaking (magmastaking.xyz) — интерфейс вклада для нативного токена поддерживаемой сети: делегирование валидаторам, награды, опциональный LST.",
+      "Magmastaking (magmastaking.xyz) — интерфейс стейкинга для нативного токена поддерживаемой сети: делегирование валидаторам, награды, опциональный LST.",
     tagline: "Делегирование и yield на chain-native token.",
     highlight:
       "Портал Magma staking упрощает делегирование для нетехнических держателей: выбор валидатора, отображение APR, механика компаундинга. Может быть официальным или community-built фронтендом — сверяй с документацией. Стейкинг на молодых chain несёт риск slashing и unbonding period. Для держателей, участвующих в безопасности сети и потенциальных retroactive rewards.",
     facts: [
       "Распространение сторонних staking UI: каждая новая Cosmos/alt-L1 получает 5+ фронтендов — не все официальные, часть — фишинг.",
       "Централизация валидаторов: top 3 часто держат >50% stake — мем про Nakamoto coefficient становится реальным governance risk.",
-      "Unbonding period 14–28 дней: вкладчики не успевают выйти при падении — «liquid» альтернативы есть, но добавляют contract risk.",
+      "Unbonding period 14–28 дней: стейкеры не успевают выйти при падении — «liquid» альтернативы есть, но добавляют contract risk.",
     ],
     tips: [
       "Диверсифицируй между несколькими валидаторами — не делегируй 100% одному оператору.",
@@ -528,7 +528,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "Midl (midl.xyz) — платформа, приносящая DeFi в Bitcoin ecosystem: lending, swaps или structured products с Bitcoin как base layer.",
     tagline: "DeFi примитивы на Bitcoin rails.",
     highlight:
-      "Midl участвует в BTCFi волне: финансовые приложения без выхода из Bitcoin narrative. Реализация может использовать L2, sidechain или metaprotocol — проверь архитектуру в документации. Ранние пользователи bridge или wrap BTC, взаимодействуют с dApps, добывают points. Переполненный сектор с protocol risk — отличай Midl, читая technical design, а не marketing slogans.",
+      "Midl участвует в BTCFi волне: финансовые приложения без выхода из Bitcoin narrative. Реализация может использовать L2, sidechain или metaprotocol — проверь архитектуру в документации. Ранние пользователи bridge или wrap BTC, взаимодействуют с dApps, фармят points. Переполненный сектор с protocol risk — отличай Midl, читая technical design, а не marketing slogans.",
     facts: [
       "Bitcoin DeFi naming collision: Midl vs Mezo vs Merlin — пользователи путают домены, фишинг процветает на схожести.",
       "Ordinals и Runes hype 2024 оттянул dev attention — BTC DeFi протоколы конкурировали за один и тот же ограниченный пул разработчиков.",
@@ -545,7 +545,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
     short:
       "Liquid staking hub — restaking и LST aggregation для modular Cosmos и emerging PoS ecosystems.",
     long:
-      "MilkyWay (milkyway.zone) — liquid staking protocol across modular blockchains: вкладывай, получай milk* LST токены, используй в DeFi и restaking modules.",
+      "MilkyWay (milkyway.zone) — liquid staking protocol across modular blockchains: стейкай, получай milk* LST токены, используй в DeFi и restaking modules.",
     tagline: "Liquid staking для modular PoS chains.",
     highlight:
       "MilkyWay таргетирует interchain staking: депозит на поддерживаемых chains, liquid receipt token, участие в restaking narratives (EigenLayer-style на Cosmos). Zone hub для нескольких network deployments. Points и TGE speculation разогнали early TVL. Slashing cascades и depeg risks на молодых LST — стандартные предупреждения применимы. Для natives экосистем Cosmos/modular.",
@@ -628,7 +628,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "Mode (app.mode.network) — Ethereum L2 на OP Stack: low fees, sequencer revenue sharing, airdrop campaigns и ecosystem grants.",
     tagline: "OP Stack с rewards для ecosystem growth.",
     highlight:
-      "Mode отличился sequencer fee sharing для приложений и агрессивными points-программами (Early Mode). DeFi, NFT и social apps деплоятся ради дешёвого газа. MODE token post-airdrop: governance и incentives. Bridge from Ethereum, используй ecosystem dApps, добывай ответственно, зная что мерценарный капитал вращается быстро. Стандартизация OP Stack = лёгкий dev onboarding, но и copy-paste конкуренты.",
+      "Mode отличился sequencer fee sharing для приложений и агрессивными points-программами (Early Mode). DeFi, NFT и social apps деплоятся ради дешёвого газа. MODE token post-airdrop: governance и incentives. Bridge from Ethereum, используй ecosystem dApps, фарми ответственно, зная что мерценарный капитал вращается быстро. Стандартизация OP Stack = лёгкий dev onboarding, но и copy-paste конкуренты.",
     facts: [
       "Mode airdrop March 2024: активные пользователи получили MODE — post-TGE TVL упал, когда farmers мигрировали на следующий L2 points season.",
       "Sequencer revenue sharing — новинка при запуске; немногие приложения заработали meaningful share без top-tier volume.",
@@ -668,7 +668,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "Monad testnet (testnet.monad.xyz) — публичный testnet parallel execution Ethereum-совместимой L1. Faucet, деплой, stress test перед mainnet launch.",
     tagline: "Parallel EVM на скорости, которую ждали.",
     highlight:
-      "Monad сгенерировала massive anticipation: parallel execution, optimistic parallelization, заявления о высоком TPS на совместимом EVM байткоде. testnet.monad.xyz — официальный faucet и точка входа в сеть. Разработчики деплоят Solidity; пользователи гоняют транзакции для потенциальных retroactive rewards. Возможны сбросы сети и изменения правил. Доминирующий narrative в 2024-2025 L1 hype cycle наряду с MegaETH. Нет mainnet = нет production funds.",
+      "Monad сгенерировала massive anticipation: parallel execution, optimistic parallelization, заявления о высоком TPS на совместимом EVM байткоде. testnet.monad.xyz — официальный faucet и точка входа в сеть. Разработчики деплоят Solidity; пользователи гоняют транзакции для потенциальных retroactive rewards. Возможны дампы сети и изменения правил. Доминирующий narrative в 2024-2025 L1 hype cycle наряду с MegaETH. Нет mainnet = нет production funds.",
     facts: [
       "Monad привлекла $225M+ — одна из наиболее профинансированных L1 до запуска, давление deliver mainnet performance, matching benchmarks.",
       "Testnet sybil industrial complex: фирмы продавали пакеты «Monad wallet activity» — команда явно боролась с wash txs.",
@@ -728,7 +728,7 @@ export const WEB3_BATCH_4: Record<string, PlatformContent> = {
       "Movement Labs (movementlabs.xyz) — разрабатывает Movement Network: Move language execution на Ethereum-connected инфраструктуре, testnet и dev programs.",
     tagline: "Move VM в Ethereum ecosystem.",
     highlight:
-      "Movement ставит на то, что Move VM resource model предотвращает целые классы багов, мучающих Solidity. Двойное подключение к Ethereum для liquidity и Move для dev experience. Testnet phases, hackathons, ожидание MOVE token. Разработчики из экосистем Aptos/Sui — естественные мигранты. Bridge, деплой Move contracts, добывай testnet ответственно. Конкуренция с native Move chains и EVM stalwarts.",
+      "Movement ставит на то, что Move VM resource model предотвращает целые классы багов, мучающих Solidity. Двойное подключение к Ethereum для liquidity и Move для dev experience. Testnet phases, hackathons, ожидание MOVE token. Разработчики из экосистем Aptos/Sui — естественные мигранты. Bridge, деплой Move contracts, фарми testnet ответственно. Конкуренция с native Move chains и EVM stalwarts.",
     facts: [
       "Movement raised $38M+ Series A — Move on Ethereum narrative поляризующий: пуристы говорят оставаться native, прагматики хотят ETH liquidity.",
       "Testnet Move-Eth bridge bugs распространены на ранних этапах — команды приостанавливают bridge во время инцидентов, пользователи stuck часами.",

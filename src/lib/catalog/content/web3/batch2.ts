@@ -12,7 +12,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     facts: [
       "Гонка инфраструктура данных 2023–2024: Chainbase конкурировал с The Graph, Covalent и Goldsky за «AWS для ончейн» — побеждал не самый быстрый API, а тот, кто первым покрыл новый L2 в неделя запуска.",
       "Операторы нод в data сеть зарабатывают за обслуживание запросов — классическая DePIN-модель, где пропускная способность и хранение монетизируются через токен-стимулы.",
-      "Охотники за эйрраздача гоняли объём запросов через партнёрские dApp — слой данных стал неожиданным «добыч-полем» для тех, кто понимает, что протоколы считают активных разработчиков.",
+      "Охотники за эйрдроп гоняли объём запросов через партнёрские dApp — слой данных стал неожиданным «фарминга-полем» для тех, кто понимает, что протоколы считают активных разработчиков.",
     ],
     tips: [
       "Перед интеграцией сравни rate limits и покрытие сетей с альтернативами — привязка к одному data поставщик болезненна при миграции.",
@@ -65,20 +65,20 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
   },
   citrea: {
     short:
-      "Bitcoin zkРоллап — смарт-контракты и DeFi на Bitcoin через zero-knowledge пруфы без изменения base layer.",
+      "Bitcoin zk-роллап — смарт-контракты и DeFi на Bitcoin через zero-knowledge пруфы без изменения base layer.",
     long:
       "Citrea — zk-роллап на Bitcoin: приносит EVM-совместимое исполнение на BTC, используя Bitcoin только для доступность данных и settlement. Цель — DeFi и dApps на самом безопасном L1 без отдельного altcoin L1.",
-    tagline: "Смарт-контракты на Bitcoin — zkРоллап без компромисса по security.",
+    tagline: "Смарт-контракты на Bitcoin — zk-роллап без компромисса по security.",
     highlight:
-      "Citrea решает «Bitcoin не умеет DeFi» через zkРоллап architecture: транзакции исполняются оффчейн, пруфы публикуются в Bitcoin blocks. Пользователь получает EVM-like experience с финальность, anchored to Bitcoin security budget. Экосистема на ранней стадии — мосты, wallets, dApps набирают принятие. Для BTC maxi это способ участвовать в DeFi без wrapped BTC на Ethereum. Риски: новая tech stack, мост assumptions, и competition от Stacks, RGB, Lightning-based solutions.",
+      "Citrea решает «Bitcoin не умеет DeFi» через zk-роллап architecture: транзакции исполняются оффчейн, пруфы публикуются в Bitcoin blocks. Пользователь получает EVM-like experience с финальность, anchored to Bitcoin security budget. Экосистема на ранней стадии — мосты, wallets, dApps набирают принятие. Для BTC maxi это способ участвовать в DeFi без wrapped BTC на Ethereum. Риски: новая tech stack, мост assumptions, и competition от Stacks, RGB, Lightning-based solutions.",
     facts: [
       "Bitcoin L2 войны 2024: Citrea, Stacks, BitVM-проекты делят нарратив «настоящий DeFi на BTC» — победит тот, кто первым получит устойчивый TVL, а не лучший whitepaper.",
-      "zkРоллап на Bitcoin — технически сложнее, чем на Ethereum: ограниченный блок-спейс и отсутствие нативная смарт-контрактs усложняют пруф verification.",
+      "zk-роллап на Bitcoin — технически сложнее, чем на Ethereum: ограниченный блок-спейс и отсутствие нативных смарт-контрактов усложняют пруф verification.",
       "Тестнет campaigns привлекли тысячи developers — классический паттерн «build on Bitcoin L2» до мейннет запуск токена.",
     ],
     tips: [
-      "Следи за мост design — BTC ↔ Citrea мост критичная точка отказа для всей экосystem.",
-      "Тестнет активность не гарантирует мейннет эйрраздача — правила меняются без предупреждения.",
+      "Следи за мост design — BTC ↔ Citrea мост критичная точка отказа для всей экосистема.",
+      "Тестнет активность не гарантирует мейннет эйрдроп — правила меняются без предупреждения.",
     ],
     warnings: [
       "Bitcoin L2 — экспериментальная зона: смарт-контракт bugs и мост exploits остаются главным риском.",
@@ -88,13 +88,13 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "Сообщество Quranium — кампании, квесты и активность вокруг QRN Rush и экосистемы Quranium.",
     long:
-      "Community на community.quranium.org — хаб для участников экосистемы Quranium: квесты, реферальные программы, QRN Rush events. Точка входа для early adopters и добытчиков активности проекта.",
+      "Community на community.quranium.org — хаб для участников экосистемы Quranium: квесты, реферальные программы, QRN Rush events. Точка входа для early adopters и фармеров активности проекта.",
     tagline: "Хаб Quranium — квесты и сообщество вокруг QRN.",
     highlight:
-      "Quranium community portal агрегирует активность пользователей: регистрация, выполнение заданий, отслеживание баллов в рамках QRN Rush. Типичная модель pre-TGE экосystem — engagement сейчас, потенциальный эйрраздача потом. Для участников важно понимать правила начисления баллов, anti-сибил политику и сроки кампаний. Контент и квесты обновляются — проверяй официальные анонсы, не third-party guides с устаревшими шагами.",
+      "Quranium community portal агрегирует активность пользователей: регистрация, выполнение заданий, отслеживание баллов в рамках QRN Rush. Типичная модель pre-TGE экосистема — engagement сейчас, потенциальный эйрдроп потом. Для участников важно понимать правила начисления баллов, anti-сибил политику и сроки кампаний. Контент и квесты обновляются — проверяй официальные анонсы, не third-party guides с устаревшими шагами.",
     facts: [
       "QRN Rush — маркетинговый push Quranium на волне «community-first L1/L2» — десятки похожих кампаний конкурировали за подключений кошелька в 2024.",
-      "Сибил-фермеры массово создавали multi-account setups — проекты ответили CAPTCHA, ончейн heuristics и manual review перед snapshot.",
+      "Сибил-фармеры массово создавали multi-account setups — проекты ответили CAPTCHA, ончейн heuristics и manual review перед snapshot.",
       "Community portals стали стандартом pre-launch: Discord + выделенный сайт заменили простые Google Forms для отслеживания вовлечения.",
     ],
     tips: [
@@ -109,12 +109,12 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "Web3-маркетинговая аналитика — attribution, аудитория и кампании для crypto-проектов.",
     long:
-      "Cookie3 — платформа analytics и marketing intelligence для Web3: отслеживание ончейн и оффчейн conversion, сегментация кошельков, ROI кампаний. Альтернатива «слепому» эйрраздача marketing с spray-and-pray подходом.",
-    tagline: "Маркетинг Web3 с данными — кто пришёл, кто остался, кто добывает.",
+      "Cookie3 — платформа analytics и marketing intelligence для Web3: отслеживание ончейн и оффчейн conversion, сегментация кошельков, ROI кампаний. Альтернатива «слепому» эйрдроп marketing с spray-and-pray подходом.",
+    tagline: "Маркетинг Web3 с данными — кто пришёл, кто остался, кто фармит.",
     highlight:
       "Cookie3 помогает проектам понимать реальную аудиторию: не просто «10k подключений кошелька», а кто из них удержанные пользователи, кто сибил, кто приносит TVL. Интеграции с Discord, Twitter, ончейн-события дают единую панель управления. Для маркетологов — сегментация и таргетированные кампании. Для пользователей — прозрачность, что активность отслеживается (privacy tradeoff). В эпоху пост-эйрдропной усталости качественная аналитика становится конкурентным преимуществом протокола.",
     facts: [
-      "Post-2023 эйрраздача era: проекты потратили миллионы на сибил фермеры — Cookie3 и аналоги стали ответом «как отличить human от bot farm».",
+      "Post-2023 эйрдроп era: проекты потратили миллионы на сибил-фармеры — Cookie3 и аналоги стали ответом «как отличить human от bot farm».",
       "Wallet scoring по ончейн behavior: «real user» heuristics включают потраченный газ, разнообразие протоколов, возраст аккаунта — спорные, но индустриальный стандарт.",
       "Referral program Cookie3 на pending — партнёрки с проектами создают конфликт интересов в рейтингах аудитории.",
     ],
@@ -122,15 +122,15 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Если участвуешь в кампаниях — понимай, что wallet activity может попасть в маркетинговая база данных проекта.",
     ],
     warnings: [
-      "Analytics platforms видят связанные адреса — opsec при добыче: не связывай основные средства с farm wallets.",
+      "Analytics platforms видят связанные адреса — opsec при фарминге: не связывай основные средства с farm wallets.",
     ],
   },
   coresky: {
     short:
-      "Web3-аксelerator и экосистемный фонд — инвестиции, менторство и launchpad для ранних crypto-проектов.",
+      "Web3-акселератор и экосистемный фонд — инвестиции, менторство и launchpad для ранних crypto-проектов.",
     long:
       "Coresky — venture и accelerator в Web3: финансирование стартапов, доступ к сети инвесторов, support на pre-TGE стадии. Платформа для проектов, ищущих capital и выход на рынок в crypto.",
-    tagline: "Аксelerator Web3 — капитал и сеть для ранних проектов.",
+    tagline: "Акселератор Web3 — капитал и сеть для ранних проектов.",
     highlight:
       "Coresky работает на стыке VC и экосистема building: отбирает проекты, предоставляет funding, intros к exchanges и KOL, помогает с дизайн токеномики. Для фаундеров — альтернатива холодный аутрич к tier-1 funds. Для community — иногда доступ к allocation через launchpad events. Due diligence на стороне пользователя: не все accelerated projects доходят до успешного TGE, а hype вокруг portfolio может опережать product delivery.",
     facts: [
@@ -170,17 +170,17 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "Платформа баллов и активности — агрегатор кампаний и rewards в экосистеме cryptopond.xyz.",
     long:
-      "CryptoPond — hub для points добыча: cryptopond.xyz/points отслеживает активность пользователей, квесты и потенциальные rewards от partner projects. Мета-платформа для эйрраздача hunters.",
-    tagline: "Поинты и квесты — один панель управления для добытчика активности.",
+      "CryptoPond — hub для points фарминг: cryptopond.xyz/points отслеживает активность пользователей, квесты и потенциальные rewards от partner projects. Мета-платформа для эйрдроп hunters.",
+    tagline: "Поинты и квесты — один панель управления для фармера активности.",
     highlight:
-      "CryptoPond агрегирует engagement campaigns от нескольких проектов: подключи кошелёк, выполняй tasks, копи points. Модель «super app для фермеры» — меньше переключение вкладок, больше отслеживаемая активность. Риски стандартные для points platforms: правила меняются, snapshots opaque, сибил detection может обнулить баланс. Используй как convenience tool, не как инвестиционная стратегия.",
+      "CryptoPond агрегирует engagement campaigns от нескольких проектов: подключи кошелёк, выполняй tasks, копи points. Модель «super app для фармеров» — меньше переключение вкладок, больше отслеживаемая активность. Риски стандартные для points platforms: правила меняются, snapshots opaque, сибил detection может обнулить баланс. Используй как convenience tool, не как инвестиционная стратегия.",
     facts: [
-      "Points meta 2024: Galxe, Layer3, CryptoPond и аналоги превратили эйрраздача hunting в работа на полный день для thousands — average farmer juggles 20+ campaigns.",
+      "Points meta 2024: Galxe, Layer3, CryptoPond и аналоги превратили эйрдроп hunting в работа на полный день для thousands — average farmer juggles 20+ campaigns.",
       "Platform aggregation создаёт корреляционный риск — один ban или exploit на агрегатор affects all linked campaigns.",
       "Partner projects платят за дистрибуция — incentive misalignment: platform хочет volume, project хочет реальные пользователи.",
     ],
     tips: [
-      "Разделяй добыча wallets от основных holdings — points platforms видят полную ончейн history.",
+      "Разделяй фарминг wallets от основных holdings — points platforms видят полную ончейн history.",
       "Экспортируй activity log периодически — platforms могут sunset без data export.",
     ],
     warnings: [
@@ -191,12 +191,12 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "ZK оборудование acceleration — специализированные чипы и инфраструктура для ускорения zero-knowledge пруф generation.",
     long:
-      "Cysic строит оборудование и software stack для ZK пруфы: ASIC/FPGA accelerators, prover сеть, снижение cost и latency генерации пруфы. Критичная infra для zkРоллапs и privacy protocols.",
+      "Cysic строит оборудование и software stack для ZK пруфы: ASIC/FPGA accelerators, prover сеть, снижение cost и latency генерации пруфы. Критичная infra для zk-роллапов и privacy protocols.",
     tagline: "Железо для ZK — пруфы быстрее и дешевле на custom оборудование.",
     highlight:
-      "Zero-knowledge пруфы computationally expensive — Cysic атакует bottleneck через dedicated оборудование. Prover nodes с Cysic acceleration обслуживают zkРоллапs, identity protocols, privacy chains. Для экосистема это lower fees и faster финальность. Для node операторы — новый earning vertical в DePIN/ZK meta. Tech на bleeding edge — принятие зависит от интеграция с major роллап stacks (zkSync, Scroll, Polygon zkEVM и др.).",
+      "Zero-knowledge пруфы computationally expensive — Cysic атакует bottleneck через dedicated оборудование. Prover nodes с Cysic acceleration обслуживают zk-роллапов, identity protocols, privacy chains. Для экосистема это lower fees и faster финальность. Для node операторы — новый earning vertical в DePIN/ZK meta. Tech на bleeding edge — принятие зависит от интеграция с major роллап stacks (zkSync, Scroll, Polygon zkEVM и др.).",
     facts: [
-      "ZK оборудование race: Cysic, Ingonyama, Fabric Cryptography конкурируют за «NVIDIA для ZK» — winner takes рынок пруверов of next-gen роллапs.",
+      "ZK оборудование race: Cysic, Ingonyama, Fabric Cryptography конкурируют за «NVIDIA для ZK» — winner takes рынок пруверов of next-gen роллапов.",
       "Proof generation cost dropped 10–100x с dedicated оборудование 2023–2024 — user-facing L2 fees частично благодаря таким projects.",
       "Тестнет prover campaigns привлекли node операторы с фермы GPU — pivot от mining к proving стал trend.",
     ],
@@ -209,12 +209,12 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
   },
   dapp: {
     short:
-      "Fraction AI dApp — ончейн приложение для дробное владение и AI-related assets в экосystem FractionAI.",
+      "Fraction AI dApp — ончейн приложение для дробное владение и AI-related assets в экосистема FractionAI.",
     long:
-      "Dapp на dapp.fractionai.xyz — интерфейс протокола FractionAI: fractionalization активов, экономика AI-агентов, токенизированные доли. Точка входа для пользователей экосystem Fraction.",
+      "Dapp на dapp.fractionai.xyz — интерфейс протокола FractionAI: fractionalization активов, экономика AI-агентов, токенизированные доли. Точка входа для пользователей экосистема Fraction.",
     tagline: "FractionAI ончейн — дробные доли и AI assets в одном dApp.",
     highlight:
-      "FractionAI dApp позволяет взаимодействовать с протоколом дробное владение: разбить expensive NFT или asset на tradeable shares, участвовать в рынки AI-агентов. Механика на стыке DeFi и AI agents narrative 2024–2025. Ранняя экосystem — ликвидность и product-market fit ещё формируются. Проверяй смарт-контракт addresses на официальном домене, не фишинговые клоны.",
+      "FractionAI dApp позволяет взаимодействовать с протоколом дробное владение: разбить expensive NFT или asset на tradeable shares, участвовать в рынки AI-агентов. Механика на стыке DeFi и AI agents narrative 2024–2025. Ранняя экосистема — ликвидность и product-market fit ещё формируются. Проверяй смарт-контракт addresses на официальном домене, не фишинговые клоны.",
     facts: [
       "Fractional NFT peak 2021–2022: Fractional.art и аналоги показали спрос — AI twist 2024 добавляет доли агентов и вычисления fractions.",
       "токены AI-агентов meta: десятки projects promise «владеть частью AI» — большинство без revenue, FractionAI в этой конкурентная волна.",
@@ -231,13 +231,13 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "Панель управления сети Datagram — мониторинг нод, метрик и активности децентрализованной сетевой инфраструктуры.",
     long:
-      "Datagram Сеть панель управления на панель управления.datagram.сеть — UI для операторов и пользователей: статус нод, здоровье сети, награды, метрики вклада. Панель управления для DePIN/data сеть.",
+      "Datagram Сеть панель управления на панель управления.datagram.сеть — UI для операторов и пользователей: статус нод, здоровье сети, награды, метрики стейкинга. Панель управления для DePIN/data сеть.",
     tagline: "Панель Datagram — статус сети и нод в одном месте.",
     highlight:
       "Datagram строит децентрализованный data/сеть layer — панель управления даёт прозрачность: аптайм нод, внесённый пропускная способность, заработок, статус делегирования. Для операторов нод — обязательный инструмент. Для наблюдателей — способ оценить рост сети перед участием. Как у любого DePIN-проекта, экономика зависит от спроса: кто платит за сетевые сервисы, тот и определяет устойчивость наград.",
     facts: [
       "Войны UX DePIN-панель управления 2024: Helium, Filecoin, Datagram — операторы судят проект по качеству панели; плохой UX = отток нодраннеров.",
-      "Гaming метрик сети: фейковые отчёты по пропускная способность исторически проблема DePIN — панель управления добавляют слои верификации.",
+      "Накрутка метрик сети: фейковые отчёты по пропускная способность исторически проблема DePIN — панель управления добавляют слои верификации.",
       "Ранние стимулы операторам часто превышают долгосрочный спрос — классический DePIN-паттерн «майни сейчас, надеясь на принятие потом».",
     ],
     tips: [
@@ -313,10 +313,10 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "Perpetual DEX — торговля с плечом без кастоди на app.defx.com с фокусом на исполнение и поддержку множества рынков.",
     long:
-      "Defx — децентрализованная биржа перпетуалы: long/short с плечо, ставка финансированияs, liquidation engine ончейн. Альтернатива CEX futures для трейдеров, которые сохраняют кастоди.",
+      "Defx — децентрализованная биржа перпетуалы: long/short с плечо, ставка финансирования, liquidation engine ончейн. Альтернатива CEX futures для трейдеров, которые сохраняют кастоди.",
     tagline: "Perp DEX — плечо ончейн без передачи ключей бирже.",
     highlight:
-      "Defx на app.defx.com предлагает perp markets с ончейн settlement: подключаешь кошелёk, вносишь обеспечение, открываешь позиции с плечом. Ставка финансирования mechanism балансирует longs/shorts. Ликвидация при недостаточной марже — автоматическая и ончейн. Ключевые метрики: открытый интерес, APR финансирования, размер страховой фонд, источник оракул. Активным трейдерам сравни fees с Hyperliquid, dYdX, GMX. Смарт-контракт risk и оракул manipulation — стандартные concerns perp DEX.",
+      "Defx на app.defx.com предлагает perp markets с ончейн settlement: подключаешь кошелёк, вносишь обеспечение, открываешь позиции с плечом. Ставка финансирования mechanism балансирует longs/shorts. Ликвидация при недостаточной марже — автоматическая и ончейн. Ключевые метрики: открытый интерес, APR финансирования, размер страховой фонд, источник оракул. Активным трейдерам сравни fees с Hyperliquid, dYdX, GMX. Смарт-контракт risk и оракул manipulation — стандартные concerns perp DEX.",
     facts: [
       "Perp DEX wars 2023–2024: Hyperliquid захватил доля внимания — новые entrants вроде Defx борются за нишевые рынки и лучший UX на конкретных chain.",
       "Ставка финансирования arbitrage: профи зарабатывают spread между CEX и DEX funding — retail часто платит за этот arb.",
@@ -337,11 +337,11 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Deposit portal на deposit.тестнет.romeprotocol.xyz — официальный шлюз для тестнет Rome Protocol: депозит активов, тестнет rewards, участие в validation testing сети.",
     tagline: "Тестнет Rome — deposit для incentivized testing.",
     highlight:
-      "Rome Protocol тестнет процесс депозита: мост или активы из крана в тестнет, взаимодействие с функциями протокола, накопление активности для потенциальных мейннет rewards. Стандартный incentivized тестнет playbook — мейннет assets не нужны, но путаница адресов deposit historically приводила к потерям (всегда проверяй сеть). Тестнет tokens бесполезны финансово — ценность только в обучении и потенциальной эйрраздача eligibility. Следи за официальными каналами Rome для правил snapshot.",
+      "Rome Protocol тестнет процесс депозита: мост или активы из крана в тестнет, взаимодействие с функциями протокола, накопление активности для потенциальных мейннет rewards. Стандартный incentivized тестнет playbook — мейннет assets не нужны, но путаница адресов deposit historically приводила к потерям (всегда проверяй сеть). Тестнет tokens бесполезны финансово — ценность только в обучении и потенциальной эйрдроп eligibility. Следи за официальными каналами Rome для правил snapshot.",
     facts: [
-      "Incentivized тестнет meta 2024: десятки L1/L2 гоняли deposit + activity campaigns — средний участник жонглировал 5+ тестнетs одновременно.",
+      "Incentivized тестнет meta 2024: десятки L1/L2 гоняли deposit + activity campaigns — средний участник жонглировал 5+ тестнетами одновременно.",
       "Путаница тестнет/мейннет адресов: пользователи отправляли мейннет ETH на тестнет contracts — необратимые потери, Rome и другие добавили UI-предупреждения.",
-      "Сибил resistance на тестнетs: проекты вводили минимальные пороги активности, CAPTCHA и социальная верификация перед мейннет allocation.",
+      "Сибил resistance на тестнетами: проекты вводили минимальные пороги активности, CAPTCHA и социальная верификация перед мейннет allocation.",
     ],
     tips: [
       "Тройная проверка сеть selector в кошельке — тестнет и мейннет addresses могут выглядеть идентично.",
@@ -358,11 +358,11 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Dispatch — quest platform от Spekter Games: выполняй задания, копи rewards, участвуй в gaming + Web3 crossover campaigns. Engagement layer для экосистемы Spekter.",
     tagline: "Квесты Spekter — задания, баллы, gaming meets Web3.",
     highlight:
-      "Dispatch агрегирует quests для Spekter Games и partners: внутриигровые достижения, социальные задания, ончейн транзакцияs. Gamified onboarding для Web3 games — меньше friction, чем сырые взаимодействия с кошельком. Points и rewards привязаны к правилам кампании. Gaming quests historically сибил-heavy — проекты вводят верификация на уровне игры. Имеет смысл, если нравятся игры Spekter; ценность добытчика зависит от запуск токена и прозрачности allocation.",
+      "Dispatch агрегирует quests для Spekter Games и partners: внутриигровые достижения, социальные задания, ончейн транзакции. Gamified onboarding для Web3 games — меньше friction, чем сырые взаимодействия с кошельком. Points и rewards привязаны к правилам кампании. Gaming quests historically сибил-heavy — проекты вводят верификация на уровне игры. Имеет смысл, если нравятся игры Spekter; ценность фармера зависит от запуск токена и прозрачности allocation.",
     facts: [
       "Web3 gaming quests 2024: Immutable, Spekter, Ronin экосистем строили квестовые слои — удержание tool, когда одного gameplay недостаточно.",
       "Quest completion bots: авто-скрипты для Twitter/Discord tasks — платформы отвечают жёсткой верификацией, страдают честные обычные пользователи.",
-      "Gaming эйрдропs average ROI упал на 80% с пика 2022 — ROI гриндинг квестов под вопросом, но невозвратные затраты держит фермеров.",
+      "Gaming эйрдропов average ROI упал на 80% с пика 2022 — ROI гриндинг квестов под вопросом, но невозвратные затраты держит фармеров.",
     ],
     tips: [
       "Приоритет квестам с внутриигровая верификация — они сибил-resistant и иногда имеют больший вес.",
@@ -378,9 +378,9 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Doma — protocol для токенизация интернет-доменов: превращает domains в ончейн assets, tradeable на marketplace, usable as DeFi обеспечение. Мост между миром DNS и владение в Web3.",
     tagline: "Домены ончейн — DNS встречает tokenization.",
     highlight:
-      "Doma на app.doma.xyz позволяет токенизировать верифицированные домены: пруф владения через DNS-записи, mint ончейн representation, trade на вторичный рынок. Сценарии: перепродажа доменов с мгновенный расчёт, обеспечениеized loans против премиум-домены, дробное владение дорогих имён. Серая регуляторная зона — владение доменом включает правила ICANN/регистратор плюс ончейн transfer mechanics. Проверяй подлинность домена и процесс эскроу перед покупками на крупные суммы.",
+      "Doma на app.doma.xyz позволяет токенизировать верифицированные домены: пруф владения через DNS-записи, mint ончейн representation, trade на вторичный рынок. Сценарии: перепродажа доменов с мгновенный расчёт, кредиты под залог премиум-доменов, дробное владение дорогих имён. Серая регуляторная зона — владение доменом включает правила ICANN/регистратор плюс ончейн transfer mechanics. Проверяй подлинность домена и процесс эскроу перед покупками на крупные суммы.",
     facts: [
-      "ENS vs токенизация DNS: .eth names нативная ончейн; Doma мостs традиционные .com/.io — разный рынок, регуляторный риск.",
+      "ENS vs токенизация DNS: .eth names нативная ончейн; Doma подключает традиционные .com/.io — разный рынок, регуляторный риск.",
       "Пик интереса к tokenization доменов 2024–2025 на волне нарратив RWA beyond treasuries к цифровые активы.",
       "Premium domain sales ($ millions) historically оффчейн через Escrow.com — ончейн добавляет ликвидность, но и поверхность скама.",
     ],
@@ -405,20 +405,20 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Remittance сценарий использования: crypto payments выигрывают в corridors со слабым банкинг — targets Dreamcash vary by geography.",
     ],
     tips: [
-      "Для повседневные платежи используй стейблкоинs — волатильность BTC/ETH делает pricing impossible для merchants.",
+      "Для повседневные платежи используй стейблкоины — волатильность BTC/ETH делает pricing impossible для merchants.",
     ],
     warnings: [
-      "Custodial платёжное приложениеs держат funds — понимай восстановление process если аккаунт заблокирован или приложение закрывается.",
+      "Custodial платёжное приложения держат funds — понимай восстановление process если аккаунт заблокирован или приложение закрывается.",
     ],
   },
   drip: {
     short:
-      "NFT-платформа на Solana — drip.haus для раздачи создателей, collectibles и community-driven релизов.",
+      "NFT-платформа на Solana — drip.haus для эйрдропов создателей, collectibles и community-driven релизов.",
     long:
       "Drip Haus — NFT/collectible platform на Solana: creators запускают drops, collectors mint и trade. Фокус на доступном minting и построение сообщества в Solana NFT экосистема.",
     tagline: "Drops на Solana — NFT от creators для community.",
     highlight:
-      "Drip.haus демократизирует NFT-раздачи on Solana: дешёвые mints, инструменты создателей, социальные функции. Пик активности в Solana NFT-лето, с тех пор устойчивое нишевое сообщество. Collectors mint ради art/community, flippers торгуют secondary на Tensor/Magic Eden. Enforcement royalties у creators разный. Solana NFT-рынок тоньше пика 2021–2022, но Drip держит лояльная база создателей. Проверяй подлинность коллекции — копирующие раздачи часты.",
+      "Drip.haus демократизирует NFT-эйрдропы on Solana: дешёвые mints, инструменты создателей, социальные функции. Пик активности в Solana NFT-лето, с тех пор устойчивое нишевое сообщество. Collectors mint ради art/community, flippers торгуют secondary на Tensor/Magic Eden. Enforcement royalties у creators разный. Solana NFT-рынок тоньше пика 2021–2022, но Drip держит лояльная база создателей. Проверяй подлинность коллекции — копирующие эйрдропы часты.",
     facts: [
       "Solana NFT-лето 2021–2022: Drip среди платформ, выигравших от минты дешевле цента vs $100+ Ethereum gas — миллионы mints, большинство worthless на secondary.",
       "Спор о роялти 2023: marketplaces сделали royalties optional — creators Drip пересмотрели pricing и edition sizes.",
@@ -458,11 +458,11 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Ducat Protocol — issuer децентрализованный стейблкоин: mint against обеспечение, stability mechanisms, DAO управление. Новый entrant в crowded стейблкоин market post-UST trauma.",
     tagline: "Стейблкоин protocol — dollar ончейн через обеспечение.",
     highlight:
-      "Ducat следует overобеспечениеized стейблкоин model: deposit crypto обеспечение, mint стабильный токен, привязанный к USD or other reference. Liquidation engine maintains целостность привязки. Competes with DAI, crvUSD, LUSD — differentiation in обеспечение types, эффективность капитала, and управление. Для users: understand обеспечение mix, оракул sources, пороги ликвидации, and статус аудита. Стейблкоин sector demands максимальное доверие — one exploit or depeg destroys protocol.",
+      "Ducat следует модели переобеспеченного стейблкоина: deposit crypto обеспечение, mint стабильный токен, привязанный к USD or other reference. Liquidation engine maintains целостность привязки. Competes with DAI, crvUSD, LUSD — differentiation in обеспечение types, эффективность капитала, and управление. Для users: understand обеспечение mix, оракул sources, пороги ликвидации, and статус аудита. Стейблкоин sector demands максимальное доверие — one exploit or depeg destroys protocol.",
     facts: [
-      "Post-UST 2022: every new стейблкоин faces «another algorithmic?» skepticism — overобеспечениеized models still dominate launches.",
+      "Post-UST 2022: every new стейблкоин faces «another algorithmic?» skepticism — переобеспеченной models still dominate launches.",
       "Стейблкоин yield wars: минти стабильный, деплой в DeFi — Ducat minters chase APY on top of stability, compounding смарт-контракт risk.",
-      "Регуляторное давление on стейблкоинs 2024–2025: US MiCA, GENIUS Act affect which protocols can обслуживать пользователей США.",
+      "Регуляторное давление on стейблкоины 2024–2025: US MiCA, GENIUS Act affect which protocols can обслуживать пользователей США.",
     ],
     tips: [
       "Monitor отклонение привязки on DEX — устойчивый депег below 0.995 signals stress before official announcement.",
@@ -493,15 +493,15 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
   },
   eigencloud: {
     short:
-      "Cloud infra для EigenLayer экосистема — вычисления и services для AVS и reвклад applications.",
+      "Cloud infra для EigenLayer экосистема — вычисления и services для AVS и рестейкинг applications.",
     long:
-      "EigenCloud на eigencloud.xyz — инфраструктура layer supporting EigenLayer AVS: cloud вычисления, deployment tools, monitoring for actively validated services built on reвклад.",
-    tagline: "Cloud для reвклад — infra EigenLayer AVS.",
+      "EigenCloud на eigencloud.xyz — инфраструктура layer supporting EigenLayer AVS: cloud вычисления, deployment tools, monitoring for actively validated services built on рестейкинг.",
+    tagline: "Cloud для рестейкинг — infra EigenLayer AVS.",
     highlight:
-      "EigenLayer AVS need reliable оффчейн инфраструктура — EigenCloud provides hosting, orchestration, and tooling for операторы and developers. Reduces barrier to запуск AVS without building DevOps с нуля. Connected to EigenLayer reвклад narrative — as AVS count grows, infra поставщики capture value. For node операторы and AVS-разработчики — check pricing, SLA, and decentralization claims (централизованный cloud vs distributed).",
+      "EigenLayer AVS need reliable оффчейн инфраструктура — EigenCloud provides hosting, orchestration, and tooling for операторы and developers. Reduces barrier to запуск AVS without building DevOps с нуля. Connected to EigenLayer рестейкинг narrative — as AVS count grows, infra поставщики capture value. For node операторы and AVS-разработчики — check pricing, SLA, and decentralization claims (централизованный cloud vs distributed).",
     facts: [
       "Взрыв AVS post-EigenLayer мейннет: 50+ AVS зарегистрировано — each needs infra; EigenCloud competes with свой хостинг and AWS.",
-      "Reвклад centralization concern: if all AVS run on same cloud поставщик, системный риск зеркалит TradFi концентрация облака.",
+      "Рестейкинг centralization concern: if all AVS run on same cloud поставщик, системный риск зеркалит TradFi концентрация облака.",
       "EigenLayer запуск токена drove экосистема investment — EigenCloud-class services funded by AVS эмиссия токенов initially.",
     ],
     tips: [
@@ -515,7 +515,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "DeFi ликвидность protocol — order flow и маркет-мейкинг инфраструктура на elixir.xyz для exchanges и token projects.",
     long:
-      "Elixir — protocol bridging DeFi ликвидность and централизованный exchange ордербукs: маркет-мейкеры supply ликвидность via Elixir, get deployed across venues. «Ликвидность amplification» for листинги токенов.",
+      "Elixir — protocol bridging DeFi ликвидность and централизованный exchange ордербуки: маркет-мейкеры supply ликвидность via Elixir, get deployed across venues. «Ликвидность amplification» for листинги токенов.",
     tagline: "Ликвидность engine — маркет-мейкинг инфраструктура DeFi.",
     highlight:
       "Elixir connects DeFi capital to ордербук ликвидность: LPs deposit, Elixir алгоритмически размещает across интегрированные биржи and AMMs. Projects use Elixir for launch ликвидность — reduces spread, improves ценовое открытие. deUSD and related products show expansion into синтетические/стабильные продукты. For LPs: yield from маркет-мейкинг spread + incentives — инвентарный риск and смарт-контракт exposure apply. Дизайн институционального уровня targeting professional маркет-мейкеры.",
@@ -533,16 +533,16 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
   },
   enso: {
     short:
-      "Шорткаты DeFi — enso.build для bundled транзакцияs: swap + stake + lend в одном клике через оптимизация маршрута.",
+      "Шорткаты DeFi — enso.build для bundled транзакции: swap + stake + lend в одном клике через оптимизация маршрута.",
     long:
       "Enso — интент and shortcut layer DeFi: pre-built транзакция bundles, routing across protocols, developer API for компонуемые DeFi-действия. «Zap» инфраструктура for complex многошаговые потоки.",
     tagline: "DeFi в один клик — шорткаты вместо пяти транзакций.",
     highlight:
-      "Enso.build агрегирует DeFi actions: «zap в LP», «миграция позиции», «плечо loop» — one signature instead of five транзакцияs. Экономит газ и упрощает UX. API для разработчиков lets wallets and dApps встраивать шорткаты. Маршрутизация находит оптимальный путь across Uniswap, Curve, Aave, etc. Слиппейдж и MEV всё ещё действуют — пакетный не значит безрисковый. Compare output vs manual исполнение on large sizes. Кампания Enso Points drove принятие among эйрраздача фермеры.",
+      "Enso.build агрегирует DeFi actions: «zap в LP», «миграция позиции», «плечо loop» — one signature instead of five транзакции. Экономит газ и упрощает UX. API для разработчиков lets wallets and dApps встраивать шорткаты. Маршрутизация находит оптимальный путь across Uniswap, Curve, Aave, etc. Слиппейдж и MEV всё ещё действуют — пакетный не значит безрисковый. Compare output vs manual исполнение on large sizes. Кампания Enso Points drove принятие among эйрдроп-фармеры.",
     facts: [
       "Революция UX в DeFi: Enso, Instadapp, DeFi Saver compete on шорткаты — победитель интегрируется в большинство кошельков.",
-      "Enso Points 2024: volume фермеры bundled транзакцияs for potential эйрраздача — стоимость газа vs ROI баллов calculated obsessively.",
-      "Shortcut смарт-контрактs add поверхность атаки — one уязвимый zap-контракт affects all integrated users.",
+      "Enso Points 2024: volume-фармеры bundled транзакции for potential эйрдроп — стоимость газа vs ROI баллов calculated obsessively.",
+      "Shortcut смарт-контрактов add поверхность атаки — one уязвимый zap-контракт affects all integrated users.",
     ],
     tips: [
       "Предпросмотр каждого шага in bundle before signing — шорткаты скрывают сложность, не риск.",
@@ -554,19 +554,19 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
   },
   espressosys: {
     short:
-      "Общий секвенсинг L2 infra — децентрализованный секвенсор сеть для роллапs на espressosys.com.",
+      "Общий секвенсинг L2 infra — децентрализованный секвенсор сеть для роллапов на espressosys.com.",
     long:
-      "Espresso Systems — shared секвенсор инфраструктура: роллапs outsource sequencing to Espresso сеть for честное упорядочивание, устойчивость к цензуре, and cross-роллап composability.",
+      "Espresso Systems — shared секвенсор инфраструктура: роллапов outsource sequencing to Espresso сеть for честное упорядочивание, устойчивость к цензуре, and cross-роллап composability.",
     tagline: "Shared секвенсор — честный порядок транзакций для L2.",
     highlight:
-      "Централизованный секвенсорs — weakness of most роллапs: one оператор can цензурировать или переупорядочивать транзакции (MEV). Espresso provides децентрализованный shared sequencing — несколько нод предлагают блоки, consensus orders транзакцияs. Роллапs plug in via интеграция. Benefits: устойчивость к цензуре, potential cross-роллап atomic txs, reduced секвенсор extraction. Ранние последователи among optimistic and zk роллапs. Tradeoff: добавленная задержка vs single секвенсор, интеграция complexity for роллап teams.",
+      "Централизованные секвенсеры — weakness of most роллапов: one оператор can цензурировать или переупорядочивать транзакции (MEV). Espresso provides децентрализованный shared sequencing — несколько нод предлагают блоки, consensus orders транзакции. Роллапы plug in via интеграция. Benefits: устойчивость к цензуре, potential cross-роллап atomic txs, reduced секвенсор extraction. Ранние последователи among optimistic and zk роллапов. Tradeoff: добавленная задержка vs single секвенсор, интеграция complexity for роллап teams.",
     facts: [
       "Секвенсор decentralization пункт дорожной карты for every major роллап — Espresso, Astria, Radius compete for shared секвенсор standard.",
-      "MEV on L2 секвенсорs: извлечённая ценность estimated in hundreds of millions — decentralization threatens секвенсор revenue models.",
-      "Espresso тестнет интеграцияs with Arbitrum Orbit and custom роллапs — production принятие still limited 2024–2025.",
+      "MEV on L2 секвенсеры: извлечённая ценность estimated in hundreds of millions — decentralization threatens секвенсор revenue models.",
+      "Espresso тестнет интеграции with Arbitrum Orbit and custom роллапов — production принятие still limited 2024–2025.",
     ],
     tips: [
-      "Роллапs on shared секвенсор may have different финальность profile — check docs before чувствительные ко времени транзакции.",
+      "Роллапы on shared секвенсор may have different финальность profile — check docs before чувствительные ко времени транзакции.",
     ],
     warnings: [
       "Shared секвенсор infra незрелая — сеть outages could halt dependent роллап транзакция inclusion.",
@@ -574,12 +574,12 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
   },
   ethgas: {
     short:
-      "Маркетплace Ethereum gas — покупка и продажа blockspace, газ-фьючерсы для оптимизации комиссий.",
+      "Маркетплейс Ethereum gas — покупка и продажа blockspace, газ-фьючерсы для оптимизации комиссий.",
     long:
       "ETHGas на ethgas.com — marketplace для Ethereum gas: traders and users покупка/продажа газ-слотов, hedge исполнение costs, protocols резервировать блок-спейс. Финансиализация рынка комиссий Ethereum.",
     tagline: "Gas как commodity — торгуй blockspace до spike.",
     highlight:
-      "Ethereum газ волатилен — скачки во время NFT-минтов, эйрдропs, market crashes. ETHGas создаёт рынок газ-прав: купить дёшево заранее, продать или использовать во время скачков. Опытные пользователи and protocols benefit from предсказуемость затрат. Спекулятивные трейдеры ставят на события заторов. Related to EIP-1559 динамика базовой комиссии and рынок билдеров после Merge. Нишевый продукт for искушённые пользователи — retail may find simpler to just платить газ когда нужно.",
+      "Ethereum газ волатилен — скачки во время NFT-минтов, эйрдропов, market crashes. ETHGas создаёт рынок газ-прав: купить дёшево заранее, продать или использовать во время скачков. Опытные пользователи and protocols benefit from предсказуемость затрат. Спекулятивные трейдеры ставят на события заторов. Related to EIP-1559 динамика базовой комиссии and рынок билдеров после Merge. Нишевый продукт for искушённые пользователи — retail may find simpler to just платить газ когда нужно.",
     facts: [
       "События скачков газа: Otherside mint cost $5000+ газа за транзакцию — products like ETHGas появляются из-за боли of непредсказуемых комиссий.",
       "Block рынок билдеров после Merge: gas marketplace connects to сложность PBS (разделение proposer/builder).",
@@ -599,10 +599,10 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Ethos Сеть — децентрализованный reputation protocol: users build ончейн credibility through reviews, vouches, attestations. «Credit score» for Web3 identities and counterparties.",
     tagline: "Репутация ончейн — кому доверять в Web3.",
     highlight:
-      "Ethos creates портативная репутация: ручаться за надёжных участников, review after транзакцияs, накапливать оценку visible across интегрированные dApp. Сценарии использования: доверие в P2P-трейдинге, надёжность контрибьюторов DAO, найм в Web3, сибил resistance for эйрдропs. Защита от накруток критична — фейковые отзывы and сговоры threaten целостность оценки. Дополняет, но не заменяет due diligence. Integrated with Farcaster and other слои идентичности.",
+      "Ethos creates портативная репутация: ручаться за надёжных участников, review after транзакции, накапливать оценку visible across интегрированные dApp. Сценарии использования: доверие в P2P-трейдинге, надёжность контрибьюторов DAO, найм в Web3, сибил resistance for эйрдропов. Защита от накруток критична — фейковые отзывы and сговоры threaten целостность оценки. Дополняет, но не заменяет due diligence. Integrated with Farcaster and other слои идентичности.",
     facts: [
       "Web3 reputation попытки с 2017 года: множество проектов провалилось — Ethos benefits from Farcaster/ENS якорение идентичности 2024.",
-      "Эйрраздача сибил wars создали спрос на оценки репутации — projects filter фермеры by Ethos-like metrics.",
+      "Эйрдроп сибил wars создали спрос на оценки репутации — projects filter фармеры by Ethos-like metrics.",
       "Рынки сговора отзывов: платные положительные отзывы существуют — протоколы репутации борются with криптографические и экономические защиты.",
     ],
     tips: [
@@ -614,7 +614,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
   },
   euclidprotocol: {
     short:
-      "Межсетевой ликвидность — unified ликвидность layer на euclidprotocol.io для seamless swaps across блокчейнs.",
+      "Межсетевой ликвидность — unified ликвидность layer на euclidprotocol.io для seamless swaps across блокчейны.",
     long:
       "Euclid Protocol — межсетевой ликвидность инфраструктура: пул ликвидности однажды, доступ с нескольких сетей через унифицированную маршрутизацию. Снижает проблему фрагментированной ликвидности в мультисетевом DeFi.",
     tagline: "Ликвидность без границ — один пул, много chain.",
@@ -634,9 +634,9 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
   },
   euphoria: {
     short:
-      "DeFi-трейдинговая платформа — euphoria.finance для плечоd products, structured yields или perp markets в своей экосystem.",
+      "DeFi-трейдинговая платформа — euphoria.finance для продуктов с плечом, structured yields или perp markets в своей экосистема.",
     long:
-      "Euphoria Finance — trading and yield platform: плечоd exposure, structured products, or derivatives depending on deployment. Targeting active DeFi users seeking amplified returns.",
+      "Euphoria Finance — trading and yield platform: маржинальных exposure, structured products, or derivatives depending on deployment. Targeting active DeFi users seeking amplified returns.",
     tagline: "Euphoria Finance — плечо и structured yield.",
     highlight:
       "Euphoria offers products beyond simple swap/lend: структурированные стратегии, плечо tokens, or perp-подобная экспозиция — точный набор продуктов depends on current deployment. Маркетинг высокой доходности requires scrutiny: понимай источник (fees, emissions, плечо, counterparty). Статус аудита и история TVL указывают на зрелость. Ирония названия отмечена — «euphoria» часто предшествует рыночной коррекции. Используй только рисковый капитал.",
@@ -646,7 +646,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Тренды нейминга DeFi: бычьи названия (Euphoria, Bliss, Euphoria) коррелируют со временем запуска около рыночных пиков — совпадение или сигнал.",
     ],
     tips: [
-      "Read product docs for механизм ребалансировки — плечоd tokens ведут себя иначе, чем спотовое удержание.",
+      "Read product docs for механизм ребалансировки — маржинальных tokens ведут себя иначе, чем спотовое удержание.",
     ],
     warnings: [
       "Структурированные DeFi-продукты can lose principal in волатильность — «yield» often means sold optionality.",
@@ -662,7 +662,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Exabits агрегирует GPU-мощности globally: поставщики stake оборудование, зарабатывают токены for аптайм and вычисления delivered. Developers доступ через API — cheaper than централизованный cloud for пакетные нагрузки potentially. Quality varies by поставщик tier — верификация реального GPU vs заявленных характеристик ongoing challenge in DePIN вычисления. Всплеск спроса на AI-обучение 2023–2025 выгоден стороне предложения. Check планирование задач, политика конфиденциальности данных, and failure восстановление for продакшен-нагрузки.",
     facts: [
       "DePIN вычисления boom: Render, Akash, Exabits едут на волне AI — total сеть GPU count still доля одного региона AWS.",
-      "Проблема фейковых GPU: поставщики заявляли H100, поставляли старые карты — сетьs implement бенчмарк-верификация.",
+      "Проблема фейковых GPU: поставщики заявляли H100, поставляли старые карты — сети implement бенчмарк-верификация.",
       "Оптимизация затрат AI-стартапов: команды ранней стадии use DePIN вычисления for эксперименты, мигрируют в облако for production SLA.",
     ],
     tips: [
@@ -679,17 +679,17 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Fableborne — gaming studio title combining оптимизированная под мобильные action RPG with владение в Web3: heroes, equipment, seasonal rankings. Продукт Pixion Games targeting мидкор-геймеры.",
     tagline: "Action RPG Web3 — PvP seasons и ончейн loot.",
     highlight:
-      "Fableborne focuses on месседж «геймплей в первую очередь»: бои в реальном времени, строительство королевства, сезонный PvP — NFT/Web3 слой для владения and trading. Funded by gaming VC, not only crypto нативнаяs. Смешанная база игроков of традиционные геймеры and Web3-энтузиасты. Token/NFT экономика вторична to удержание loops. Compare with fully ончейн games — Fableborne гибридный подход снижает трение but компромиссы централизации. Check награды текущего сезона and marketplace ликвидность before buying assets.",
+      "Fableborne focuses on месседж «геймплей в первую очередь»: бои в реальном времени, строительство королевства, сезонный PvP — NFT/Web3 слой для владения and trading. Funded by gaming VC, not only crypto нативов. Смешанная база игроков of традиционные геймеры and Web3-энтузиасты. Token/NFT экономика вторична to удержание loops. Compare with fully ончейн games — Fableborne гибридный подход снижает трение but компромиссы централизации. Check награды текущего сезона and marketplace ликвидность before buying assets.",
     facts: [
       "Пивот Web3-гейминга 2023–2024: студии отказались от «play to earn» в пользу «play and own» — Fableborne олицетворяет смягчённую токеномику.",
       "Мобильный Web3-гейминг: majority of Fableborne sessions on mobile — wallet UX интеграция critical для конверсии.",
-      "Сезонные соревновательные режимы drive удержание better than passive вклад — урок геймдизайна from провальная эра P2E.",
+      "Сезонные соревновательные режимы drive удержание better than passive стейкинг — урок геймдизайна from провальная эра P2E.",
     ],
     tips: [
       "Try free-to-play путь before buying NFT heroes — соответствие геймплея важнее than спекуляция активами.",
     ],
     warnings: [
-      "Внутриигровые активы can теряют ценность при сбросе механик нового сезона or база игроков declines.",
+      "Внутриигровые активы can теряют ценность при дампе механик нового сезона or база игроков declines.",
     ],
   },
   fabric: {
@@ -716,13 +716,13 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "Децентрализованный social protocol — farcaster.xyz для ончейн social graph, casts и crypto-нативная community.",
     long:
-      "Farcaster — децентрализованный social сеть: идентичности, принадлежащие пользователям, портативный социальный граф, разнообразие клиентов (Warpcast, etc.). Crypto Twitter alterнативная with ончейн anchoring.",
+      "Farcaster — децентрализованный social сеть: идентичности, принадлежащие пользователям, портативный социальный граф, разнообразие клиентов (Warpcast, etc.). Crypto Twitter альтернатива with ончейн anchoring.",
     tagline: "Social ончейн — casts, channels, crypto-нативная community.",
     highlight:
       "Farcaster разделяет протокол и клиенты: регистрируешь FID, публикуешь касты, наращиваешь фолловеров — данные портативны unlike Twitter/X. Warpcast — доминирующий клиент but экосистема growing. Frames включают мини-приложения в ленте — вирусная Web3 UX-инновация 2024. Каналы для тематических сообществ. Ключи подписанта позволяют постить без горячего кошелька every time. Premium for crypto builders and VC — normie принятие limited. Profiles at farcaster.xyz/username — ончейн identity layer complements ENS.",
     facts: [
       "Рост Farcaster 2024: Frames создали вирусные моменты — NFT mints, опросы, игры внутри ленты кастов, скопированы Lens и другими.",
-      "Социальный граф VC: majority of crypto поток сделок discussions происходят в DM и кастах Farcaster — сетьing value exceeds token speculation.",
+      "Социальный граф VC: majority of crypto поток сделок discussions происходят в DM и кастах Farcaster — нетворкинг value exceeds token speculation.",
       "Децентрализованный social history: Nostr, Lens, Farcaster — Farcaster won crypto-нативная niche but общее число пользователей всё ещё миллионы, не миллиарды.",
     ],
     tips: [
@@ -739,14 +739,14 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Fastlane — MEV инфраструктура: транзакция acceleration, приоритетное упорядочивание, builder сеть access. For traders and protocols needing надёжное включение при заторах.",
     tagline: "Priority lane для txs — MEV infra Fastlane.",
     highlight:
-      "Fastlane provides services around транзакция ordering: отправлять транзакции с приоритетными комиссиями маршрутизируемые через партнёров-билдеров, reduce failed транзакцияs during конкурентные минты. Схожее пространство с Flashbots Protect, MEV Blocker — differentiation in поддерживаемые сети and builder relationships. For users: платят премию за уверенность включения. For protocols: интегрируют Fastlane API для надёжности транзакций пользователей. Применима этическая дискуссия о MEV — маршруты приватного мемпула may снижают риск сэндвича but increase trust in оператор.",
+      "Fastlane provides services around транзакция ordering: отправлять транзакции с приоритетными комиссиями маршрутизируемые через партнёров-билдеров, reduce failed транзакции during конкурентные минты. Схожее пространство с Flashbots Protect, MEV Blocker — differentiation in поддерживаемые сети and builder relationships. For users: платят премию за уверенность включения. For protocols: интегрируют Fastlane API для надёжности транзакций пользователей. Применима этическая дискуссия о MEV — маршруты приватного мемпула may снижают риск сэндвича but increase trust in оператор.",
     facts: [
       "Войны защиты от MEV: Flashbots, MEV Blocker, Fastlane compete — пользователи запутаны пересекающимися маркетинговыми заявлениями.",
       "Войны NFT-минт ботов: сервисы приоритетного газа essential for конкурентные минты — розница без сервиса уровня Fastlane часто проигрывает.",
       "Опасения централизации билдеров: несколько билдеров контролируют большинство блоков Ethereum — Fastlane интегрируется с этим концентрированным рынком.",
     ],
     tips: [
-      "Compare результат приоритетной комиссии with публичный мемпул — премия не всегда оправдана for non-urgent транзакцияs.",
+      "Compare результат приоритетной комиссии with публичный мемпул — премия не всегда оправдана for non-urgent транзакции.",
     ],
     warnings: [
       "Private mempool routes require trust in оператор — malicious оператор could front-run несмотря на маркетинг «защиты».",
@@ -763,7 +763,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     facts: [
       "TradFi × крипто 2024–2025: Robinhood, PayPal, Stripe блокчейн initiatives — краны онбордят разработчиков to проприетарные сети.",
       "Фишинг фейковых кранов: every тестнет launch spawns dozens of scam faucets — бренд Robinhood особенно targeted.",
-      "Тестнет participation rarely converts to meaningful эйрраздача — Robinhood may приоритизирует институциональных партнёров над пользователями крана.",
+      "Тестнет participation rarely converts to meaningful эйрдроп — Robinhood may приоритизирует институциональных партнёров над пользователями крана.",
     ],
     tips: [
       "Добавь в закладки официальный URL крана — search results often show фишинговые клоны.",
@@ -775,36 +775,36 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
   },
   fermah: {
     short:
-      "ZK пруф generation сеть — fermah.xyz для децентрализованный рынок пруверовplace и accelerated пруф computation.",
+      "ZK пруф generation сеть — fermah.xyz для децентрализованный рынок пруверов и accelerated пруф computation.",
     long:
       "Fermah — децентрализованный marketplace for zero-knowledge пруф generation: request пруфы, prover сеть competes to deliver, оплата в токенах. Uber для ZK-прувинга.",
     tagline: "Prover сеть — ZK пруфы on demand.",
     highlight:
-      "ZK роллапs and apps need пруфы generated continuously — Fermah децентрализует роль прувера: пруф requesters submit jobs, provers with оборудование (GPU, FPGA) fulfill for fees. Снижает узкое место единственного прувера, потенциально снижает затраты через конкуренцию. Prover операторы earn by contributing вычисления. Quality assurance via вклад and слэшинг for invalid пруфы. Growing with zkРоллап принятие — пруф demand scales with транзакция volume on zkSync, Scroll, Starknet экосистем.",
+      "ZK роллапов and apps need пруфы generated continuously — Fermah децентрализует роль прувера: пруф requesters submit jobs, provers with оборудование (GPU, FPGA) fulfill for fees. Снижает узкое место единственного прувера, потенциально снижает затраты через конкуренцию. Prover операторы earn by contributing вычисления. Quality assurance via стейкинг and слэшинг for invalid пруфы. Growing with zk-роллап принятие — пруф demand scales with транзакция volume on zkSync, Scroll, Starknet экосистем.",
     facts: [
-      "Рынок пруверов оценивается to достигнет миллиардов ежегодно as zkРоллапs scale — Fermah, Gevulot, Succinct Prover Сеть compete.",
-      "Узкое место времени генерации пруфов: Ethereum zkРоллап финальность limited by proving speed — Fermah-class infra critical path.",
+      "Рынок пруверов оценивается to достигнет миллиардов ежегодно as zk-роллапов scale — Fermah, Gevulot, Succinct Prover Сеть compete.",
+      "Узкое место времени генерации пруфов: Ethereum zk-роллап финальность limited by proving speed — Fermah-class infra critical path.",
       "Оборудование arms race: provers with latest FPGA vs GPU — оператор capex determines конкурентное ценообразование.",
     ],
     tips: [
       "Prover node операторы: monitor пруф job queue depth — empty queue means oversupplied сеть or low роллап volume.",
     ],
     warnings: [
-      "Invalid пруф слэшинг can zero staked обеспечение — оператор risk real on production сетьs.",
+      "Invalid пруф слэшинг can zero staked обеспечение — оператор risk real on production сети.",
     ],
   },
   fhenix: {
     short:
-      "FHE блокчейн — fhenix.io для конфиденциальный смарт-контрактs с полностью гомоморфное шифрование на EVM.",
+      "FHE блокчейн — fhenix.io для конфиденциальный смарт-контрактов с полностью гомоморфное шифрование на EVM.",
     long:
-      "Fhenix — Layer 2 using полностью гомоморфное шифрование: смарт-контрактs вычисления on encrypted data без расшифровки. Приватный DeFi and applications.",
+      "Fhenix — Layer 2 using полностью гомоморфное шифрование: смарт-контрактов вычисления on encrypted data без расшифровки. Приватный DeFi and applications.",
     tagline: "Конфиденциальные контракты — FHE на EVM.",
     highlight:
-      "Traditional блокчейнs expose all транзакция data — Fhenix enables приватные входы с публичной верификацией via FHE. Сценарии использования: аукционы с запечатанными ставками, приватное голосование, конфиденциальный balances, устойчивые к MEV тёмные пулы potentially. FHE вычислительно дорого — Fhenix optimizes via специализированные сопроцессоры and L2-архитектура. Инструментарий разработчика появляется — Solidity-подобный опыт with аннотации шифрования. Конкурентное пространство приватных L2: Aztec, Penumbra, Fhenix — разные криптографические подходы.",
+      "Traditional блокчейны expose all транзакция data — Fhenix enables приватные входы с публичной верификацией via FHE. Сценарии использования: аукционы с запечатанными ставками, приватное голосование, конфиденциальный balances, устойчивые к MEV тёмные пулы potentially. FHE вычислительно дорого — Fhenix optimizes via специализированные сопроцессоры and L2-архитектура. Инструментарий разработчика появляется — Solidity-подобный опыт with аннотации шифрования. Конкурентное пространство приватных L2: Aztec, Penumbra, Fhenix — разные криптографические подходы.",
     facts: [
       "FHE считалось святым граалем криптографии десятилетиями — practical блокчейн deployment only emerging 2023–2025.",
       "Fhenix тестнет demos: приватные ERC-20 переводы where сумма скрыта, но целостность баланса доказана — вау-фактор высок, стоимость газа выше.",
-      "Регуляторный аспект: конфиденциальный транзакцияs attract scrutiny — комплаенс tooling for selective disclosure в разработке.",
+      "Регуляторный аспект: конфиденциальный транзакции attract scrutiny — комплаенс tooling for selective disclosure в разработке.",
     ],
     tips: [
       "FHE-операции дороги по газу — проектируй приложения, минимизирующие циклы зашифрованных вычислений.",
@@ -817,7 +817,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "Инфра ZK лёгких клиентов — fiammalabs.io для efficient межсетевой verification и modular блокчейн security.",
     long:
-      "Fiamma Labs — zero-knowledge light client инфраструктура: эффективно верифицировать состояние удалённой сети, enable trust-minimized мостs and interoperability without полная нода sync.",
+      "Fiamma Labs — zero-knowledge light client инфраструктура: эффективно верифицировать состояние удалённой сети, enable trust-minimized мосты and interoperability without полная нода sync.",
     tagline: "ZK light clients — verify chain без полная нода.",
     highlight:
       "Межсетевой приложения традиционно доверяют мультисиг-мостам или оптимистическим предположениям — Fiamma предоставляет ZK-пруфы состояния удалённой сети: компактные, верифицируемые, быстрее чем ожидание периодов оспаривания. Строительные блоки для безопасных мостов, межсетевого кредитования, унифицированной ликвидности. Партнёрствует с L2 и протоколами интероперабельности. Техническая глубина высока — продукт появляется в бэкенде интегрированных приложений а не в пользовательском UI. Безопасность зависит от корректности системы пруфов and корректность контракта верификатора.",
@@ -830,7 +830,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "When using мост claiming ZK verification — подтверди, что используется аудированный лёгкий клиент not только маркетинговый лейбл.",
     ],
     warnings: [
-      "Баги ZK лёгких клиентов can forge false state пруфы — catastrophic for dependent мостs.",
+      "Баги ZK лёгких клиентов can forge false state пруфы — catastrophic for dependent мосты.",
     ],
   },
   fleek: {
@@ -840,7 +840,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Fleek — hosting platform for open web: деплоить статические сайты, фронтенды dApp to IPFS/Arweave, CDN-граница, ENS/DNS интеграция. Замена Heroku для Web3.",
     tagline: "Deploy на IPFS — hosting без централизованный server.",
     highlight:
-      "Fleek simplifies Web3 hosting: подключи GitHub, авто-деплой on пуш в IPFS, прикрепи ENS-домен, глобальный CDN для производительности. Used by NFT-проекты, DeFi-фронтенды, персональные сайты seeking устойчивость к цензуре. Free tier for эксперименты, платный для команд. Надёжность IPFS-пиннинга depends on Fleek инфраструктура — understand пиннинг vs чистый P2P-хостинг. Децентрализация фронтенда doesn't secure смарт-контрактs — UI всё ещё может быть подделан if users don't проверяют адреса контрактов.",
+      "Fleek simplifies Web3 hosting: подключи GitHub, авто-деплой on пуш в IPFS, прикрепи ENS-домен, глобальный CDN для производительности. Used by NFT-проекты, DeFi-фронтенды, персональные сайты seeking устойчивость к цензуре. Free tier for эксперименты, платный для команд. Надёжность IPFS-пиннинга depends on Fleek инфраструктура — understand пиннинг vs чистый P2P-хостинг. Децентрализация фронтенда doesn't secure смарт-контрактов — UI всё ещё может быть подделан if users don't проверяют адреса контрактов.",
     facts: [
       "Fleek эволюционировал из Fleek HQ (ранее Terminal) — ранний пионер IPFS-хостинга, пережил несколько крипто-зим.",
       "ENS + IPFS стандартный стек: vitalik.eth резолвится в IPFS-сайт hosted on Fleek — распространённый архитектурный паттерн.",
@@ -877,7 +877,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "Децентрализованный cloud вычисления — fluence.сеть для пиринговый serverless и маркетплейс распределённых вычислений.",
     long:
-      "Fluence — децентрализованный cloud platform: вычисления поставщики offer CPU/RAM, developers разворачивать контейнеры в стиле serverless without AWS. DePIN cloud alterнативная.",
+      "Fluence — децентрализованный cloud platform: вычисления поставщики offer CPU/RAM, developers разворачивать контейнеры в стиле serverless without AWS. DePIN cloud альтернатива.",
     tagline: "Cloud без AWS — peer-to-peer вычисления Fluence.",
     highlight:
       "Fluence сеть matches вычисления supply with demand: поставщики запускают софт Fluence-ноды, developers разворачивают WASM-контейнеры, платят за использование в токенах. Устойчивый к цензуре хостинг — useful for спорные, но легальные нагрузки. Performance and reliability vary vs hyperscaler SLA. Конкурентен по стоимости для пакетных/переменных нагрузок, less so for чувствительный к задержкам продакшен. Многолетняя разработка — мейннет evolution ongoing. Сравни Akash, Flux, Fluence for подходит для конкретной нагрузки.",
@@ -910,7 +910,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Developers: прототипируй сначала на стороне EVM — инструментарий более зрелый, чем WASM-путь Fluent.",
     ],
     warnings: [
-      "New L2 мост deposits — verify official мост contract on fluent.xyz, phishing мостs common at launch.",
+      "New L2 мост deposits — verify official мост contract on fluent.xyz, phishing мосты common at launch.",
     ],
   },
   fogo: {
@@ -920,7 +920,7 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
       "Fogo — L1 нового поколения, оптимизированный под скорость: sub-second финальность, высокая пропускная способность, designed for trading, gaming, and чувствительные к задержкам Web3-приложения.",
     tagline: "L1 для speed — latency ниже, throughput выше.",
     highlight:
-      "Fogo targets приложения, где миллисекунды важны: ончейн ордербукs, игры реального времени, высокочастотный DeFi. Технические заявления включают оптимизированный консенсус and сетьing stack. fogo.io/start onboarding for тестнет/мейннет participation. Competes with Solana, Sei, Sui in категория производительных L1 — дифференциация в реальном TPS под нагрузкой vs маркетинг бенчмарков. Validator decentralization and экосистема apps определяют долгосрочную жизнеспособность beyond speed claims.",
+      "Fogo targets приложения, где миллисекунды важны: ончейн ордербуки, игры реального времени, высокочастотный DeFi. Технические заявления включают оптимизированный консенсус and нетворкинг stack. fogo.io/start onboarding for тестнет/мейннет participation. Competes with Solana, Sei, Sui in категория производительных L1 — дифференциация в реальном TPS под нагрузкой vs маркетинг бенчмарков. Validator decentralization and экосистема apps определяют долгосрочную жизнеспособность beyond speed claims.",
     facts: [
       "Толпа производительных L1: сбои Solana преследовали категорию — Fogo and peers must доказать надёжность, а не только пиковый TPS.",
       "Трейдинг-специализированные сети: собственная сеть dYdX, Sei, Fogo — риск централизации потока ордеров if валидаторы co-located with маркет-мейкеры.",
@@ -935,27 +935,27 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
   },
   fragmetric: {
     short:
-      "Reвклад на Solana — fragmetric.xyz для liquid reвклад и amplified вклад yields в Solana экосистема.",
+      "Рестейкинг на Solana — fragmetric.xyz для liquid рестейкинг и amplified стейкинг yields в Solana экосистема.",
     long:
-      "Fragmetric — reвклад protocol for Solana: stake SOL, restake through Fragmetric for дополнительная доходность от защищённых сервисов, liquid reвклад token for DeFi composability.",
-    tagline: "Reвклад Solana — SOL yield layered via Fragmetric.",
+      "Fragmetric — рестейкинг protocol for Solana: stake SOL, restake through Fragmetric for дополнительная доходность от защищённых сервисов, liquid рестейкинг token for DeFi composability.",
+    tagline: "Рестейкинг Solana — SOL yield layered via Fragmetric.",
     highlight:
-      "Reвклад success on Ethereum (EigenLayer) вдохновил Solana-эквиваленты — Fragmetric lets SOL stakers opt into additional слэшинг risk for дополнительная доходность от Actively Validated Services on Solana. Liquid reвклад token tradeable in DeFi — эффективность капитала. Риски зеркалят Ethereum: слэшинг cascades, депег LRT во время стресса, смарт-контракт exploits. Solana вклад already ~7% нативная yield — reвклад premium must justify added complexity and risk.",
+      "Рестейкинг success on Ethereum (EigenLayer) вдохновил Solana-эквиваленты — Fragmetric lets SOL stakers opt into additional слэшинг risk for дополнительная доходность от Actively Validated Services on Solana. Liquid рестейкинг token tradeable in DeFi — эффективность капитала. Риски зеркалят Ethereum: слэшинг cascades, депег LRT во время стресса, смарт-контракт exploits. Solana стейкинг already ~7% нативная yield — рестейкинг premium must justify added complexity and risk.",
     facts: [
-      "Solana reвклад rush 2024–2025: Jito, Fragmetric, Solayer запускаются в течение месяцев — fragmentation of restaked SOL ликвидность.",
-      "EigenLayer слэшинг still theoretical on Ethereum — Solana reвклад copies model before слэшинг battle-tested.",
-      "Риск депега LRT: liquid reвклад token trading below NAV during FUD — токен Fragmetric может столкнуться с той же динамикой.",
+      "Solana рестейкинг rush 2024–2025: Jito, Fragmetric, Solayer запускаются в течение месяцев — fragmentation of restaked SOL ликвидность.",
+      "EigenLayer слэшинг still theoretical on Ethereum — Solana рестейкинг copies model before слэшинг battle-tested.",
+      "Риск депега LRT: liquid рестейкинг token trading below NAV during FUD — токен Fragmetric может столкнуться с той же динамикой.",
     ],
     tips: [
-      "Compare нативная вклад APY + reвклад premium vs слэшинг risk — spreadsheet before deposit.",
+      "Compare нативная стейкинг APY + рестейкинг premium vs слэшинг risk — spreadsheet before deposit.",
     ],
     warnings: [
-      "Reвклад слэшинг can affect principal beyond standard вклад — читай раскрытие рисков AVS.",
+      "Рестейкинг слэшинг can affect principal beyond standard стейкинг — читай раскрытие рисков AVS.",
     ],
   },
   fuel: {
     short:
-      "Modular исполнение layer — fuel.сеть для parallel транзакция исполнение и high-performance смарт-контрактs.",
+      "Modular исполнение layer — fuel.сеть для parallel транзакция исполнение и high-performance смарт-контрактов.",
     long:
       "Fuel — modular блокчейн исполнение layer: FuelVM optimized for parallel исполнение, гибрид аккаунт-модели на базе UTXO, designed as fast исполнение module for modular stack.",
     tagline: "Fuel VM — parallel исполнение, modular блокчейн speed.",
@@ -977,14 +977,14 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "Децентрализованный AI nodes — gaianet.ai для running LLM inference on distributed node сеть with Web3 incentives.",
     long:
-      "GaiaNet — децентрализованный AI инфраструктура: node операторы run LLM inference locally, users query сеть, операторы зарабатывают токены. Alterнативная to централизованный OpenAI API.",
+      "GaiaNet — децентрализованный AI инфраструктура: node операторы run LLM inference locally, users query сеть, операторы зарабатывают токены. Альтернатива to централизованный OpenAI API.",
     tagline: "LLM на нодах — децентрализованный AI inference GaiaNet.",
     highlight:
       "GaiaNet децентрализует AI-инференс: вместо одного API-эндпоинта, query routed to node сеть running open models. Приватность — данные не централизуются на одном корп-сервере. Quality depends on node оборудование and model version consistency. Crypto incentive aligns операторы to maintain аптайм. Competes with Bittensor, Ritual, io.net — AI × DePIN переполнен 2024–2025. Готовность к продакшену варьируется — задержка и качество ответов vs GPT-4 — разрыв for complex tasks.",
     facts: [
       "Децентрализованный AI inference hype 2024: 100+ проектов, большинство нод запускают одни и те же открытые модели (Llama) — дифференциация ограничена.",
       "Требования к нодам GaiaNet: потребительский GPU достаточен для малых моделей — enterprise workloads need H100 clusters rarely in сеть.",
-      "Эмиссия токенов subsidize inference cost — устойчивая экономика требует реальных платящих пользователей not just добыча.",
+      "Эмиссия токенов subsidize inference cost — устойчивая экономика требует реальных платящих пользователей not just фарминг.",
     ],
     tips: [
       "Самостоятельно хости GaiaNet-ноду — сравни стоимость электричества vs заработок токенов before capex on оборудование.",
@@ -997,20 +997,20 @@ export const WEB3_BATCH_2: Record<string, PlatformContent> = {
     short:
       "Web3-платформа-хаб — app.gata.xyz для ончейн activities, campaigns и экосистема services в сеть Gata.",
     long:
-      "Gata app на app.gata.xyz — пользовательская платформа для Gata экосистемы: подключение кошелька, quests, вклад, или функции маркетплейса в зависимости от текущей стадии продукта.",
-    tagline: "App Gata — hub экосystem ончейн активности.",
+      "Gata app на app.gata.xyz — пользовательская платформа для Gata экосистемы: подключение кошелька, quests, стейкинг, или функции маркетплейса в зависимости от текущей стадии продукта.",
+    tagline: "App Gata — hub экосистема ончейн активности.",
     highlight:
       "Gata platform aggregates экосистема interactions: подключи кошелёк, participate in campaigns, access Gata сеть services. Typical L1/L2 экосистема app pattern — центральная точка входа для пользователей, навигирующих функции сети. Активность может засчитываться в стимулы, если кампании активны. Проверяй официальный домен app.gata.xyz — экосистема apps prime phishing targets. Product features evolve with сеть maturity — проверяй доку по текущим поддерживаемым действиям.",
     facts: [
-      "Экосистема hub apps standard for new chains 2024: один URL для крана, свопа, вклада, квестов — Gata следует плейбуку.",
+      "Экосистема hub apps standard for new chains 2024: один URL для крана, свопа, стейкинга, квестов — Gata следует плейбуку.",
       "Подключение кошелька phishing: fake Gata apps drain approvals — добавь в закладки только официальный URL.",
-      "Метрики активности платформы используются для аллокации TGE — фермеры optimize транзакция count over genuine usage.",
+      "Метрики активности платформы используются для аллокации TGE — фармеры optimize транзакция count over genuine usage.",
     ],
     tips: [
       "Revoke unused аппрувы токенов after testing экосистема app — minimize поверхность атаки.",
     ],
     warnings: [
-      "Экосистема app activity ≠ investment advice — запуск токенаes highly uncertain for new сетьs.",
+      "Экосистема app activity ≠ investment advice — запуск токенов highly uncertain for new сети.",
     ],
   },
 };

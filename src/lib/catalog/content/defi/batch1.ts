@@ -25,7 +25,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
     short:
       "DEX на PulseChain — форк-эстетика с высоким APR на LP, когда готов к экзотике и рискам.",
     long:
-      "9inch — AMM на PulseChain от команды, знакомой по 9mm и meme-брендингу 9inch. Высокие yield-цифры привлекают участников программ доходности, но риски контрагента и smart contract выше, чем на топовых DEX.",
+      "9inch — AMM на PulseChain от команды, знакомой по 9mm и meme-брендингу 9inch. Высокие yield-цифры привлекают фармеров, но риски контрагента и smart contract выше, чем на топовых DEX.",
     tagline: "DEX PulseChain — высокий APR, высокий скептицизм.",
     highlight:
       "9inch работает на PulseChain — форке Ethereum от сообщества Richard Heart. Свапы, выращивание доходности и staking через ve-token модель напоминают Solidly/Velodrome, но на менее ликвидной сети. APR на LP часто выглядит «слишком хорошо» — это либо emissions, либо impermanent loss в будущем. Для опытных активных трейдеров, которые понимают риски новых chain и неаудированных форков. Не место для капитала «поставил и забыл».",
@@ -72,7 +72,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Abstract — consumer L2 от Igloo Inc (Pudgy Penguins). Abs Bridge на bridge.abs.xyz — точка входа для ETH и поддерживаемых токенов с mainnet. Как у большинства optimistic/zk rollup, депозит быстрый, вывод может занимать часы или дни через challenge period. Экосистема растёт вокруг gaming и NFT — мост нужен, если ты уже в Ethereum и хочешь on-chain активность на Abstract без CEX.",
     facts: [
       "Pivot Pudgy Penguins → Abstract L2 в 2024: NFT-коллекция стала L2-брендом — редкий случай, когда JPEG-команда строит инфраструктуру.",
-      "Хайп consumer L2: TVL моста скачет в launch week и падает без sticky apps — Abstract борется за retention, а не только за airdrop программа доходностиers.",
+      "Хайп consumer L2: TVL моста скачет в launch week и падает без sticky apps — Abstract борется за retention, а не только за airdrop фармеров.",
       "Коллизия имён ABS: пользователи путали bridge.abs.xyz с другими «ABS» токенами — всегда проверяй контракт на официальном сайте.",
     ],
     tips: [
@@ -206,20 +206,20 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
     short:
       "Native DEX на Arbitrum — свапы и выращивание доходности для локальных пар, когда не хочешь идти на Camelot.",
     long:
-      "Arbswap — AMM DEX на Arbitrum One с swap, liquidity pools и yield программа доходностиing. Community-driven, меньше чем Camelot/Sushi на той же chain.",
+      "Arbswap — AMM DEX на Arbitrum One с swap, liquidity pools и фарминг. Community-driven, меньше чем Camelot/Sushi на той же chain.",
     tagline: "Нативный swap Arbitrum — локальный DEX для локальных активных трейдеров.",
     highlight:
-      "Arbswap.io — mid-tier AMM на Arbitrum с classic pool model и программа доходности incentives. Подходит для ecosystem tokens без deep liquidity на Uniswap. Fees ниже mainnet, но slippage на экзотических парах может быть высоким. Часть long tail Arbitrum DeFi — полезен для specific tokens, не default для ETH/USDC.",
+      "Arbswap.io — mid-tier AMM на Arbitrum с classic pool model и фарминг incentives. Подходит для ecosystem tokens без deep liquidity на Uniswap. Fees ниже mainnet, но slippage на экзотических парах может быть высоким. Часть long tail Arbitrum DeFi — полезен для specific tokens, не default для ETH/USDC.",
     facts: [
       "Фрагментация DEX на Arbitrum: Camelot, Sushi, Uniswap, Ramses, Arbswap — ликвидность размазана; пользователи гоняются за APR по всем.",
-      "Дампы программа доходности token: emissions Arbswap исторически следовали сценарию «launch high APR → TVL spike → token -90%».",
+      "Дампы фарминг token: emissions Arbswap исторически следовали сценарию «launch high APR → TVL spike → token -90%».",
       "Малый DEX на большом L2: выживает на loyal community tokens, а не на объёме ETH/BTC.",
     ],
     tips: [
       "Для major pairs используй Uniswap/Camelot; Arbswap — когда нужен specific ecosystem token.",
     ],
     warnings: [
-      "Farm APR в основном token emissions — считай реальный yield после падения цены программа доходности token.",
+      "Farm APR в основном token emissions — считай реальный yield после падения цены фарминг token.",
     ],
   },
   archly: {
@@ -227,7 +227,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "ve(3,3) DEX на multiple chains — swap, LP и vote-locked emissions в Solidly-style модели.",
     long:
       "Archly Finance — AMM с ve-token governance на Base, Arbitrum, BSC и других. Bribe wars, gauge voting, concentrated liquidity variant.",
-    tagline: "ve(3,3) на твоей chain — голосуй за emissions, участвуй в программах доходности со стратегией.",
+    tagline: "ve(3,3) на твоей chain — голосуй за emissions, участвуй в фарминге со стратегией.",
     highlight:
       "Archly.fi разворачивает Solidly-inspired mechanics: lock ARCH за veARCH, голосуй за pool emissions, LP зарабатывают trading fees + bribes. Multi-chain presence ловит рост локальных экосистем. Meta-game для DeFi strategists — bribe markets, vote optimization, dilution от новых pools. Не для новичков; награда за active management.",
     facts: [
@@ -266,7 +266,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
     short:
       "Ведущий DEX на Astar Network — свапы и liquidity для Polkadot ecosystem parachain.",
     long:
-      "ArthSwap — primary AMM на Astar (Polkadot parachain) с multi-token pools и программа доходности programs. Gateway для Substrate-ecosystem DeFi.",
+      "ArthSwap — primary AMM на Astar (Polkadot parachain) с multi-token pools и фарминг programs. Gateway для Substrate-ecosystem DeFi.",
     tagline: "Домашний DEX Astar — свап в multi-chain backyard Polkadot.",
     highlight:
       "ArthSwap на Astar Network обслуживает Polkadot-adjacent liquidity: DOT derivatives, ASTR, ecosystem tokens. Cross-chain через Polkadot XCM расширяет reach. Fees ниже, чем на Ethereum, TVL меньше, чем у top L2 DEX. Нужен, если ты в экосистеме Astar; optional иначе.",
@@ -449,17 +449,17 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Beefy Finance — multi-chain yield aggregator. Deposit LP or single assets, vault auto-compounds rewards into more yield.",
     tagline: "Поставил vault — забыл harvest — auto-compound на 30+ chain.",
     highlight:
-      "Beefy.finance разворачивает vault-стратегии на BSC, Ethereum, Arbitrum, Polygon, Fantom и десятках других сетей. Принимает LP-токены или активы, участвует в программах доходности награды, продаёт и реинвестирует автоматически — экономит gas и время по сравнению с ручным compound. Токен BIFI даёт долю revenue. Стратегии различаются по риску: stable pools безопаснее, спекулянт программа доходностиs — выше APY и выше риск обмана. Всегда читай strategy contract и underlying protocol.",
+      "Beefy.finance разворачивает vault-стратегии на BSC, Ethereum, Arbitrum, Polygon, Fantom и десятках других сетей. Принимает LP-токены или активы, участвует в фарминге, продаёт и реинвестирует автоматически — экономит gas и время по сравнению с ручным compound. Токен BIFI даёт долю revenue. Стратегии различаются по риску: stable pools безопаснее, дегень фарминг — выше APY и выше риск обмана. Всегда читай strategy contract и underlying protocol.",
     facts: [
       "Beefy пережил медвежий 2022, когда многие yield aggregators умерли — мем «billion dollar compounding» стал брендом доверия.",
       "Vault hack 2021 на старой стратегии — Beefy компенсировала и ужесточила approval process; playbook прозрачности.",
       "Multi-chain vault count 1000+: вручную не аудируешь все — держись blue chip underlying pools.",
     ],
     tips: [
-      "Предпочитай vaults с audited underlying (Curve, Uniswap) экзотическим single-audit программа доходностиs.",
+      "Предпочитай vaults с audited underlying (Curve, Uniswap) экзотическим single-audit фарминг.",
     ],
     warnings: [
-      "Auto-compound ≠ safe — vault strategy может потерять, если underlying программа доходности обман или взлом.",
+      "Auto-compound ≠ safe — vault strategy может потерять, если underlying фарминг обман или взлом.",
     ],
   },
   benqi: {
@@ -492,7 +492,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "BitCow.xyz работает в пространстве Bitcoin L2 DeFi: свапы и ликвидность, пока BTC ecosystem расширяется за пределы store of value. MEV protection narrative похож на CowSwap на Ethereum. Инфраструктура BTC DeFi на ранней стадии — ликвидность растёт, но тоньше, чем на Ethereum. Для пионеров, исследующих programmable money на Bitcoin.",
     facts: [
       "Bitcoin DeFi renaissance 2024–2025: Ordinals, Runes, L2 — BitCow среди инструментов, ловящих волну.",
-      "BTC maxis vs DeFi спекулянтs — вечный спор; BitCow обслуживает меньшинство, которому нужно и то, и другое.",
+      "BTC maxis vs DeFi дегены — вечный спор; BitCow обслуживает меньшинство, которому нужно и то, и другое.",
       "Каждый новый BTC L2 заявляет «native Bitcoin DeFi» — большинство ликвидности всё ещё экспериментальное.",
     ],
     tips: [
@@ -573,7 +573,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
     facts: [
       "Sui mainnet launch 2023: BlueMove day-one DEX — first mover advantage в gold rush новой L1.",
       "Move VM chains compete: Sui vs Aptos — BlueMove hedged обе в отличие от chain-maximalist DEX.",
-      "Incentive программа доходностиing на new L1s: BlueMove TVL correlated с token emission schedule, не organic volume.",
+      "Incentive фарминг на new L1s: BlueMove TVL correlated с token emission schedule, не organic volume.",
     ],
     tips: [
       "Same brand, different chains — проверь correct network перед connect wallet.",
@@ -589,7 +589,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Blur.io — NFT marketplace для professional traders: aggregation, portfolio tools, zero marketplace fees, BLUR token incentives.",
     tagline: "NFT trading terminal — нулевые fees, максимальная скорость, pro tools.",
     highlight:
-      "Blur потряс OpenSea trader-first design: floor sweeps, portfolio views, debates про royalty enforcement и эра BLUR airdrop программа доходностиing. Aggregates listings across marketplaces. Lending (Blend) integrated для NFT-backed loans. Ethereum NFT focus — не multi-chain general marketplace. Controversial among creators за royalty stance; beloved flippers за economics.",
+      "Blur потряс OpenSea trader-first design: floor sweeps, portfolio views, debates про royalty enforcement и эра BLUR airdrop фарминг. Aggregates listings across marketplaces. Lending (Blend) integrated для NFT-backed loans. Ethereum NFT focus — не multi-chain general marketplace. Controversial among creators за royalty stance; beloved flippers за economics.",
     facts: [
       "Blur airdrop Season 1–2 распределил сотни миллионов BLUR — defined 2023 NFT trader behavior.",
       "OpenSea vs Blur market share war: Blur took #1 volume weeks running — first real OpenSea challenger.",
@@ -644,22 +644,22 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   bunnyfi: {
     short:
-      "Yield программа доходностиing platform — auto-compound и vault strategies на supported chains.",
+      "Yield фарминг platform — auto-compound и vault strategies на supported chains.",
     long:
-      "Bunnyfi — yield optimizer с vault products, auto-harvesting и reinvesting программа доходности rewards.",
+      "Bunnyfi — yield optimizer с vault products, auto-harvesting и reinvesting фарминг rewards.",
     tagline: "Фарми без ежедневного harvest — Bunny делает compound.",
     highlight:
       "Bunnyfi.io предлагает yield vaults similar category to Beefy — deposit, strategy compounds rewards. Smaller footprint; verify audits и underlying protocols before deposit. APR headlines driven by token emissions — real yield often lower.",
     facts: [
-      "Yield aggregator sector crowded post-2020 — Bunnyfi among long tail competing for same программа доходности tokens.",
+      "Yield aggregator sector crowded post-2020 — Bunnyfi among long tail competing for same фарминг tokens.",
       "Auto-compound saves gas for small участники программ — economics matter only above certain deposit size.",
       "Farm token -95% destroys compounded gains — math cruel на high APR vaults.",
     ],
     tips: [
-      "Проверь underlying программа доходности protocol audit status перед Bunny vault deposit.",
+      "Проверь underlying фарминг protocol audit status перед Bunny vault deposit.",
     ],
     warnings: [
-      "Optimizer adds smart contract layer on top of программа доходности — stacked risk.",
+      "Optimizer adds smart contract layer on top of фарминг — stacked risk.",
     ],
   },
   cashmere: {
@@ -693,7 +693,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
     facts: [
       "August 2022 cBridge hack: ~$240K exploited, quick pause and fix — smaller than Ronin but wake-up call.",
       "Celer founded by PhD team from UIUC — academic cred rare among bridge teams.",
-      "cBridge volume peaks during chain launches — everyone bridge to программа доходности new airdrop.",
+      "cBridge volume peaks during chain launches — everyone bridge to фарминг new airdrop.",
     ],
     tips: [
       "Проверь transfer limits и estimated time in UI — large transfers may hit pool caps.",
@@ -749,11 +749,11 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "CoinList.co — regulated token sale platform hosting Solana, Filecoin, Oceans и other historic launches. KYC required, lottery or auction formats.",
     tagline: "Ранние токены до CEX — KYC, lottery, надежда.",
     highlight:
-      "CoinList проводил some of most famous token sales: Solana at $0.04, Flow, Mina и dozens more. Compliance-first approach vs pure crypto спекулянт launchpads. Sales often lottery из-за oversubscription. Post-sale tokens vest or unlock on schedule. Reputation: legitimate platform, but returns vary wildly by project и entry price.",
+      "CoinList проводил some of most famous token sales: Solana at $0.04, Flow, Mina и dozens more. Compliance-first approach vs pure crypto дегень launchpads. Sales often lottery из-за oversubscription. Post-sale tokens vest or unlock on schedule. Reputation: legitimate platform, but returns vary wildly by project и entry price.",
     facts: [
       "Solana CoinList sale 2020: $0.04 per SOL — best ROI in platform history, created permanent FOMO for every future sale.",
-      "CoinList Mini и Karma system — программа доходностиing reputation for allocation became part-time job for launch hunters.",
-      "Not immune to bad sales: projects that listed strong still сбросили 80% — platform legit ≠ token profit.",
+      "CoinList Mini и Karma system — фарминг reputation for allocation became part-time job for launch hunters.",
+      "Not immune to bad sales: projects that listed strong still упали на 80% — platform legit ≠ token profit.",
     ],
     tips: [
       "Читай unlock schedule before sale — liquid at listing vs 12-month vest changes exit strategy.",
@@ -791,7 +791,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
     highlight:
       "Compound изобрёл modern DeFi lending UX: deposit ETH → receive cETH → earn APR; borrow against it. COMP liquidity mining June 2020 kicked off DeFi Summer. v3 focuses on efficiency и isolation. Less multi-chain than Aave but Ethereum mainnet institutionally recognized. Governance via COMP holders — proposal drama frequent.",
     facts: [
-      "COMP yield программа доходностиing June 2020: TVL 0 → $1B in weeks — invented liquidity mining, changed crypto forever.",
+      "COMP фарминг June 2020: TVL 0 → $1B in weeks — invented liquidity mining, changed crypto forever.",
       "Compound Treasury proposal 2021: attempted corporate structure for protocol — legal innovation ahead of DAO law.",
       "2021 bug: $80M at risk, whitehat saved funds — Compound compensated generously; responsible disclosure win.",
     ],
@@ -884,12 +884,12 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   crodex: {
     short:
-      "DEX на Cronos — swap и программа доходности в Crypto.com ecosystem chain.",
+      "DEX на Cronos — swap и фарминг в Crypto.com ecosystem chain.",
     long:
-      "Crodex — AMM на Cronos chain (Crypto.com EVM) with swaps, liquidity pools и yield программа доходностиs.",
+      "Crodex — AMM на Cronos chain (Crypto.com EVM) with swaps, liquidity pools и yield фарминг.",
     tagline: "Нативный DEX Cronos — swap в экосистеме CRO.",
     highlight:
-      "Crodex.app обслуживает Cronos DeFi users — CRO pairs, ecosystem tokens, программа доходности incentives. Cronos activity tied to Crypto.com marketing и CRO price cycles. Не deep global liquidity — functional for Cronos-native assets when you're already in chain via Crypto.com bridge.",
+      "Crodex.app обслуживает Cronos DeFi users — CRO pairs, ecosystem tokens, фарминг incentives. Cronos activity tied to Crypto.com marketing и CRO price cycles. Не deep global liquidity — functional for Cronos-native assets when you're already in chain via Crypto.com bridge.",
     facts: [
       "Cronos launch 2021 with $500M marketing — Crodex among first DEXes riding CRO hype wave.",
       "CRO -90% from ATH drained Cronos DeFi TVL — Crodex quiet but operational.",
@@ -919,7 +919,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Tier weight from DAO staking — calculate cost of capital vs expected allocation EV.",
     ],
     warnings: [
-      "Launchpad tokens often сброс at unlock — не stake life savings for lottery tickets.",
+      "Launchpad tokens often дамп at unlock — не stake life savings for lottery tickets.",
     ],
   },
   debank: {
@@ -951,7 +951,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
     highlight:
       "deBridge.finance позволяет asset transfers и arbitrary message passing across EVM и Solana. DLN uses off-chain solvers with on-chain settlement — competitive speed vs Across. deBridge points campaign drove volume 2024. Growing integrations in wallets и dApps. Проверь supported asset list — not every token on every route.",
     facts: [
-      "deBridge points airdrop программа доходностиing 2024: volume exploded — спор о множественных аккаунтах followed every points program.",
+      "deBridge points airdrop фарминг 2024: volume exploded — спор о множественных аккаунтах followed every points program.",
       "Solana ↔ EVM through deBridge captured flow as Wormhole faced competition.",
       "Cross-chain messaging позволяет more than transfers — NFT и governance use cases expanding.",
     ],
@@ -1009,7 +1009,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "DeSyn Protocol — decentralized structured products platform for creating и investing in on-chain fund pools и yield strategies.",
     tagline: "Structured products DeFi — pools со стратегией, не просто APY.",
     highlight:
-      "DeSyn.io позволяет managers создавать tokenized strategy pools — LSD combinations, yield aggregations, structured returns. Investors deposit into pools with transparent on-chain rules. Niche between raw программа доходностиing и TradFi funds. Smart contract risk on custom strategies — read pool composition before entry.",
+      "DeSyn.io позволяет managers создавать tokenized strategy pools — LSD combinations, yield aggregations, structured returns. Investors deposit into pools with transparent on-chain rules. Niche between raw фарминг и TradFi funds. Smart contract risk on custom strategies — read pool composition before entry.",
     facts: [
       "Structured products in DeFi repeatedly attempted since 2020 — DeSyn among survivors in bear market.",
       "LSD boom 2023: DeSyn pools packaged stETH + rewards strategies — composability marketing.",
@@ -1032,7 +1032,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Dex.guru объединяет TradingView-style charts для on-chain pairs с aggregated swap execution. Отслеживай new pools, liquidity changes и whale trades. Tool для power user DEX traders, которым нужны data + execution без смены tab. Supported chains: Ethereum, BSC, Polygon и др. Guru Network token для ecosystem incentives.",
     facts: [
       "DexGuru rose as Dextools competitor — cleaner UI won segment active DEX traders.",
-      "New pool alerts saved спекулянтs и created bag holders — speed to ape unchanged outcome variance.",
+      "New pool alerts saved дегены и created bag holders — speed to ape unchanged outcome variance.",
       "Aggregator analytics + swap: data moat harder than execution — DexGuru bet on both.",
     ],
     tips: [

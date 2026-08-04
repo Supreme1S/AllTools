@@ -8,7 +8,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "Rocket Pool даёт ликвидный стейкинг через rETH и minipools для операторов нод с 8 ETH. Альтернатива Lido с более распределённым набором валидаторов — если важен нарратив децентрализации.",
     tagline: "Ликвидный стейкинг без монополии одного оператора.",
     highlight:
-      "Rocket Pool — один из старейших протоколов децентрализованного стейкинга на Ethereum: внесите ETH, получите rETH с накопленной доходностью, используйте в DeFi как залог. Модель minipool позволяет соло-стейкерам запускать валидаторы с меньшим порогом через залог RPL. Конкуренция с Lido и Frax жёсткая, но Rocket Pool сохраняет бренд «самого децентрализованного LST» среди старожилов. Токен RPL — залог и управление; риск слashing распределён между операторами и протоколом.",
+      "Rocket Pool — один из старейших протоколов децентрализованного стейкинга на Ethereum: внесите ETH, получите rETH с накопленной доходностью, используйте в DeFi как залог. Модель minipool позволяет соло-стейкерам запускать валидаторы с меньшим порогом через залог RPL. Конкуренция с Lido и Frax жёсткая, но Rocket Pool сохраняет бренд «самого децентрализованного LST» среди старожилов. Токен RPL — залог и управление; риск слэшинга распределён между операторами и протоколом.",
     facts: [
       "Merge 2022: TVL Rocket Pool взлетел, пока сообщество спорило «Lido слишком большой» — rETH стал символом антицентрализации в войнах стейкинга.",
       "Архитектура minipool: 16 ETH от пула + 16 ETH от оператора — модель, которую годами копировали новые LST-проекты.",
@@ -19,7 +19,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "Операторы нод: следите за коэффициентом залога RPL — недозалог minipool = принудительный выход.",
     ],
     warnings: [
-      "Риск смарт-контрактов и слashing — LST не банковский депозит, штрафы валидаторов бьют по курсу rETH.",
+      "Риск смарт-контрактов и слэшинга — LST не банковский депозит, штрафы валидаторов бьют по курсу rETH.",
     ],
   },
   rubic: {
@@ -51,7 +51,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     highlight:
       "Satori строит торговлю perp с oracle-ценообразованием и cross-margin механикой, знакомой бывшим пользователям CEX. Капитализация меньше, чем у GMX или Hyperliquid, но нишевые alt perp-рынки иногда появляются раньше мажоров. Points и incentive-кампании типичны для perp DEX на стадии роста. Стандартные perp-риски: ликвидация, funding, смарт-контракты — плюс более тонкая ликвидность на альтах.",
     facts: [
-      "Бум perp DEX 2023–2024: десятки новых площадок, включая Satori, боролись за программа доходности-объём — удержание сложнее привлечения.",
+      "Бум perp DEX 2023–2024: десятки новых площадок, включая Satori, боролись за фарминг-объём — удержание сложнее привлечения.",
       "Задержка oracle на волатильных альтах — классическая боль perp DEX; посты сообщества о плохих исполнениях на спайках не редкость.",
       "Расширение на несколько сетей (где поддерживается) — каждая новая сеть = свежий риск онбординга через мост.",
     ],
@@ -69,9 +69,9 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "Scroll — Ethereum L2 с нативным zkEVM: деплой Solidity как на mainnet, gas ниже, безопасность от Ethereum + ZK-доказательства. DeFi-экосистема растёт после mainnet.",
     tagline: "zkEVM L2 — безопасность Ethereum, ZK-математика, опыт EVM-разработки.",
     highlight:
-      "Mainnet Scroll запустился после долгого testnet-периода: Aave, DEX и мосты подключаются. Для разработчиков — минимальное трение от Ethereum; для пользователей — мост ETH/токенов и участие в программах доходности ранних incentive экосистемы. Токен SCR и нарратив airdrop привязаны к активности. Конкуренция с zkSync Era, Linea, Blast жёсткая — ликвидность фрагментирована между L2. Время вывода через мост зависит от cadence генерации доказательств Scroll.",
+      "Mainnet Scroll запустился после долгого testnet-периода: Aave, DEX и мосты подключаются. Для разработчиков — минимальное трение от Ethereum; для пользователей — мост ETH/токенов и участие в фарминге ранних incentive экосистемы. Токен SCR и нарратив airdrop привязаны к активности. Конкуренция с zkSync Era, Linea, Blast жёсткая — ликвидность фрагментирована между L2. Время вывода через мост зависит от cadence генерации доказательств Scroll.",
     facts: [
-      "Mainnet Scroll 2023: airdrop-хантеры месяцами гоняли txs — «Scroll season» стало мемом в кругах L2-участников программ доходности.",
+      "Mainnet Scroll 2023: airdrop-хантеры месяцами гоняли txs — «Scroll season» стало мемом в кругах L2-фармеров.",
       "Дебаты zkEVM vs optimistic rollup: Scroll ставит на ZK-финальность, сообщество постоянно сравнивает со стеком zkSync.",
       "Нативный мост + сторонние мосты (Stargate и др.) — пользователи иногда теряли средства на неправильном UI моста в первые дни.",
     ],
@@ -91,7 +91,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     highlight:
       "Sirius построил сбалансированные пулы для стейблов и токенов экосистемы на Astar (parachain Polkadot). Токен SRX — governance и incentive для LP. Глобальный TVL меньше, чем у Ethereum blue chips, но региональная ликвидность DOT часто концентрируется здесь. Нужен Substrate-кошелёк (Polkadot.js, Talisman) — другой UX-стек, чем у пользователей только с MetaMask.",
     facts: [
-      "Astar dApp staking + Sirius LP — комбо, которое DOT-участники программ доходности гоняли для двойных наград в 2022–2023.",
+      "Astar dApp staking + Sirius LP — комбо, которое DOT-участники фарминга гоняли для двойных наград в 2022–2023.",
       "Эра аукционов слотов parachain: Sirius рос вместе с TVL Astar, затем медвежий рынок сжал кроссчейн DOT DeFi.",
       "Название 4Pool — отсылка к культуре Curve; Sirius позиционировался как «Curve для Polkadot».",
     ],
@@ -104,14 +104,14 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
   },
   socialswap: {
     short:
-      "Community-driven DEX на BSC — свапы и программы доходности с social/token-gated элементами.",
+      "Community-driven DEX на BSC — свапы и фарминг с social/token-gated элементами.",
     long:
       "SocialSwap — DEX на BNB Chain с social/community-углом. Стандартные AMM-свапы и yield-программы для BSC-активных трейдеров; тщательная проверка tokenomics обязательна.",
-    tagline: "BSC DEX с social-слоем — программа доходности-мета на Binance Smart Chain.",
+    tagline: "BSC DEX с social-слоем — фарминг-мета на Binance Smart Chain.",
     highlight:
-      "SocialSwap работает в переполненном пространстве BSC DEX (доминирование PancakeSwap). Дифференциация через community-фичи и native SOS/token incentive. Типичные риски BSC: анонимные команды, высокий APY в программах доходности, impermanent loss на meme-парах. Для небольших экспериментальных LP — ок; для крупных сумм — держитесь audited blue chips на Pancake или Thena.",
+      "SocialSwap работает в переполненном пространстве BSC DEX (доминирование PancakeSwap). Дифференциация через community-фичи и native SOS/token incentive. Типичные риски BSC: анонимные команды, высокий APY в фарминге, impermanent loss на meme-парах. Для небольших экспериментальных LP — ок; для крупных сумм — держитесь audited blue chips на Pancake или Thena.",
     facts: [
-      "Сезон программ доходности BSC 2021: десятки запусков в духе SocialSwap — большинство TVL испарилось за месяцы.",
+      "Сезон фарминга BSC 2021: десятки запусков в духе SocialSwap — большинство TVL испарилось за месяцы.",
       "Эксперименты с social token gating на DEX — ниша, но показала спрос на «community-owned» swap UI.",
       "Vampire attacks PancakeSwap на форки BSC — классический паттерн; удержание SocialSwap = реальное сообщество, а не только APY.",
     ],
@@ -164,22 +164,22 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
   },
   spacefi: {
     short:
-      "DEX на zkSync Era — свапы, программы доходности и токен экосистемы SpaceFi.",
+      "DEX на zkSync Era — свапы, фарминг и токен экосистемы SpaceFi.",
     long:
       "SpaceFi — нативный DEX на zkSync с AMM-пулами и yield-программами. Ранняя ставка на DeFi zkSync Era; ликвидность тоньше, чем у SyncSwap или Maverick.",
-    tagline: "DEX zkSync Era — программы доходности L2-incentive, пока экосистема молода.",
+    tagline: "DEX zkSync Era — фарминг L2-incentive, пока экосистема молода.",
     highlight:
-      "SpaceFi запустился с волной mainnet zkSync Era — incentive токена SPACE для LP и трейдеров. Стандартные пулы в стиле Uniswap v2 плюс программа доходности-контракты. Конкуренция жёсткая на zkSync: SyncSwap, iZUMi, Maverick делят ликвидность. Мост через официальный мост zkSync первым. IL и эмиссионный сброс на программа доходности-токены — стандартная экономика L2 DEX.",
+      "SpaceFi запустился с волной mainnet zkSync Era — incentive токена SPACE для LP и трейдеров. Стандартные пулы в стиле Uniswap v2 плюс фарминг-контракты. Конкуренция жёсткая на zkSync: SyncSwap, iZUMi, Maverick делят ликвидность. Мост через официальный мост zkSync первым. IL и эмиссионный дамп на фарминг-токены — стандартная экономика L2 DEX.",
     facts: [
-      "Неделя запуска zkSync Era: всплеск TVL SpaceFi на txs airdrop-участников программ доходности — типичный паттерн «first movers» на новом L2.",
-      "Графики emission токена SPACE — участники программ доходности выходят к датам порогового снижения, TVL выглядит как кардиограмма.",
+      "Неделя запуска zkSync Era: всплеск TVL SpaceFi на txs airdrop-фармеров — типичный паттерн «first movers» на новом L2.",
+      "Графики emission токена SPACE — участники фарминга выходят к датам порогового снижения, TVL выглядит как кардиограмма.",
       "Volume war SpaceFi vs SyncSwap на zkSync — меньший DEX живёт на нишевых парах и лояльном сообществе.",
     ],
     tips: [
       "Сравните slippage свапа со SyncSwap на той же паре перед крупной сделкой.",
     ],
     warnings: [
-      "APY программ доходности в основном emission-токены — считайте в USD, а не в SPACE APR.",
+      "APY фарминга в основном emission-токены — считайте в USD, а не в SPACE APR.",
     ],
   },
   stargate: {
@@ -192,7 +192,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "Stargate решил «bridge trilemma» в маркетинге через unified liquidity pools и мгновенную гарантированную финальность на поддерживаемых маршрутах. Глубокая интеграция со стандартом LayerZero OFT — многие токены запускаются omnichain через стек Stargate/LZ. Emission STG исторически питали LP incentive; экономика после запуска токена эволюционировала. Риск эксплойта моста управляется аудитами, но зависимость от LayerZero = системный фактор. Default-мост для многих multichain-протоколов.",
     facts: [
       "Запуск Stargate 2022: TVL миллиарды за недели — нарратив LayerZero доминировал в кроссчейн-дискурсе месяцами.",
-      "Airdrop и программы доходности STG: пользователи гоняли туда-обратно для eligibility — мем о трате gas, но TVL был реальным.",
+      "Airdrop и фарминг STG: пользователи гоняли туда-обратно для eligibility — мем о трате gas, но TVL был реальным.",
       "Драма токенов LayerZero–Stargate 2023: сообщество раскололось по emission и treasury — урок governance для omnichain-инфры.",
     ],
     tips: [
@@ -211,12 +211,12 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     highlight:
       "Mainnet Starknet принёс токен STRK, airdrop и волну нативных приложений. Кривая разработки на Cairo круче, чем на Solidity — но производительность и ZK-доказательства сильны. DeFi-стек созревает: DEX, lending, perps (Paradex), домены (Starknet.ID). Мост с Ethereum через официальный StarkGate; сторонние мосты существуют. Account abstraction нативно — social recovery в Argent X. Фрагментированная ликвидность vs Arbitrum/Base.",
     facts: [
-      "Airdrop STRK 2024: одно из крупнейших распределений L2 — участники программ доходности годами готовились через активность на Starknet.",
+      "Airdrop STRK 2024: одно из крупнейших распределений L2 — участники фарминга годами готовились через активность на Starknet.",
       "Миграция Cairo 1.0: разработчики месяцами портили контракты — обсуждения «tech debt Starknet» в CT.",
       "Треугольник Paradex + Nostra + JediSwap — DeFi-стек Starknet 2024 наконец стал usable vs пустой mainnet 2023.",
     ],
     tips: [
-      "Кошелёк: Argent X или Braavos — backup seed критичен, AA recovery ≠ сброс пароля CEX.",
+      "Кошелёк: Argent X или Braavos — backup seed критичен, AA recovery ≠ дамп пароля CEX.",
     ],
     warnings: [
       "Не EVM — отправка на wrong network теряет средства; дважды проверяйте формат адреса Starknet.",
@@ -293,7 +293,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     facts: [
       "Хайп cross-chain lending 2023: Sumer среди проектов с обещанием «Aave, но omnichain» — аудиты и рост TVL рассказали историю выживания.",
       "Первые cross-chain liquidation events индустрии — пользователи Sumer узнали, что latency между сетями влияет на обновление health factor.",
-      "Points-кампании на нескольких сетях — участники программ доходности гоняли залог через мосты для eligibility, временно раздувая TVL.",
+      "Points-кампании на нескольких сетях — участники фарминга гоняли залог через мосты для eligibility, временно раздувая TVL.",
     ],
     tips: [
       "Займ на той же сети, что и крупнейший залог, когда возможно — меньше lag cross-chain ликвидации.",
@@ -309,10 +309,10 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "SunSwap — основной AMM на TRON для USDT-TRC20 и пар TRX. Кошелёк TronLink; огромный объём stablecoin, регуляторное давление на экосистему TRON отдельно.",
     tagline: "DEX TRON — король USDT-ликвидности на TRC20 rails.",
     highlight:
-      "SunSwap обслуживает огромный объём USDT на TRON — сеть известна переводами и stablecoin-активностью. Программы доходности и governance токена SUN. Низкие комиссии, высокий throughput. Опасения по централизации TRON и история SEC (Justin Sun) — макрориск отдельно от механики протокола. Для нативов TRON — свап по умолчанию; для остальных часто точка входа конвертации USDT-TRC20.",
+      "SunSwap обслуживает огромный объём USDT на TRON — сеть известна переводами и stablecoin-активностью. Фарминг и governance токена SUN. Низкие комиссии, высокий throughput. Опасения по централизации TRON и история SEC (Justin Sun) — макрориск отдельно от механики протокола. Для нативов TRON — свап по умолчанию; для остальных часто точка входа конвертации USDT-TRC20.",
     facts: [
       "USDT на TRON часто превышает transfer count USDT на Ethereum — SunSwap захватывает swap slice этого потока.",
-      "Pump-and-программа доходности циклы токена SUN привязаны к маркетингу Justin Sun — love-hate отношения CT годами.",
+      "Pump-and-фарминг циклы токена SUN привязаны к маркетингу Justin Sun — love-hate отношения CT годами.",
       "Взломы TronLink через malicious dApp approvals — пользователи SunSwap не застрахованы от TRON phishing.",
     ],
     tips: [
@@ -349,9 +349,9 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "SuperForm — vault aggregator между сетями: депозит USDC/ETH, протокол маршрутизирует в yield strategies на Arbitrum, Optimism, Polygon и др. Экосистема токена SUPER.",
     tagline: "Yield vaults без ручного bridge hop каждую неделю.",
     highlight:
-      "SuperForm абстрагирует multichain yield программа доходностиing: пользователи депозитят в unified vault tokens (SuperPositions), curators/strategies распределяют cross-chain. Messaging класса LayerZero двигает капитал. Премия за удобство vs DIY; стек смарт-контрактов глубже — vault + bridge + destination protocol. Yield варьируется; не все strategies аудированы одинаково. Мощный инструмент для пассивных искателей multichain yield.",
+      "SuperForm абстрагирует multichain фарминг: пользователи депозитят в unified vault tokens (SuperPositions), curators/strategies распределяют cross-chain. Messaging класса LayerZero двигает капитал. Премия за удобство vs DIY; стек смарт-контрактов глубже — vault + bridge + destination protocol. Yield варьируется; не все strategies аудированы одинаково. Мощный инструмент для пассивных искателей multichain yield.",
     facts: [
-      "SuperForm привлёк инвестиции в narrative cross-chain yield 2023 — pitch «one click Yearn everywhere» откликнулся у уставших участников программ доходности.",
+      "SuperForm привлёк инвестиции в narrative cross-chain yield 2023 — pitch «one click Yearn everywhere» откликнулся у уставших фармеров.",
       "Модель SuperPosition NFT/token — новая модель учёта; бухгалтеры и пользователи путались изначально.",
       "Репутация strategy curator важна — один плохой destination vault бьёт по NAV всего SuperForm pool.",
     ],
@@ -372,7 +372,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "SuperRare запустился в 2018 — ветеран crypto art scene. Художники минтят уникальные работы; коллекционеры bid в ETH. Social features, spaces и governance $RARE. Объём ниже пика 2021, но бренд сохраняется среди art-focused коллекционеров. Роялти исторически enforced on-chain — дебаты после optional royalties OpenSea. Gas Ethereum mainnet на mints — L2 experiments ограничены.",
     facts: [
       "Beeple и ранняя волна crypto art: SuperRare рядом с Foundation определили «serious art NFT» до доминирования BAYC PFP.",
-      "Пик 2021: отдельные продажи SuperRare за сотни ETH — реальность floor 2023 смиряла спекулянтов.",
+      "Пик 2021: отдельные продажи SuperRare за сотни ETH — реальность floor 2023 смиряла дегенов.",
       "Запуск токена $RARE: сообщество раскололось — художники vs спекулянты по направлению платформы.",
     ],
     tips: [
@@ -384,19 +384,19 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
   },
   swapbased: {
     short:
-      "DEX на Base — форк Uniswap с BASE incentive и локальными программами доходности.",
+      "DEX на Base — форк Uniswap с BASE incentive и локальным фармингом.",
     long:
       "SwapBased — AMM на Base chain на волне запуска L2. Стандартные v2-style pools; конкуренция с Aerodrome, Uniswap на Base за ликвидность.",
-    tagline: "Native DEX fork на Base — программа доходности-мета на Coinbase L2.",
+    tagline: "Native DEX fork на Base — фарминг-мета на Coinbase L2.",
     highlight:
-      "SwapBased запустился с incentive экосистемы Base — программы доходности BASE или protocol token для LP. Fork economics знакомы: высокий APY, decay emission, mercenary capital TVL. Aerodrome доминирует ve(3,3) narrative на Base; SwapBased занимает нишевые пары. IL на волатильных Base meme coins реален. Тщательная проверка команды и аудитов перед long-term liquidity home.",
+      "SwapBased запустился с incentive экосистемы Base — фарминг BASE или protocol token для LP. Fork economics знакомы: высокий APY, decay emission, mercenary capital TVL. Aerodrome доминирует ve(3,3) narrative на Base; SwapBased занимает нишевые пары. IL на волатильных Base meme coins реален. Тщательная проверка команды и аудитов перед long-term liquidity home.",
     facts: [
-      "Месяц запуска Base: десятки Uniswap forks, включая SwapBased, боролись за внимание участников программ доходности — большинство TVL временное.",
+      "Месяц запуска Base: десятки Uniswap forks, включая SwapBased, боролись за внимание фармеров — большинство TVL временное.",
       "Memecoin-пары на Base 2024: всплески объёма SwapBased коррелировали с DEGEN и friend.tech adjacent tokens.",
       "Fork wars: SwapBased vs BaseSwap vs others — пользователи гонятся за emission, протоколы за mercenary LP.",
     ],
     tips: [
-      "Выходите из программы доходности до порога эмиссии — исход TVL предсказуем.",
+      "Выходите из фарминг до порога эмиссии — исход TVL предсказуем.",
     ],
     warnings: [
       "Forked контракты с modified admin keys — читайте timelock и ownership.",
@@ -413,7 +413,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     facts: [
       "Boom EigenLayer restaking 2024: TVL Swell миллиарды за недели — культура «points» leaderboard peaked industry-wide.",
       "LRT depeg scares на волатильности ETH — spread rswETH/ETH нервно мониторили в CT.",
-      "Запуск токена SWELL: участники программ доходности ротировали в следующий points protocol — классическая миграция mercenary capital.",
+      "Запуск токена SWELL: участники фарминга ротировали в следующий points protocol — классическая миграция mercenary capital.",
     ],
     tips: [
       "Сравните yield rswETH vs eETH/rzETH net of DeFi utility — headline APR misleading.",
@@ -432,7 +432,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "Symbiosis строит кроссчейн-пулы ликвидности, позволяя напрямую обменивать токены на разных сетях без обязательного предварительного моста в стейбл. sTokens представляют кроссчейн-активы в пулах. Покрытие широкое на EVM и некоторых non-EVM сетях. Конкуренция агрегаторов жёсткая; Symbiosis выигрывает на отдельных экзотических маршрутах. Стандартные риски смарт-контрактов моста плюс комиссии за дисбаланс пула.",
     facts: [
       "Symbiosis расширился на Bitcoin и non-EVM сети — маркетинг «any-to-any» свапа на пике multichain-эры.",
-      "Программы доходности с эмиссией токена SIS — TVL следовал за ценой токена, классический рефлексивный цикл DeFi.",
+      "Фарминг с эмиссией токена SIS — TVL следовал за ценой токена, классический рефлексивный цикл DeFi.",
       "Партнёрские интеграции с кошельками для встроенного кроссчейн-свапа — B2B-объём иногда превышает сайт.",
     ],
     tips: [
@@ -571,12 +571,12 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     highlight:
       "Thruster взлетел на запуске Blast L2 — native rebasing ETH/USDB yield плюс комиссии DEX. LP-инсентивы и points-кампании привлекли наёмный капитал. Стандартный AMM плюс продвинутые фичи со временем. После запуска токена BLAST — вызов удержания. Регуляторные и sustainability-вопросы экосистемы Blast затрагивают все native apps.",
     facts: [
-      "Blast gold points 2024: Thruster TVL на вершине L2 — участники программ доходности депозитили миллиарды для спекулятивного airdrop.",
+      "Blast gold points 2024: Thruster TVL на вершине L2 — участники фарминга депозитили миллиарды для спекулятивного airdrop.",
       "Native yield на DEX LP — новая механика; бухгалтеры и пользователи спорили, yield это доход или rebase.",
       "Post-airdrop падение TVL по всей Blast — тест удержания Thruster продолжается.",
     ],
     tips: [
-      "Если участвуете в программах доходности points — следите за официальными критериями Blast, не слухами в Twitter threads.",
+      "Если участвуете в фарминге points — следите за официальными критериями Blast, не слухами в Twitter threads.",
     ],
     warnings: [
       "Points ≠ гарантированная ценность airdrop — альтернативная стоимость заблокированной ликвидности реальна.",
@@ -612,8 +612,8 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "TokenSoft обслуживает crypto-стартапы, которым нужно регулируемое распределение токенов — не торговая площадка. Клиенты настраивают vesting пороги, investor portals и ограничения переводов. Используется серьёзными раундами рядом с Carta-class equity overlap. Пользователи взаимодействуют как инвесторы, получающие аллокацию — не активные трейдеры на свапах. Безопасность credentials investor portal критична.",
     facts: [
       "ICO-волна 2017–2021: TokenSoft среди compliance-first дистрибьюторов, когда SEC scrutiny вырос.",
-      "Календари unlock на TokenSoft — CT следит за пороги для VC сброс-нарративов по portfolio-токенам.",
-      "Не consumer DeFi — включение в каталог отражает infra жизненного цикла токена, не yield программа доходностиing.",
+      "Календари unlock на TokenSoft — CT следит за пороги для VC дамп-нарративов по portfolio-токенам.",
+      "Не consumer DeFi — включение в каталог отражает infra жизненного цикла токена, не фарминг.",
     ],
     tips: [
       "Инвесторам: проверяйте email-домен tokensoft.io — фишинговые порталы имитируют vesting claims.",
@@ -629,7 +629,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "TON Diamonds — NFT-платформа на The Open Network с коллекционками в gem-тематике и интеграцией Telegram-сообщества. Кошелёк Tonkeeper; едет на hype cycles TON.",
     tagline: "NFT marketplace TON — коллекционки экосистемы Telegram.",
     highlight:
-      "TON Diamonds marketplace листит NFT-коллекции на TON — низкие комиссии, быстрая финальность, mobile-first через Telegram. Объём привязан к retail-волнам TON (Notcoin era и др.). Вторичная ликвидность сильно варьируется по коллекциям. Стандартные NFT-риски: обманный сбросs, fake collections, неликвидные floors.",
+      "TON Diamonds marketplace листит NFT-коллекции на TON — низкие комиссии, быстрая финальность, mobile-first через Telegram. Объём привязан к retail-волнам TON (Notcoin era и др.). Вторичная ликвидность сильно варьируется по коллекциям. Стандартные NFT-риски: скам-дампы, fake collections, неликвидные floors.",
     facts: [
       "Возрождение TON NFT 2024: маркетплейсы, включая TON Diamonds, видели всплески выпусков на онбординге Telegram-пользователей.",
       "Getgems конкурирует как лидер TON NFT — TON Diamonds ниша на отдельных коллекциях.",
@@ -653,7 +653,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     facts: [
       "Push TON Foundation 2024: launchpads вроде Tonstarter умножились — supply IDO превысил demand быстро.",
       "Доступ к аудитории Telegram — уникальная дистрибуция, также уникальная scam-аудитория при плохом проекте.",
-      "Post-launch сбросы стандартны — участники launchpad научились продавать начальный рост или держать bags.",
+      "Post-launch дампы стандартны — участники launchpad научились продавать начальный рост или держать bags.",
     ],
     tips: [
       "Читайте unlock schedule перед IDO — VC пороги могут совпасть с вашим vesting на той же неделе.",
@@ -664,16 +664,16 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
   },
   trisolaris: {
     short:
-      "Ведущий DEX на Aurora (NEAR) — токен Tri, программы доходности и ликвидность экосистемы NEAR.",
+      "Ведущий DEX на Aurora (NEAR) — токен Tri, фарминг и ликвидность экосистемы NEAR.",
     long:
       "Trisolaris — основной AMM на Aurora EVM layer, построенный на NEAR. UX как у ETH с NEAR backend; TRI incentives для LP.",
     tagline: "Aurora DEX NEAR — EVM tools, NEAR consensus underneath.",
     highlight:
-      "Aurora приносит EVM в NEAR Protocol; Trisolaris захватывает DEX-ликвидность для активов Aurora и bridged ETH/токенов. TRI token программа доходностиs исторически двигали TVL. Экосистема NEAR меньше Ethereum L2 — ликвидность концентрируется на мажорных парах. Rainbow Bridge для активов; latency моста и NEAR account model путают новичков.",
+      "Aurora приносит EVM в NEAR Protocol; Trisolaris захватывает DEX-ликвидность для активов Aurora и bridged ETH/токенов. TRI token фарминг исторически двигали TVL. Экосистема NEAR меньше Ethereum L2 — ликвидность концентрируется на мажорных парах. Rainbow Bridge для активов; latency моста и NEAR account model путают новичков.",
     facts: [
       "Запуск Aurora 2021: Trisolaris среди первых DEX — момент NEAR DeFi до того, как L2 explosion украл нарратив.",
       "NEAR war с Ukrainian hacktivism не связан — но halts NEAR chain исторически били по uptime Aurora DEX.",
-      "TRI emission программа доходностиs — наёмные LP, знакомый паттерн на каждом emerging chain DEX.",
+      "TRI emission фарминг — наёмные LP, знакомый паттерн на каждом emerging chain DEX.",
     ],
     tips: [
       "MetaMask + Aurora RPC — NEAR native wallet отдельно, если переводите через мост с NEAR напрямую.",
@@ -829,7 +829,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "Venus Protocol — Compound/Aave на BSC: supply BNB и BEP-20, borrow stables, liquid staking tokens. Токен XVS; пережил несколько stress events.",
     tagline: "OG money market BSC — baseline lending BNB DeFi.",
     highlight:
-      "Venus исторически доминирует в lending BNB Chain — глубокие рынки BNB и stablecoin. vBNB, vUSDT vaults знакомы BSC программа доходностиers. May 2021 LUNA/UST contagion ударил Venus жёстко — bad debt socialized, уроки oracle design. Восстановился и эволюционировал risk parameters. Близость к экосистеме Binance — marketing и scrutiny оба высоки.",
+      "Venus исторически доминирует в lending BNB Chain — глубокие рынки BNB и stablecoin. vBNB, vUSDT vaults знакомы BSC фармеров. May 2021 LUNA/UST contagion ударил Venus жёстко — bad debt socialized, уроки oracle design. Восстановился и эволюционировал risk parameters. Близость к экосистеме Binance — marketing и scrutiny оба высоки.",
     facts: [
       "May 2021 Venus cascade: проблемы LUNA price oracle — $200M+ bad debt, trauma event BNB chain DeFi.",
       "BNB bull runs: Venus TVL следует за ценой BNB — reflexive loop для chain-native lending.",
@@ -852,7 +852,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "Invariant Wombat для correlated assets — USDT/BUSD/DAI swaps с minimal slippage на BNB Chain. WOM token vote-escrow и LP incentives. Cross-chain Wombat deployments пытались multichain stable liquidity. Конкуренция Thenafi и Pancake stable pools. IL ниже на stables, но smart contract и depeg risk остаются.",
     facts: [
       "BNB stableswap wars: Wombat vs Pancake v3 stables — Wombat выиграл specialist reputation на size trades.",
-      "WOM price cycles привязаны к emission APY — участники программ участвовали, сбросed, repeat.",
+      "WOM price cycles привязаны к emission APY — участники программ участвовали, сбрасывали, repeat.",
       "Arbitrum expansion — multichain WOM logistics добавили complexity для voters и LP.",
     ],
     tips: [
@@ -912,7 +912,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "XY Finance агрегирует ликвидность нескольких мостов и DEX — пользователи получают quoted path для кроссчейн-переводов. Покрывает EVM и отдельные non-EVM сети. Слой агрегатора добавляет удобство и наценку на комиссию vs прямой мост. История эксплойтов partner bridge по отрасли — прозрачность маршрута XY показывает underlying protocols, которые стоит аудировать.",
     facts: [
       "Cross-chain aggregator boom 2022: XY среди SDK integrations в wallets — volume partly invisible на website.",
-      "XY token incentives для routers и LP — reflexive TVL during token ростs.",
+      "XY token incentives для routers и LP — reflexive TVL during token роста.",
       "Сбой partner bridge 2023 по отрасли — пользователи XY научились читать underlying route hops.",
     ],
     tips: [
@@ -929,10 +929,10 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "Zealy (ex-Crew3) — платформа, где проекты проводят квесты (Twitter, Discord, on-chain tasks) за награды и рост сообщества. Не DeFi-протокол — growth infra.",
     tagline: "Quest board для crypto-маркетинга — сбор XP, возможно airdrop.",
     highlight:
-      "Zealy хостит тысячи кампаний проектов: выполняйте social tasks, зарабатывайте XP, поднимайтесь в leaderboard за потенциальные token rewards. программы доходности с множественными аккаунтами повсюду — проекты иногда плохо фильтруют. Пользователи подключают кошелёк и socials — компромисс приватности. Полезно для открытия новых проектов; затраты времени высоки при неопределённой отдаче. Токен ZEALY — если применимо к governance платформы.",
+      "Zealy хостит тысячи кампаний проектов: выполняйте social tasks, зарабатывайте XP, поднимайтесь в leaderboard за потенциальные token rewards. фарминг с множественными аккаунтами повсюду — проекты иногда плохо фильтруют. Пользователи подключают кошелёк и socials — компромисс приватности. Полезно для открытия новых проектов; затраты времени высоки при неопределённой отдаче. Токен ZEALY — если применимо к governance платформы.",
     facts: [
       "Rebrand Crew3 → Zealy 2023 — войны quest-платформ с Galxe, Layer3 за marketing budgets проектов.",
-      "Airdrop-участники программ доходности с multi-account Zealy — проекты ответили anti-множественные аккаунты on-chain task requirements.",
+      "Airdrop-участники фарминга с multi-account Zealy — проекты ответили anti-множественные аккаунты on-chain task requirements.",
       "Медвежий рынок: участие в квестах оставалось высоким, качество token rewards падало — дебаты труд vs награда.",
     ],
     tips: [
@@ -953,7 +953,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     facts: [
       "Zeta — ранний Solana perp рядом с Mango (pre-hack) — выжившие поделили долю рынка после коллапса Mango.",
       "История outage Solana: perp-трейдеры не могли adjust margin — liveness сети = trading risk.",
-      "Токен ZEX и incentives — программа доходности meta гнала всплески объёма между паузами organic traders.",
+      "Токен ZEX и incentives — фарминг meta гнала всплески объёма между паузами organic traders.",
     ],
     tips: [
       "Держите extra SOL для liquidation guard в волатильные сессии.",
@@ -969,9 +969,9 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "zkLend — money market на zkSync Era: supply ETH/stables, borrow against collateral. Токен ZK; конкурирует с растущим DeFi stack Era.",
     tagline: "Lending zkSync Era — Aave-like на ZK L2.",
     highlight:
-      "zkLend приносит isolated и cross-collateral lending на zkSync Era — знакомые DeFi primitives с экономией gas на L2. Points и ZK token aligned с incentive экосистемы zkSync. Oracle и liquidation parameters по каждому активу. TVL меньше Aave на mainnet, но native для Era программа доходностиers. Мост через official zkSync portal.",
+      "zkLend приносит isolated и cross-collateral lending на zkSync Era — знакомые DeFi primitives с экономией gas на L2. Points и ZK token aligned с incentive экосистемы zkSync. Oracle и liquidation parameters по каждому активу. TVL меньше Aave на mainnet, но native для Era фармеров. Мост через official zkSync portal.",
     facts: [
-      "zkSync Era DeFi 2023–2024: zkLend среди первых lending protocols — захватил ранние депозиты участников программ доходности.",
+      "zkSync Era DeFi 2023–2024: zkLend среди первых lending protocols — захватил ранние депозиты фармеров.",
       "Запуск ZK token привязан к активности экосистемы — пользователи zkLend следили за критериями аллокации.",
       "Exploits L2 lending по отрасли редки, но oracle misconfigurations — аудиты zkLend публичны, всё равно DYOR.",
     ],

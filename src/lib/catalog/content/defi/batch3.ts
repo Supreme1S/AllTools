@@ -46,13 +46,13 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
   macaron: {
     short: "DeFi-хаб на Taiko — свапы, заработок и стимулы экосистемы в ZK-rollup L2.",
     long: "Macaron.xyz — нативный DeFi-комплекс Taiko testnet/mainnet: AMM, выращивание доходности и поинты. Ранняя игра на L2 с барьером входа в виде моста.",
-    tagline: "Нативный DeFi Taiko — свап и программы доходности в ZK L2.",
+    tagline: "Нативный DeFi Taiko — свап и фарминг в ZK L2.",
     highlight:
-      "Macaron позиционируется как основной DeFi на Taiko — ZK-rollup, выровненный под Ethereum, с акцентом на децентрализацию. Пулы для свапов, майнинг ликвидности и интеграция с мостом Taiko. Для участников программ доходности экосистемы Taiko — естественная первая остановка после моста. TVL скромнее, чем у лидеров Arbitrum/Base, но нарратив связан с запуском токена Taiko и конкуренцией L2 в 2024–2025. Аудиты смарт-контрактов и зависимость от оракулов — проверяй перед крупным LP.",
+      "Macaron позиционируется как основной DeFi на Taiko — ZK-rollup, выровненный под Ethereum, с акцентом на децентрализацию. Пулы для свапов, майнинг ликвидности и интеграция с мостом Taiko. Для фармеров экосистемы Taiko — естественная первая остановка после моста. TVL скромнее, чем у лидеров Arbitrum/Base, но нарратив связан с запуском токена Taiko и конкуренцией L2 в 2024–2025. Аудиты смарт-контрактов и зависимость от оракулов — проверяй перед крупным LP.",
     facts: [
       "Хайп Taiko mainnet в 2024: Macaron стал свапом по умолчанию для каждого, кто гнал Taiko trail — мета поинтов дошла и до L2 DeFi.",
       "Название «Macaron» — игривый брендинг французской выпечки в море однотипных форков «Swap»: запоминается в CT, когда анонсировали Taiko.",
-      "Ранний LP на парах Macaron/Taiko: участники программ доходности ловили тройные награды — поинты Taiko + эмиссии Macaron + спекуляция на токен TAIKO.",
+      "Ранний LP на парах Macaron/Taiko: участники фарминга ловили тройные награды — поинты Taiko + эмиссии Macaron + спекуляция на токен TAIKO.",
     ],
     tips: ["Мост через официальный мост Taiko — неофициальные пути = истории о застрявших средствах."],
     warnings: ["Молодой L2 DeFi: проверяй статус аудита и глубину TVL перед значимым LP."],
@@ -132,10 +132,10 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
     long: "MerlinSwap — AMM на Merlin Chain (Bitcoin L2). Нарратив BTC-fi: свапы, LP и поинты в зарождающемся слое Bitcoin DeFi.",
     tagline: "Свапы на Bitcoin L2 — DeFi-хаб Merlin Chain.",
     highlight:
-      "Merlin Chain позиционирует Bitcoin DeFi — MerlinSwap как основная торговая площадка. Токены, смежные с BRC-20, активы экосистемы MERL. Ранний BTC L2 DeFi — высокий нарратив, эволюционирующая модель безопасности. Завести BTC, свапнуть, участвовать в программах доходности — классический L2-плейбук на рельсах Bitcoin. TVL волатилен с ценой BTC и циклами токена MERL. Для биткоин-максималистов, изучающих DeFi без враппинга в Ethereum — точка входа.",
+      "Merlin Chain позиционирует Bitcoin DeFi — MerlinSwap как основная торговая площадка. Токены, смежные с BRC-20, активы экосистемы MERL. Ранний BTC L2 DeFi — высокий нарратив, эволюционирующая модель безопасности. Завести BTC, свапнуть, участвовать в фарминге — классический L2-плейбук на рельсах Bitcoin. TVL волатилен с ценой BTC и циклами токена MERL. Для биткоин-максималистов, изучающих DeFi без враппинга в Ethereum — точка входа.",
     facts: [
       "Запуск Merlin Chain в 2024: хайп «нативного Bitcoin DeFi» — TVL MerlinSwap достиг сотен миллионов за недели на одном нарративе.",
-      "TGE токена MERL: участники программ доходности, которые месяцами держали LP на MerlinSwap, получили классическую драму с вестингом.",
+      "TGE токена MERL: участники фарминга, которые месяцами держали LP на MerlinSwap, получили классическую драму с вестингом.",
       "Переполненное поле BTC L2: MerlinSwap vs конкуренты — победитель неясен, но объём first-mover был реальным в Q1 2024.",
     ],
     tips: ["Разберись в механизме BTC-моста на Merlin — кастодиальный vs trustless имеет значение."],
@@ -164,7 +164,7 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
     facts: [
       "Наследие Metal Pay crypto-to-fiat: L2-мост связывает legacy fintech-пользователей с ончейн-экосистемой Metal — редкий fiat-native путь онбординга.",
       "Запуск Metal L2: сообщество держателей Metal (MTL) годами ждало утилиту L2 — всплеск трафика моста в первый день.",
-      "Позиционирование payment L2 vs общего DeFi L2: пользователи моста Metal L2 склоняются к рознице, не к китам-участникам программ доходности — другой профиль риска.",
+      "Позиционирование payment L2 vs общего DeFi L2: пользователи моста Metal L2 склоняются к рознице, не к китам-фармерам — другой профиль риска.",
     ],
     tips: ["Небольшой тестовый вывод перед крупным депозитом — убедись, что round-trip работает."],
     warnings: ["Только bridge.metall2.com — поддельные мосты Metal есть в результатах поиска."],
@@ -184,11 +184,11 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
     warnings: ["Каскады ликвидаций на тонком L2 — ликвидности на выходе может не быть по mark price."],
   },
   "mintswap-finance": {
-    short: "DEX сообщества на зарождающемся L2 — свапы, программы доходности и ликвидность токенов экосистемы.",
+    short: "DEX сообщества на зарождающемся L2 — свапы, фарминг и ликвидность токенов экосистемы.",
     long: "MintSwap Finance — AMM с выращиванием доходности на целевом L2/сети. Площадка ликвидности на ранней стадии — проверяй аудиты и команду перед LP.",
-    tagline: "Свап и программы доходности — community-driven AMM.",
+    tagline: "Свап и фарминг — community-driven AMM.",
     highlight:
-      "MintSwap Finance предоставляет стандартный AMM-функционал: свапы токенов, пулы ликвидности, yield программа доходностиing. Типичная launchpad-эра архитектура DEX на новой сети, ищущей нативную ликвидность. Эмиссии двигают ранний TVL — устойчивость зависит от реального торгового объёма после стимулов. Для участников программ доходности — краткосрочная возможность; для трейдеров — проверяй глубину перед объёмом. Верификация контракта в эксплорере обязательна.",
+      "MintSwap Finance предоставляет стандартный AMM-функционал: свапы токенов, пулы ликвидности, фарминг. Типичная launchpad-эра архитектура DEX на новой сети, ищущей нативную ликвидность. Эмиссии двигают ранний TVL — устойчивость зависит от реального торгового объёма после стимулов. Для фармеров — краткосрочная возможность; для трейдеров — проверяй глубину перед объёмом. Верификация контракта в эксплорере обязательна.",
     facts: [
       "Запуски DEX после TGE 2023–2024: паттерн MintSwap — эмиссии привлекают TVL, затем 90% уходит, когда награды затухают.",
       "Нарратив community takeover: некоторые форки вроде MintSwap управляются анонимными командами — культура «DeFi-активные трейдеры всё равно подтверждают».",
@@ -220,7 +220,7 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
     facts: [
       "Ребрендинг Elrond → MultiversX в 2022: UI моста обновился, но пользователи кошелька Maiar путались месяцами — классическое трение ребрендинга.",
       "Superapp xPortal: мост интегрирован в потребительский кошелёк — миллионы пользователей телефонов, доля активно мостит.",
-      "Бull run EGLD 2021: трафик моста пикировал, когда держатели искали доходность Ethereum DeFi без продажи EGLD.",
+      "Бычий рынок EGLD 2021: трафик моста пикировал, когда держатели искали доходность Ethereum DeFi без продажи EGLD.",
     ],
     tips: ["Кошелёк xPortal — самый гладкий UX моста MultiversX для мобильных пользователей."],
     warnings: ["Ошибки маппинга токенов между сетями — проверяй контракт получаемого токена."],
@@ -254,18 +254,18 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
     warnings: ["Лендинг на новой сети: риск смарт-контракта + риск оракула складываются."],
   },
   netswap: {
-    short: "Флагманский DEX Metis Andromeda — свапы и программы доходности на альтернативном Ethereum L2.",
+    short: "Флагманский DEX Metis Andromeda — свапы и фарминг на альтернативном Ethereum L2.",
     long: "NetSwap — нативный AMM сети Metis. Пары METIS, выращивание доходности, низкий газ — хаб DeFi экосистемы Metis.",
     tagline: "DEX Metis по умолчанию — торговый хаб сети Andromeda.",
     highlight:
-      "Metis Andromeda — optimistic rollup L2 с моделью секвенсора DAC. NetSwap предоставляет свапы, LP и yield программа доходностиing для METIS и токенов экосистемы. Tether, Aave и другие развернуты на Metis — NetSwap захватывает DEX-поток. TVL умеренный. Утилита токена METIS в газе и governance. Мост с Ethereum через официальный мост Metis перед свапами. Maia DAO и интеграции экосистемы расширяют функционал за пределы ванильного AMM.",
+      "Metis Andromeda — optimistic rollup L2 с моделью секвенсора DAC. NetSwap предоставляет свапы, LP и фарминг для METIS и токенов экосистемы. Tether, Aave и другие развернуты на Metis — NetSwap захватывает DEX-поток. TVL умеренный. Утилита токена METIS в газе и governance. Мост с Ethereum через официальный мост Metis перед свапами. Maia DAO и интеграции экосистемы расширяют функционал за пределы ванильного AMM.",
     facts: [
       "Fair launch Metis в 2021: NetSwap развернули рано — нарратив community-owned DEX vs VC-backed конкуренты.",
       "Споры вокруг модели METIS DAC: пуристов децентрализации дебаты, но объём NetSwap реален для размера сети.",
       "POL казначейства Maia DAO на NetSwap: тренд protocol-owned liquidity дошёл до экосистемы Metis в 2024.",
     ],
     tips: ["Мост METIS через официальный мост Metis — у сторонних мостов были инциденты с застрявшими средствами."],
-    warnings: ["Тонкие alt-пары на Metis — проскальзывание и риск выхода на программа доходности-токенах."],
+    warnings: ["Тонкие alt-пары на Metis — проскальзывание и риск выхода на фарминг-токенах."],
   },
   "nexus-mutual": {
     short: "Взаимное DeFi-страхование — покрытие взломов смарт-контрактов через пул стейкинга NXM.",
@@ -278,7 +278,7 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
       "KYC-ворота членства: пуристов бесит, регуляторы терпят — Nexus выбрал compliance вместо чистой децентрализации.",
       "Основатель Hugh Karp потерял $2,7M личного NXM в атаке 2020 на сам Mutual — ироничный стресс-тест собственного продукта.",
     ],
-    tips: ["Читай формулировки покрытия — «взлом протокола» ≠ «падение цены токена» или «обманный сброс»."],
+    tips: ["Читай формулировки покрытия — «взлом протокола» ≠ «падение цены токена» или «скам-дамп»."],
     warnings: ["Не все протоколы покрываемы — проверяй ёмкость и список исключений перед опорой на защиту."],
   },
   nostra: {
@@ -288,7 +288,7 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
     highlight:
       "Nostra предоставляет lending-рынки на Starknet: вноси ETH, USDC, STRK; занимай под залог. Продукт xSTRK LST — размещай в стейкинге STRK, используй в DeFi. Конкурирует с zkLend за lending TVL Starknet. Поинты и спекуляции на эйрдроп гнали депозиты до TGE STRK. Смарт-контракты Cairo — аудируй внимательно. Интеграция с mySwap, Avnu для композируемости DeFi. Мониторинг health factor обязателен на волатильном STRK.",
     facts: [
-      "Сезон поинтов Nostra: участники программ доходности Starknet внесли миллионы ради спекулятивного токена NOSTRA — pre-TGE TVL-театр.",
+      "Сезон поинтов Nostra: участники фарминга Starknet внесли миллионы ради спекулятивного токена NOSTRA — pre-TGE TVL-театр.",
       "Запуск xSTRK: LST на Starknet до зрелости Ethereum LST — ранним стейкерам STRK нужна была доходность на idle-токенах.",
       "Nostra vs zkLend: дуополия lending Starknet — ставки расходятся, арб-возможности для опытных пользователей.",
     ],
@@ -340,11 +340,11 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
   "oolong-swap": {
     short: "DEX сообщества на Boba Network — свапы на альтернативном Ethereum L2.",
     long: "Oolong Swap — AMM на Boba Network. Торговля экосистемой BOBA, низкие комиссии — нишевная L2-площадка ликвидности.",
-    tagline: "DEX Boba Network — свапы и программы доходности Oolong.",
+    tagline: "DEX Boba Network — свапы и фарминг Oolong.",
     highlight:
       "Boba Network — optimistic rollup с наследием Enya/OMG. Oolong Swap предоставляет нативную инфраструктуру свапов: пары BOBA, выращивание доходностиовые стимулы. TVL скромнее Arbitrum/Base. Нарратив hybrid compute Boba — DeFi-сторона тихая vs фокус на играх. Для держателей BOBA и экосистемы Boba — основной DEX. Мост через официальный gateway Boba. Поддерживается community — проверяй обновления контрактов.",
     facts: [
-      "Хайп запуска Boba Network в 2021: Oolong развернули как community DEX — участникам программ доходности BOBA нужна была нативная площадка.",
+      "Хайп запуска Boba Network в 2021: Oolong развернули как community DEX — фармерам BOBA нужна была нативная площадка.",
       "Миграция legacy-сообщества OMG: часть держателей OMG стала пользователями Boba/Oolong — история преемственности сетей.",
       "Зима L2 2023–2024: падение TVL Boba ударило по Oolong — выживший DEX на нише сети.",
     ],
@@ -412,7 +412,7 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
     long: "Orbiter Finance — кросс-rollup мост с фокусом L2↔L2. Низкие комиссии, модель maker/taker — популярен у охотников за эйрдропами, переводящих ETH.",
     tagline: "L2 to L2 за минуты — кросс-rollup мост Orbiter.",
     highlight:
-      "Orbiter оптимизирует интероперабельность Ethereum L2: Arbitrum, Optimism, Base, zkSync, Linea, Scroll и др. Maker даёт ликвидность на destination; taker отправляет на source — быстрый расчёт vs официальный 7-дневный exit. Комиссии низкие для ETH-переводов. Не канонический мост — модель доверия отличается от нативного OP Stack. Токен Orbiter и кампании поинтов. Важный инструмент для мультичейн-участников программ доходности — понимай лимиты ликвидности maker по объёму.",
+      "Orbiter оптимизирует интероперабельность Ethereum L2: Arbitrum, Optimism, Base, zkSync, Linea, Scroll и др. Maker даёт ликвидность на destination; taker отправляет на source — быстрый расчёт vs официальный 7-дневный exit. Комиссии низкие для ETH-переводов. Не канонический мост — модель доверия отличается от нативного OP Stack. Токен Orbiter и кампании поинтов. Важный инструмент для мультичейн-фармеров — понимай лимиты ликвидности maker по объёму.",
     facts: [
       "Фарминг эйрдропов 2023–2024: счётчик транзакций Orbiter стал метрикой множественных аккаунтов — «bridge count» на дашбордах везде.",
       "Модель maker-taker: если нет maker на destination chain — задержки перевода — пользователи узнали, что Orbiter не магическая бесконечная ликвидность.",
@@ -437,12 +437,12 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
   },
   owlto: {
     short: "Кросс-rollup мост — переводы ETH между L2 с низкой комиссией и быстрым расчётом.",
-    long: "Owlto Finance — мост между Ethereum L2. Альтернатива Orbiter для мультичейн-участников программ доходности — сравнивай комиссии и ликвидность.",
+    long: "Owlto Finance — мост между Ethereum L2. Альтернатива Orbiter для мультичейн-фармеров — сравнивай комиссии и ликвидность.",
     tagline: "Быстрый L2-мост — кросс-rollup переводы Owlto.",
     highlight:
       "Owlto предоставляет L2-to-L2 и L1-to-L2 мосты по растущей сети rollups: Base, Arbitrum, Linea, Scroll, zkSync и др. Дешёвые ETH-переводы популярны у охотников за эйрдропами. Поинты и активность в кампаниях отслеживаются. Конкурирует с Orbiter, Rhino, Relay — сравнение маршрутов экономит деньги. Не канонический — понимай модель доверия. Сильное присутствие в азиатских CT-сообществах.",
     facts: [
-      "Сезон поинтов Owlto в 2024: мультичейн-участники программ доходности добавили Owlto в ежедневный ритуал рядом с Orbiter — диверсификация мостов для множественных аккаунтов.",
+      "Сезон поинтов Owlto в 2024: мультичейн-участники фарминга добавили Owlto в ежедневный ритуал рядом с Orbiter — диверсификация мостов для множественных аккаунтов.",
       "Рост Linea и Scroll: Owlto рано поддерживал новые L2 — первый мост, когда официальный gateway медленный.",
       "Маркетинг низких комиссий: <$1 ETH L2-переводы — правда для малых сумм, лимиты по объёму через ликвидность.",
     ],
@@ -450,13 +450,13 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
     warnings: ["Поддержка нового L2 с первого дня — выше риск багов, чем у зрелых маршрутов."],
   },
   paintswap: {
-    short: "Ведущий DEX Fantom — свапы, программы доходности и NFT-маркетплейс в экосистеме FTM.",
+    short: "Ведущий DEX Fantom — свапы, фарминг и NFT-маркетплейс в экосистеме FTM.",
     long: "PaintSwap — AMM на Fantom Opera. Токен BOO, интеграция NFT-рынка — хаб Fantom DeFi в циклах boom и bust.",
     tagline: "Король DEX Fantom — свапы и NFT PaintSwap.",
     highlight:
-      "PaintSwap доминировал в Fantom DeFi во время бума 2021–2022: свапы, yield программа доходностиing, NFT-маркетплейс (PaintSwap NFT). Governance-токен BOO. Эра Andre Cronje на Fantom принесла огромный TVL — PaintSwap захватил поток. После падения FTM TVL сжался, но протокол работает. Для оставшейся экосистемы Fantom — основная площадка. Конкурент SpookySwap. Кошелёк: MetaMask на Fantom RPC. Мост FTM через актуальные официальные маршруты после Multichain.",
+      "PaintSwap доминировал в Fantom DeFi во время бума 2021–2022: свапы, фарминг, NFT-маркетплейс (PaintSwap NFT). Governance-токен BOO. Эра Andre Cronje на Fantom принесла огромный TVL — PaintSwap захватил поток. После падения FTM TVL сжался, но протокол работает. Для оставшейся экосистемы Fantom — основная площадка. Конкурент SpookySwap. Кошелёк: MetaMask на Fantom RPC. Мост FTM через актуальные официальные маршруты после Multichain.",
     facts: [
-      "Пик TVL Fantom $8B в 2022: пулы PaintSwap держали сотни миллионов — участники программ доходности BOO жили золотые месяцы.",
+      "Пик TVL Fantom $8B в 2022: пулы PaintSwap держали сотни миллионов — участники фарминга BOO жили золотые месяцы.",
       "Уход Andre Cronje в марте 2022: FTM рухнул, TVL PaintSwap размотался месяцами — урок риска chain-keyman.",
       "Интеграция NFT PaintSwap: редкий DEX+NFT комбо на Fantom — всё в одном для JPEG-активных трейдеров на Opera.",
     ],
@@ -486,7 +486,7 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
     facts: [
       "Рост Pheasant в 2024: новые L2-запуски часто включают Pheasant в day-one опции мостов — паттерн партнёрства экосистемы.",
       "Мост от сообщества: поддержка в Telegram отзывчива — иной UX vs тикетной поддержки больших мостов.",
-      "Войны комиссий с Orbiter/Owlto: пользователи скриншотят переводы за $0.30 — гонка на дно выгодна участникам программ доходности.",
+      "Войны комиссий с Orbiter/Owlto: пользователи скриншотят переводы за $0.30 — гонка на дно выгодна фармерам.",
     ],
     tips: ["Сравнивай котировку Pheasant vs Orbiter на том же маршруте — победитель меняется по дням."],
     warnings: ["Меньший мост = меньший бюджет на аудит — подбирай объём соответственно."],
@@ -625,7 +625,7 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
       "Radiant v2 предлагает лендинг на Arbitrum и BNB Chain с messaging LayerZero — депозит на одной сети, займ на другой (в пределах лимитов). Эмиссии RDNT для заёмщиков и кредиторов. Крупный TVL на Arbitrum. Взлом в октябре 2024 ($50M+) — кризис безопасности, восстановление продолжается. Перед крупными депозитами — проверяй текущий статус безопасности и рекомендации сообщества post-incident. Инновационный кроссчейн-дизайн, исторически повышенный профиль риска.",
     facts: [
       "Запуск Radiant v2 в 2023: кроссчейн-займ без ручного моста залога — новаторски, сложная attack surface.",
-      "Листинг RDNT на Binance: пик emissions программа доходности — TVL миллиарды кратко, классический цикл DeFi incentives.",
+      "Листинг RDNT на Binance: пик emissions фарминг — TVL миллиарды кратко, классический цикл DeFi incentives.",
       "Взлом октября 2024: выкачано $50M+ — Radiant в списке «инновационных, но эксплуатируемых» lending-протоколов.",
     ],
     tips: ["Post-hack: читай официальные коммуникации Radiant перед re-deposit — апгрейды безопасности продолжаются."],
@@ -680,12 +680,12 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
     highlight:
       "Ref Finance объединяет DEX (Classic, StableSwap) и lending на NEAR Protocol. Интеграция с Rainbow Bridge nETH. Governance токеном REF. Доминировал TVL NEAR годами. Aurora EVM — альтернатива для Ethereum-style контрактов — Ref остаётся native NEAR. Кошельки: NEAR Wallet, Meteor. Mindshare ниже post-2022, но operational. Liquid staking и новые продукты расширяют за пределы ванильного AMM.",
     facts: [
-      "Ref Finance 2021: NEAR DeFi по сути начался здесь — first movers вносили NEAR для REF программа доходностиing.",
+      "Ref Finance 2021: NEAR DeFi по сути начался здесь — first movers вносили NEAR для REF фарминг.",
       "Ripple эффект краха UST 2022: stable pools Ref под стрессом — NEAR DeFi усвоил уроки contagion Terra.",
       "StableSwap на NEAR: пулы в стиле Curve для stables — ликвидность зависит от моста через Rainbow.",
     ],
     tips: ["Мост ETH через Rainbow перед торговлей nETH-парами на Ref."],
-    warnings: ["Экосystemа NEAR меньше — ликвидность на выходе по alt-токенам часто тонкая."],
+    warnings: ["Экосистема NEAR меньше — ликвидность на выходе по alt-токенам часто тонкая."],
   },
   relay: {
     short: "Кроссчейн-платежи и мост — быстрые ETH/токен-переводы между L2 и L1.",
@@ -703,13 +703,13 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
   },
   renzo: {
     short: "Liquid restaking — ezETH LRT с экспозицией на поинты EigenLayer и DeFi-композируемостью.",
-    long: "Renzo Protocol — ezETH liquid restaking token. Стейкай ETH, получай ezETH, участвуй в программах доходности EigenLayer + Renzo points — staple меты LRT.",
+    long: "Renzo Protocol — ezETH liquid restaking token. Стейкай ETH, получай ezETH, участвуй в фарминге EigenLayer + Renzo points — staple меты LRT.",
     tagline: "Liquid restaking — ezETH Renzo для экспозиции EigenLayer.",
     highlight:
       "Renzo абстрагирует restaking EigenLayer: депозит ETH/stETH, получение ezETH — liquid, usable в DeFi. Накапливает restaking yield + points. Запуск токена REZ в 2024. Конкурирует с Ether.fi eETH, Puffer pufETH, Kelp rsETH. Риск смарт-контракта и AVS slashing — restaking не risk-free yield. Pendle YT на ezETH популярен для leverage поинтов. Следи за TVL Renzo и collateral ratio.",
     facts: [
       "Пик TVL ezETH Renzo в миллиарды в 2024: gold rush LRT — Renzo среди top 3 с Ether.fi и Kelp.",
-      "TGE REZ в апреле 2024: участники программ доходности спорили о формуле points — классический цикл post-airdrop disappointment.",
+      "TGE REZ в апреле 2024: участники фарминга спорили о формуле points — классический цикл post-airdrop disappointment.",
       "Timeline AVS slashing EigenLayer неизвестен: docs Renzo раскрывают риск — розница часто игнорирует до headline.",
     ],
     tips: ["DeFi loops ezETH: следи за отклонением ETH peg — depeg бьёт по leveraged позициям."],

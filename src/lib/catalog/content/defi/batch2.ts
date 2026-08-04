@@ -32,7 +32,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "EigenLayer стал центром restaking-бума 2024: миллиарды TVL в LRT (Renzo, Ether.fi, Puffer) завязаны на его контракты. AVS marketplace — новый примитив: протоколы покупают экономическую безопасность у стейкеров вместо собственного набора валидаторов. Сложность для пользователя: вложенный риск — slashing на уровне beacon chain + AVS + иногда misbehavior оператора LRT.",
     facts: [
       "TVL EigenLayer перевалил за $15 млрд за месяцы после mainnet — restaking стал вторым по хайпу нарративом после LST, обогнав многие L2 по заблокированному капиталу.",
-      "Запуск токена EIGEN в 2024: airdrop ранним restaker'ам и участникам программ доходности поинтов — классический цикл «собирай сейчас, сбрасывай на TGE» с волатильностью −60% от ATH за недели.",
+      "Запуск токена EIGEN в 2024: airdrop ранним restaker'ам и фармерам поинтов — классический цикл «собирай сейчас, сбрасывай на TGE» с волатильностью −60% от ATH за недели.",
       "Драма со slashing: сообщество месяцами спорило, достаточно ли прозрачны параметры риска AVS — один неправильно настроенный AVS мог бы стать «мини-FTX» для restaker'ов.",
     ],
     tips: [
@@ -78,7 +78,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Трёхбуквенные .eth на вторичке торгуются за десятки ETH — пузырь digital real estate 2021–2022 оставил legacy premium-инвентарь на годы.",
     ],
     tips: [
-      "Продление не автоплатёж — пропустишь grace period, домен уйдёт на аукцион и его сniper'ят.",
+      "Продление не автоплатёж — пропустишь grace period, домен уйдёт на аукцион и его снайпнут.",
       "Reverse resolution (имя → аватар в кошельках) требует отдельной on-chain записи.",
     ],
     warnings: [
@@ -92,10 +92,10 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Ethena выпускает USDe, обеспеченный delta-neutral позицией: long stETH + short perp hedge. Доход от funding и staking, но модель зависит от устойчивого положительного funding и кастодиальных компонентов.",
     tagline: "Синтетический dollar с доходностью — пока funding положительный и хедж держится.",
     highlight:
-      "Ethena стала fastest-growing «стейблкоином» 2024: капитализация USDe миллиарды за месяцы благодаря агрессивному маркетингу доходности sUSDe и интеграциям CeFi/DeFi. Механика не классический overcollateralized stable — это синтетический dollar с basis trade. Points program и токен ENA добавили программа доходности-мету. Риски: отрицательный funding, кастодиальная (CEX) экспозиция для hedge leg, depeg при стрессе.",
+      "Ethena стала fastest-growing «стейблкоином» 2024: капитализация USDe миллиарды за месяцы благодаря агрессивному маркетингу доходности sUSDe и интеграциям CeFi/DeFi. Механика не классический overcollateralized stable — это синтетический dollar с basis trade. Points program и токен ENA добавили фарминг-мету. Риски: отрицательный funding, кастодиальная (CEX) экспозиция для hedge leg, depeg при стрессе.",
     facts: [
       "USDe $5 млрд+ за месяцы — Ethena обогнала многие многолетние стейблкоины по темпу роста, вызвав дебаты «это stable или structured product».",
-      "TGE ENA в 2024: airdrop держателям shard и LP Curve — классический сбор и сброс, но TVL остался sticky из-за жажды доходности.",
+      "TGE ENA в 2024: airdrop держателям shard и LP Curve — классический сбор и дамп, но TVL остался sticky из-за жажды доходности.",
       "Паника из-за отрицательного funding зимой 2024: когда perp funding перевернулся, сообщество паниковало про устойчивость доходности — Ethena публично скорректировала параметры.",
     ],
     tips: [
@@ -116,7 +116,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "ether.fi позиционируется как «нативный liquid restaking»: некастодиальный набор валидаторов, eETH/weETH для кроссчейн (Arbitrum и др.), интеграции с Pendle, Morpho, Aave. Токен ETHFI после TGE — governance и fee share. Конкуренция LRT жёсткая: дифференциация через UX, децентрализацию node operator'ов и DeFi-интеграции. Риск slashing наследуется от стека EigenLayer.",
     facts: [
       "Points season гонял миллиарды через ether.fi — Pendle YT-eETH стал метой для leveraged points exposure без удержания полного ETH.",
-      "TGE ETHFI в 2024: драма с FDV и давление немедленных unlock — типичный цикл LRT-токена, но удержание TVL лучше, чем у многих программа доходности-only протоколов.",
+      "TGE ETHFI в 2024: драма с FDV и давление немедленных unlock — типичный цикл LRT-токена, но удержание TVL лучше, чем у многих фарминг-only протоколов.",
       "Нарратив «первый нативный LRT на нескольких L2» — мосты weETH стали стандартным залогом в новых lending markets за недели.",
     ],
     tips: [
@@ -241,7 +241,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Friend.tech взорвался как crypto social experiment: Base L2, аудитория рядом с Farcaster, поинты под будущий эйрдроп. Механика bonding curve: ранние покупатели зарабатывают на позднем FOMO. После хайпа TVL и объём рухнули — поучительная история про неустойчивый social DeFi. Урок: токенизация внимания работает краткосрочно, удержание аудитории — сложная задача.",
     facts: [
       "Август 2023: комиссии Friend.tech днями превышали комиссии Ethereum L1 — вирусный момент до диверсификации экосистемы Base.",
-      "Эйрдроп 2024 ($FRIEND): участники программ доходности, державшие keys месяцами, получили минимальную аллокацию — backlash «пользуйся продуктом, а не собираешь баллы».",
+      "Эйрдроп 2024 ($FRIEND): участники фарминга, державшие keys месяцами, получили минимальную аллокацию — backlash «пользуйся продуктом, а не собираешь баллы».",
       "Sim-swapping атаки на известных держателей keys — social DeFi создал новую поверхность атаки помимо drain кошелька.",
     ],
     tips: [
@@ -275,19 +275,19 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   galxe: {
     short:
-      "Quest-платформа №1 — OAT, credentials, campaign-слой для airdrop программа доходностиing и onboarding.",
+      "Quest-платформа №1 — OAT, credentials, campaign-слой для airdrop фарминг и onboarding.",
     long:
       "Galxe (ex Galaxy) — Web3 growth platform: выполняй задания, mint OAT, строй on-chain резюме. Дефолтная инфра для маркетинга проектов и поля боя участник с множественными аккаунтамиов.",
     tagline: "Quest-слой Web3 — где каждый airdrop требует 47 social tasks.",
     highlight:
-      "Galxe агрегирует кампании по сетям: Twitter, Discord, on-chain tx, quiz — всё отслеживается для eligibility наград. Passport score пытается сопротивляться множественные аккаунты. Проекты платят за distribution; участники программ доходности платят временем и gas. Интеграции с 100+ сетями. Критика: checkbox-мета снижает реальное engagement, bot armies эволюционируют быстрее фильтров.",
+      "Galxe агрегирует кампании по сетям: Twitter, Discord, on-chain tx, quiz — всё отслеживается для eligibility наград. Passport score пытается сопротивляться множественные аккаунты. Проекты платят за distribution; участники фарминга платят временем и gas. Интеграции с 100+ сетями. Критика: checkbox-мета снижает реальное engagement, bot armies эволюционируют быстрее фильтров.",
     facts: [
       "Galxe OAT стали резюме для airdrop hunters — кошельки с 500+ OAT прозвали «Galxe warriors».",
       "Запуск токена G и Galxe Passport: controversy оценка множественных аккаунтов — легитимных пользователей флагали, боты адаптировались.",
       "Кампании Arbitrum, Optimism, zkSync дали миллионы tx — Galxe косвенно формировал L2 activity metrics для инвесторов.",
     ],
     tips: [
-      "Отдельный программа доходностиing wallet от main — подписи кампаний добавляют attack surface.",
+      "Отдельный фарминг wallet от main — подписи кампаний добавляют attack surface.",
       "Passport score не идеален — не переплачивай gas на low-value кампаниях.",
     ],
     warnings: [
@@ -409,7 +409,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     facts: [
       "Каждый NFT drop 2021–2023 использовал Guild или Collab.Land — Guild победил на UX с несколькими требованиями.",
       "Продукт Guild Pin — ончейн reputation badge, попытка сделать членство переносимым между сообществами.",
-      "Bot программа доходностиs с minimum NFT для входа в alpha-группы — проекты поняли: gating ≠ защита от множественных аккаунтов.",
+      "Bot фарминг с minimum NFT для входа в alpha-группы — проекты поняли: gating ≠ защита от множественных аккаунтов.",
     ],
     tips: [
       "Комбинируй NFT + activity requirements для ценных alpha-групп.",
@@ -469,9 +469,9 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     highlight:
       "Helmet появился в буме BSC DeFi: options на BNB, BTC, alts; insurance на hack events и price moves. Нишевый продукт для продвинутых BSC-пользователей. Активность следовала циклу BSC — пик 2021, тише после. Исторический интерес для понимания раннего retail UX on-chain options вне Ethereum.",
     facts: [
-      "BSC DeFi summer 2021: Helmet options рядом с Pancake — активные трейдеры страховали программа доходности rewards бинарными options, часто теряли с обеих сторон.",
+      "BSC DeFi summer 2021: Helmet options рядом с Pancake — активные трейдеры страховали фарминг rewards бинарными options, часто теряли с обеих сторон.",
       "Oracle manipulation на BSC options меньше, чем на EVM mainnet, но инциденты учили уроку о тонкой ликвидности strikes.",
-      "Цикл токена HELmet типичен для BSC программа доходности — launch, рост, −90%, лояльная ниша осталась.",
+      "Цикл токена HELmet типичен для BSC фарминг — launch, рост, −90%, лояльная ниша осталась.",
     ],
     tips: [
       "Options на BSC — внимательно проверяй expiry и settlement token.",
@@ -489,7 +489,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     highlight:
       "Hera позиционируется как performance aggregator на Solana: split trades по пулам Orca, Raydium, Meteora для оптимального output. Чище UI на некоторых парах, реферальная программа для интеграторов. Доминирование Jupiter огромно, но Hera ловит пользователей, ищущих альтернативные маршруты или чуть лучшие котировки на конкретных парах. Проверяй домен hera.finance — slug here-finance legacy naming.",
     facts: [
-      "Post-Jupiter эйрдrop 2024: каждый Solana aggregator охотился за нарративом «альтернатива Jupiter» — объём Hera взлетел на FOMO.",
+      "Post-Jupiter эйрдроп 2024: каждый Solana aggregator охотился за нарративом «альтернатива Jupiter» — объём Hera взлетел на FOMO.",
       "Войны маршрутов aggregator во время лаунчей memecoin — split routing спасал от проскальзывания, когда один пул опустошался.",
       "Кошельки тихо добавляли Hera как secondary router — пользователи часто не знали, какой движок исполнил сделку.",
     ],
@@ -524,16 +524,16 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   "homora-v2": {
     short:
-      "Leveraged yield программа доходностиing Alpha Homora — займ под LP, усиление программа доходности rewards, усиление IL.",
+      "Leveraged фарминг Alpha Homora — займ под LP, усиление фарминг rewards, усиление IL.",
     long:
-      "Homora v2 от Alpha Venture DAO — leveraged liquidity mining на Ethereum/BSC: умножай программа доходности APY заёмными активами, классический спекулянт-инструмент DeFi.",
-    tagline: "Leveraged программа доходностиing — 3x yield, 3x IL, 3x liquidation fun.",
+      "Homora v2 от Alpha Venture DAO — leveraged liquidity mining на Ethereum/BSC: умножай фарминг APY заёмными активами, классический дегень-инструмент DeFi.",
+    tagline: "Leveraged фарминг — 3x yield, 3x IL, 3x liquidation fun.",
     highlight:
-      "Homora v2 позволял открывать leveraged LP-позиции: депозит, займ, программа доходности с усиленной экспозицией. Пик продукта 2020–2021 DeFi summer. Несколько эксплойтов и миграций в истории Alpha ecosystem — легендарный hack Homora v1. v2 улучшили, но leveraged программа доходностиing inherently fragile в волатильности. Исторический артефакт и поучительный урок про leverage.",
+      "Homora v2 позволял открывать leveraged LP-позиции: депозит, займ, фарминг с усиленной экспозицией. Пик продукта 2020–2021 DeFi summer. Несколько эксплойтов и миграций в истории Alpha ecosystem — легендарный hack Homora v1. v2 улучшили, но leveraged фарминг inherently fragile в волатильности. Исторический артефакт и поучительный урок про leverage.",
     facts: [
       "Эксплойт Homora v2 в феврале 2021 — $37M+ потерь, кризис репутации Alpha Finance, экстренные патчи.",
-      "Интеграция Iron Bank для borrowing — каскадные ликвидации во время краха мая 2021 снесли leveraged программа доходностиers.",
-      "Токен ALPHA привязан к экосистеме — программа доходности rewards в governance token, который −95% в медвежьем рынке.",
+      "Интеграция Iron Bank для borrowing — каскадные ликвидации во время краха мая 2021 снесли leveraged фармеров.",
+      "Токен ALPHA привязан к экосистеме — фарминг rewards в governance token, который −95% в медвежьем рынке.",
     ],
     tips: [
       "Если есть legacy-позиции, закрывай в низкой волатильности — liquidation bots следят за долгом Homora.",
@@ -625,12 +625,12 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   icecreamswap: {
     short:
-      "Multi-chain DEX на Core DAO и BSC — swap, программа доходности, экосистемный токен ICE.",
+      "Multi-chain DEX на Core DAO и BSC — swap, фарминг, экосистемный токен ICE.",
     long:
       "IceCreamSwap — AMM на Core blockchain и BSC extensions: нативный swap, liquidity mining, кроссчейн-амбиции привязаны к росту экосистемы Core.",
     tagline: "Core chain DEX — swap там, где Core DAO строит.",
     highlight:
-      "IceCreamSwap ехал на запуске Core DAO: нарратив Satoshi Plus consensus, ICE token программа доходностиs, BTC-aligned L1 marketing. DEX как якорь экосистемы — swap CORE, stable pairs, программа доходности rewards. Dual chain BSC history для broader reach. Типичные риски L1-native DEX: молодая chain, сконцентрированная ликвидность, зависимость от token emissions.",
+      "IceCreamSwap ехал на запуске Core DAO: нарратив Satoshi Plus consensus, ICE token фарминг, BTC-aligned L1 marketing. DEX как якорь экосистемы — swap CORE, stable pairs, фарминг rewards. Dual chain BSC history для broader reach. Типичные риски L1-native DEX: молодая chain, сконцентрированная ликвидность, зависимость от token emissions.",
     facts: [
       "Core DAO mainnet 2023 — IceCreamSwap среди первых DEX, ранние LP участники программ видели extreme APR decay curve.",
       "Цикл запуска ICE token накачка и доходность — типичная L1 DEX tokenomics, долгосрочная ценность спорна.",
@@ -640,7 +640,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Подтверждай network в кошельке перед swap — Core vs BSC RPC разные.",
     ],
     warnings: [
-      "Farm APY в основном emissions — считай IL vs риск сброс токена.",
+      "Farm APY в основном emissions — считай IL vs риск дамп токена.",
     ],
   },
   immutable: {
@@ -669,7 +669,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Launchpad и DeFi на BSC — IDO, swap, stake в волну Binance Smart Chain.",
     long:
       "Impossible Finance — BSC-era launchpad с KOL rounds, swap, vaults. Governance токеном IF. Пик во время конкуренции multi-chain launchpad 2021.",
-    tagline: "BSC launchpad relic — IDO memories и программа доходности ghosts.",
+    tagline: "BSC launchpad relic — IDO memories и фарминг ghosts.",
     highlight:
       "Impossible Finance конкурировал с DAO Maker, Polkastarter на BSC: tiered IDO access, stake IF для allocation, post-listing swap. Качество проектов варьировалось — доходность launchpad сильно skewed. Экосистема тише post-BSC decline и regulatory shift. Research tool для понимания динамики IDO cycle.",
     facts: [
@@ -714,7 +714,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     highlight:
       "Interport построен на omnichain messaging LayerZero: соединяет Ethereum, BSC, Arbitrum, Avalanche и др. в едином интерфейсе. Часть meta LayerZero ecosystem campaigns — bridge volume для potential ZRO-related rewards (проверяй актуальные программы). Конкуренты: Stargate, Across. Риски: зависимость от LayerZero, industry-wide concern bridge contract exploits.",
     facts: [
-      "LayerZero airdrop программа доходностиing 2023–2024 — Interport среди top bridge volume sources, вечный спор о множественных аккаунтах.",
+      "LayerZero airdrop фарминг 2023–2024 — Interport среди top bridge volume sources, вечный спор о множественных аккаунтах.",
       "Stargate vs Interport tribalism — та же L0 infra, разные liquidity networks.",
       "Эра bridge hack'ов: пользователи относились к Interport как к любому bridge — minimal approve, revoke after.",
     ],
@@ -748,20 +748,20 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   izumi: {
     short:
-      "Liquidity mining DEX в стиле Uniswap v3 — токен iZi, multi-chain программа доходности на Ethereum, BNB, zkSync.",
+      "Liquidity mining DEX в стиле Uniswap v3 — токен iZi, multi-chain фарминг на Ethereum, BNB, zkSync.",
     long:
-      "iZUMi Finance — concentrated liquidity DEX + программа доходности: iziSwap, liquid boxing, cross-chain liquidity incentives. Поинты и эмиссии токена iZi.",
-    tagline: "CLMM DEX + программа доходностиs — iZUMi на каждой модной chain сезона.",
+      "iZUMi Finance — concentrated liquidity DEX + фарминг: iziSwap, liquid boxing, cross-chain liquidity incentives. Поинты и эмиссии токена iZi.",
+    tagline: "CLMM DEX + фарминг — iZUMi на каждой модной chain сезона.",
     highlight:
       "iZUMi агрессивно разворачивался на сети каждого hype cycle: кампании zkSync, Linea, Scroll с mining programs. iziSwap использует concentrated liquidity model. LiquidBox — structured products для passive LP. Активный маркетинг и Galxe quests. Farm APY emission-driven — цена токена определяет real yield. Пережил несколько chain pivots.",
     facts: [
-      "iZUMi программа доходности эпохи zkSync — TVL на миллиарды ненадолго, collapsed post-mining после сброс iZi.",
-      "Партнёрство с Galxe campaigns — пик программа доходности-меты quest completion в 2023.",
+      "iZUMi фарминг эпохи zkSync — TVL на миллиарды ненадолго, collapsed post-mining после дамп iZi.",
+      "Партнёрство с Galxe campaigns — пик фарминг-меты quest completion в 2023.",
       "Uniswap v3 license drama — iZUMi среди форков, разворачивавшихся на new L2 быстрее официального Uniswap.",
     ],
     tips: [
       "Считай APY в стабильных терминах — награды iZi волатильны.",
-      "Выходи из программа доходности при пороговое падение emissions — обычно анонсируют заранее.",
+      "Выходи из фарминг при пороговое падение emissions — обычно анонсируют заранее.",
     ],
     warnings: [
       "Multi-chain deployment — верифицируй official contract на каждой chain, мошеннические схемы копируют адреса.",
@@ -771,14 +771,14 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     short:
       "DEX на Near Protocol — swap, liquidity pools, вход в DeFi экосистемы Near.",
     long:
-      "Jumbo Exchange — native AMM на NEAR: быстрые swaps с fast finality, программа доходности programs, интеграция с NEAR-native wallet.",
+      "Jumbo Exchange — native AMM на NEAR: быстрые swaps с fast finality, фарминг programs, интеграция с NEAR-native wallet.",
     tagline: "NEAR DEX — swap, когда Aurora не твой путь.",
     highlight:
-      "Jumbo обслуживает пользователей NEAR DeFi: простой swap interface, LP программа доходностиs, интеграция с NEAR wallet. Экосистема NEAR меньше EVM/Solana — ликвидность сконцентрирована в NEAR/STNEAR/stable pairs. Низкие fees и sub-second finality — преимущества NEAR. Кроссчейн через Rainbow Bridge — отдельный шаг.",
+      "Jumbo обслуживает пользователей NEAR DeFi: простой swap interface, LP фарминг, интеграция с NEAR wallet. Экосистема NEAR меньше EVM/Solana — ликвидность сконцентрирована в NEAR/STNEAR/stable pairs. Низкие fees и sub-second finality — преимущества NEAR. Кроссчейн через Rainbow Bridge — отдельный шаг.",
     facts: [
       "NEAR winter 2022–2024 — TVL Jumbo следовал циклам chain grants и developer incentives.",
       "Split Aurora EVM vs native NEAR — Jumbo ловил native NEAR token flows, у Aurora были отдельные DEX.",
-      "Запуски программа доходности token типичны для NEAR DeFi — быстрый паттерн decay APR повторялся.",
+      "Запуски фарминг token типичны для NEAR DeFi — быстрый паттерн decay APR повторялся.",
     ],
     tips: [
       "Используй официальный NEAR wallet — account name human-readable, отличается от EVM.",
@@ -934,8 +934,8 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     short:
       "DEX на zkSync Era — swap, liquidity, native KOI token в zkSync DeFi stack.",
     long:
-      "KOI Finance (dapp.koi.finance) — AMM и программа доходности на zkSync Era: ехал на хайпе zkSync, liquidity mining campaigns, гранты экосистемы.",
-    tagline: "zkSync Era DEX — KOI в L2 программа доходности rotation.",
+      "KOI Finance (dapp.koi.finance) — AMM и фарминг на zkSync Era: ехал на хайпе zkSync, liquidity mining campaigns, гранты экосистемы.",
+    tagline: "zkSync Era DEX — KOI в L2 фарминг rotation.",
     highlight:
       "KOI Finance — один из native DEX zkSync Era, конкурировавших за TVL в ожидании airdrop zkSync: swap, LP, boost campaigns. DeFi zkSync фрагментирован — KOI захватил долю через стимулы. После ZK airdrop объём нормализовался. Стандартные риски молодого L2 DEX: emissions, IL, contract upgrades.",
     facts: [
@@ -944,7 +944,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Политика экосистемы Matter Labs — native DEXes боролись за статус «official partner».",
     ],
     tips: [
-      "Проверяй emission schedule программа доходности rewards — пороговое падениеs часты post-airdrop.",
+      "Проверяй emission schedule фарминг rewards — пороговое падения часты post-airdrop.",
     ],
     warnings: [
       "Downtime sequencer zkSync затрагивает все dApps включая KOI — не DEX-specific fix.",
@@ -952,16 +952,16 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   "kokonut-swap": {
     short:
-      "DEX на Klaytn с coconut branding — swap, программа доходности, Korean community DeFi.",
+      "DEX на Klaytn с coconut branding — swap, фарминг, Korean community DeFi.",
     long:
-      "Kokonut Swap — альтернатива/компаньон KLAYswap на Klaytn: тропический брендинг, LP программа доходностиs, фокус на региональное сообщество.",
-    tagline: "Klaytn DEX alt — Kokonut для community программа доходности meta.",
+      "Kokonut Swap — альтернатива/компаньон KLAYswap на Klaytn: тропический брендинг, LP фарминг, фокус на региональное сообщество.",
+    tagline: "Klaytn DEX alt — Kokonut для community фарминг meta.",
     highlight:
-      "Kokonut Swap обслуживает пользователей Klaytn, ищущих программа доходности opportunities beyond KLAYswap: нишевые пулы, community token launches, meme culture Klaytn-local. TVL меньше KLAYswap — выше проскальзывание на объёмах. Типичная динамика regional chain DEX.",
+      "Kokonut Swap обслуживает пользователей Klaytn, ищущих фарминг opportunities beyond KLAYswap: нишевые пулы, community token launches, meme culture Klaytn-local. TVL меньше KLAYswap — выше проскальзывание на объёмах. Типичная динамика regional chain DEX.",
     facts: [
       "Multi-DEX экосистема Klaytn — Kokonut ловил meme token launches, которые KLAYswap листил медленнее.",
       "Слухи о community airdrop гоняли периодический объём — планы токена mostly unconfirmed.",
-      "Низкий gas Klaytn — участники программ доходности ротировали между KLAYswap и Kokonut за APR.",
+      "Низкий gas Klaytn — участники фарминга ротировали между KLAYswap и Kokonut за APR.",
     ],
     tips: [
       "Верифицируй token contract на Klaytn scope перед LP.",
@@ -972,15 +972,15 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   "l2pass-by-l0": {
     short:
-      "LayerZero NFT passport — ончейн badge за кроссчейн-активность, символ множественные аккаунты и airdrop программа доходностиing.",
+      "LayerZero NFT passport — ончейн badge за кроссчейн-активность, символ множественные аккаунты и airdrop фарминг.",
     long:
       "L2pass (l2pass.com, by L0) — mint passport NFT, отслеживающий omnichain activity LayerZero: уровни badge, сигнал eligibility кампаний.",
     tagline: "LayerZero passport NFT — flex bridge history ончейн.",
     highlight:
-      "L2pass minted как identity layer экосистемы LayerZero: докажи историю кроссчейн tx, повышай tier с активностью. Использовался в маркетинговых кампаниях и резюме участников программ доходности рядом с Galxe. Не гарантирует ZRO или любой airdrop — косметика и сигнал eligibility. Mint cost + gas на нескольких chains складывается для множественные аккаунты armies.",
+      "L2pass minted как identity layer экосистемы LayerZero: докажи историю кроссчейн tx, повышай tier с активностью. Использовался в маркетинговых кампаниях и резюме фармеров рядом с Galxe. Не гарантирует ZRO или любой airdrop — косметика и сигнал eligibility. Mint cost + gas на нескольких chains складывается для множественные аккаунты armies.",
     facts: [
-      "Ожидание airdrop LayerZero — mint L2pass обязательный пункт в чеклистах участников программ доходности 2023.",
-      "Tier upgrade gas на 5+ chains — участники программ доходности тратили сотни долларов на «gold passport».",
+      "Ожидание airdrop LayerZero — mint L2pass обязательный пункт в чеклистах фармеров 2023.",
+      "Tier upgrade gas на 5+ chains — участники фарминга тратили сотни долларов на «gold passport».",
       "Post-ZRO launch utility passport неясен — NFT floor рухнул, остался историческим артефактом.",
     ],
     tips: [
@@ -1000,8 +1000,8 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Layer3 CUBE campaigns проводят пользователей через swap, mint, stake с поясняющим UI — ниже барьер, чем raw dApp. Партнёрские протоколы покупают distribution. L3 token launched с governance. Критика: наёмный капитал выполняет quests ради наград без retention. Всё ещё эффективное привлечение пользователей для new L2 launches, нуждающихся в первых 10k wallets.",
     facts: [
       "Спекуляции airdrop Layer3 CUBE — power users собирали XP на десятках кампаний pre-token.",
-      "Base и Optimism partnered с Layer3 для onboarding tracks — official endorsement boosted credibility vs pure программа доходности platforms.",
-      "TGE L3 token — участники программ доходности спорили ROI vs time/gas invested, типичный цикл quest platform.",
+      "Base и Optimism partnered с Layer3 для onboarding tracks — official endorsement boosted credibility vs pure фарминг platforms.",
+      "TGE L3 token — участники фарминга спорили ROI vs time/gas invested, типичный цикл quest platform.",
     ],
     tips: [
       "Фокусируй quests на сетях, которые ты реально используешь — XP на dead campaigns worthless.",
@@ -1015,14 +1015,14 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
     short:
       "Lending protocol multi-L2 — supply/borrow на Linea, Mode, Scroll и emerging chains.",
     long:
-      "LayerBank Finance — бренд cross-chain lending aggregator, быстро разворачивается на новых L2: гонится за инсентивами, наращивает ликвидность, программы доходности токена LB.",
+      "LayerBank Finance — бренд cross-chain lending aggregator, быстро разворачивается на новых L2: гонится за инсентивами, наращивает ликвидность, фарминг токена LB.",
     tagline: "L2 lending hopper — LayerBank deploys там, где land grants.",
     highlight:
       "Стратегия LayerBank: first-mover lending на новых L2 (Linea, Mode, Bob и др.) с усиленными эмиссиями. Пользователи supply stables, earn APY + points. Risk stack: new chain + new lending code + emission token volatility. Audits published, но young deployments less battle-tested than Aave v3 на mainnet.",
     facts: [
       "Linea surge 2023 — LayerBank among top TVL lending на new L2 within weeks of launch.",
       "Mode и L2 incentive wars — LayerBank rotated boosts chain to chain following grant money.",
-      "LB token emission программа доходностиs — APY charts looked triple digit, real yield often negative after сброс токена.",
+      "LB token emission фарминг — APY charts looked triple digit, real yield often negative after дамп токена.",
     ],
     tips: [
       "Supply stables before native token — lower liquidation complexity.",
@@ -1105,7 +1105,7 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Linea использует distribution ConsenSys: MetaMask default network, Infura infra, Ethereum alignment marketing. DeFi ecosystem вырос через LXP points campaigns. Конкуренты zkSync, Scroll, Starknet. Sequencer centralized как у peers. Canonical bridge с Ethereum. Developer focus — enterprise и Ethereum-native teams.",
     facts: [
       "Linea mainnet 2023 — immediate MetaMask visibility advantage vs zkSync, где нужно было manual add.",
-      "Linea Surge points program — участники программ доходности bridged ETH, swapped, lent месяцами pre-token speculation.",
+      "Linea Surge points program — участники фарминга bridged ETH, swapped, lent месяцами pre-token speculation.",
       "Regulatory positioning ConsenSys — Linea marketed «Ethereum aligned» vs offshore L2 narratives.",
     ],
     tips: [
