@@ -605,7 +605,7 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
   },
   rabbithole: {
     short: "Платформа quest-to-earn — выполняй ончейн-задачи, получай награды токенами.",
-    long: "RabbitHole — learn and earn DeFi. Квесты по протоколам, credentials ончейн — онбординг и множественные аккаунты одновременно.",
+    long: "RabbitHole — «учись и зарабатывай» в DeFi: квесты по протоколам и ончейн-удостоверения. Одновременно и онбординг, и рассадник мультиаккаунтов.",
     tagline: "Выполняй квесты, зарабатывай токены — ончейн-credentials RabbitHole.",
     highlight:
       "RabbitHole геймифицирует онбординг в DeFi: свапы, ликвидность, стейкинг — зарабатывай токены проектов и credentials. Партнёры: Uniswap, Lido, Optimism и др. Credentials Rabbits — слой ончейн-репутации. Пик меты онбординга 2021–2022. В эру post-airdrop качество квестов разное — охотники за множественными аккаунтами доминируют в некоторых кампаниях. Хорошо для новичков; утомительно для ветеранов. Сравнивай требования квеста и газ vs ценность награды.",
@@ -736,7 +736,7 @@ export const DEFI_BATCH_3: Record<string, PlatformContent> = {
     highlight:
       "Testnet Rise blockchain хостит perp-биржу Rise.trade: on-chain orderbook или AMM perps для ранних тестеров. Домен testnet.rise.trade сигнализирует фазу разработки — не mainnet production money. Возможны поинты и награды тестеров. Для early adopters, изучающих новый L2 perp stack — интересная песочница. Не переводи mainnet-средства, ожидая production security. Следи за официальными каналами по timeline mainnet.",
     facts: [
-      "Rise testnet 2024–2025: perp DEX как showcase сети — новые L2 копируют playbook «build perp, traders come».",
+      "Тестнет Rise в 2024–2025: перп-DEX как витрина сети — новые L2 копируют схему «сделай перпетуалы, и трейдеры придут».",
       "Культура testnet perp: трейдеры практикуют стратегии на fake money — некоторые путают testnet gains с skill.",
       "Коллизия имён Rise: несколько брендов «Rise» в крипте — проверяй только официальные ссылки rise.trade.",
     ],

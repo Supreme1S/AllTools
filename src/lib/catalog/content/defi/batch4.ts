@@ -393,7 +393,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     facts: [
       "Месяц запуска Base: десятки Uniswap forks, включая SwapBased, боролись за внимание фармеров — большинство TVL временное.",
       "Memecoin-пары на Base 2024: всплески объёма SwapBased коррелировали с DEGEN и friend.tech adjacent tokens.",
-      "Fork wars: SwapBased vs BaseSwap vs others — пользователи гонятся за emission, протоколы за mercenary LP.",
+      "Войны форков: SwapBased против BaseSwap и прочих — пользователи гонятся за эмиссией, протоколы за наёмной ликвидностью.",
     ],
     tips: [
       "Выходите из фарминг до порога эмиссии — исход TVL предсказуем.",
@@ -409,7 +409,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "Swell — liquid restaking protocol: stake ETH, получите rswETH, участвуйте в restaking rewards EigenLayer. Токен SWELL и points-кампании.",
     tagline: "Restaking yield в liquid token — EigenLayer без 32 ETH.",
     highlight:
-      "Swell конкурирует в crowded LRT space (Ether.fi, Renzo, Puffer): deposit ETH, liquid restaking token, использование в DeFi. Мета поинтов до токена гнала депозиты; после запуска SWELL экономика сдвинулась. Restaking stacks validator + AVS slashing risk — новее classic LST. L2 restake products Swell расширяют narrative beyond vanilla rswETH.",
+      "Swell конкурирует в переполненной нише ликвидного рестейкинга вместе с Ether.fi, Renzo и Puffer: вносишь ETH, получаешь токен ликвидного рестейкинга и используешь его в DeFi. До выпуска токена депозиты гнала мета баллов, а после запуска SWELL экономика изменилась. Рестейкинг складывает риск слэшинга валидатора и AVS, и это новее классического ликвидного стейкинга. Продукты рестейкинга на L2 расширяют историю Swell за пределы обычного rswETH.",
     facts: [
       "Boom EigenLayer restaking 2024: TVL Swell миллиарды за недели — культура «points» leaderboard peaked industry-wide.",
       "LRT depeg scares на волатильности ETH — spread rswETH/ETH нервно мониторили в CT.",
@@ -724,7 +724,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
   },
   unifi: {
     short:
-      "Cross-chain trading protocol — unified liquidity across Ethereum, BNB, Tron и др.",
+      "Протокол межсетевой торговли — единая ликвидность в Ethereum, BNB, Tron и других сетях.",
     long:
       "Unifi Protocol — cross-chain AMM и trading с uTokens, связывающими ликвидность. Токен UNFI; B2B integrations с multichain проектами.",
     tagline: "Cross-chain AMM — uToken model связывает ликвидность пулов.",
@@ -889,7 +889,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "xExchange — native DEX на MultiversX blockchain (formerly Elrond). EGLD pairs, liquidity токенов экосистемы; UX xPortal/Maiar wallet.",
     tagline: "DEX MultiversX — swap hub экосистемы EGLD.",
     highlight:
-      "MultiversX — high-throughput chain с sharding; xExchange даёт AMM infrastructure для EGLD и ecosystem projects. Tight integration с xPortal wallet — mobile-first audience. MEX token historical role. Меньший global DeFi footprint, но dominant within MultiversX. Bridge assets через official MultiversX bridge перед swap.",
+      "MultiversX — высокопроизводительная сеть с шардингом, а xExchange даёт инфраструктуру AMM для EGLD и проектов экосистемы. Плотная интеграция с кошельком xPortal ориентирована на мобильную аудиторию. Токен MEX сыграл свою историческую роль. В мировом DeFi доля скромная, но внутри MultiversX площадка доминирует. Активы переводи официальным мостом MultiversX до того, как менять их.",
     facts: [
       "Rebrand Elrond → MultiversX 2022 — xExchange удержал пользователей через путаницу при смене названия.",
       "Maiar app integration — xExchange swaps embedded в mobile UX, редкость среди chains.",
@@ -912,7 +912,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "XY Finance агрегирует ликвидность нескольких мостов и DEX — пользователи получают quoted path для кроссчейн-переводов. Покрывает EVM и отдельные non-EVM сети. Слой агрегатора добавляет удобство и наценку на комиссию vs прямой мост. История эксплойтов partner bridge по отрасли — прозрачность маршрута XY показывает underlying protocols, которые стоит аудировать.",
     facts: [
       "Cross-chain aggregator boom 2022: XY среди SDK integrations в wallets — volume partly invisible на website.",
-      "XY token incentives для routers и LP — reflexive TVL during token роста.",
+      "Стимулы в токене XY для маршрутизаторов и поставщиков ликвидности — TVL рос рефлексивно вместе с курсом токена.",
       "Сбой partner bridge 2023 по отрасли — пользователи XY научились читать underlying route hops.",
     ],
     tips: [
@@ -966,7 +966,7 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     short:
       "Native lending на zkSync Era — borrow/lend с security model zkSync.",
     long:
-      "zkLend — money market на zkSync Era: supply ETH/stables, borrow against collateral. Токен ZK; конкурирует с растущим DeFi stack Era.",
+      "zkLend — денежный рынок в zkSync Era: вносишь ETH или стейблы, берёшь займ под залог. Есть токен ZK, а конкурировать приходится с растущим DeFi-стеком самой Era.",
     tagline: "Lending zkSync Era — Aave-like на ZK L2.",
     highlight:
       "zkLend приносит isolated и cross-collateral lending на zkSync Era — знакомые DeFi primitives с экономией gas на L2. Points и ZK token aligned с incentive экосистемы zkSync. Oracle и liquidation parameters по каждому активу. TVL меньше Aave на mainnet, но native для Era фармеров. Мост через official zkSync portal.",
