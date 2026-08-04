@@ -70,12 +70,12 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     highlight:
       "Getgrass.io взорвался в 2024 через реферальный program и маркетинг «пассивного дохода»: установи extension, делись неиспользуемым пропускная способность, зарабатывай Grass баллы. Поддержка Wynd Labs. приватность concerns обсуждались в сообщество — что именно роутится через твой IP. Связи с Solana ecosystem для potential токены. Миллионы нод зарегистрированы; устойчивость зависит от реального B2B-спроса на пропускная способность vs реферальный фарминг.",
     facts: [
-      "Grass реферальный ссылки залили crypto Twitter 2024 — «sign up with my ссылка» стал мемом наравне с Hamster Kombat.",
+      "Реферальные ссылки Grass залили крипто-Twitter в 2024 — «зарегистрируйся по моей ссылке» стало мемом наравне с Hamster Kombat.",
       "приватность debate: sharing residential IP для scraping — legal и ethical gray zone; пользователи часто не читают ToS.",
       "100M+ nodes claimed — скептики отмечают много неактивных; B2B revenue disclosure ограничен для розничные пользователи.",
     ],
     tips: [
-      "Читай ToS про legal use of shared пропускная способность — liability может быть на стороне пользователя.",
+      "Читай условия использования в части легальности раздачи своего канала — ответственность может лечь на пользователя.",
     ],
     warnings: [
       "Sharing IP для third-party scraping — potential ToS violation ISP и приватность риск.",
@@ -211,7 +211,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Godaylight.com строит «операционную систему для on-chain жизни»: подключи кошелёк, собирай бейджи и учётные данные, получай награды от партнёрских приложений. Пересекается с нарративами социального графа и лояльности — не чистый DeFi. Энергетический и экологический углы в брендинге привлекают ESG-любопытных пользователей. Ранняя стадия — кампании и баллы; долгосрочная ценность в сетевых эффектах между приложениями. Для опытных пользователей, собирающих on-chain репутацию, и приложений, ищущих верифицированную аудиторию.",
     facts: [
       "Onchain identity 2024: Daylight, Galxe, Passport stacks overlap — усталость от десятого «подключение кошелёк для badge».",
-      "награды without ликвидность: баллы от identity приложения редко конвертируются в meaningful токены ценность at TGE.",
+      "Награды без ликвидности: баллы от приложений идентичности редко превращаются в заметную стоимость токена на TGE.",
       "партнёрские приложения churn: если партнёры уходят, credential graph теряет utility для end пользователи.",
     ],
     tips: [
@@ -250,8 +250,8 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     highlight:
       "Gomble.io выпускает mobile-friendly crypto игры с токены и NFT layers: SpaceKids и другие titles в portfolio. Модель studio — IP + сообщество события + партнёрские chain интеграции. Для казуальный gamers из Telegram/Asia рынки, привыкших к gacha и ежедневные квесты. токены economics зависят от DAU — без удержание post-airdrop типичный dump. Следи за официальный announcements по TGE и NFT utility.",
     facts: [
-      "Korean Web3 игровой 2023–2024: studios like Gomble rode LINE/Kaia ecosystem waves — global reach still patchy.",
-      "казуальный crypto игры: 90% DAU drops after токены запуск week — studio survival needs non-crypto fun.",
+      "Корейский Web3-гейминг 2023–2024: студии вроде Gomble ехали на волне экосистем LINE и Kaia, но за пределами региона охват так и остался рваным.",
+      "Казуальные крипто-игры: через неделю после запуска токена дневная аудитория падает на 90% — выживают студии, где интересно и без крипты.",
       "Multi-game studio риск: one hit title carries токены; flopped sequel drags whole ecosystem.",
     ],
     tips: [
@@ -265,13 +265,13 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Native протокол на gonative.cc — межсетевой ликвидность и Bitcoin-нативная DeFi primitives.",
     long:
-      "нативная (gonative.cc) — протокол межсетевой ликвидность с фокусом на Bitcoin и major активы: lending, свопы и unified ликвидность across supported chains.",
+      "Go Native (gonative.cc) — протокол межсетевой ликвидности с упором на Bitcoin и крупные активы: кредитование, свопы и единая ликвидность по поддерживаемым сетям.",
     tagline: "нативная — межсетевой ликвидность с Bitcoin angle.",
     highlight:
-      "Gonative.cc предлагает unified ликвидность слой для активы across chains — особенно BTC and stables. интеграции с мосты и L2 партнёры. Для тех, кто ищет доходность на BTC без custodial CEX, и трейдеров, нуждающихся в межсетевой depth. Smart контракт and мост риск compounded — каждая новая chain интеграция добавляет attack surface. Сравни rates с established lending (Aave, Compound) перед крупным депозитом.",
+      "Gonative.cc даёт единый слой ликвидности для активов в разных сетях — прежде всего для BTC и стейблов. Есть интеграции с мостами и партнёрами из L2. Продукт для тех, кто ищет доходность на BTC без кастодиальной биржи, и для трейдеров, которым нужна межсетевая глубина. Риски смарт-контрактов и мостов здесь складываются: каждая новая интеграция расширяет поверхность атаки. Перед крупным депозитом сравни ставки с проверенными протоколами вроде Aave и Compound.",
     facts: [
       "BTC DeFi 2024: нативная конкурирует с Lombard, Solv, Bedrock за «productive Bitcoin» narrative.",
-      "межсетевой ликвидность protocols face oracle and мост correlation риск — один мост hack cascades.",
+      "Протоколы межсетевой ликвидности несут коррелированный риск оракулов и мостов — взлом одного моста запускает каскад.",
       "New protocols offer high APR to bootstrap TVL — sustainability question at month 6 post-TGE.",
     ],
     tips: [
@@ -290,7 +290,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     highlight:
       "Несмотря на общий slug в каталоге, Google Cloud — ключевой TradFi-облачный игрок в Web3-инфраструктуре: управляемые ноды без самостоятельного хостинга, гарантии сервиса для институтов, интеграции с биржами и аналитикой. Не потребительский кошелёк или DEX — B2B-слой. Разработчики и институты используют для надёжного RPC, соответствующего требованиям развёртывания и конвейеров данных. Ценообразование корпоративного уровня — не замена бесплатным публичным RPC для розничных degens.",
     facts: [
-      "Google Blockchain Node Engine запуск 2023: Big Tech legitimizes «run your own node without DevOps» для banks.",
+      "Запуск Google Blockchain Node Engine в 2023: бигтех узаконил для банков идею «своя нода без собственного DevOps».",
       "BigQuery public crypto datasets — researchers и chain analytics firms строят на Google pipes ежедневные.",
       "Cloud concentration irony: decentralization ethos vs AWS/GCP dependency для majority dApp backends.",
     ],
@@ -305,14 +305,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "GPU.net — DePIN marketplace GPU compute для AI training, rendering и Web3 нагрузки.",
     long:
-      "GPU.net — decentralized сеть GPU поставщики: rent compute для ML, rendering, игровой and blockchain validation tasks.",
+      "GPU.net — децентрализованная сеть поставщиков GPU: аренда мощностей под машинное обучение, рендеринг, игры и задачи валидации блокчейна.",
     tagline: "GPU.net — decentralized GPU marketplace.",
     highlight:
-      "Gpu.net соединяет supply (GPU owners) и demand (AI startups, miners, render farms). токены incentives bootstrap сеть; реальный sustainability needs paying customers vs баллы фармеры. Конкурирует с io.net, Akash, Render в crowded DePIN-GPU sector. поставщики check оборудование whitelist, время работы SLAs, выплата in native токены vs stable. Buyers compare latency, reliability and цена vs AWS/GCP — DePIN wins on margin sometimes, loses on поддержка.",
+      "Gpu.net сводит предложение (владельцы GPU) и спрос (ИИ-стартапы, майнеры, рендер-фермы). Токен-стимулы раскачивают сеть на старте, но настоящая устойчивость требует платящих клиентов, а не фармеров баллов. Конкурирует с io.net, Akash и Render в переполненном DePIN-сегменте GPU. Поставщикам стоит проверить список поддерживаемого оборудования, требования к аптайму и в чём идут выплаты — в нативном токене или стейблах. Покупатели сравнивают задержку, надёжность и цену с AWS и GCP: DePIN иногда выигрывает по марже, но проигрывает по поддержке.",
     facts: [
-      "GPU.net токены запуск 2024 amid io.net хайп — sector TVL and токены prices highly correlated to AI narrative news cycle.",
-      "Consumer GPU фарминг: electricity цена часто exceeds токены награды after halving хайп — spreadsheet before rig.",
-      "Double-фарминг same GPU across multiple DePIN приложения may violate ToS on all платформы.",
+      "Запуск токена GPU.net в 2024 пришёлся на хайп вокруг io.net — TVL сектора и цены токенов жёстко привязаны к новостному циклу вокруг ИИ.",
+      "Фарминг на потребительских GPU: когда хайп спадает, счёт за электричество нередко превышает награду в токенах — считай экономику до сборки рига.",
+      "Двойной фарминг одной и той же видеокартой сразу в нескольких DePIN-приложениях может нарушать правила всех площадок одновременно.",
     ],
     tips: [
       "Провайдерам: мониторь GPU temperature и power draw — 24/7 фарминг сокращает lifespan железа.",
@@ -325,13 +325,13 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Gradient сеть DePIN — app.gradient.network: edge nodes через browser extension для distributed AI compute.",
     long:
-      "Gradient — DePIN сеть где пользователи run lightweight nodes (часто browser extension) contributing compute/пропускная способность для AI and Web3 инфраструктура.",
+      "Gradient — DePIN-сеть, где пользователи держат лёгкие ноды (часто расширение браузера) и отдают вычисления и канал под нужды ИИ- и Web3-инфраструктуры.",
     tagline: "Gradient — edge nodes в browser для DePIN.",
     highlight:
-      "app.gradient.network exploded in реферальный сезон: install extension, stay online, earn Gradient баллы. модели similar to Grass — passive participation narrative. корпоративный demand для edge compute still proving; фармеры dominate ранний metrics. Multi-tier реферальный boosted growth; sustainability depends on B2B контракт. Для тех, кто готов делиться browser resources — читай политика приватности carefully.",
+      "app.gradient.network взлетел в реферальный сезон: ставишь расширение, остаёшься онлайн, копишь баллы Gradient. Модель та же, что у Grass — нарратив пассивного участия. Корпоративный спрос на пограничные вычисления пока не доказан, и в ранних метриках доминируют фармеры. Рост подстегнула многоуровневая реферальная система, но устойчивость упирается в B2B-контракты. Если готов делиться ресурсами браузера — внимательно читай политику приватности.",
     facts: [
       "Browser DePIN 2024: Gradient and Grass led «install extension get rich» meme — antivirus vendors flagged some extensions.",
-      "реферальный MLM dynamics: top referrers capture disproportionate баллы — розничные late joiners get crumbs.",
+      "Реферальная механика работает как сетевой маркетинг: верхушка забирает непропорционально много баллов, а пришедшим поздно достаются крохи.",
       "Extension permissions: broad host access = безопасность риск if команда compromised or sold.",
     ],
     tips: [
@@ -350,9 +350,9 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     highlight:
       "Mantle Group на group.mantle.xyz собирает участников экосистемы Mantle: форумы, кампании, ссылки на dApps. Это не протокол, а social/coordination слой для Mantle L2 (наследие BitDAO). Удобно следить за гранты, hackathons и управление MNT. Сверяй внешние ссылки — сообщество hubs часто отстают после ухода партнёров.",
     facts: [
-      "Mantle rebrand из BitDAO L2 2023: сообщество платформы rebuilt to match new identity — old ссылки still confuse пользователи.",
-      "L2 сообщество hubs compete with Discord для attention — on-chain reputation интеграции still immature.",
-      "MNT incentives для сообщество participation часто front-load marketing, taper after TVL milestones.",
+      "Ребрендинг Mantle из BitDAO L2 в 2023: площадки сообщества пересобрали под новую идентичность, но старые ссылки до сих пор путают пользователей.",
+      "Хабы сообществ L2 конкурируют за внимание с Discord — интеграции ончейн-репутации пока сырые.",
+      "Стимулы в MNT за участие в жизни сообщества обычно щедры на старте маркетинговой кампании и сходят на нет после достижения целей по TVL.",
     ],
     tips: [
       "Сверяй кампания ссылки с официальным Mantle Twitter перед подключением кошелька.",
@@ -365,14 +365,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "GRVT hybrid биржа — grvt.io с zk инфраструктура: CEX-grade UX и self-custody options для perps и spot.",
     long:
-      "GRVT (Gravity) — hybrid crypto биржа combining off-chain matching with on-chain settlement and zk proofs. Perpetuals, spot and institutional features on grvt.io.",
+      "GRVT (Gravity) — гибридная крипто-биржа: матчинг офчейн, расчёты ончейн, поверх zk-пруфы. Перпетуалы, спот и функции для институционалов на grvt.io.",
     tagline: "GRVT — hybrid биржа с zk settlement.",
     highlight:
       "Grvt.io для трейдеров, которым нужна скорость уровня Binance с optional self-custody и подтверждение of reserves через zk stack. Гибридная модель: matching off-chain, balances верифицируемый on-chain. Конкурирует с dYdX v4, Vertex, Hyperliquid. токены и баллы привлекли pro и розничные flow. KYC tiers для высоких лимитов — читай geo-ограничения. Smart контракт риск ниже чем у pure on-chain CLOB, но trust к оператору остаётся.",
     facts: [
-      "Hybrid биржа wave 2024: GRVT, Hyperliquid, EdgeX fought для perp volume after FTX — trust UX mattered as much as комиссии.",
-      "Zk подтверждение marketing: not all пользователи verify proofs — «zk-backed» becomes label without пользователь-facing verification tools.",
-      "баллы seasons on биржи: wash trading inflates leaderboard — teams развёртыва sybil detection before TGE.",
+      "Волна гибридных бирж в 2024: GRVT, Hyperliquid и EdgeX бились за объём перпетуалов после краха FTX — доверие и удобство значили не меньше комиссий.",
+      "Маркетинг вокруг zk-подтверждений: пруфы почти никто не проверяет, и «на zk» превращается в наклейку, пока нет инструментов проверки для обычного пользователя.",
+      "Сезоны баллов на биржах: фиктивная торговля раздувает таблицу лидеров, поэтому перед TGE команды включают детект сибилов.",
     ],
     tips: [
       "Начни с небольшого депозита и проверь latency вывода — hybrid биржи различаются по on-chain settlement.",
@@ -385,14 +385,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "GTE DEX на gte.xyz — нативная trading на MegaETH и high-производительность L2 ecosystem с on-chain order book narrative.",
     long:
-      "GTE — decentralized биржа tied to MegaETH/high-speed L2 ecosystem: свопы, ликвидность and trading primitives on gte.xyz.",
+      "GTE — децентрализованная биржа, завязанная на экосистему MegaETH и быстрых L2: свопы, ликвидность и торговые примитивы на gte.xyz.",
     tagline: "GTE — native DEX для speed-focused L2.",
     highlight:
       "Gte.xyz — native ликвидность слой для производительность L2 (MegaETH alliance): низкий latency trading, on-chain order book или advanced AMM. ранний TVL на incentives и хайп партнёрские chain. Для degens уже на target L2 с airdrop фарминг — не межсетевой hub. Тонкая ликвидность на запуск pairs — slippage и IL elevated. Следи за audit status и связью команды с MegaETH.",
     facts: [
       "MegaETH ecosystem DEX race 2024–2025: GTE launches alongside dozen «нативная биржа» brands — большинство TVL is mercenary.",
-      "производительность L2 DEX marketing emphasizes latency — розничные swappers still care about depth, not milliseconds.",
-      "Incentive фарминг exit: TVL -80% within недели of emissions drop — pattern repeated on Blast, Mode, etc.",
+      "Маркетинг производительных DEX на L2 напирает на задержку, хотя рознице по-прежнему важнее глубина, а не миллисекунды.",
+      "Исход фармеров за стимулами: TVL падает на 80% за считанные недели после сокращения эмиссии — сценарий повторился на Blast, Mode и других.",
     ],
     tips: [
       "Сравни маршрутизация с aggregators — native DEX редко даёт лучшую цену на thin pairs.",
@@ -405,14 +405,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Halliday payments — halliday.xyz unified платёжный интерфейс и межсетевой payments API для игры и приложения.",
     long:
-      "Halliday — payments инфраструктура для Web3: embeddable платёжный интерфейс, multi-asset payments, межсетевой маршрутизация для игры and consumer приложения.",
+      "Halliday — платёжная инфраструктура для Web3: встраиваемый интерфейс оплаты, платежи в разных активах и межсетевая маршрутизация для игр и потребительских приложений.",
     tagline: "Halliday — межсетевой payments для приложения и игры.",
     highlight:
-      "Halliday.xyz упрощает «pay with any токены» для разработчиков: API и widgets прячут мосты и свопы за единым платёжный интерфейс UX. Целевая аудитория — game studios и приложения, теряющие пользователи на кошелёк friction. B2B infra, не consumer кошелёк. Интеграции с major chains и stables; комиссии и settlement зависят от маршрутизация. Пользователи чаще взаимодействуют через партнёрские приложения, не напрямую с halliday.xyz.",
+      "Halliday.xyz реализует для разработчиков принцип «плати любым токеном»: API и виджеты прячут мосты и свопы за единым интерфейсом оплаты. Целевая аудитория — игровые студии и приложения, теряющие пользователей на трении с кошельком. Это B2B-инфраструктура, а не потребительский кошелёк. Есть интеграции с крупными сетями и стейблами, а комиссии и сроки расчёта зависят от выбранного маршрута. Пользователи обычно взаимодействуют с сервисом через приложения-партнёры, а не напрямую на halliday.xyz.",
     facts: [
       "Web3 payments infra 2024: Halliday, Crossmint, Thirdweb payments — fight для по умолчанию embed in Unity/Unreal plugins.",
-      "платёжный интерфейс abstraction hides мост риск — пользователь may not know asset wrapped during payment flow.",
-      "Game studio внедрение: studios want fiat-like UX — crypto-нативная платёжный интерфейс still <5% of mobile game revenue.",
+      "Абстракция платёжного интерфейса прячет риск моста — пользователь может и не заметить, что актив по дороге обернули.",
+      "Внедрение в игровых студиях: студиям нужен UX уровня обычных платежей, а на крипто-нативную оплату приходится менее 5% выручки мобильных игр.",
     ],
     tips: [
       "Разработчикам: протестируй платёжный интерфейс на testnet с малыми суммами на всех целевых chains перед запуск.",
@@ -483,36 +483,36 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
   },
   hemi: {
     short:
-      "Hemi сеть — hemi.xyz Bitcoin + Ethereum programmability: modular L2 с BTC and EVM interoperability.",
+      "Hemi Network — hemi.xyz соединяет Bitcoin с программируемостью Ethereum: модульный L2 с совместимостью BTC и EVM.",
     long:
       "Hemi — сеть, соединяющая миры Bitcoin и Ethereum: программируемость, межсетевая передача сообщений и единая модель безопасности на hemi.xyz.",
     tagline: "Hemi — Bitcoin meets Ethereum programmability.",
     highlight:
-      "Hemi.xyz promotes dual-stack дизайн: тап Bitcoin ликвидность and безопасность narrative while enabling EVM-compatible приложения. Portal для testnet/мейннет activities, стейкинг, and ecosystem dApps. Part of crowded BTC L2 / hybrid chain sector post-Ordinals boom. мост риск and wrapped asset assumptions standard. баллы and node programs для ранний participants. Для BTC maxis exploring DeFi и EVM devs targeting Bitcoin holders.",
+      "Hemi.xyz продвигает двойной стек: тянет ликвидность Bitcoin и его нарратив безопасности, но при этом позволяет запускать EVM-совместимые приложения. Портал собирает активности в тестнете и мейннете, стейкинг и dApps экосистемы. Проект играет в переполненном секторе BTC-L2 и гибридных сетей, выросшем после бума Ordinals. Риск моста и допущения вокруг обёрнутых активов здесь стандартные. Для ранних участников есть баллы и программы для нод. Аудитория — биткоин-максималисты, присматривающиеся к DeFi, и EVM-разработчики, которым нужны держатели BTC.",
     facts: [
       "Hemi raised из tier VCs in BTC L2 wave 2024 — sector funding outpaced actual bridged BTC volume.",
-      "Bitcoin renaissance marketing: dozens of chains claim «first реальный BTC DeFi» — differentiation is tech, not slogans.",
-      "Modular BTC L2 дизайн debates: purists reject any pegged BTC on sidechains.",
+      "Маркетинг биткоин-ренессанса: десятки сетей заявляют себя «первым настоящим DeFi на BTC» — но отличает их техника, а не слоганы.",
+      "Споры вокруг дизайна модульных BTC-L2: пуристы отвергают любой привязанный BTC в сайдчейнах.",
     ],
     tips: [
-      "Сравни Hemi мост дизайн с Stacks/Merlin — understand custodian модели before deposit.",
+      "Сравни устройство моста Hemi со Stacks и Merlin — разберись в модели хранения до депозита.",
     ],
     warnings: [
-      "Wrapped BTC on new L2 — smart контракт риск; start with minimum test amount.",
+      "Обёрнутый BTC в новой L2 несёт риск смарт-контракта — начинай с минимальной тестовой суммы.",
     ],
   },
   heyelsa: {
     short:
       "Hey Elsa AI — app.heyelsa.ai crypto assistant для свопы, portfolio и DeFi actions через natural language.",
     long:
-      "Elsa — AI-powered crypto copilot: chat interface для executing свопы, bridging, and portfolio questions across supported chains.",
+      "Elsa — крипто-помощник на базе ИИ: через чат выполняет свопы, переводы между сетями и отвечает на вопросы о портфеле в поддерживаемых сетях.",
     tagline: "Elsa AI — DeFi через natural language chat.",
     highlight:
       "app.heyelsa.ai: опиши intent («свопы ETH to USDC on база») — AI маршрутизирует в DEX/мост интеграции. Снижает UX friction для новичков; опытные пользователи сверяют txs вручную перед sign. API keys и кошелёк подключение — стандартная Web3 безопасность. Конкурирует с Coinbase AgentKit и другими AI кошельки. Риск misinterpretation AI — wrong chain или токены при ambiguous prompt. Всегда review транзакции preview в кошельке.",
     facts: [
-      "AI crypto assistants 2024–2025: Elsa, HeyAnon, Bankr — race to по умолчанию «ChatGPT для on-chain» before reliability catches up.",
-      "LLM hallucination on токены addresses caused пользователь losses — leading приложения add confirmation steps and address books.",
-      "кошелёк подключение to AI приложения: malicious update could свопы recipient — verify приложения signature and домен.",
+      "ИИ-ассистенты в крипте 2024–2025: Elsa, HeyAnon, Bankr наперегонки становятся «ChatGPT для ончейна» быстрее, чем успевает подтянуться надёжность.",
+      "Галлюцинации языковых моделей на адресах токенов уже приводили к потерям — ведущие приложения добавляют шаги подтверждения и адресные книги.",
+      "Подключая кошелёк к ИИ-приложению, помни: вредоносное обновление способно подменить получателя — проверяй подпись приложения и домен.",
     ],
     tips: [
       "Дважды сверь токены контракт address, когда AI предлагает obscure активы — scam токены копируют имена.",
@@ -525,13 +525,13 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Hibachi perp DEX — hibachi.xyz privacy-preserving derivatives trading с on-chain settlement.",
     long:
-      "Hibachi — decentralized perpetuals биржа emphasizing приватность: trade perps with reduced on-chain footprint and competitive комиссии on hibachi.xyz.",
+      "Hibachi — децентрализованная биржа перпетуалов с упором на приватность: торговля с уменьшенным ончейн-следом и конкурентными комиссиями на hibachi.xyz.",
     tagline: "Hibachi — приватность perps DEX.",
     highlight:
-      "Hibachi.xyz enters приватность × perps niche: traders wanting leverage without full position transparency on public mempool. Architecture may use encryption or delayed disclosure — read docs для trust модели. Конкурирует с dYdX, Hyperliquid, RabbitX. ликвидность bootstrapped через incentives; ранний рынки may have wide spreads. Для experienced perp traders comfortable with smart контракт and oracle риски plus приватность trade-offs.",
+      "Hibachi.xyz заходит в нишу на стыке приватности и перпетуалов: для трейдеров, которым нужно плечо без полной прозрачности позиции в публичном мемпуле. Архитектура может опираться на шифрование или отложенное раскрытие — модель доверия смотри в документации. Конкурирует с dYdX, Hyperliquid и RabbitX. Ликвидность раскачивают стимулами, поэтому на молодых рынках спреды широкие. Продукт для опытных перп-трейдеров, готовых принять риски смарт-контракта и оракулов вместе с компромиссами приватности.",
     facts: [
-      "приватность perps 2024: niche after regulators targeted mixers — биржи balance функции приватности with соответствие требованиям.",
-      "Perp DEX wars: new entrants offer баллы — professional flow stays where ликвидность deepest.",
+      "Приватные перпетуалы в 2024 остаются нишей: после того как регуляторы взялись за миксеры, биржам приходится балансировать приватность и соответствие требованиям.",
+      "Войны перп-DEX: новички заманивают баллами, но профессиональный поток остаётся там, где глубже ликвидность.",
       "Oracle manipulation on низкий-ликвидность perp рынки — classic exploit vector для new DEXs.",
     ],
     tips: [
@@ -545,14 +545,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Huddle01 — huddle01.com decentralized video meetings и реальный-время comms infra для Web3 teams.",
     long:
-      "Huddle01 — Web3-нативная communication платформа: video calls, streaming, and DePIN-powered RTC инфраструктура для dApps and communities.",
+      "Huddle01 — крипто-нативная платформа для связи: видеозвонки, стриминг и RTC-инфраструктура на DePIN для dApps и сообществ.",
     tagline: "Huddle01 — Web3 video calls и RTC infra.",
     highlight:
       "Huddle01.com — Zoom-alternative с кошелёк login, токены gating для комнат и decentralized edge nodes для media маршрутизация. DePIN angle: операторы нод делятся пропускная способность за награды. Используют DAO calls, NFT communities, hackathons. Качество сравнимо с Web2 для малых комнат; крупные ивенты зависят от распределения нод. Для remote Web3 teams с нативная crypto интеграции в meetings.",
     facts: [
-      "Web3 Zoom alternatives 2023–2024: Huddle01, Meet with кошелёк — внедрение spikes during bull, drops in bear.",
-      "DePIN RTC: latency-sensitive — decentralized маршрутизация harder than storage DePIN.",
-      "токены-gated meetings leak when share ссылки public — opssec still пользователь responsibility.",
+      "Web3-альтернативы Zoom в 2023–2024: Huddle01 и вход по кошельку — на бычьем рынке всплеск использования, на медвежьем спад.",
+      "RTC на DePIN чувствителен к задержкам — децентрализованно маршрутизировать трафик сложнее, чем хранить файлы.",
+      "Встречи с доступом по токену утекают, стоит выложить ссылку в открытый доступ — операционная безопасность остаётся на пользователе.",
     ],
     tips: [
       "Для sensitive calls используй unique room ссылки и отключай запись, если не нужна.",
@@ -565,14 +565,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Humanity протокол — humanity.org подтверждение-of-humanity identity без централизованного KYC monopoly.",
     long:
-      "Humanity протокол — decentralized identity сеть verifying unique humans через biometrics/palm scan and on-chain учётные данные on humanity.org.",
+      "Humanity Protocol — децентрализованная сеть идентичности: подтверждает уникальность человека по биометрии и скану ладони, а учётные данные хранит ончейн на humanity.org.",
     tagline: "Humanity протокол — подтверждение of personhood on-chain.",
     highlight:
-      "Humanity.org решает sybil problem для airdrops и UBI: один раз подтверди человека — portable credential across приложения. Palm scan и privacy-preserving proofs — спорный biometrics trade-off. Конкурирует с Worldcoin, Gitcoin Passport, Civic. Всплеск signup в airdrop seasons; долгий-term ценность зависит от интеграции, принимающих Humanity credential. Читай данные удержание policy — biometrics чувствительны.",
+      "Humanity.org решает проблему сибилов для эйрдропов и базового дохода: подтвердил, что ты человек, один раз — и получил переносимое удостоверение для всех приложений. Скан ладони плюс пруфы с сохранением приватности — спорный компромисс вокруг биометрии. Конкурирует с Worldcoin, Gitcoin Passport и Civic. В сезоны эйрдропов идёт всплеск регистраций, но долгосрочная ценность зависит от того, сколько интеграций примет удостоверение Humanity. Обязательно читай политику хранения данных — биометрия чувствительна.",
     facts: [
       "подтверждение of personhood wars 2024: Humanity vs Worldcoin — orb vs palm scan optics доминировали headlines.",
-      "Airdrop фармеры hate PoP до it excludes their sybil farms — then they hate exclusion.",
-      "Biometric данные breach риск: centralized storage of scans = honeypot — decentralization клеймы need technical audit.",
+      "Эйрдроп-фармеры хвалят подтверждение личности ровно до того момента, как оно отсекает их сибил-фермы.",
+      "Риск утечки биометрии: централизованное хранилище сканов это honeypot, а заявления о децентрализации нуждаются в техническом аудите.",
     ],
     tips: [
       "Используй только официальное Humanity приложения — fake verification приложения крадут biometrics.",
@@ -585,14 +585,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Hyli — hyli.org modular blockchain для provable приложения и efficient on-chain/off-chain execution.",
     long:
-      "Hyli (formerly Hylé) — L1 focused on provable applications: разработчики write приложения with нативная подтверждение generation, chain verifies efficiently.",
+      "Hyli (ранее Hylé) — L1 с прицелом на доказуемые приложения: разработчик пишет код с нативной генерацией пруфов, а сеть эффективно их проверяет.",
     tagline: "Hyli — blockchain для provable applications.",
     highlight:
       "Hyli.org — infra, где приложения natively produce proofs: дешевле верифицируемый computation vs generic EVM loops. Цели — игры, finance, identity с масштабируемый verification. Testnet для разработчики; narrative пересекается с ZK приложения chains и приложения-specific rollups. Ранняя экосистема — гранты и hackathons для разработчики. Для разработчиков provable приложения paradigm, не розничные trading.",
     facts: [
       "Hyli rebrand из Hylé 2024: name change confused ранний followers — verify docs on hyli.org только.",
-      "Provable приложения meta competes with Cairo/Starknet, Risc ноль приложения chains — разработчики mindshare battle.",
-      "New L1 without consumer приложения: airdrop фармеры развёртыва hello-world контракт — teams filter sybil через complexity gates.",
+      "Тема доказуемых приложений конкурирует с Cairo и Starknet, а также с сетями на RISC Zero — идёт борьба за внимание разработчиков.",
+      "Новая L1 без пользовательских приложений: эйрдроп-фармеры деплоят hello-world контракты, а команды отсекают сибилов, усложняя задания.",
     ],
     tips: [
       "Разработчикам: начни с официальный Hyli tutorials — подтверждение patterns отличаются от standard Solidity.",
@@ -605,13 +605,13 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Hylo на Solana — hylo.so synthetic dollar и leveraged стратегии для advanced DeFi пользователи.",
     long:
-      "Hylo — Solana DeFi протокол offering hyUSD stablecoin and leverage products: mint, stake, and manage leveraged экспозиция on hylo.so/leverage.",
+      "Hylo — DeFi-протокол на Solana со стейблкоином hyUSD и продуктами с плечом: выпускай, стейкай и управляй позицией с плечом на hylo.so/leverage.",
     tagline: "Hylo — synthetic dollar и leverage на Solana.",
     highlight:
-      "Hylo.so provides Solana-нативная stable and leverage primitives — hyUSD backed by протокол дизайн, leverage module для amplified стратегии. Конкурирует с Kamino, Marginfi, Sanctum in Solana DeFi stack. Advanced пользователи только: liquidation, depeg, and oracle риски familiar из Maker/Reflexer playbooks adapted to Solana speed. High APY displays may reflect токены emissions — parse organic доходность.",
+      "Hylo.so даёт нативные для Solana примитивы стейблкоина и плеча: hyUSD обеспечен самой конструкцией протокола, а отдельный модуль отвечает за усиленные стратегии. Конкурирует с Kamino, Marginfi и Sanctum внутри DeFi-стека Solana. Продукт только для опытных: риски ликвидации, депега и оракулов знакомы по механикам Maker и Reflexer, но здесь работают на скорости Solana. Высокие цифры APY на витрине часто держатся на эмиссии токена — считай органическую доходность отдельно.",
     facts: [
-      "Solana DeFi 2024 comeback: Hylo launched amid memecoin ликвидность flood — stable protocols fight для trust after FTX.",
-      "Synthetic stables depeg history: UST lesson applies to any algo stable — monitor collateral ratio панели управления.",
+      "Возвращение DeFi на Solana в 2024: Hylo запускался на волне мемкоин-ликвидности, а протоколам стейблов после FTX приходится заново отвоёвывать доверие.",
+      "История депегов синтетических стейблов: урок UST применим к любому алгоритмическому стейблу — следи за коэффициентом обеспечения на панели протокола.",
       "Leverage on fast chain: liquidations happen in seconds — keep health buffer wider than on Ethereum.",
     ],
     tips: [
@@ -628,11 +628,11 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Hyperbolic — decentralized GPU cloud платформа on app.hyperbolic.ai: rent GPUs для AI нагрузки or supply оборудование to сеть.",
     tagline: "Hyperbolic — GPU cloud marketplace для AI.",
     highlight:
-      "app.hyperbolic.ai joins DePIN-GPU cluster: researchers and startups rent H100/A100-class compute cheaper than hyperscalers when supply available. поставщики stake оборудование, earn токены/баллы. Конкурирует с io.net, Lambda, CoreWeave розничные narrative. Reliability and поддержка below AWS — acceptable для batch задача, risky для production гарантии сервиса. баллы seasons привлечь фармеры; verify задача completion and выплата history before big оборудование investment.",
+      "app.hyperbolic.ai пополняет кластер DePIN-GPU: исследователи и стартапы арендуют мощности класса H100 и A100 дешевле гиперскейлеров, когда предложение есть. Поставщики вносят оборудование в залог и зарабатывают токены и баллы. Конкурирует с io.net, Lambda и розничным нарративом CoreWeave. Надёжность и поддержка ниже, чем у AWS: для пакетных задач приемлемо, для продакшена с гарантиями сервиса рискованно. Сезоны баллов притягивают фармеров, поэтому до крупных вложений в железо проверь статистику выполнения задач и историю выплат.",
     facts: [
-      "Hyperbolic naming sits in DePIN cluster with Gradient, Optimum — marketers love calculus terms для GPU brands.",
-      "H100 supply crunch 2023–2024: DePIN GPU networks promised access — списки ожидания still долгий для premium SKUs.",
-      "Crypto-paid compute: токены цена drop can make provider economics negative mid-контракт.",
+      "Название Hyperbolic встаёт в один ряд с Gradient и Optimum — маркетологи явно неравнодушны к терминам из матанализа для GPU-брендов.",
+      "Дефицит H100 в 2023–2024: DePIN-сети обещали доступ к мощностям, но очереди на топовые конфигурации всё равно остались длинными.",
+      "Вычисления с оплатой в токенах: падение курса способно увести экономику поставщика в минус прямо посреди контракта.",
     ],
     tips: [
       "Покупателям: benchmark small задача перед month-долгий аренда — производительность различается по host.",
@@ -645,14 +645,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Hyperlane — hyperlane.xyz permissionless interoperability: межсетевой messaging для приложения и токены мосты.",
     long:
-      "Hyperlane — modular interoperability протокол: any chain can permissionlessly подключение, send messages and токены через Hyperlane API on hyperlane.xyz.",
+      "Hyperlane — модульный протокол интероперабельности: любая сеть подключается без разрешения и передаёт сообщения и токены через API на hyperlane.xyz.",
     tagline: "Hyperlane — permissionless межсетевой messaging.",
     highlight:
       "Hyperlane.xyz позволяет разработчикам подключать chains без ожидания официальный мост partnerships — развёртыва Hyperlane modules, route messages, build multi-chain приложения. Десятки rollups и приложения post-2023. HYPER токены и validator economics для securers. Пользователи через integrated dApps, не raw Hyperlane UI. мост риск на application слой — сверяй, какой Hyperlane route использует приложения.",
     facts: [
-      "Hyperlane raised из Variant, Galaxy — interoperability infra hot after multichain UX became bottleneck 2022–2024.",
+      "Hyperlane привлёк деньги от Variant и Galaxy — инфраструктура интероперабельности пошла нарасхват, когда мультичейн-UX стал узким местом в 2022–2024.",
       "Permissionless connections mean malicious warp routes possible — приложения must curate trusted routes.",
-      "Interoperability токены launches 2025 crowded — ценность accrues to chains with реальный fee revenue, not message количество alone.",
+      "Запусков токенов интероперабельности в 2025 много — но ценность оседает у сетей с реальной выручкой от комиссий, а не просто с большим числом сообщений.",
     ],
     tips: [
       "Разработчикам: Hyperlane registry и audited route configs — не принимай по умолчанию routes вслепую.",
@@ -665,14 +665,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Incentiv сеть — incentiv.net L1 с soulbound incentives и gamified on-chain economy.",
     long:
-      "Incentiv — blockchain сеть designing tokenomics around soulbound токены and behavioral incentives on incentiv.net.",
+      "Incentiv — блокчейн-сеть, строящая токеномику вокруг soulbound-токенов и поведенческих стимулов на incentiv.net.",
     tagline: "Incentiv — L1 с soulbound incentive дизайн.",
     highlight:
       "Incentiv.net экспериментирует с non-transferable токены и reward loops за on-chain actions — anti-sybil и pro-engagement дизайн. Testnet кампании награждают consistent behavior vs wash txs. Для исследователей tokenomics и фармеров новых L1 narratives. Soulbound mechanics — ошибки permanent, unwanted SBT не продать. дорожная карта управление и мейннет — типичный для новой chain.",
     facts: [
       "Soulbound токены хайп 2022–2024: Incentiv builds chain-level SBT — UX friction high для normies.",
       "Anti-sybil через SBT: фармеры create one identity per person constraint — рынки для verified аккаунты emerge illegally.",
-      "New L1 incentive дизайн: game theory looks elegant in whitepaper, breaks under mercenary capital.",
+      "Дизайн стимулов новых L1: в белой книге теория игр выглядит изящно, но ломается при встрече с наёмным капиталом.",
     ],
     tips: [
       "Читай, какие actions mint soulbound токены — часть marks irreversible reputation.",
@@ -690,8 +690,8 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     highlight:
       "Infinifi.xyz упаковывает fixed доходность стратегии для уставших от variable lending rates: curated хранилища, duration choices, прозрачные комиссии. Конкурирует с Pendle fixed side, Notional, Element. Smart контракт риск underlying protocols compounded — InfiniFi wrapper слой. Fixed rate привлекателен при high variable rates; менее при падении база rates. Сверяй зрелость dates и ранний exit penalties.",
     facts: [
-      "Fixed доходность meta 2024: Pendle TVL billions — InfiniFi and peers fight для «set and forget stables» segment.",
-      "Fixed rate часто achieved через derivatives — пользователь may not see underlying counterparty риск.",
+      "Мета фиксированной доходности в 2024: TVL Pendle в миллиардах, а InfiniFi и его конкуренты бьются за сегмент «вложил в стейблы и забыл».",
+      "Фиксированную ставку обычно собирают через деривативы — и пользователь не всегда видит стоящий за ней риск контрагента.",
       "стратегия curator failure: one bad underlying протокол drags entire fixed хранилище — diversification matters.",
     ],
     tips: [
@@ -705,7 +705,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Infinity Ground — infinityg.ai AI × игровой платформа: UGC, agents и on-chain game активы.",
     long:
-      "Infinity Ground — платформа combining AI agents, пользователь-generated game content and Web3 ownership on infinityg.ai.",
+      "Infinity Ground — платформа, соединяющая ИИ-агентов, пользовательский игровой контент и владение активами в Web3 на infinityg.ai.",
     tagline: "Infinity Ground — AI игровой и UGC платформа.",
     highlight:
       "Infinityg.ai — creator economy в играх: AI tools генерируют content, blockchain фиксирует ownership и награды creators. Narrative пересекается с AI agent игровой и modular engines. Ранняя стадия — демо, списки ожидания, potential токены/баллы. Для creators с AI game активы и crypto-нативная monetization. Качество AI output и удержание платформа не доказаны at scale.",
@@ -718,14 +718,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
       "Экспортируй и бэкапь created активы off-платформа — ранние платформы закрываются без migration.",
     ],
     warnings: [
-      "UGC IP rights мутны с AI training — читай creator ToS перед commercial use.",
+      "С правами на пользовательский контент при обучении моделей всё мутно — читай условия для авторов до коммерческого использования.",
     ],
   },
   initia: {
     short:
       "Initia — initia.xyz modular L1 «interwoven rollups»: приложения-specific chains с unified ликвидность.",
     long:
-      "Initia — blockchain платформа для launching interwoven rollups: each приложения gets optimized chain while sharing Initia ликвидность and безопасность on initia.xyz.",
+      "Initia — платформа для запуска переплетённых роллапов: каждое приложение получает свою оптимизированную сеть, но делит общую ликвидность и безопасность Initia на initia.xyz.",
     tagline: "Initia — interwoven rollups и modular L1.",
     highlight:
       "Initia.xyz продвигает «interwoven rollups» — Minitias (приложения chains) на Initia L1 с нативная interoperability и shared ликвидность. Testnet и builder programs привлекли Cosmos и modular blockchain разработчики. INIT токены и ecosystem fund поддерживают deployments. Для devs приложения-specific chains без full L1 из scratch. мост активы только через официальный Initia мост.",
@@ -745,7 +745,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Ink L2 — inkonchain.com Kraken-backed Ethereum L2 для DeFi и on-chain приложения с CEX интеграция narrative.",
     long:
-      "Ink — слой 2 blockchain из Kraken ecosystem on inkonchain.com/приложения: EVM-compatible, focused on trading and DeFi with биржа мост advantages.",
+      "Ink — блокчейн второго уровня из экосистемы Kraken на inkonchain.com: EVM-совместимый, с прицелом на трейдинг и DeFi и преимуществами моста от самой биржи.",
     tagline: "Ink onchain — Kraken L2 для DeFi приложения.",
     highlight:
       "Inkonchain.com — приложения directory Ink chain: DeFi, NFT, trading приложения на Kraken-aligned L2. Нарратив: бесшовный path CEX → on-chain без friction. Optimism stack lineage типичен для биржа L2s. ранний ecosystem incentives и Kraken пользователь funnel. Для пользователей Kraken с self-custody DeFi и разработчики с биржа дистрибуция. Стандартные L2 риски: мост, sequencer downtime, ранний centralization.",
@@ -765,7 +765,7 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Intuition Systems — intuition.systems decentralized knowledge graph и on-chain attestations для trust.",
     long:
-      "Intuition — протокол для creating and querying decentralized attestations, identity signals and knowledge graph on intuition.systems.",
+      "Intuition — протокол для создания и поиска децентрализованных аттестаций, сигналов идентичности и графа знаний на intuition.systems.",
     tagline: "Intuition — on-chain knowledge graph и attestations.",
     highlight:
       "Intuition.systems — пользователи и приложения публикуют attestations о entities, skills, relationships: portable reputation для Web3 social и hiring. Конкурирует с EAS, Lens, Farcaster интеграции. ранний adopters mint и curate attestations; search UX evolving. Для разработчики trust слой без centralized databases. Spam attestations — сверяй reputation attester.",
@@ -805,14 +805,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "IOPn — iopn.io open internet протокол: decentralized identity и connectivity слой для Web3 приложения.",
     long:
-      "IOPn — blockchain протокол для decentralized identity, данные ownership and open internet primitives on iopn.io.",
+      "IOPn — блокчейн-протокол для децентрализованной идентичности, владения данными и примитивов открытого интернета на iopn.io.",
     tagline: "IOPn — open internet протокол on blockchain.",
     highlight:
       "Iopn.io строит self-sovereign identity и peer connectivity — приложения без centralized gatekeepers. Testnet и разработчики гранты для интеграции. Narrative пересекается с ICP, ENS, Ceramic. Ранняя стадия — операторы нод и разработчики primary audience. токены и управление дорожная карта типичны для infra L1. Сверяй официальный IOPn channels — generic acronym attracts copycats.",
     facts: [
-      "Open internet протокол branding 2024: many проекты claim «new internet» — differentiation требует shipped приложения.",
-      "Identity L1 fatigue: пользователи already have ENS, Lens handles — IOPn must prove incremental ценность.",
-      "операторы нод incentives without demand — DePIN pattern repeats до корпоративный pilots land.",
+      "Брендинг «протокол открытого интернета» в 2024: о «новом интернете» заявляют многие, но отличает проекты только выпущенный продукт.",
+      "Усталость от L1 для идентичности: у пользователей уже есть ENS и хэндлы Lens — IOPn ещё предстоит доказать, что он добавляет ценность.",
+      "Стимулы операторам нод при отсутствии спроса — типичная ловушка DePIN, и так будет до первых корпоративных пилотов.",
     ],
     tips: [
       "Разработчикам: оцени IOPn SDK зрелость vs established identity stacks перед migration.",
@@ -825,14 +825,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Irys portal — portal.irys.xyz permanent данные storage (ex-Bundlr) для Arweave и multi-chain приложения.",
     long:
-      "Irys — decentralized данные слой для permanent storage and programmable datachain; portal.irys.xyz для uploads, funding and разработчики tools.",
+      "Irys — децентрализованный слой данных для постоянного хранения и программируемой datachain; загрузки, пополнение баланса и инструменты разработчика живут на portal.irys.xyz.",
     tagline: "Irys — permanent storage и datachain portal.",
     highlight:
       "Portal.irys.xyz — вход для разработчики funding storage uploads в Arweave через Irys bundler: fast uploads, lazy settlement, multi-chain payment. Rebrand Bundlr → Irys consolidated datachain vision. NFT проекты, social приложения, archives с permanent данные. Pay once store forever — upfront цена calculation essential. Для devs с immutable media/metadata.",
     facts: [
-      "Bundlr → Irys rebrand 2024: existing интеграции updated — old docs still confuse разработчики.",
-      "Arweave permanent storage: pay once — but приложения frontends still need hosting elsewhere.",
-      "Irys datachain expands beyond Arweave bundling — watch сеть upgrades для pricing changes.",
+      "Ребрендинг Bundlr в Irys в 2024: действующие интеграции обновили, но старая документация до сих пор путает разработчиков.",
+      "Постоянное хранение в Arweave: платишь один раз, но фронтенд приложения всё равно надо где-то хостить.",
+      "Datachain у Irys выходит за рамки простой упаковки данных для Arweave — следи за обновлениями сети, они меняют тарифы.",
     ],
     tips: [
       "Оцени storage size перед upload — Arweave комиссии upfront; wrong file без refund.",
@@ -845,14 +845,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Ithaca протокол — ithaca.xyz structured products и options DeFi от команды Opyn heritage.",
     long:
-      "Ithaca — DeFi протокол для options and structured products: structured доходность, hedging tools on ithaca.xyz из experienced derivatives команда.",
+      "Ithaca — DeFi-протокол опционов и структурных продуктов: структурная доходность и инструменты хеджирования на ithaca.xyz от команды с опытом в деривативах.",
     tagline: "Ithaca — options и structured DeFi products.",
     highlight:
       "Ithaca.xyz — ончейн-опционы институционального уровня: структурированные продукты с доходностью и защитой от падения. Команда из Opyn — знает подводные камни DeFi-деривативов. Для искушённых пользователей DeFi с греками, экспирацией, риском смарт-контрактов контрагента. ликвидность на exotic structures thin — exit до expiry может быть costly. Не для новичков — misconfigured positions теряют principal.",
     facts: [
       "Opyn Squeeth era pioneers — Ithaca carries lessons из 2022 DeFi options blowups.",
-      "Structured products marketing hides complexity — розничные часто buys «high доходность» without reading payoff diagram.",
-      "Options протокол exploits 2023–2024: oracle and ликвидность pool attacks — audit history matters.",
+      "Маркетинг структурных продуктов прячет сложность — розница покупает «высокую доходность», не взглянув на диаграмму выплат.",
+      "Эксплойты опционных протоколов в 2023–2024 шли через оракулы и пулы ликвидности — история аудитов здесь имеет значение.",
     ],
     tips: [
       "Читай payoff chart перед deposit — понимай max loss scenario.",
@@ -865,13 +865,13 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Jiritsu сеть — jiritsu.network верифицируемый off-chain compute и oracles для RWA и payments.",
     long:
-      "Jiritsu — инфраструктура для верифицируемый off-chain данные and computation: ZK/подтверждение-based oracles для реальный-world активы and fintech on jiritsu.network.",
+      "Jiritsu — инфраструктура для проверяемых офчейн-данных и вычислений: оракулы на ZK-пруфах для реальных активов и финтеха на jiritsu.network.",
     tagline: "Jiritsu — верифицируемый compute для RWA.",
     highlight:
       "Jiritsu.network — RWA и payment поставщики с cryptographic proofs off-chain state: bank balances, invoices, identity checks. B2B infra, не consumer приложения. Partnerships с fintech и tokenization платформы. Конкурирует с Chainlink Functions, Pyth, custom ZK oracle stacks. токены и node programs для ранний securers. долгий sales cycles — розничные airdrop uncertain.",
     facts: [
       "RWA oracle meta 2024–2025: Jiritsu, Chainlink, RedStone compete для tokenized treasury интеграции.",
-      "верифицируемый compute whitepapers abundant — production bank интеграции scarce and NDA-shrouded.",
+      "Белых книг про проверяемые вычисления хватает, а вот боевых интеграций с банками мало, и все они спрятаны за NDA.",
       "Regulatory clarity on RWA oracles lag — подтверждение of reserve ≠ legal ownership transfer.",
     ],
     tips: [
@@ -885,13 +885,13 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Kadena — kadena.io PoW L1 с Pact smart контракт; исторически корпоративный-focused chain в трудном положении.",
     long:
-      "Kadena — подтверждение-of-work blockchain with Pact language, chainweb multi-chain architecture and корпоративный partnerships on kadena.io.",
+      "Kadena — блокчейн на proof-of-work с языком Pact, мультичейн-архитектурой Chainweb и корпоративными партнёрствами на kadena.io.",
     tagline: "Kadena — PoW L1 и Pact smart контракт.",
     highlight:
       "Kadena.io когда-то продвигала корпоративный-grade PoW с free газ через газ stations — KDA ecosystem проиграла EVM chains по разработчики внедрение. 2024–2025 concerns о continuity — сверяй status перед investment. Chainweb architecture интересна technically; ликвидность и dApp количество упали с пик. Для legacy KDA holders и researchers — не по умолчанию для новых Web3-сборок.",
     facts: [
-      "Kadena пик 2021–2022: KDA top-50 рынок cap — TVL and dev activity never matched хайп.",
-      "газ station модели subsidized txs — unsustainable without treasury refill; economics strained in bear.",
+      "Пик Kadena пришёлся на 2021–2022: KDA входил в топ-50 по капитализации, но ни TVL, ни активность разработчиков за хайпом так и не поспели.",
+      "Модель газовой станции субсидирует транзакции — без пополнения казны это не работает, и на медвежьем рынке экономика трещит.",
       "Pact language niche: no EVM compatibility — мост to Ethereum ecosystem limited разработчики pool.",
     ],
     tips: [
@@ -925,14 +925,14 @@ export const WEB3_BATCH_3: Record<string, PlatformContent> = {
     short:
       "Kamino Finance — свопы.kamino.finance Solana DeFi hub: lending, ликвидность хранилища и automated стратегии.",
     long:
-      "Kamino — leading Solana DeFi протокол: CLMM ликвидность, multiply стратегии, lending рынки and свопы interface on свопы.kamino.finance.",
+      "Kamino — ведущий DeFi-протокол на Solana: концентрированная ликвидность, стратегии с мультипликатором, рынки кредитования и интерфейс свопов на swap.kamino.finance.",
     tagline: "Kamino — automated ликвидность и lending на Solana.",
     highlight:
-      "Kamino.finance became core Solana DeFi after FTX collapse recovery: auto-compounding хранилища, leveraged LP, kmno управление токены. свопы subdomain handles маршрутизация; main приложения для хранилища and lending. High yields on volatile pairs = high IL and liquidation риск on multiply. интеграции with Jupiter, Sanctum, restaking narratives. Для experienced Solana DeFi пользователи — monitor health factor on leveraged positions.",
+      "Kamino.finance стал ядром DeFi на Solana после восстановления от краха FTX: хранилища с автокомпаундингом, LP с плечом и токен управления KMNO. Поддомен свопов отвечает за маршрутизацию, основное приложение — за хранилища и кредитование. Высокая доходность на волатильных парах означает и высокие непостоянные потери, и риск ликвидации в стратегиях с мультипликатором. Есть интеграции с Jupiter, Sanctum и нарративом рестейкинга. Продукт для опытных пользователей DeFi на Solana — следи за фактором здоровья позиций с плечом.",
     facts: [
-      "Kamino TVL billions пик 2024 Solana сезон — multiply хранилища amplified both gains and liquidations in memecoin volatility.",
-      "KMNO токены запуск followed баллы сезон — фармеры debated sybil rules and allocation fairness.",
-      "Solana congestion March 2024: liquidations failed to land — пользователи lost more than expected in stress test.",
+      "TVL Kamino измерялся миллиардами на пике сезона Solana в 2024 — хранилища с мультипликатором усиливали и прибыль, и ликвидации на мемкоин-волатильности.",
+      "Запуск токена KMNO шёл следом за сезоном баллов — фармеры спорили о правилах отсечения сибилов и справедливости аллокации.",
+      "Заторы в Solana в марте 2024: транзакции ликвидации не проходили, и на этом стресс-тесте пользователи потеряли больше, чем рассчитывали.",
     ],
     tips: [
       "На multiply хранилища ставь alert на collateral ratio — Solana blocks fill fast в crashes.",
