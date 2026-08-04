@@ -126,7 +126,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Theradius — on-chain social layer и community markets: радиус доверия вокруг identity и reputation.",
     long:
       "Theradius.xyz экспериментирует с social graph, reputation и tokenized community mechanics. Ранняя экосистема — следи за roadmap на официальном сайте.",
-    tagline: "Theradius — социальный граф с skin in the game.",
+    tagline: "Theradius — социальный граф, где у каждого мнения есть денежная ставка.",
     highlight:
       "Theradius позиционируется как протокол для community-native экономики: участники строят reputation, участвуют в markets вокруг social signals и получают on-chain incentives. Не классический DeFi DEX — скорее социальная инфраструктура с криптопримитивами. Для early adopters — подключение кошелька, квесты и community events. Ликвидность и product-market fit на ранней стадии — проверяй активность в официальных каналах, не только landing page.",
     facts: [
@@ -210,7 +210,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
     highlight:
       "Tradegenius комбинирует market data, on-chain analytics и резюме в стиле LLM для торговых решений. Для розничных трейдеров — дашборд и alerts; для профи — API и настраиваемые вотчлисты. Важно: AI-сигналы ≠ гарантированная альфа — бэктест и бумажная торговля перед реальным капиталом. Проверяй модель подписки, источники данных и политику конфиденциальности. Не подключай exchange API keys с withdraw permissions — read-only достаточно для analytics.",
     facts: [
-      "AI trading tools boom 2024: сотни «ChatGPT for trading» landing pages — Tradegenius в cohort serious analytics, не meme bots.",
+      "Бум ИИ-инструментов для трейдинга в 2024: сотни лендингов в духе «ChatGPT для торговли» — Tradegenius относится к серьёзной аналитике, а не к мем-ботам.",
       "Retail traders overfit на historical AI signals — один regime change обнуляет «winning strategy» за неделю.",
       "API key leaks через third-party дашборды — классический вектор drain; read-only keys industry standard.",
     ],
@@ -272,7 +272,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
     facts: [
       "Sybil wars 2024: после крупных airdrop protocols нанимали Trusta-подобные scoring — farmers ответили multi-wallet arms race.",
       "Trust скор как привратник: легитимные пользователи иногда flagged false positive — тикеты в саппорт и апелляции стали новой нормой.",
-      "AI reputation layer — hot B2B in crypto; розничных трейдеров rarely sees product, feels outcome in airdrop eligibility.",
+      "Слой репутации на ИИ — горячая B2B-тема в крипте: розничный трейдер сам продукт почти не видит, но ощущает результат при отборе на эйрдроп.",
     ],
     tips: [
       "Веди один «main» кошелёк с organic history — scatter wallets hurt оценки доверия на некоторых campaigns.",
@@ -290,8 +290,8 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
     highlight:
       "TYB (Try Your Best) соединяет потребительские бренды и Web3-механику: пользователи вступают в бренд-сообщества, выполняют квесты, собирают награды и NFT-подобные бейджи. Для брендов — CRM 2.0 с криптонативной аудиторией; для пользователей — early доступ и эйрдропы от партнёров. Не DeFi — слой потребительского вовлечения. Проверяй privacy при linking social accounts. Скам-клоны часто имитируют популярные бренд-кампании.",
     facts: [
-      "Brand loyalty Web3 2023–2025: Nike, Starbucks experiments — TYB infrastructure для smaller брендов wanting same playbook.",
-      "UGC quests создают всплески вовлечения — then обрыв удержания when rewards pause; брендов learn hard lesson.",
+      "Программы лояльности в Web3 в 2023–2025: после экспериментов Nike и Starbucks TYB даёт ту же механику брендам поменьше.",
+      "Квесты с пользовательским контентом дают всплеск вовлечения, но стоит поставить награды на паузу — и удержание обрывается. Бренды усваивают этот урок дорогой ценой.",
       "Fake TYB campaign links in Instagram DMs — classic drain vector targeting brand fans.",
     ],
     tips: [
@@ -318,7 +318,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Проверь file размер позиции limits и current AR/Irys fees перед bulk upload — cost не linear для huge files.",
     ],
     warnings: [
-      "Permaweb ≠ editable — опечатка в metadata permanent; double-check before upload.",
+      "Постоянное хранение не значит редактируемое: опечатка в метаданных останется навсегда — перепроверяй перед загрузкой.",
     ],
   },
   unavatar: {
@@ -328,10 +328,10 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Unavatar.io агрегирует аватары из Twitter/X, GitHub, Gravatar и др. — утилитарность service, часто embed в Web3 дашборды.",
     tagline: "Unavatar — одна ссылка, аватар из любой соцсети.",
     highlight:
-      "Unavatar — developer утилитарность, не crypto protocol: GET запрос по username возвращает avatar image from multiple providers. В каталоге Web3 часто используется в таблиц лидеров, social торговых интерфейсов и квест-платформами (пример URL: unavatar.io/x/variational_io). Fallback chain когда primary provider fails. Для разработчиков — бесплатный тир и CDN; для пользователей — кошелёк не нужен. Приватность: запрос раскрывает интерес к конкретному handle в логах Unavatar.",
+      "Unavatar — утилита для разработчиков, а не крипто-протокол: GET-запрос по имени пользователя возвращает аватар, собранный из нескольких источников. В Web3 его часто встраивают в таблицы лидеров, социальные торговые интерфейсы и квест-платформы (пример адреса: unavatar.io/x/variational_io). Если основной источник недоступен, срабатывает цепочка запасных. Разработчикам доступны бесплатный тариф и CDN, пользователю кошелёк не нужен. По приватности есть нюанс: сам запрос раскрывает интерес к конкретному аккаунту в логах Unavatar.",
     facts: [
       "Unavatar от @Diego Haz — популярен в dev-Twitter как подключаемый микросервис аватаров.",
-      "Web3 дашборды embed Unavatar for CT identity — Variational и аналоги show faces without building own scraper.",
+      "Web3-дашборды встраивают Unavatar, чтобы показывать лица из крипто-Twitter — Variational и подобные обходятся без собственного парсера.",
       "Изменения API провайдеров (лимиты Twitter/X) ломают резолвинг аватаров — бремя поддержки Unavatar реально.",
     ],
     tips: [
@@ -345,7 +345,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
     short:
       "Unichain — L2 от Uniswap Labs: быстрые обмены, lower fees и home chain для Uniswap ecosystem.",
     long:
-      "Unichain.org — OP Stack L2, built for DeFi with Uniswap as якорным приложением. Портал Explore для экосистемных dApps и моста.",
+      "Unichain.org — L2 на OP Stack, построенный под DeFi, где якорным приложением выступает Uniswap. Раздел Explore ведёт к dApps экосистемы и мосту.",
     tagline: "Unichain — L2, где Uniswap не гость, а хозяин.",
     highlight:
       "Uniswap Labs запустила Unichain как выделенный L2 для ликвидности и торговли: субсекундные блоки, низкие комиссии, нативная интеграция с видением Uniswap v4. Для LP и трейдеров — мост активов, обмен, исследуй экосистемные приложения на unichain.org/explore. Incentive programs и potential UNI-related rewards drive early activity. Конкуренция с Base, Arbitrum — Unichain ставит на brand Uniswap + developer гранты. Стандартные риски L2: мост, секвенсор, баги контрактов.",
@@ -405,10 +405,10 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
     short:
       "Corn — Bitcoin DeFi chain: usecorn.com hub для BTC yield, мостов и native Bitcoin finance apps.",
     long:
-      "Usecorn.com — entry to Corn Network ecosystem: Bitcoin-ориентированные приложения L2/L1 for yield, lending and trading with BTC as первостепенным активом.",
+      "Usecorn.com — вход в экосистему Corn Network: приложения уровня L1 и L2 вокруг Bitcoin для доходности, кредитования и торговли, где BTC остаётся главным активом.",
     tagline: "Corn — DeFi, где BTC не второстепенный guest asset.",
     highlight:
-      "Corn Network targets «Bitcoin DeFi» niche: заворачивай BTC, зарабатывай доходность, use DeFi primitives without leaving Bitcoin security narrative. Usecorn.com — marketing and app hub. Competition intense — Merlin, B², Botanix fight for same users. Bridge security и BTC peg mechanics — critical due diligence. Ранние стимулы разгоняют TVL — органическое использование сложнее измерить.",
+      "Corn Network метит в нишу «DeFi на Bitcoin»: оборачиваешь BTC, зарабатываешь доходность и пользуешься примитивами DeFi, не выходя из нарратива безопасности Bitcoin. Usecorn.com выполняет роль маркетингового и приложенческого хаба. Конкуренция жёсткая: Merlin, B² и Botanix бьются за тех же пользователей. Безопасность моста и механика привязки BTC — то, что нужно проверять в первую очередь. Ранние стимулы разгоняют TVL, а вот органическое использование измерить куда сложнее.",
     facts: [
       "Войны TVL в BTC DeFi 2024–2025: Corn вышел в переполненное поле после возрождения Bitcoin через ETF.",
       "Поинт-кампании раздули TVL — падение после TGE исторически 40–70% на похожих цепях.",
@@ -425,10 +425,10 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
     short:
       "Usual — RWA stablecoin protocol: usual.money mints USD0 backed by real-world assets и DeFi collateral.",
     long:
-      "Usual.money issues USD0 stablecoin with transparency on reserves — bridge between доходность TradFi and on-chain liquidity.",
+      "Usual.money выпускает стейблкоин USD0 с прозрачными резервами — мост между доходностью традиционных финансов и ончейн-ликвидностью.",
     tagline: "Usual — стейбл с RWA backing, не только алгоритмический peg.",
     highlight:
-      "Usual Protocol tokenizes treasury and credit exposure into USD0 — users mint/redeem against approved collateral basket. For DeFi — stablecoin for LP and lending; for ищущих доходность — базовая доходность RWA minus protocol fees. Post-UST world — reserve transparency is marketing and survival. Check usual.money дашборды for backing composition. Smart contract, custody and RWA контрагентов risks apply.",
+      "Usual Protocol токенизирует казначейские бумаги и кредитную экспозицию в USD0: пользователи выпускают и погашают токен против одобренной корзины залога. Для DeFi это стейблкоин под пулы ликвидности и кредитование, а для тех, кто ищет доходность, — базовая ставка по реальным активам за вычетом комиссий протокола. После краха UST прозрачность резервов стала одновременно и маркетингом, и условием выживания. Состав обеспечения смотри на дашбордах usual.money. Действуют риски смарт-контракта, хранения и контрагентов по реальным активам.",
     facts: [
       "Гонка RWA stablecoin 2024: Usual конкурировал с Ethena, Ondo — каждый заявлял «real yield» превосходство.",
       "TVL USD0 после запуска рос на стимулах — скептики следили за очередями погашения в стресс-сценариях.",
@@ -448,7 +448,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Vana.org координирует датасеты, принадлежащие сообществу, для ML-обучения — альтернатива дата-монополиям Big Tech.",
     tagline: "Vana — твои данные в DAO, не в silo Google.",
     highlight:
-      "Vana строит network of DataDAOs: участники загружают structured data, валидаторы проверяют качество, buyers (AI labs) pay доступ. Token incentives align contributors and curators. For ML engineers — licensed datasets; for individuals — монетизация данных, которые создаёшь. Privacy and consent critical — read vana.org policies. AI×crypto crowded — Vana differentiates on data ownership narrative.",
+      "Vana строит сеть из DataDAO: участники загружают структурированные данные, валидаторы проверяют качество, а покупатели в лице ИИ-лабораторий платят за доступ. Токен-стимулы связывают интересы поставщиков и кураторов. ML-инженерам это даёт лицензированные датасеты, обычным людям — возможность монетизировать данные, которые они и так создают. Приватность и согласие здесь принципиальны, поэтому политику на vana.org стоит прочитать. Ниша ИИ и крипты переполнена, и Vana отстраивается нарративом владения данными.",
     facts: [
       "Vana подняла заметный раунд в волне data DAO — сравнения с Ocean Protocol неизбежны.",
       "Квесты data contribution привлекли sybil uploads — контроль качества стал бутылочным горлышком.",
@@ -468,7 +468,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Vest Markets — ончейн-торговая платформа для позиций с плечом. Trade.vestmarkets.com — primary interface каталога.",
     tagline: "Vest Markets — perp trading terminal для active traders.",
     highlight:
-      "Vest Markets offers perpetual contracts with web trading UI: подключи кошелёк, select market, manage margin. Part of long tail perp DEX competition — сравнивай комиссии, funding and oracle sources with устоявшимися площадками. Liquidity on alt pairs may be thin — slippage hurts размер позиции. Audit status and команда doxxing — verify before depositing collateral.",
+      "Vest Markets предлагает бессрочные контракты через веб-интерфейс: подключаешь кошелёк, выбираешь рынок, управляешь маржой. Это длинный хвост конкуренции среди перп-DEX, поэтому комиссии, ставки финансирования и источники оракулов стоит сравнивать с устоявшимися площадками. Ликвидность на альтернативных парах бывает тонкой, и проскальзывание бьёт по размеру позиции. Статус аудита и публичность команды проверяй до внесения залога.",
     facts: [
       "Emerging markets crypto trading grew 2024 — Vest positioned for regions underserved by US-centric CEX.",
       "Thin liquidity perp DEX: one whale order moves price 5% — retail stops hunted on low depth books.",
@@ -488,7 +488,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Vlayer.xyz builds coprocessor infra — prove real-world web data in smart contracts via zero-knowledge.",
     tagline: "Vlayer — «источник правды» из интернета, доказуемо on-chain.",
     highlight:
-      "Vlayer enables smart contracts to consume verified оффчейн data (APIs, websites) with ZK proofs of authenticity. Use cases: prediction market resolution, RWA price feeds, identity checks. Developer infra — not retail app. Partners integrate vlayer SDK; users feel it in dApps using verified web proofs. Proving cost and latency — practical limits. Follow vlayer.xyz docs for supported proof types.",
+      "Vlayer позволяет смарт-контрактам работать с проверенными офчейн-данными из API и веб-страниц, подтверждая подлинность ZK-пруфами. Сценарии — разрешение рынков предсказаний, ценовые фиды для реальных активов, проверки идентичности. Это инфраструктура для разработчиков, а не приложение для розницы: партнёры встраивают SDK, а пользователи ощущают результат в dApps с проверяемыми веб-пруфами. Практические ограничения — стоимость и задержка генерации пруфов. Поддерживаемые типы пруфов смотри в документации на vlayer.xyz.",
     facts: [
       "ZK coprocessor race 2024: vlayer, TLSNotary, Reclaim — each attacks oracle trust problem differently.",
       "Web2 API terms often prohibit on-chain republishing — legal gray zone for verified fetch products.",
@@ -508,7 +508,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Vooi.io aggregates perpetual trading across chains — app.vooi.io entry with referral support in catalog.",
     tagline: "Vooi — perp на нескольких chain без десяти вкладок.",
     highlight:
-      "Vooi нацелен на фрагментированный UX perp: один интерфейс, несколько бэкендов цепей, общая абстракция аккаунта где возможно. Referral link in catalog (pending program) — verify official terms on app.vooi.io. Compare funding, supported assets and withdrawal paths per chain. Cross-chain perp adds bridge risk on top of trading risk — understand settlement flow.",
+      "Vooi берётся за фрагментированный интерфейс перпетуалов: один фронтенд, несколько сетей в бэкенде и общая абстракция аккаунта там, где это возможно. Реферальная ссылка в каталоге относится к программе, которая ещё не запущена, — официальные условия сверяй на app.vooi.io. Сравнивай ставки финансирования, доступные активы и пути вывода в каждой сети. Межсетевые перпетуалы добавляют риск моста поверх торгового риска, так что разберись в схеме расчётов.",
     facts: [
       "Multi-chain perp 2024 narrative — Vooi among apps chasing Hyperliquid refugees across L2s.",
       "Referral code CAD7J3U in catalog URL — typical growth loop; terms change pre-TGE.",
@@ -528,7 +528,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Wallet on wallet.tx.xyz ties to Tempo chain — send/receive stables with UX optimized for payments, not DeFi degens.",
     tagline: "Tempo Wallet — кошелёк для платежей, не для 100 pending swaps.",
     highlight:
-      "Tempo wallet (wallet.tx.xyz) дополняет платёжный нарратив Tempo L1: чистый поток отправки, низкие комиссии, интеграция тестнет-крана. Если Tempo преуспеет как платёжная магистраль, wallet is default onboarding. Early stage — features evolve with mainnet. Не храни крупные балансы на бета-кошельках — используй аппаратный кошелёк для сбережений, горячий для экспериментов.",
+      "Tempo wallet (wallet.tx.xyz) дополняет платёжный нарратив сети Tempo: чистый сценарий отправки, низкие комиссии, встроенный тестнет-кран. Если Tempo взлетит как платёжная магистраль, этот кошелёк станет точкой входа по умолчанию. Стадия ранняя, набор функций меняется вместе с мейннетом. Не держи крупные балансы в бета-кошельках: сбережения — на аппаратном, эксперименты — на горячем.",
     facts: [
       "Payment chain + native wallet pattern — Tempo copies successful L2 onboarding playbooks.",
       "wallet.tx.xyz легко опечататься при фишинге — добавь в закладки официальную ссылку из docs.tempo.xyz.",
@@ -548,7 +548,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "WalletConnect.network — industry standard for WalletConnect v2: thousands of wallets and dApps interoperate without browser extension lock-in.",
     tagline: "WalletConnect — мост между dApp и твоим кошельком.",
     highlight:
-      "WalletConnect lets users connect MetaMask Mobile, Rainbow, Trust and hundreds others to any dApp via зашифрованную сессию and QR/диплинк. For пользователей — verify domain in wallet before approve; for devs — SDK integration standard. WalletConnect Network adds relay incentives and decentralization roadmap. Скам-dApps злоупотребляют WalletConnect ежедневно — кошелёк показывает источник, пользователь должен его прочитать.",
+      "WalletConnect связывает MetaMask Mobile, Rainbow, Trust и сотни других кошельков с любым dApp через зашифрованную сессию по QR-коду или диплинку. Пользователю важно сверять домен в кошельке до подтверждения, разработчику — интеграция SDK давно стала стандартом. WalletConnect Network добавляет стимулы релеям и планы по децентрализации. Скам-приложения злоупотребляют WalletConnect ежедневно: кошелёк честно показывает источник запроса, но прочитать его должен сам пользователь.",
     facts: [
       "WalletConnect v2 migration 2023 — broke legacy dApps; ecosystem consolidated on relay network.",
       "Phishing sites trigger WalletConnect — user approves on fake Uniswap, drains in seconds.",
@@ -565,14 +565,14 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
     short:
       "Walrus — decentralized storage на Sui: walrus.xyz для blob storage и publish data on-chain cheaply.",
     long:
-      "Walrus Protocol on Sui provides programmable storage — разработчики хранят большие блобы with стирающим кодированием and Sui coordination.",
+      "Walrus Protocol на Sui даёт программируемое хранилище: разработчики держат большие блобы данных со стирающим кодированием и координацией через Sui.",
     tagline: "Walrus — хранилище для Sui dApps, не AWS invoice.",
     highlight:
-      "Walrus (Mysten/Sui ecosystem) offers decentralized blob storage integrated with Sui transactions: games, NFTs and AI apps store media on Walrus, anchor hashes on-chain. For разработчиков — SDK and testnet; for пользователей — feel via apps using Walrus backends. Compare with Arweave (permanent) and IPFS (pinning) — Walrus optimized for Sui composability.",
+      "Walrus из экосистемы Mysten и Sui предлагает децентрализованное хранение блобов, связанное с транзакциями Sui: игры, NFT и ИИ-приложения держат медиа в Walrus, а хеши закрепляют ончейн. Разработчикам доступны SDK и тестнет, пользователи ощущают это через приложения, работающие на Walrus. В сравнении с Arweave, где хранение постоянное, и IPFS с его пиннингом, Walrus оптимизирован под совместимость с Sui.",
     facts: [
       "Walrus launch on Sui — storage narrative paired with Sui gaming and AI agent boom 2024.",
       "Стирающее кодирование снижает стоимость против полной репликации — компромиссы по задержке извлечения обсуждаются разработчиками.",
-      "Sui ecosystem гранты pushed Walrus integrations — many demos, fewer production apps yet.",
+      "Гранты экосистемы Sui подтолкнули интеграции Walrus — демо много, а боевых приложений пока заметно меньше.",
     ],
     tips: [
       "Разработчикам: тестируй задержку извлечения под нагрузкой — дешёвое хранилище ничего не значит, если медленное.",
@@ -598,7 +598,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Устанавливай границы проскальзывания в намерениях — солверы оптимизируют для себя без ограничений.",
     ],
     warnings: [
-      "Intent signing still approves token доступ — read permissions carefully.",
+      "Подпись интента всё равно выдаёт доступ к токенам — внимательно читай, какие права ты подтверждаешь.",
     ],
   },
   welf: {
@@ -608,10 +608,10 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Welf.com — fintech-meets-Web3 платформа на ранней стадии; проверяй актуальные продукты на сайте.",
     tagline: "Welf — crypto finance для everyday spending narrative.",
     highlight:
-      "Welf positions at intersection of traditional fintech UX and crypto rails — potential card, wallet or reward products depending on launch phase. For catalog tracking — monitor welf.com for official product announcements. Consumer crypto crowded (Crypto.com, Coinbase Card) — Welf must differentiate on fees or rewards. KYC and regional availability gate most пользователей.",
+      "Welf стоит на стыке привычного финтех-интерфейса и криптовалютных рельсов: в зависимости от стадии запуска это может быть карта, кошелёк или программа вознаграждений. Для отслеживания в каталоге следи за официальными анонсами на welf.com. Потребительский сегмент крипты плотно занят Crypto.com и Coinbase Card, так что Welf придётся отличаться комиссиями или кешбэком. Для большинства пользователей вход ограничен KYC и доступностью в регионе.",
     facts: [
-      "Crypto card wave 2021–2024: dozens launched, many на паузе after issuer partner exits.",
-      "Consumer Web3 needs compliance budget — small команды struggle vs Coinbase scale.",
+      "Волна крипто-карт 2021–2024: запустились десятки продуктов, и многие встали на паузу после ухода банков-эмитентов.",
+      "Потребительскому Web3 нужен бюджет на соответствие требованиям — маленьким командам тягаться с масштабом Coinbase тяжело.",
       "Бренд Welf общий — проверяй SSL welf.com; несвязанные токены «Welf» существуют на DEX.",
     ],
     tips: [
@@ -628,7 +628,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Wormhole protocol powers transfers and generic messaging between major L1s/L2s — backbone for multichain DeFi.",
     tagline: "Wormhole — мост между экосистемами, когда один chain мало.",
     highlight:
-      "Wormhole Portal (wormhole.com) — official UI for bridging assets; W token governs protocol. Huge hack history ($320M 2022) led to security overhaul and guardian network hardening — still top bridge target for scammers fake sites. For пользователей — only official portal, verify token addresses on destination. For devs — Wormhole Connect embeds bridging. Native USDC CCTP competes on some routes.",
+      "Wormhole Portal (wormhole.com) — официальный интерфейс для переводов активов, а токен W отвечает за управление протоколом. После крупного взлома на $320 млн в 2022 году безопасность серьёзно переработали и укрепили сеть стражей, но мост по-прежнему остаётся излюбленной мишенью для поддельных сайтов. Пользователю — только официальный портал и обязательная сверка адресов токенов в сети назначения. Разработчикам Wormhole Connect позволяет встроить переводы к себе. На части маршрутов конкурирует нативный CCTP от USDC.",
     facts: [
       "2022 Wormhole hack — one of largest bridge exploits; protocol survived, trust rebuilt slowly.",
       "Airdrop токена W 2024 — ранние пользователи моста праздновали; сибил-фильтры спорны.",
@@ -648,7 +648,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Xion (xion.burnt.com) targets mainstream пользователей — abstract crypto complexity, gasless feel, Web2-smooth signup.",
     tagline: "Xion — chain для обычных людей, не только для seed phrase veterans.",
     highlight:
-      "Burnt's Xion removes friction: аккаунты на passkey, спонсируемый газ, встроенные потребительские приложения. For crypto natives — feels centralized-ish; for newcomers — feature. Testnet campaigns and mainnet apps on xion.burnt.com. Конкуренция: Solana Mobile, социальные приложения Base. Trade-off: модель хранения and recovery differ from pure EOA wallets.",
+      "Xion от Burnt убирает трение: аккаунты на passkey, спонсируемый газ, встроенные потребительские приложения. Крипто-нативным пользователям это кажется чересчур централизованным, новичкам — удобной функцией. Кампании тестнета и приложения мейннета живут на xion.burnt.com. Конкуренты — Solana Mobile и социальные приложения в Base. Плата за удобство: модель хранения ключей и восстановления доступа отличается от классических кошельков.",
     facts: [
       "Нарратив потребительской цепи 2024–2025: Xion, игровые телефоны Sui — битва за некрипто-пользователя.",
       "Seedless onboarding — users love until they need cross-wallet portability.",
@@ -668,7 +668,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Beta.xo.market — interface для markets на sports, crypto events и macro outcomes — shares on predictions.",
     tagline: "XO — ставь на исход, но через shares, не букмекер.",
     highlight:
-      "XO Market offers prediction market UX: browse markets, buy YES/NO shares, profit on correct resolution. Beta tag means product evolving — liquidity varies wildly by event. Regulatory gray zones by jurisdiction — verify eligibility. Compare resolution rules with Polymarket/Kalshi before размер позиции. Криптонативная аудитория, ончейн-расчёты.",
+      "XO Market работает как классический рынок предсказаний: смотришь события, покупаешь доли «да» или «нет» и зарабатываешь на верном исходе. Пометка «бета» означает, что продукт ещё меняется, а ликвидность сильно скачет от события к событию. Регулирование в разных юрисдикциях серое — проверь, доступен ли сервис тебе. Перед крупной позицией сравни правила разрешения споров с Polymarket и Kalshi. Аудитория крипто-нативная, расчёты ончейн.",
     facts: [
       "Prediction market renaissance post-Polymarket 2024 — XO among challengers for crypto event niches.",
       "Beta liquidity: tight spreads on Super Bowl, empty books on obscure crypto governance votes.",
@@ -685,10 +685,10 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
     short:
       "Xter.io — Web3 gaming platform: launch games, NFT assets и player rewards в одной экосистема.",
     long:
-      "Xter aggregates game publishing tools and player-facing hub — quests, эйрдропы и marketplace для blockchain games.",
+      "Xter объединяет инструменты издания игр и хаб для игроков — квесты, эйрдропы и маркетплейс для блокчейн-игр.",
     tagline: "Xter — игровой хаб, где progress и assets on-chain.",
     highlight:
-      "Xter.io supports game studios and players: discover games, подключи кошелёк, earn campaign rewards. Not single AAA title — platform play like Gala with regional focus. Token and NFT-эйрдропы drive user spikes; retention depends on fun, not only incentives. Verify game contract addresses on xter.io — third-party fake games common.",
+      "Xter.io работает и со студиями, и с игроками: находишь игру, подключаешь кошелёк, получаешь награды за кампании. Это не одна AAA-игра, а платформа в духе Gala с региональным уклоном. Эйрдропы токенов и NFT дают всплески аудитории, но удержание зависит от того, интересно ли играть, а не только от стимулов. Адреса игровых контрактов сверяй на xter.io — поддельных игр от третьих лиц хватает.",
     facts: [
       "Web3 gaming platform glut 2023–2025 — Xter competes with Immutable, Ronin, dozens regional hubs.",
       "Play-to-earn hangover — users skeptical; platforms push «fun first» marketing again.",
@@ -703,7 +703,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
   },
   yala: {
     short:
-      "Yala — BTC-backed stablecoin protocol на yala.org: mint stable assets against Bitcoin collateral cross-chain.",
+      "Yala — протокол стейблкоина под залог BTC на yala.org: выпускаешь стабильные активы против биткоина в разных сетях.",
     long:
       "Yala.org brings Bitcoin collateralized stablecoins to multiple ecosystems — DeFi with BTC as backbone.",
     tagline: "Yala — стейбл на BTC, не на vapor collateral.",
@@ -728,9 +728,9 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Yaps.kaito.ai tracks «yaps» — engagement metrics for CT accounts; projects use for marketing and airdrop eligibility signals.",
     tagline: "Yaps — скор за CT активность, когда tweets = resume.",
     highlight:
-      "Kaito's Yaps quantifies crypto social influence: post quality, engagement, topic relevance feed into leaderboard scores. For создателей — visibility to projects seeking ambassadors; for projects — identify genuine voices vs bot farms. Спорно: геймификация провоцирует шитпостинг; фармеры оптимизируются под алгоритм. Не кошелёк — подключай аккаунт X по правилам Kaito.",
+      "Yaps от Kaito оцифровывает влияние в крипто-соцсетях: качество постов, вовлечённость и релевантность темы складываются в место в таблице лидеров. Авторам это даёт видимость для проектов, ищущих амбассадоров, а проектам — способ отличить живые голоса от ботоферм. Тема спорная: геймификация провоцирует пустой шитпостинг, а фармеры быстро подстраиваются под алгоритм. Кошелёк тут не нужен — аккаунт X подключается по правилам Kaito.",
     facts: [
-      "Kaito yaps таблицу лидеров 2024 — CT personalities competed publicly; drama when ranks shifted weekly.",
+      "Таблица лидеров Kaito Yaps в 2024: заметные лица крипто-Twitter соревновались публично, и каждая недельная перестановка мест оборачивалась драмой.",
       "Projects used Yaps scores for marketing budgets — «pay the yappers» became industry phrase.",
       "Algorithm gaming — reply gangs and coordinated engagement inflated scores until filters updated.",
     ],
@@ -748,7 +748,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Yellow.org — Web3 financial protocol на ранней/ evolving stage; verify live products on official site.",
     tagline: "Yellow — финансовый layer, следи за актуальным продуктом.",
     highlight:
-      "Yellow brand in crypto often tied to trading or structured products — check yellow.org for current offering (perp, options, yield vault). Generic name attracts scam tokens — only interact via verified contracts linked from official site. Каналы сообщества анонсируют запуски функций; лендинг может отставать.",
+      "Бренд Yellow в крипте обычно связан с торговлей или структурными продуктами — актуальный набор (перпетуалы, опционы, доходные хранилища) смотри на yellow.org. Общее название притягивает скам-токены, поэтому взаимодействуй только с контрактами по ссылкам с официального сайта. Запуски функций анонсируют в каналах сообщества, а лендинг за ними не всегда поспевает.",
     facts: [
       "Single-word color brands in crypto — high scam confusion; yellow.org must fight impersonators.",
       "DeFi protocol pivots common — Yellow roadmap may change quarter to quarter.",
@@ -768,7 +768,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Yupp.ai crowdsources human preference data for AI training — chat, compare models, earn rewards.",
     tagline: "Yupp — голосуй за лучший AI, данные идут в training.",
     highlight:
-      "Yupp gamifies model evaluation: prompt models, blind-compare outputs, vote winner. Data feeds AI labs improving RLHF. Crypto rewards and Web3 логина optional layers — core is preference collection. For AI enthusiasts — playground; for farmers — repetitive voting risks account flag. Privacy: prompts may be logged for training.",
+      "Yupp превращает оценку моделей в игру: задаёшь промпт, вслепую сравниваешь ответы и голосуешь за лучший. Собранные данные идут в ИИ-лаборатории для дообучения. Крипто-награды и вход через Web3 — надстройки, а суть продукта в сборе предпочтений. Энтузиастам ИИ это песочница, а фармерам стоит помнить: однообразное голосование ведёт к блокировке аккаунта. По приватности учитывай, что промпты могут сохраняться для обучения.",
     facts: [
       "Human preference data valuable post-ChatGPT — Yupp among platforms paying for votes.",
       "Model arena memes — users discovered favorite small models beat GPT on niche prompts.",
@@ -788,14 +788,14 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Zama.org pioneers fully homomorphic encryption in Web3 — compute on encrypted data without decrypting on-chain.",
     tagline: "Zama — контракты с секретом на уровне математики, не trust me bro.",
     highlight:
-      "Zama builds fhEVM and tooling so developers write confidential DeFi, voting and identity apps. Данные зашифрованы end-to-end, валидаторы вычисляют вслепую. For privacy maximalists — holy grail; for devs — performance and learning curve real. Partnerships with major L1s announced — follow zama.org developer docs. ZAMA token community anticipated — verify official announcements only.",
+      "Zama делает fhEVM и инструментарий, чтобы разработчики могли писать конфиденциальные приложения для DeFi, голосований и идентичности. Данные зашифрованы сквозным образом, а валидаторы считают вслепую. Для сторонников приватности это святой грааль, но разработчикам придётся считаться с производительностью и порогом входа. Партнёрства с крупными L1 анонсированы — следи за документацией на zama.org. Сообщество ждёт токен ZAMA, но доверяй только официальным анонсам.",
     facts: [
       "FHE considered slower than ZK for many tasks — Zama optimization papers watched by researchers.",
       "Confidential token transfers — dream for institutions entering DeFi without transparent books.",
       "Fake ZAMA token lists on DEX before official launch — classic crypto scam pattern.",
     ],
     tips: [
-      "Developers start with Zama Concrete library tutorials — FHE unlike обычного Solidity.",
+      "Разработчикам стоит начать с туториалов по библиотеке Zama Concrete — FHE устроено совсем не так, как привычный Solidity.",
     ],
     warnings: [
       "Experimental cryptography — not production-ready for all use cases; audit before mainnet funds.",
@@ -808,7 +808,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Zee-verse.com — blockchain game with playable characters, land and token economy; earn-through-gameplay model.",
     tagline: "Zeeverse — лови монстров on-chain, progress = assets.",
     highlight:
-      "Zeeverse combines turn-based RPG mechanics with Web3 ownership: heroes, items and land as NFTs, battles and quests for rewards. For gamers — client download and wallet connect; for дегенов — token and land volatility. Post-2022 P2E crash — sustainable fun questioned; команда updates roadmap on official channels. Gas and chain choice affect UX.",
+      "Zeeverse соединяет пошаговые RPG-механики с владением активами в Web3: герои, предметы и земля в виде NFT, а за бои и квесты дают награды. Игроку нужно скачать клиент и подключить кошелёк, дегенам стоит помнить о волатильности токена и земли. После краха P2E в 2022 году вопрос, останется ли игра интересной надолго, открыт — команда обновляет дорожную карту в официальных каналах. На удобство влияют выбор сети и стоимость газа.",
     facts: [
       "Zeeverse survived P2E winter when many RPG tokens went -95% — small loyal player base remained.",
       "NFT land speculation 2022 peak — empty maps common when player count dropped.",
@@ -828,7 +828,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "App.zerobase.профи — trading interface для leveraged crypto markets; catalog includes referral code parameter.",
     tagline: "Zerobase — perp-терминал с реферальным входом.",
     highlight:
-      "Zerobase offers perp or advanced торговых интерфейсов with growth via referral codes (catalog: ?code=21FI4). Verify official app.zerobase.pro domain — typosquat common. Compare liquidity and fees with established DEX before depositing. Points seasons may inflate volume — distinguish organic from farmed.",
+      "Zerobase предлагает перпетуалы и продвинутый торговый интерфейс, а рост подстёгивает реферальными кодами (в каталоге: ?code=21FI4). Обязательно сверяй официальный домен app.zerobase.pro — сайтов-опечаток хватает. До депозита сравни ликвидность и комиссии с устоявшимися DEX. Сезоны баллов раздувают объёмы, так что отделяй органическую торговлю от фарма.",
     facts: [
       "Referral code in URL — growth hack; terms change when program goes public or ends.",
       "New perp apps launch weekly 2025 — Zerobase fights for same degens as Trade.xyz, Vooi.",
@@ -868,7 +868,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Zircuit L2 combines optimistic and ZK elements for Ethereum scaling — bridge, swap and farm on zircuit.com.",
     tagline: "Zircuit — L2 с ZK security narrative и farm seasons.",
     highlight:
-      "Zircuit launched as Ethereum L2 with emphasis on секвенсор security and hybrid proof system. Users bridge ETH, interact with DeFi apps, earn season points. Фермеры airdrop заполонили тестнет/мейннет рано — сибил-фильтры вероятны. Compare with zkSync, Scroll, Linea — crowded L2 field. Official bridge only from zircuit.com.",
+      "Zircuit запустился как L2 для Ethereum с упором на безопасность секвенсера и гибридную систему пруфов. Пользователи переводят ETH, работают с DeFi-приложениями и копят сезонные баллы. Эйрдроп-фармеры заполонили и тестнет, и мейннет с самого начала, так что фильтры против сибилов почти наверняка будут. Сравнивай с zkSync, Scroll и Linea — поле L2 плотно занято. Мостом пользуйся только официальным, с zircuit.com.",
     facts: [
       "Сезонные баллы Zircuit 2024 — фармеры депозитили, мостили, обменивали ежедневно ради гипотетического airdrop.",
       "Hybrid ZK/optimistic marketing — technologists debated if best of both or complexity burden.",
@@ -883,7 +883,7 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
   },
   zkverify: {
     short:
-      "ZkVerify — parachain для universal ZK proof verification: zkverify.io validates proofs from any chain.",
+      "ZkVerify — парачейн для универсальной проверки ZK-пруфов: zkverify.io проверяет доказательства из любой сети.",
     long:
       "Zkverify.io provides dedicated verification layer — submit proofs, get cheap on-chain attestation for Polkadot and beyond.",
     tagline: "ZkVerify — нотариус для zero-knowledge proofs.",
@@ -908,10 +908,10 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Zofai.io deploys configurable AI agents for trading, monitoring and executing smart contracts interactions.",
     tagline: "Zofai — делегируй рутину агенту, но контроль оставь у себя.",
     highlight:
-      "Zofai lets users set agent strategies: monitor pools, execute swaps, alert on conditions — AI layer over wallet actions. Риски: неправильная конфигурация агента, разрешения ключей, галлюцинации модели, триггерящие плохие сделки. Начни с оповещений read-only перед автоисполнением. Crowded AI agent space — verify zofai.io audits and permission model.",
+      "Zofai позволяет задавать стратегии агенту: следить за пулами, исполнять свопы, присылать оповещения по условиям — это слой ИИ поверх действий кошелька. Риски понятные: неверная настройка агента, лишние разрешения по ключам и галлюцинации модели, запускающие неудачные сделки. Начинай с оповещений в режиме чтения и только потом включай автоисполнение. Ниша ИИ-агентов переполнена, так что проверь аудиты и модель разрешений на zofai.io.",
     facts: [
       "AI trading agents 2024 hype — Zofai among tools promising «set and forget DeFi».",
-      "Agent with unlimited token approval — кошмар when prompt injection attacks surface.",
+      "Агент с неограниченным аппрувом токенов превращается в кошмар, как только всплывают атаки через инъекцию промпта.",
       "Пользователи делятся скриншотами стратегий агентов — копитрейдинг без понимания вызвал потери.",
     ],
     tips: [
@@ -928,11 +928,11 @@ export const WEB3_BATCH_7: Record<string, PlatformContent> = {
       "Zora.co evolved from NFT minting to creator economy hub — Zora Network L2 for cheap mints and trading.",
     tagline: "Zora — mint и monetize creativity on-chain, не только jpeg flip.",
     highlight:
-      "Zora supports создателей minting media as NFTs, launching creator coins and building on-chain social graph. Zora Network L2 снижает стоимость минта против мейннета Ethereum. 2024–2025 creator coin meta brought attention and volatility — coins can pump and dump on single posts. For collectors — discover emerging artists; for создателей — direct monetization without platform rent. Используй официальное приложение zora.co; проверяй контракты коллекций.",
+      "Zora помогает авторам выпускать медиа в виде NFT, запускать собственные монеты и растить ончейн-граф связей. Сеть Zora Network на L2 делает минт заметно дешевле, чем в мейннете Ethereum. Мета авторских монет в 2024–2025 принесла и внимание, и волатильность: такая монета может взлететь и рухнуть на одном посте. Коллекционерам это способ находить новых художников, авторам — прямая монетизация без платформенной ренты. Пользуйся официальным приложением zora.co и проверяй контракты коллекций.",
     facts: [
       "Creator coins Zora 2024 — инфлюенсеры CT запускали монеты; некоторые с миллионом MCAP за часы, -90% на следующей неделе.",
       "NFT mint platform since early days — Zora pivoted to social + coins staying relevant post-OpenSea volume drop.",
-      "Fake Zora mint links — scammers clone mint pages for hyped эйрдропы; official zora.co only.",
+      "Поддельные ссылки на минт в Zora: мошенники копируют страницы под хайповые эйрдропы — заходи только через zora.co.",
     ],
     tips: [
       "Research creator track record before buying creator coin — most illiquid after initial hype.",

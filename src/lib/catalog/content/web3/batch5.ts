@@ -5,13 +5,13 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
     short:
       "Социальные prediction markets — ставки на мнения и события крипто-сообщества, когда хочется on-chain спор без CEX.",
     long:
-      "Noise — платформа, где пользователи торгуют исходами и мнениями вокруг крипто-тем. Сочетает социальный слой с рынками предсказаний — не классический DeFi, но Web3-native формат дискуссий с skin in the game.",
+      "Noise — платформа, где торгуют исходами и мнениями вокруг крипто-тем. Соединяет социальный слой с рынками предсказаний: это не классический DeFi, а крипто-нативный формат дискуссии, где у каждого мнения есть денежная ставка.",
     tagline: "Prediction markets для крипто-дискурса — мнение с деньгами на кону.",
     highlight:
       "Noise.xyz позиционирует рынки вокруг нарративов, трендов и событий экосистемы: подключаешь кошелёк, покупаешь доли (shares) на исход и участвуешь в коллективном прогнозе. Механика близка к Polymarket, но фокус на crypto-native аудитории и социальном графе. Ликвидность на нишевых рынках может быть тонкой — ценовое влияние заметно на мелких позициях. Для тех, кто хочет монетизировать инсайт или хеджировать нарративный риск, а не просто спорить в Twitter.",
     facts: [
       "Волна social prediction 2024–2025: проекты вроде Noise конкурировали с Polymarket за crypto-native аудиторию — побеждал UX и ликвидность, а не только идея.",
-      "Мем «put your money where your tweet is» — prediction markets стали антидотом к бесплатным hot takes в CT.",
+      "Мем «отвечай за свой твит деньгами» — рынки предсказаний стали противоядием от бесплатных громких заявлений в крипто-Twitter.",
       "Тонкие рынки на микро-событиях: один крупный ордер может сдвинуть odds на 20% — классика ранних prediction platforms.",
     ],
     tips: [
@@ -283,12 +283,12 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
   },
   otherside: {
     short:
-      "Metaverse от Yuga Labs — virtual world для BAYC/MAYC holders и beyond, когда NFT-коллекция строит собственную OS.",
+      "Метавселенная от Yuga Labs — виртуальный мир для держателей BAYC и MAYC и не только: случай, когда NFT-коллекция строит собственную операционную систему.",
     long:
       "Otherside — metaverse project от создателей Bored Ape Yacht Club. Land NFTs (Otherdeeds), immersive world, ApeCoin economy — flagship Web3 metaverse bet.",
     tagline: "Metaverse Yuga — land, avatars и ApeCoin economy.",
     highlight:
-      "Otherside.xyz — амбициозный metaverse: Otherdeed land, Kodas, interoperable avatars и events с celebrity drops. Yuga pivot от JPEG collection к gaming/platform company. Land floor volatile — metaverse winter post-2022 hurt all projects. Active development continues: demos, tech tests, community events. Для holders и metaverse enthusiasts; entry cost high на land. APE token utility tied to ecosystem — speculative. Не finished product — ongoing build с AAA ambitions и crypto timelines.",
+      "Otherside.xyz — амбициозная метавселенная: земля Otherdeed, Kodas, совместимые аватары и события со звёздными дропами. Для Yuga это разворот от коллекции картинок к игровой и платформенной компании. Флор земли волатилен — метавселенческая зима после 2022 года ударила по всем проектам. Разработка продолжается: демо, технические тесты, мероприятия для сообщества. Продукт для держателей и энтузиастов метавселенных, порог входа по земле высокий. Полезность токена APE завязана на экосистему и остаётся спекулятивной. Это не законченный продукт, а стройка с амбициями уровня AAA и сроками в крипто-стиле.",
     facts: [
       "Otherdeeds mint 2022: gas war на Ethereum — minters потратили $100M+ on gas alone; iconic painful moment.",
       "Metaverse winter: Otherside floor dropped 90%+ from peak — «build anyway» narrative from Yuga.",
@@ -305,7 +305,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
     short:
       "Perp DEX — on-chain derivatives trading с competitive fees, когда ищешь альтернативу established perp venues.",
     long:
-      "Pacifica на app.pacifica.fi — perpetual futures DEX. On-chain leverage, funding rates, liquidation engine — стандартный perp stack с own liquidity model.",
+      "Pacifica на app.pacifica.fi — DEX бессрочных фьючерсов: плечо ончейн, ставки финансирования, движок ликвидаций. Стандартный перп-стек с собственной моделью ликвидности.",
     tagline: "Perp DEX Pacifica — leverage on-chain без CEX.",
     highlight:
       "Pacifica.fi предлагает бессрочные контракты на криптоактивы с торговлей через кошелёк. Конкурирует в переполненном пространстве perp DEX после бума 2023 года. Программы баллов и рефералов часто гонят ранний объём — проверь статус реферальной программы (pending в каталоге). Стандартные риски: ликвидация, фондирующие платежи, эксплойты смарт-контрактов — более тонкие площадки исторически страдали. Начни с малого, проверяй адреса контрактов только через официальное приложение. Сравнивай фондирование и открытый интерес с Hyperliquid, dYdX, GMX перед входом в объём.",
@@ -325,7 +325,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
     short:
       "DePIN compute network — decentralized GPU/CPU resources, когда хочешь rent compute или monetize idle hardware.",
     long:
-      "Parasail Network — DePIN project for distributed compute. Providers contribute hardware; consumers run workloads с crypto payments.",
+      "Parasail Network — DePIN-проект распределённых вычислений: поставщики подключают железо, заказчики запускают на нём задачи и платят криптовалютой.",
     tagline: "DePIN compute — rent GPU или сдай свой idle iron.",
     highlight:
       "Parasail.network координирует децентрализованный рынок вычислений — AI-инференс, рендеринг, научные рабочие нагрузки. Часть нарратива DePIN (конкуренты Helium, Render, io.net). Токенные стимулы запускают сторону предложения; стороне спроса нужны реальные платящие клиенты для устойчивости. Для операторов нод с неиспользуемыми GPU и разработчиков, ищущих вычисления дешевле AWS — с компромиссами по надёжности. Проверяй поддерживаемое оборудование, SLA доступности и механику выплат перед инвестициями в оборудование.",
@@ -375,10 +375,10 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Страхи утечки учётных данных: пользователи не хотели привязывать биометрию к кошельку — отток на онбординге огромный по всей индустрии.",
     ],
     tips: [
-      "Используй dedicated wallet для passport-linked activities — separation from main holdings good hygiene.",
+      "Заведи отдельный кошелёк под активности, привязанные к паспорту идентичности — отделять их от основных активов это базовая гигиена.",
     ],
     warnings: [
-      "Identity credentials reversible only within protocol rules — понимай data retention before verifying.",
+      "Отозвать удостоверение личности можно только по правилам самого протокола — разберись в сроках хранения данных до прохождения проверки.",
     ],
   },
   perena: {
@@ -398,14 +398,14 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Предпочитай глубокие пулы USDC/USDT — экзотические стабильные пары несут более высокий риск отвязки и смарт-контракта.",
     ],
     warnings: [
-      "Stablecoin protocols not risk-free — smart contract bugs и depeg events happened on every chain.",
+      "Протоколы стейблкоинов не безрисковые — баги смарт-контрактов и депеги случались в каждой сети.",
     ],
   },
   perle: {
     short:
       "On-chain tasks и rewards platform — complete quests, earn points/tokens, когда фармишь early ecosystem incentives.",
     long:
-      "Perle на app.perle.xyz — quest/task layer для Web3 campaigns. Users complete on-chain и off-chain tasks for rewards — growth marketing infrastructure as product.",
+      "Perle на app.perle.xyz — слой квестов и заданий для Web3-кампаний: пользователи выполняют ончейн- и офчейн-задачи за награды. По сути инфраструктура маркетинга роста, оформленная как продукт.",
     tagline: "Quests on-chain — points за действия в экосистеме.",
     highlight:
       "App.perle.xyz размещает кампании от протоколов: обмен, стейкинг, социальные действия, рефералы — агрегированный квест-хаб. Похожее пространство с Galxe, Layer3, Intract — конкуренция на UX и качестве наград. Устойчивость к сибилам варьируется от кампании к кампании — мультикошелёчный фарминг распространён. Для охотников за эйрдропами и настоящих ранних последователей, тестирующих новые протоколы. Награды часто в баллов с неопределённым TGE — внимательно считай ROI времени. Подключи кошелёк, просматривай кампании, выполняй с ончейн-верификацией.",
@@ -415,7 +415,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Драма реферальных таблиц лидеров: топ-рефереров обвиняли в бот-сетях — споры на каждой крупной кампании.",
     ],
     tips: [
-      "Фокусируйся на campaigns от funded protocols с token timeline — endless points without TGE = wasted gas.",
+      "Держись кампаний от профинансированных протоколов с понятными сроками токена — бесконечные баллы без TGE это просто сожжённый газ.",
     ],
     warnings: [
       "Quest platforms require wallet signatures — verify domain app.perle.xyz, phishing clones frequent.",
@@ -435,7 +435,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Паттерн задержки мейннета: 60%+ разрекламированных тестнетов сдвигались на кварталы — фармеры уходили до запуска.",
     ],
     tips: [
-      "Используй burner wallet для testnets — never connect mainnet high-value wallet to unverified dApps.",
+      "Для тестнетов используй одноразовый кошелёк — никогда не подключай кошелёк с реальными активами к непроверенным dApps.",
     ],
     warnings: [
       "Testnet activity ≠ guaranteed airdrop; sybil rules may disqualify multi-wallet farms retroactively.",
@@ -455,7 +455,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Отток на креаторских платформах: без токенной накачки месячное число активных создателей небольшое, но лояльное — качество важнее количества.",
     ],
     tips: [
-      "Смотри gallery before buying land — community activity varies wildly by district/region.",
+      "Изучи галерею до покупки земли — активность сообщества сильно различается по районам и регионам.",
     ],
     warnings: [
       "Virtual land NFTs illiquid — primary sale easy, exit hard без buyer.",
@@ -463,9 +463,9 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
   },
   pingnetwork: {
     short:
-      "DePIN bandwidth network — decentralized connectivity infrastructure, когда monetize internet pipe или use distributed VPN/CDN.",
+      "DePIN-сеть пропускной способности — децентрализованная инфраструктура связи для тех, кто хочет монетизировать свой канал или пользоваться распределённым VPN и CDN.",
     long:
-      "Ping Network — DePIN project for bandwidth sharing. Users contribute network capacity; protocol coordinates routing и rewards.",
+      "Ping Network — DePIN-проект для раздачи пропускной способности: пользователи отдают часть канала, а протокол занимается маршрутизацией и наградами.",
     tagline: "DePIN bandwidth — share connection, earn tokens.",
     highlight:
       "Pingnetwork.io строит децентрализованный сетевой слой — VPN, CDN-край или рынок пропускной способности в зависимости от фазы продукта. Часть сектора DePIN с Helium, DIMO и др. Поставщики запускают ноды, делясь пропускной способностью; правовое и регуляторное положение варьируется по странам (условия провайдера, телеком-законодательство). Токенные награды запускают сеть; реальный спрос от корпоративных клиентов CDN/VPN нужен в долгосрочной перспективе. Для технически подкованных операторов нод, не для искателей пассивного дохода без знаний оборудования и сети.",
@@ -475,7 +475,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Фаза субсидирования токенов: награды за пропускную способность привлекательны, пока эмиссия не уполовинится — отток нод следует за этим.",
     ],
     tips: [
-      "Читай local telecom law before running bandwidth node — residential sharing illegal in some countries.",
+      "Изучи местное законодательство о связи до запуска ноды — в ряде стран раздача домашнего интернета незаконна.",
     ],
     warnings: [
       "Sharing home IP exposes legal liability if network misused — understand abuse handling policy.",
@@ -485,7 +485,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
     short:
       "Solana DePIN CDN — decentralized content delivery на Solana, когда нужен edge caching с crypto incentives.",
     long:
-      "Pipe Network на pipe.network — DePIN CDN on Solana. Distributed cache nodes serve content; operators earn for bandwidth и storage.",
+      "Pipe Network на pipe.network — DePIN-версия CDN на Solana: распределённые кеш-ноды раздают контент, а операторы зарабатывают на канале и хранилище.",
     tagline: "CDN on Solana — decentralized edge для контента.",
     highlight:
       "Pipe.network координирует CDN-подобную инфраструктуру с расчётным слоем Solana. Издатели контента сокращают счета централизованных CDN; операторы нод предоставляют ёмкость на краю сети. Конкурирует с традиционными Cloudflare/Akamai по оси стоимости только там, где децентрализованная модель достигает масштаба — ранняя стадия. Скорость Solana помогает микроплатежам нодам; история отключений Solana отмечена для планирования операций. Для проектов экосистемы Solana, желающих экспериментальный CDN, и операторов нод с подключением уровня датацентра.",
@@ -495,7 +495,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Ноды CDN на домашнем широкополосном интернете: задержка и надёжность плохие по сравнению с датацентром — профессиональные операции требуются для серьёзного уровня.",
     ],
     tips: [
-      "Publishers — benchmark Pipe vs centralized CDN на your traffic pattern before cutover.",
+      "Издателям: прежде чем переключаться, прогоните Pipe и обычный CDN на своём реальном профиле трафика.",
     ],
     warnings: [
       "DePIN CDN SLA not enterprise-grade yet — mission-critical apps need fallback origin.",
@@ -505,7 +505,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
     short:
       "Classic BSC play-to-earn — фарминговая механика и NFT растения, когда ностальгируешь по P2E золотой эре 2021.",
     long:
-      "Plant vs Undead (plantvsundead.com) — blockchain game на BNB Chain. NFT plants, farming mechanics, PVU token — iconic P2E title from 2021 boom and bust.",
+      "Plant vs Undead (plantvsundead.com) — блокчейн-игра в BNB Chain: NFT-растения, механики фермерства и токен PVU. Знаковый P2E-тайтл эпохи взлёта и краха 2021 года.",
     tagline: "PvU — NFT-ферма из эры BSC play-to-earn.",
     highlight:
       "Plant vs Undead достиг пика во время мании BSC P2E — игроки покупали NFT-растения, зарабатывая токен PVU. Токен рухнул на 99%+ от ATH; игра выжила в сокращённой форме с лояльной нишей. Исторический урок несостоятельной токеномики: эмиссия превысила спрос. Всё ещё доступна для коллекционеров и ностальгии; не рекомендуется как стратегия дохода. Газ на BSC дешёвый; возраст смарт-контракта означает обкатанность, но токеномика сломана. Музейный экспонат истории Web3-гейминга в той же мере, что и активная возможность заработка.",
@@ -515,7 +515,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Войны против ботов: разработчики забанили тысячи аккаунтов — мелкие держатели попали под ложные срабатывания, возмущение сообщества.",
     ],
     tips: [
-      "Смотри как historical game experience — research current token utility before any purchase.",
+      "Смотри на проект как на исторический игровой опыт — прежде чем что-то покупать, разберись, какая польза у токена сегодня.",
     ],
     warnings: [
       "PVU and plant NFTs highly speculative remnants — liquidity near zero possible.",
@@ -523,9 +523,9 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
   },
   plasma: {
     short:
-      "Stablecoin-native L1 — blockchain optimized for USDT and payments, когда Tether строит собственный settlement layer.",
+      "L1 под стейблкоины — блокчейн, заточенный под USDT и платежи: Tether строит собственный расчётный слой.",
     long:
-      "Plasma (plasma.to) — blockchain focused on stablecoin transfers и payments, backed by Tether ecosystem narrative. Purpose-built chain for USDt velocity.",
+      "Plasma (plasma.to) — блокчейн, сфокусированный на переводах стейблкоинов и платежах, с опорой на нарратив экосистемы Tether. Сеть, спроектированная под скорость обращения USDT.",
     tagline: "Chain для stables — USDT-native L1 от Tether orbit.",
     highlight:
       "Plasma.to позиционируется как высокопропускная цепь для платежей в стейблкоинах — мерчанты, денежные переводы, DeFi с USDt в качестве нативного газа и расчётов. Участие Tether даёт преимущество в дистрибуции (доминирование USDT), но критика централизации следует за этим. Для пользователей и разработчиков в экосистеме Tether, желающих выделенную цепь вместо универсального L2. Ранний мейннет — приложения экосистемы растут. Сравнивай с Tron (сегодняшний хаб USDT), стабильной активностью Solana и новыми L2. Регуляторное внимание к Tether отражается на восприятии Plasma.",
@@ -538,14 +538,14 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Developers — verify official USDT contract addresses on Plasma — bridge scams common at new chain launch.",
     ],
     warnings: [
-      "New L1 ecosystem risk — thin app layer early; не bridge life savings for yield alone.",
+      "Риск экосистемы новой L1 — на старте слой приложений тонкий, так что не перегоняй туда все сбережения ради одной лишь доходности.",
     ],
   },
   playavalon: {
     short:
       "Blockchain MMORPG — fantasy MMO с NFT assets и token economy, когда хочешь WoW-like с on-chain loot.",
     long:
-      "Play Avalon (playavalon.com) — MMORPG с Web3 integration. Characters, items, land as NFTs; AVL или ecosystem token for economy.",
+      "Play Avalon (playavalon.com) — MMORPG с интеграцией Web3: персонажи, предметы и земля в виде NFT, экономика на токене AVL.",
     tagline: "Fantasy MMO on-chain — raid с NFT loot.",
     highlight:
       "Playavalon.com предлагает постоянный мир MMORPG — квесты, PvP, гильдии с владением предметами на блокчейне. Длинные циклы разработки типичны для масштаба MMO; финансирование Web3 добавляет токенное давление. Удержание игроков сложнее спекуляции токенами — проверяй метрики в стиле Steam, если опубликованы. Для геймеров, желающих истинного владения предметами с потенциальным интероперабельным будущим. Токен и минимальные цены NFT волатильны с количеством игроков. Не гарантирован AAA-полиш — инди-MMO амбиции со слоем крипто-монетизации.",
@@ -555,7 +555,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "График разработки MMO: 2-летний крипто-ранвей ≠ 5-летняя реальность разработки MMO — кранчи и задержки обычное дело.",
     ],
     tips: [
-      "Join community playtests before buying land or legendary NFTs — gameplay loop must be fun без token.",
+      "Сходи на игровые тесты сообщества до покупки земли или легендарных NFT — игровой цикл должен затягивать и без всякого токена.",
     ],
     warnings: [
       "In-game tokens subject to pump-dump — guild treasury в native token risky.",
@@ -575,7 +575,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Розница не может купить большинство RWA-продуктов: правила аккредитованных инвесторов — UX портала отражает двухуровневый доступ.",
     ],
     tips: [
-      "Читай offering docs for each RWA product — yield ≠ bank deposit; credit risk real.",
+      "Читай документацию по каждому продукту с реальными активами — доходность здесь не банковский вклад, кредитный риск вполне реален.",
     ],
     warnings: [
       "RWA smart contract + legal risk — tokenized asset can freeze on issuer/regulatory action.",
@@ -595,7 +595,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Стоимость ZK-доказательств упала в 10 раз за 2 года — дорожная карта Polyhedra едет на кривой оборудования и алгоритмов.",
     ],
     tips: [
-      "Devs — prototype on testnet с proof latency benchmarks before mainnet commitment.",
+      "Разработчикам: соберите прототип в тестнете и замерьте задержку генерации пруфов до того, как завязываться на мейннет.",
     ],
     warnings: [
       "ZK bridge newer than multisig bridges — fewer years of adversarial testing in production.",
@@ -618,7 +618,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "На major markets tight spreads — long-tail events suffer wide bid-ask; size accordingly.",
     ],
     warnings: [
-      "Geo-restrictions enforced — VPN use may violate ToS and freeze funds; проверь legal status в своей jurisdiction.",
+      "Географические ограничения работают всерьёз: использование VPN может нарушить правила и привести к заморозке средств — проверь правовой статус в своей юрисдикции.",
     ],
   },
   predict: {
@@ -635,7 +635,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Неликвидность рынков длинного хвоста хуже на новом L2 — беженцы с Polymarket разочарованы на нишевых событиях.",
     ],
     tips: [
-      "Учитывай Blast bridge withdrawal time при выводе profits off L2 — not instant to Ethereum.",
+      "Учитывай время вывода через мост Blast, когда снимаешь прибыль с L2 — до Ethereum средства идут не мгновенно.",
     ],
     warnings: [
       "Blast and Predict smart contract risk layered — newer chain + newer market protocol.",
@@ -645,7 +645,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
     short:
       "AI trading terminal — analytics и automated strategies on-chain, когда AI copilot для DeFi trading звучит полезно.",
     long:
-      "Prismax на app.prismax.ai — AI-powered trading and analytics platform for crypto. Signals, portfolio tools, possible automation — AI meets trading desk.",
+      "Prismax на app.prismax.ai — торгово-аналитическая платформа для крипты на базе ИИ: сигналы, инструменты для портфеля и элементы автоматизации. ИИ приходит на торговый стол.",
     tagline: "AI trading copilot — аналитика и автоматизация ончейн.",
     highlight:
       "App.prismax.ai совмещает AI-модели с рыночными данными для торговых идей, анализа рисков и помощников исполнения. Переполненное пространство (Numerai, различные AI-боты в Telegram, платформенный AI). Качество альфы неопределённо — классический разрыв между бэктестом и реальной торговлей. Подключение кошелька для ончейн-исполнения, если поддерживается — проверяй превью транзакций. Возможна модель подписки или токена. Для трейдеров, экспериментирующих с AI-помощью, не заменяющих собственный анализ. Риск галлюцинаций модели на нишевых токенах.",
@@ -655,7 +655,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Второй пилот ≠ автопилот: пользователи, винящие AI за ликвидацию, стали мемом поддержки на похожих платформах.",
     ],
     tips: [
-      "Paper trade или small size first — validate AI signals на своём timeframe before scaling.",
+      "Начни с бумажной торговли или минимального объёма — проверь сигналы ИИ на своём таймфрейме, прежде чем наращивать позицию.",
     ],
     warnings: [
       "Automated trading может amplify losses — set hard stop limits outside AI recommendations.",
@@ -665,7 +665,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
     short:
       "Social trading и portfolio platform — follow traders, share strategies, когда хочешь copy-trade vibe без CEX leaderboard.",
     long:
-      "PRJX (prjx.com) — social layer for crypto trading. Profiles, shared trades, community alpha — OnlyFans meets trading journal с Web3 identity.",
+      "PRJX (prjx.com) — социальный слой для крипто-трейдинга: профили, публичные сделки, альфа от сообщества. Торговый дневник с подпиской на авторов и Web3-идентичностью.",
     tagline: "Social trading PRJX — follow alpha, share PnL.",
     highlight:
       "Prjx.com/@username профили демонстрируют торговую активность и социальный граф — реферальные ссылки в каталоге предполагают рост, движимый инфлюенсерами. Копитрейдинг и социальные финансы исторически рискованны (катастрофы копитрейда Bitget и др.) — прошлые результаты ≠ будущие. Ончейн-прозрачность помогает верифицировать заявления против мошенничества со скриншотами. Для создателей контента, строящих торговый бренд, и подписчиков, ищущих образование, а не слепое копирование. Проверяй владение кошельком для отображаемых сделок; возможна подделка на плохо спроектированных платформах.",
@@ -678,7 +678,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Не copy trade с leverage, который не понимаешь — lag alone kills arb followers.",
     ],
     warnings: [
-      "Influencer trades могут быть compensated shills — disclosure often missing.",
+      "Сделки инфлюенсеров вполне могут быть проплаченной рекламой — раскрытие таких договорённостей обычно отсутствует.",
     ],
   },
   probable: {
@@ -695,7 +695,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Споры о резолве на нишевых рынках: одна двусмысленная формулировка в твите — голосование управления протоколом для урегулирования.",
     ],
     tips: [
-      "Сравни implied odds across Polymarket, Kalshi, Probable — genuine arb rare after fees.",
+      "Сравни подразумеваемые вероятности на Polymarket, Kalshi и Probable — настоящий арбитраж после комиссий встречается редко.",
     ],
     warnings: [
       "Thin markets — entering size moves price against you; exit before resolution if needed.",
@@ -735,7 +735,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Воронка вводного UX: 40% отток на шаге 3 подключения кошелька — индустриальная утечка онбординга.",
     ],
     tips: [
-      "Complete intro на test/small stake first — understand unlock schedule before meaningful deposit.",
+      "Пройди вводную часть на минимальной сумме — разберись в графике разлока до сколько-нибудь заметного депозита.",
     ],
     warnings: [
       "Token pre-mainnet illiquid — contributed resources may not monetize near-term.",
@@ -755,7 +755,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Кладбище Web3 AI-бет: 70% проектов затихают к 6 месяцам — проверяй активность коммитов на GitHub, не только Twitter.",
     ],
     tips: [
-      "Следи за official blog для beta → mainnet migration — data and accounts may not carry over.",
+      "Следи за официальным блогом на этапе перехода из беты в мейннет — данные и аккаунты могут не перенестись.",
     ],
     warnings: [
       "Beta services — no uptime guarantee; не route production user traffic.",
@@ -795,7 +795,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Слешинг рестейкинга всё ещё в основном теоретический — один крупный инцидент переоценит весь сектор за ночь.",
     ],
     tips: [
-      "Сравни pufETH APR net of fees vs stETH/rETH — restaking premium may not compensate extra risk.",
+      "Сравни доходность pufETH за вычетом комиссий с stETH и rETH — надбавка за рестейкинг не всегда окупает дополнительный риск.",
     ],
     warnings: [
       "Restaking layers stack smart contract and slashing risk — not equivalent to Ethereum vanilla stake.",
@@ -815,7 +815,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Переход с кривой связывания: токены, попадающие на Raydium, затем -95% за час — тактовая частота мем-цикла измерена.",
     ],
     tips: [
-      "Assume every new token is rug until proven otherwise — position size только lottery tickets.",
+      "Считай каждый новый токен скамом, пока не доказано обратное — заходи суммой, которую не жалко потерять целиком.",
     ],
     warnings: [
       "Memecoins can go to zero instantly — insider bundles and sniper bots extract retail systematically.",
@@ -835,7 +835,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Взломы агентских платформ: утекшие API-ключи опустошали кошельки — безопасность незрелая по всей индустрии.",
     ],
     tips: [
-      "Не давай agent unlimited wallet permissions — scoped approvals only.",
+      "Не выдавай агенту неограниченные права на кошелёк — только ограниченные по объёму аппрувы.",
     ],
     warnings: [
       "AI agents can execute harmful trades if prompt-injected — treat as semi-trusted automation.",
@@ -845,7 +845,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
     short:
       "Magic Block quests на Solana — on-chain quest hub для Solana dApps, когда фармишь ecosystem campaigns в одном месте.",
     long:
-      "Quests.magicblock.app — quest aggregator от Magic Block на Solana. Complete tasks from Solana protocols, earn rewards and points — Solana-native Galxe alternative.",
+      "Quests.magicblock.app — агрегатор квестов от Magic Block на Solana: выполняешь задания протоколов Solana, получаешь награды и баллы. Нативная для Solana альтернатива Galxe.",
     tagline: "Solana quests — Magic Block hub для кампаний.",
     highlight:
       "Quests.magicblock.app/?tab=quests перечисляет активные кампании: обменяй на DEX, сминть NFT, застейкай — верифицируй ончейн-выполнение. Magic Block строит гейминг и инфраструктуру на Solana — квесты привлекают пользователей для партнёрских приложений. Реферальная программа в ожидании согласно каталогу. Мультикошелёчный фарминг сибилов стандартен — протоколы добавляют фильтры задним числом. Для исследователей экосистемы Solana и охотников за эйрдропами. Газ дёшев, но временные затраты реальны — приоритизируй финансируемые проекты.",
@@ -858,7 +858,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Filter quests по protocol funding и token timeline — unfunded quests low expected value.",
     ],
     warnings: [
-      "Quest sites need wallet signatures — bookmark только official quests.magicblock.app.",
+      "Квест-площадки просят подписи кошельком — держи в закладках только официальный quests.magicblock.app.",
     ],
   },
   ranger: {
@@ -875,7 +875,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Войны perps на Solana Drift/Jupiter perps — позиционирование Ranger на переполненном рынке плеча.",
     ],
     tips: [
-      "Проверяй, какой protocol executes your trade under hood — audit trail for tax and risk attribution.",
+      "Проверяй, какой протокол на самом деле исполняет твою сделку — это нужно и для налогов, и для понимания, где сидит риск.",
     ],
     warnings: [
       "Leveraged products auto-liquidate — Solana congestion rare but oracle delay risk exists.",
@@ -883,7 +883,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
   },
   re: {
     short:
-      "On-chain reinsurance — decentralized coverage for insurance risk, когда DeFi meets actuarial capital markets.",
+      "Перестрахование ончейн — децентрализованное покрытие страховых рисков: DeFi встречается с актуарными рынками капитала.",
     long:
       "Re protocol (re.xyz) — blockchain reinsurance marketplace. Capital providers underwrite risk; protocols and insurers access decentralized coverage capacity.",
     tagline: "Re — reinsurance on-chain, capital meets risk.",
@@ -895,7 +895,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Институциональные перестраховщики скептичны: ончейн-капитал мал против глобальных триллионов перестрахования — нишевая игра.",
     ],
     tips: [
-      "Читай pool-specific peril coverage — not all risks in all tranches.",
+      "Читай, какие именно риски покрывает конкретный пул — не все транши покрывают всё.",
     ],
     warnings: [
       "Underwriting losses can wipe staked capital — not deposit-like savings product.",
@@ -903,7 +903,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
   },
   recall: {
     short:
-      "AI agent memory network — persistent memory для agents across apps, когда agents must remember context on-chain.",
+      "Сеть памяти для ИИ-агентов — постоянная память, общая для разных приложений, когда агенту нужно помнить контекст ончейн.",
     long:
       "Recall Network (recall.network) — decentralized memory layer for AI agents. Store and retrieve agent context verifiably — infrastructure for agentic Web3.",
     tagline: "Recall — память для AI agents, persistent и verifiable.",
@@ -925,7 +925,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
     short:
       "MinionLab referral portal — ref.minionlab.io для DePIN/referral program, когда участвуешь в MinionLab ecosystem growth.",
     long:
-      "Ref.minionlab.io — referral and affiliate portal для MinionLab ecosystem. Track referrals, earn rewards за привлечение node operators or users.",
+      "Ref.minionlab.io — реферальный и партнёрский портал экосистемы MinionLab: отслеживай приглашённых и получай награды за привлечение операторов нод и пользователей.",
     tagline: "MinionLab referrals — расти сеть, earn rewards.",
     highlight:
       "MinionLab строит инфраструктуру DePIN; реферальный портал управляет реферальными ссылками и учётом наград. Стандартный цикл роста Web3 — KOL и лидеры сообществ стимулируют принятие. Награды часто в токенах с вестингом. Для промоутеров с аудиторией в нише DePIN/майнинга, не для обычных пользователей, ищущих ядро продукта. Проверяй официальный реферальный домен — реферальный фишинг распространён. Ожидающая ликвидность токена влияет на реальную ценность награды.",
@@ -955,10 +955,10 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
       "Фишинг «liquid» доменов: десятки фальшивых сайтов во время бума рестейкинга — добавляй в закладки только официальный.",
     ],
     tips: [
-      "Сравни base protocol APR with and without referral — referrer cut rarely comes from thin air.",
+      "Сравни базовую доходность протокола с рефералкой и без неё — доля пригласившего редко берётся из воздуха.",
     ],
     warnings: [
-      "Follow referral link только after verifying tryliquid.xyz domain — typosquat drains deposits.",
+      "Переходи по реферальной ссылке только после проверки домена tryliquid.xyz — сайты-опечатки вычищают депозиты.",
     ],
   },
   renaiss: {
@@ -983,7 +983,7 @@ export const WEB3_BATCH_5: Record<string, PlatformContent> = {
   },
   revolvinggames: {
     short:
-      "Blockchain game studio — revolvinggames.com develops Web3 titles и transmedia IP, когда ищешь studio behind multiple game launches.",
+      "Студия блокчейн-игр — revolvinggames.com делает Web3-тайтлы и трансмедийные вселенные: это та самая студия за несколькими игровыми запусками.",
     long:
       "Revolving Games — game development studio building blockchain-integrated titles and IP franchises. Studio entity rather than single game — portfolio approach to Web3 gaming.",
     tagline: "Revolving Games — Web3 game studio и IP factory.",
