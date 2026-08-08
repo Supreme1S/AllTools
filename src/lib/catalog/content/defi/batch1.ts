@@ -489,7 +489,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "BitCow — биржа в сети второго уровня на Bitcoin с упором на честное исполнение и снижение MEV при сделках с BTC.",
     tagline: "Честные свапы на Bitcoin L2 — меньше sandwich, больше satoshis.",
     highlight:
-      "BitCow.xyz работает в пространстве Bitcoin L2 DeFi: свапы и ликвидность, пока BTC ecosystem расширяется за пределы store of value. MEV protection narrative похож на CowSwap на Ethereum. Инфраструктура BTC DeFi на ранней стадии — ликвидность растёт, но тоньше, чем на Ethereum. Для пионеров, исследующих programmable money на Bitcoin.",
+      "BitCow.xyz работает в сегменте DeFi на сетях второго уровня Bitcoin: свопы и ликвидность в то время, как экосистема BTC выходит за рамки простого хранения стоимости. Разговор о защите от MEV здесь тот же, что у CowSwap в Ethereum. Инфраструктура биткоин-DeFi ещё молодая: ликвидность растёт, но остаётся тоньше, чем в Ethereum. Для первопроходцев, которые пробуют программируемые деньги на Bitcoin.",
     facts: [
       "Bitcoin DeFi renaissance 2024–2025: Ordinals, Runes, L2 — BitCow среди инструментов, ловящих волну.",
       "BTC maxis vs DeFi дегены — вечный спор; BitCow обслуживает меньшинство, которому нужно и то, и другое.",
@@ -504,39 +504,39 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   bitgenie: {
     short:
-      "Bitcoin ecosystem platform — tools и markets на стыке BTC и DeFi utility.",
+      "Платформа экосистемы Bitcoin — инструменты и рынки на стыке BTC и практического DeFi.",
     long:
-      "BitGenie — платформа в Bitcoin DeFi/inscriptions space с trading, tools или launchpad features в зависимости от фазы продукта.",
+      "BitGenie — платформа в нише биткоин-DeFi и надписей: в зависимости от стадии продукта здесь есть торговля, инструменты и функции лаунчпада.",
     tagline: "Bitcoin utility play — когда BTC нужен не только HODL.",
     highlight:
-      "BitGenie.io участвует в расширении Bitcoin ecosystem за пределы простых переводов — inscriptions, swaps и ecosystem tools по мере эволюции рынка. Сектор движется быстро; продуктовая поверхность меняется с BTC L2 и meta trends. Для пользователей уже на Bitcoin DeFi frontier, исследующих новые интерфейсы.",
+      "BitGenie.io участвует в расширении экосистемы Bitcoin за пределы обычных переводов: надписи, свопы и вспомогательные инструменты появляются по мере развития рынка. Сектор меняется быстро, и набор функций сдвигается вслед за сетями второго уровня и модой. Для тех, кто уже освоился на переднем крае биткоин-DeFi и пробует новые интерфейсы.",
     facts: [
       "Ordinals explosion породил десятки Bit* брендов — BitGenie среди имён, борющихся за Bitcoin DeFi mindshare.",
-      "Inscription summer 2023: платформы взлетали и падали с floor prices — инфраструктура пережила hype cycles.",
-      "Bitcoin DeFi UX всё ещё clunky vs Solana one-click — BitGenie и peers закрывают gap.",
+      "Лето надписей 2023 года: площадки взлетали и падали вместе с ценами флора, но инфраструктура пережила все циклы хайпа.",
+      "Интерфейсы биткоин-DeFi всё ещё неуклюжи по сравнению с Solana, где всё делается в один клик, — BitGenie и его конкуренты пытаются сократить разрыв.",
     ],
     tips: [
       "Проверь, какой Bitcoin L2 или layer использует BitGenie — совместимость с кошельком критична.",
     ],
     warnings: [
-      "Ранний BTC DeFi — smart contract и bridge risk выше, чем у зрелых Ethereum протоколов.",
+      "Раннее биткоин-DeFi несёт более высокий риск смарт-контрактов и мостов, чем зрелые протоколы Ethereum.",
     ],
   },
   bitstar: {
     short:
-      "Trading и DeFi platform — swap и earn products для retail crypto users.",
+      "Торговая и DeFi-платформа — свопы и доходные продукты для розничных пользователей.",
     long:
-      "BitStar — multi-feature crypto platform с swap, earn и возможными launchpad elements на bitstar.pro.",
-    tagline: "Swap и earn hub — retail DeFi в одном dashboard.",
+      "BitStar — многофункциональная крипто-платформа со свопами, доходными продуктами и элементами лаунчпада на bitstar.pro.",
+    tagline: "Хаб обмена и заработка — розничное DeFi в одной панели.",
     highlight:
-      "BitStar.pro предлагает консолидированные DeFi-ish сервисы: token swaps, yield products и promotional campaigns. Mid-tier platform без tier-1 audit brand — due diligence по каждому продукту отдельно. Полезен как aggregator entry, если ecosystem matches твоим chains и tokens.",
+      "BitStar.pro собирает в одном месте сервисы в духе DeFi: обмен токенов, доходные продукты и рекламные кампании. Площадка среднего эшелона без аудита от именитой компании, поэтому каждый продукт стоит проверять отдельно. Пригодится как единая точка входа, если поддерживаемые сети и токены совпадают с твоими.",
     facts: [
-      "Bit* naming crowded в crypto — BitStar часто путают с unrelated projects; проверяй domain bitstar.pro.",
-      "Retail DeFi platforms взлетают на bull и затихают на bear — TVL говорит правду.",
-      "Promotional APR campaigns: читай fine print про lock period и withdrawal fees.",
+      "Названий, начинающихся на Bit, в крипте не сосчитать, и BitStar регулярно путают с посторонними проектами — сверяй домен bitstar.pro.",
+      "Розничные DeFi-площадки взлетают на растущем рынке и затихают на падающем — правду о них говорит TVL.",
+      "Акции с повышенной доходностью: читай мелкий шрифт про срок блокировки и комиссию за вывод.",
     ],
     tips: [
-      "Earn products — отдельный risk от swap; разные contracts, разные audits.",
+      "Доходные продукты несут риск, отличный от обычного свопа: там другие контракты и другие аудиты.",
     ],
     warnings: [
       "Non-blue-chip platforms — не депозить больше, чем готов потерять полностью.",
@@ -544,79 +544,79 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   bloctoswap: {
     short:
-      "DEX на Flow blockchain — свапы для Flow NFT и token ecosystem с Blocto wallet UX.",
+      "Биржа в сети Flow — свопы для местной экосистемы NFT и токенов с удобным входом через кошелёк Blocto.",
     long:
-      "BloctoSwap — AMM на Flow с интеграцией Blocto wallet. Низкий friction для Flow-native users и NBA Top Shot adjacent ecosystem.",
+      "BloctoSwap — AMM в сети Flow с интеграцией одноимённого кошелька. Минимум трения для местных пользователей и аудитории вокруг NBA Top Shot.",
     tagline: "Дружелюбный DEX Flow — свап через Blocto wallet в пару тапов.",
     highlight:
-      "BloctoSwap на swap.blocto.app обслуживает Flow blockchain — Cadence smart contracts, consumer-friendly onboarding через Blocto. Ликвидность для FLOW и ecosystem tokens. Не deep DeFi — доступные свапы для Flow community и NFT collectors, выводящих активы in/out.",
+      "BloctoSwap на swap.blocto.app обслуживает сеть Flow: смарт-контракты на Cadence и дружелюбный вход через кошелёк Blocto. Есть ликвидность по FLOW и токенам экосистемы. Глубокого DeFi здесь нет — это простые свопы для сообщества сети и коллекционеров NFT, которым нужно завести или вывести активы.",
     facts: [
-      "Flow позиционировался как consumer chain — BloctoSwap matched UX для non-crypto-native Top Shot users.",
-      "Layoffs Dapper Labs и pivot Flow: ecosystem сжался, но core DEX продолжил обслуживать loyal base.",
+      "Flow позиционировалась как сеть для обычных людей, и BloctoSwap подстроил интерфейс под аудиторию Top Shot, далёкую от крипты.",
+      "Сокращения в Dapper Labs и разворот Flow сжали экосистему, но основная биржа продолжила обслуживать преданное ядро пользователей.",
       "TVL в DeFi на Flow так и не выстрелил — BloctoSwap остаётся скромным, рабочим и нишевым.",
     ],
     tips: [
-      "Blocto wallet — smoothest Flow DEX experience; wallet fragmentation hurts на Flow.",
+      "С кошельком Blocto работать с биржей удобнее всего — разнобой кошельков в сети Flow ощутимо мешает.",
     ],
     warnings: [
-      "Thin pools на Flow — проверяй liquidity перед крупными swaps.",
+      "Пулы в сети Flow тонкие — проверяй ликвидность перед крупными свопами.",
     ],
   },
   bluemove: {
     short:
-      "Leading DEX на Sui и Aptos — Move-language chains native AMM с concentrated liquidity.",
+      "Ведущая биржа в Sui и Aptos — нативный AMM с концентрированной ликвидностью для сетей на языке Move.",
     long:
-      "BlueMove — primary DEX на Sui и Aptos Move VM chains. Swap, LP, launchpad features по мере роста ecosystem.",
+      "BlueMove — основная биржа в сетях Sui и Aptos на виртуальной машине Move: свопы, пулы ликвидности и функции лаунчпада, появляющиеся по мере роста экосистемы.",
     tagline: "DEX Move chain — ликвидность Sui и Aptos в одном бренде.",
     highlight:
       "BlueMove.net работает и на Sui, и на Aptos — ставка на экосистему языка Move независимо от того, какая L1 в итоге победит. Есть свопы и пулы ликвидности для нативных токенов, а исторически площадка оживала в сезоны эйрдропов и стимулов. Присутствие сразу в двух сетях снижает зависимость от одной. Конкуренция с Cetus на Sui и другими давит и на комиссии, и на размер стимулов.",
     facts: [
-      "Sui mainnet launch 2023: BlueMove day-one DEX — first mover advantage в gold rush новой L1.",
-      "Move VM chains compete: Sui vs Aptos — BlueMove hedged обе в отличие от chain-maximalist DEX.",
-      "Incentive фарминг на new L1s: BlueMove TVL correlated с token emission schedule, не organic volume.",
+      "Запуск мейннета Sui в 2023 году: BlueMove работал с первого дня и получил преимущество первопроходца в золотой лихорадке новой сети.",
+      "Сети на виртуальной машине Move конкурируют между собой, и BlueMove подстраховался, зайдя и в Sui, и в Aptos, в отличие от бирж, ставивших на одну сеть.",
+      "Фарминг под стимулы в новых сетях: TVL BlueMove шёл вслед за графиком эмиссии токена, а не за реальными объёмами торгов.",
     ],
     tips: [
-      "Same brand, different chains — проверь correct network перед connect wallet.",
+      "Бренд один, а сетей несколько — проверь, к какой именно ты подключаешь кошелёк.",
     ],
     warnings: [
-      "New L1 DEX liquidity volatile — IL и риск обмана на fresh token pairs.",
+      "Ликвидность на биржах новых сетей нестабильна: на свежих парах высоки и непостоянные потери, и риск нарваться на обман.",
     ],
   },
   blur: {
     short:
-      "Pro NFT marketplace — zero fees для traders, bidding и analytics для serious flippers.",
+      "Профессиональный маркетплейс NFT — нулевые комиссии, ставки и аналитика для тех, кто торгует всерьёз.",
     long:
-      "Blur.io — NFT marketplace для professional traders: aggregation, portfolio tools, zero marketplace fees, BLUR token incentives.",
-    tagline: "NFT trading terminal — нулевые fees, максимальная скорость, pro tools.",
+      "Blur.io — маркетплейс NFT для профессиональных трейдеров: агрегация листингов, инструменты для портфеля, нулевая комиссия площадки и стимулы в токене BLUR.",
+    tagline: "Торговый терминал для NFT — нулевые комиссии, максимальная скорость и профессиональные инструменты.",
     highlight:
       "Blur встряхнул OpenSea дизайном, сделанным под трейдера: скупка по флору, обзор портфеля, споры вокруг принудительных роялти и целая эпоха фарминга эйрдропа BLUR. Собирает листинги с разных маркетплейсов. Встроено кредитование Blend под залог NFT. Фокус только на NFT в Ethereum — это не универсальный мультичейн-маркетплейс. Авторы спорят с площадкой из-за позиции по роялти, а флипперы любят её за экономику.",
     facts: [
-      "Blur airdrop Season 1–2 распределил сотни миллионов BLUR — defined 2023 NFT trader behavior.",
+      "Первые два сезона эйрдропа Blur раздали сотни миллионов токенов и во многом определили поведение NFT-трейдеров в 2023 году.",
       "OpenSea vs Blur market share war: Blur took #1 volume weeks running — first real OpenSea challenger.",
       "Кредитование Blend под NFT: берёшь ETH под залог Punk или Azuki — а аукционы ликвидации превратились в зрелищный вид спорта.",
     ],
     tips: [
-      "Проверь royalty и marketplace fee по коллекции перед list — Blur rules differ от OpenSea.",
+      "Перед выставлением лота проверь роялти и комиссию площадки по конкретной коллекции — правила Blur отличаются от OpenSea.",
     ],
     warnings: [
-      "NFT lending liquidation — floor drop может уничтожить collateral value; borrow conservatively.",
+      "Ликвидация в кредитовании под NFT: падение флора способно обнулить стоимость залога, так что занимай осторожно.",
     ],
   },
   bulk: {
     short:
-      "Trading terminal — aggregated execution и tools для active on-chain traders.",
+      "Торговый терминал — сводное исполнение и инструменты для активных ончейн-трейдеров.",
     long:
-      "Bulk.trade — professional trading interface с fast routing, analytics и workflow tools для DeFi traders.",
-    tagline: "Торгуй bulk — terminal speed для on-chain size.",
+      "Bulk.trade — профессиональный торговый интерфейс с быстрой маршрутизацией, аналитикой и инструментами под рабочие сценарии трейдера.",
+    tagline: "Торгуй объёмом — скорость терминала под крупные ончейн-сделки.",
     highlight:
       "Bulk даёт единый торговый интерфейс поверх поддерживаемых сетей и площадок, чтобы активный трейдер меньше скакал по вкладкам. Графики, исполнение ордеров и обзор портфеля рассчитаны на тех, кому тесно в простом окне свопа. Часть растущей категории DeFi-терминалов, которые конкурируют задержкой и глубиной функций.",
     facts: [
-      "Terminal wars 2024: dozens «fastest swap UI» — Bulk among names targeting pro segment, не retail.",
+      "Война терминалов в 2024 году: десятки продуктов объявляли себя самым быстрым интерфейсом свопа, и Bulk среди тех, кто целился в профессионалов, а не в розницу.",
       "Когда мемкоины ходят на 100% в час, скорость интерфейса важнее того, что у агрегатора под капотом.",
       "За каждым популярным терминалом тянутся фишинговые клоны — проверяй сертификат bulk.trade и держи адрес в закладках.",
     ],
     tips: [
-      "Test с small trade first на new terminal — confirm routing и slippage behavior.",
+      "На незнакомом терминале сначала проведи маленькую сделку — так проверишь маршрутизацию и поведение проскальзывания.",
     ],
     warnings: [
       "Терминал это только интерфейс — риски самих DEX и сетей под ним никуда не деваются.",
@@ -624,19 +624,19 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   bungee: {
     short:
-      "Bridge aggregator от Socket — один UI для лучшего cross-chain маршрута и fee.",
+      "Агрегатор мостов от Socket — один интерфейс, чтобы найти лучший межсетевой маршрут и комиссию.",
     long:
-      "Bungee.exchange — aggregates bridges (Across, Stargate, Hop и др.) для optimal cross-chain transfer по time и cost.",
+      "Bungee.exchange собирает мосты — Across, Stargate, Hop и другие — и подбирает оптимальный межсетевой перевод по времени и стоимости.",
     tagline: "Один bridge UI для всех — агрегация Socket.",
     highlight:
       "Bungee от Socket.tech сравнивает маршруты через основные мосты: разные пути, комиссии и время прибытия показаны прозрачно. Пользователь выбирает сам или доверяет автоподбору. Функция Refuel отправляет газовый токен в сеть назначения и снимает классическую боль «перевёл USDC, а ETH на газ нет». Полезный инструмент для тех, кто устал открывать пять сайтов мостов подряд.",
     facts: [
-      "Socket powered половину DeFi aggregator integrations — Bungee consumer face того же routing engine.",
+      "На Socket работает половина интеграций агрегаторов в DeFi, а Bungee — это тот же маршрутизатор, повёрнутый лицом к пользователю.",
       "Refuel feature saved millions «stuck on new chain» support tickets across crypto Twitter.",
       "Агрегатор мостов не убирает риск моста — он лишь выбирает, какому протоколу довериться на этот раз.",
     ],
     tips: [
-      "Enable refuel с small native amount на first bridge to new chain — prevents stuck funds.",
+      "При первом переводе в новую сеть включай дозаправку небольшой суммой нативного токена — иначе средства зависнут.",
     ],
     warnings: [
       "Aggregators route through third-party bridges — each has own trust assumptions.",
@@ -644,50 +644,50 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   bunnyfi: {
     short:
-      "Yield фарминг platform — auto-compound и vault strategies на supported chains.",
+      "Платформа фарминга доходности — автокомпаундинг и стратегии-хранилища в поддерживаемых сетях.",
     long:
-      "Bunnyfi — yield optimizer с vault products, auto-harvesting и reinvesting фарминг rewards.",
+      "Bunnyfi — оптимизатор доходности с хранилищами, автоматическим сбором и реинвестированием наград за фарминг.",
     tagline: "Фарми без ежедневного harvest — Bunny делает compound.",
     highlight:
       "Bunnyfi.io предлагает доходные хранилища той же категории, что и Beefy: вносишь средства, стратегия сама реинвестирует награды. Проект меньше по охвату, поэтому до депозита проверь аудиты и протоколы, лежащие в основе стратегий. Крупные цифры APR на витрине держатся на эмиссии токена — реальная доходность обычно ниже.",
     facts: [
       "После 2020 года агрегаторов доходности расплодилось много — Bunnyfi в длинном хвосте тех, кто борется за одни и те же токены для фарминга.",
       "Автокомпаундинг экономит газ мелким участникам, но экономический смысл появляется только начиная с определённой суммы депозита.",
-      "Farm token -95% destroys compounded gains — math cruel на high APR vaults.",
+      "Падение токена фарминга на 95% съедает весь накопленный сложный процент — математика в хранилищах с высокой доходностью беспощадна.",
     ],
     tips: [
-      "Проверь underlying фарминг protocol audit status перед Bunny vault deposit.",
+      "Перед депозитом в хранилище проверь статус аудита протокола, на котором построена стратегия.",
     ],
     warnings: [
-      "Optimizer adds smart contract layer on top of фарминг — stacked risk.",
+      "Оптимизатор добавляет ещё один слой смарт-контрактов поверх фарминга — риски складываются.",
     ],
   },
   cashmere: {
     short:
-      "Stable swap bridge — optimized для USDC/USDT transfers между chains с minimal slippage.",
+      "Мост для стейблкоинов — заточен под переводы USDC и USDT между сетями с минимальным проскальзыванием.",
     long:
-      "Cashmere — cross-chain bridge с фокусом на stablecoin transfers, low slippage и competitive fees via optimized routing.",
+      "Cashmere — межсетевой мост с упором на переводы стейблкоинов: низкое проскальзывание и конкурентные комиссии за счёт продуманной маршрутизации.",
     tagline: "Stablecoins cross chains smoothly — minimal depeg on bridge.",
     highlight:
       "Cashmere.exchange снимает боль перевода стейблкоинов: крупные суммы USDC между Ethereum, Arbitrum, Base и другими сетями с плотной привязкой и понятными комиссиями. Заточенность под стейблы убирает волатильность во время перевода, в отличие от моста для летучих токенов. Удобно перебрасывать свободный капитал между сетями под появляющиеся возможности.",
     facts: [
-      "Stablecoin bridge competition fierce — Cashmere vs Across vs Stargate на USDC routes.",
+      "Конкуренция среди мостов для стейблкоинов жёсткая: на маршрутах USDC сходятся Cashmere, Across и Stargate.",
       "USDC circle CCTP changed bridge landscape 2023 — native burn/mint safer than liquidity pool bridges.",
       "Проскальзывание при переводе стейблов должно быть около нуля — если это не так, с ликвидностью пула что-то не в порядке.",
     ],
     tips: [
-      "Для крупных stables сравни Cashmere quote с CCTP-native bridges на supported routes.",
+      "Для крупных сумм в стейблах сравни котировку Cashmere с мостами на нативном CCTP там, где такие маршруты доступны.",
     ],
     warnings: [
-      "Всегда проверяй receiving USDC contract address на destination — fake stables exist.",
+      "Всегда сверяй адрес контракта USDC в сети получения — поддельные стейблкоины существуют.",
     ],
   },
   "celer-cbridge": {
     short:
-      "Celer cBridge — established cross-chain bridge с liquidity pools и wide chain support.",
+      "Celer cBridge — давно работающий межсетевой мост на пулах ликвидности с широкой поддержкой сетей.",
     long:
-      "cBridge от Celer Network — pool-based bridge connecting 40+ chains. Fast transfers, liquidity provider yields, deep integrations.",
-    tagline: "40+ chain connected — OG liquidity bridge всё ещё роутит.",
+      "cBridge от Celer Network — мост на пулах, связывающий более сорока сетей. Быстрые переводы, доход поставщикам ликвидности и глубокие интеграции.",
+    tagline: "Больше сорока подключённых сетей — ветеран среди мостов на ликвидности всё ещё в строю.",
     highlight:
       "cBridge.celer.network — ветеран среди межсетевых мостов: вносишь средства в исходной сети, а выплату в сети назначения делает пул поставщиков ликвидности. Поддерживает EVM, Cosmos и другие среды, встроен во множество кошельков и dApps. После инцидента 2022 года протокол заметно усилил безопасность и мониторинг. Поставщики ликвидности зарабатывают на комиссиях, пользователи выигрывают в скорости по сравнению с каноническим мостом.",
     facts: [
@@ -696,7 +696,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Объёмы cBridge взлетают на запусках новых сетей — все разом мостят средства фармить очередной эйрдроп.",
     ],
     tips: [
-      "Проверь transfer limits и estimated time in UI — large transfers may hit pool caps.",
+      "Смотри лимиты и расчётное время прямо в интерфейсе: крупный перевод может упереться в потолок пула.",
     ],
     warnings: [
       "Pool-based bridges have liquidity constraints — max transfer depends on destination pool depth.",
@@ -704,9 +704,9 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   cetus: {
     short:
-      "Top DEX на Sui — concentrated liquidity AMM, ecosystem hub для Move DeFi.",
+      "Ведущая биржа в Sui — AMM с концентрированной ликвидностью и центр всей экосистемы DeFi на Move.",
     long:
-      "Cetus Protocol — leading DEX на Sui с CLMM model, deep integrations и CETUS token incentives.",
+      "Cetus Protocol — ведущая биржа в Sui с моделью концентрированной ликвидности, глубокими интеграциями и стимулами в токене CETUS.",
     tagline: "Центр ликвидности Sui — CLMM для экосистемы Move.",
     highlight:
       "Cetus.zone держит основной объём среди DEX в Sui: пулы с концентрированной ликвидностью, интеграция со своп-агрегаторами, поддержка лаунчпада. Статус почти официальный — гранты и партнёрства экосистемы Sui. Стимулы в CETUS привлекают поставщиков ликвидности, а ключевая метрика — сколько их останется после эйрдропа. Площадка обязательна к знакомству любому пользователю DeFi в Sui.",
@@ -719,24 +719,24 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "For Sui swaps default to Cetus aggregator view — checks internal pools first.",
     ],
     warnings: [
-      "New ecosystem tokens extremely volatile — IL на concentrated ranges hurts fast.",
+      "Токены молодых экосистем крайне волатильны, и на узких диапазонах непостоянные потери накапливаются очень быстро.",
     ],
   },
   chainspot: {
     short:
-      "Cross-chain swap hub — exchange tokens между networks через aggregated liquidity.",
+      "Хаб межсетевых свопов — обмен токенов между сетями через собранную воедино ликвидность.",
     long:
-      "Chainspot — platform для cross-chain token swaps, combining bridge и DEX routing в unified flow.",
+      "Chainspot — площадка для межсетевых обменов, объединяющая мост и маршрутизацию по биржам в один сценарий.",
     tagline: "Свопы между сетями — один сценарий от токена A в сети X до токена B в сети Y.",
     highlight:
       "Chainspot.io упрощает многошаговые сделки: указываешь исходную сеть с токеном и точку назначения, а бэкенд сам собирает маршрут из моста и свопа. Ручных шагов меньше, чем когда мостишь и меняешь по отдельности. Комиссии и время показываются заранее. Удобно для ситуативного межсетевого арбитража и ребалансировки портфеля.",
     facts: [
       "Cross-chain swap UX improved 2023–2025 — Chainspot among interfaces hiding bridge+DEX complexity.",
       "Every aggregator faces same pain: one broken hop fails entire route — customer support nightmare.",
-      "Chainspot volume correlates с alt season — quiet когда everyone stays on one chain.",
+      "Объёмы Chainspot растут в сезон альткоинов и затихают, когда все сидят в одной сети.",
     ],
     tips: [
-      "Allow slippage buffer на cross-chain swaps — two hops compound price uncertainty.",
+      "Закладывай запас по проскальзыванию на межсетевых свопах: два шага удваивают неопределённость цены.",
     ],
     warnings: [
       "Multi-hop trades increase failure points — start with moderate size.",
@@ -744,7 +744,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   coinlist: {
     short:
-      "Token launch platform — compliance-heavy sales для early access к топ проектам до биржи.",
+      "Площадка запуска токенов — продажи с серьёзной юридической обвязкой и ранним доступом к сильным проектам ещё до листинга.",
     long:
       "CoinList.co — регулируемая площадка продажи токенов, через которую прошли Solana, Filecoin, Ocean и другие исторические запуски. Нужен KYC, формат — лотерея или аукцион.",
     tagline: "Ранние токены до CEX — KYC, lottery, надежда.",
@@ -764,7 +764,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   cometbridge: {
     short:
-      "Cross-chain bridge — transfer assets между supported networks через Comet liquidity protocol.",
+      "Межсетевой мост — перевод активов между поддерживаемыми сетями через протокол ликвидности Comet.",
     long:
       "CometBridge — интерфейс моста на cometbridge.app, маршрутизирующий межсетевые переводы токенов экосистемы и стейблов.",
     tagline: "Мост под кометой — cross-chain, когда звёзды сходятся.",
@@ -779,19 +779,19 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Test bridge with minimum amount on new route before moving size.",
     ],
     warnings: [
-      "Lesser-known bridges carry higher smart contract и liquidity risk — DYOR.",
+      "У малоизвестных мостов выше и риск смарт-контракта, и риск ликвидности — проверяй всё сам.",
     ],
   },
   compound: {
     short:
-      "OG DeFi lending — algorithmic rates, cTokens и governance через COMP since 2018.",
+      "Ветеран кредитования в DeFi — алгоритмические ставки, токены-квитанции и управление через COMP с 2018 года.",
     long:
       "Compound Finance — первопроходец алгоритмических денежных рынков на Ethereum. Вносишь средства и получаешь процент, берёшь займ под залог, а ранним пользователям начислялись награды в COMP.",
-    tagline: "OG DeFi lending — где cTokens и liquidity mining начались.",
+    tagline: "Ветеран кредитования в DeFi — здесь начались и токены-квитанции, и добыча ликвидности.",
     highlight:
       "Compound придумал современный интерфейс кредитования в DeFi: вносишь ETH, получаешь cETH, зарабатываешь процент и можешь занять под этот залог. Ликвидити-майнинг COMP в июне 2020 запустил всё «лето DeFi». Версия v3 сделана вокруг эффективности капитала и изоляции рисков. Сетей поддерживает меньше, чем Aave, зато в мейннете Ethereum протокол признан институционально. Управление у держателей COMP, и драмы вокруг предложений случаются регулярно.",
     facts: [
-      "COMP фарминг June 2020: TVL 0 → $1B in weeks — invented liquidity mining, changed crypto forever.",
+      "Фарминг COMP в июне 2020 года: TVL с нуля до миллиарда долларов за считанные недели. Так родилась добыча ликвидности, изменившая крипту навсегда.",
       "Compound Treasury proposal 2021: attempted corporate structure for protocol — legal innovation ahead of DAO law.",
       "2021 bug: $80M at risk, whitehat saved funds — Compound compensated generously; responsible disclosure win.",
     ],
@@ -804,7 +804,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   "connext-bridge": {
     short:
-      "Modular bridge (Everclear) — fast cross-chain transfers через intent-based routing.",
+      "Модульный мост Everclear — быстрые межсетевые переводы через маршрутизацию на интентах.",
     long:
       "Connext (rebranding toward Everclear) — cross-chain interoperability using modular intent architecture for fast cheap transfers.",
     tagline: "Intents cross chains — modular bridge Connext/Everclear.",
@@ -819,15 +819,15 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Сравни котировку Connext с агрегацией Bungee — маршрут может пройти через тех же солверов, но по-разному.",
     ],
     warnings: [
-      "Intent systems rely on solver honesty и liquidity — rare failures possible on exotic routes.",
+      "Системы на интентах держатся на честности и ликвидности солверов — на экзотических маршрутах сбои редки, но возможны.",
     ],
   },
   convex: {
     short:
-      "Curve booster — max CVX rewards и simplified Curve/Frax staking без lock complexity.",
+      "Усилитель доходности Curve — максимальные награды в CVX и простой стейкинг в Curve и Frax без возни с блокировками.",
     long:
       "Convex Finance — deposits Curve LP tokens, maximizes CRV rewards, aggregates veCRV power. Dominates Curve gauge wars.",
-    tagline: "Curve yield на стероидах — veCRV power без lock.",
+    tagline: "Доходность Curve на стероидах — вес veCRV без собственной блокировки.",
     highlight:
       "Convexfinance.com держит в локе больше veCRV, чем кто-либо: поставщики вносят токены пулов Curve и получают усиленные CRV, CVX и комиссии, не возясь с локами veCRV самостоятельно. С 2021 года это центральный элемент экономики вокруг Curve. Держатели vlCVX голосуют за гейджи и собирают взятки за голоса. Интеграции с Frax и другими расширили охват. Смарт-контракты проверены временем, но зависимость от Curve означает, что риск Curve автоматически становится риском Convex.",
     facts: [
@@ -844,7 +844,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   "core-bridge-by-l0": {
     short:
-      "Official Core DAO bridge через LayerZero — BTC staking chain ↔ multichain assets.",
+      "Официальный мост Core DAO на LayerZero — связь между сетью стейкинга BTC и активами других сетей.",
     long:
       "Core Bridge (LayerZero) — cross-chain gateway for Core blockchain connecting BTC-aligned L1 with EVM ecosystems via LayerZero OFT.",
     tagline: "Gateway Core chain — LayerZero мост для экосистемы Satoshi Plus.",
@@ -852,7 +852,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Core DAO на bridge.coredao.org использует LayerZero для переводов токенов между Core и Ethereum, BSC и другими сетями. Сама Core сочетает хешрейт Bitcoin с делегированным стейкингом, а мост связывает эту экосистему с остальным DeFi. Скорость обеспечивает LayerZero, поддержка нативных токенов Core есть. Обязательно сверяй официальный адрес контракта моста для CORE и обёрнутых активов.",
     facts: [
       "Core launch 2023 with Satoshi Plus consensus — bridge essential for DeFi beyond native chain.",
-      "LayerZero integration meant Core users участвовали ZRO eligibility — bridge txs partly управляемый множественными аккаунтами.",
+      "Интеграция с LayerZero означала, что пользователи Core попадали в отбор на ZRO, и часть переводов через мост шла с мультиаккаунтов.",
       "BTC staking narrative 2024: Core positioned at intersection — bridge connects story to usable DeFi.",
     ],
     tips: [
@@ -864,7 +864,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   cowswap: {
     short:
-      "MEV-protected DEX — batch auctions от CoW Protocol, traders не платят sandwich tax.",
+      "Биржа с защитой от MEV — пакетные аукционы CoW Protocol, где трейдер не платит скрытый налог сэндвич-ботам.",
     long:
       "CowSwap (CoW Protocol) — DEX aggregating via batch auctions where solvers compete to fill orders at best price, MEV returned to users.",
     tagline: "Торговля защищена от MEV — solvers конкурируют, surplus остаётся тебе.",
@@ -884,7 +884,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   crodex: {
     short:
-      "DEX на Cronos — swap и фарминг в Crypto.com ecosystem chain.",
+      "Биржа в сети Cronos — свопы и фарминг внутри экосистемы Crypto.com.",
     long:
       "Crodex — AMM в сети Cronos (EVM от Crypto.com): свопы, пулы ликвидности и фарминг доходности.",
     tagline: "Нативный DEX Cronos — swap в экосистеме CRO.",
@@ -899,15 +899,15 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Bridge CRO via official Crypto.com Cronos bridge — third-party routes add risk.",
     ],
     warnings: [
-      "Ecosystem chain concentration risk — Cronos activity follows CRO price и CEX marketing.",
+      "Риск концентрации в корпоративной сети: активность в Cronos следует за курсом CRO и маркетингом самой биржи.",
     ],
   },
   "dao-maker": {
     short:
-      "Launchpad и incubator — SHO sales, strong holder offerings для retail early access.",
+      "Лаунчпад и инкубатор — продажи в формате предложения для сильных держателей с ранним доступом для розницы.",
     long:
       "DAO Maker — площадка запуска токенов с форматом Strong Holder Offering, уровнями стейкинга и венчурным инкубатором, поддерживающим проекты.",
-    tagline: "SHO launchpad — stake DAO, молись за allocation.",
+    tagline: "Лаунчпад с продажами для сильных держателей — стейкай токен и надейся на аллокацию.",
     highlight:
       "На app.daomaker.com проходят продажи в формате SHO: стейкаешь токен DAO ради веса в аллокации и участвуешь в отобранных запусках. В послужном списке инкубатора есть громкие имена, но результаты неровные. KYC обычно обязателен. В 2021 году платформа пережила взлом и с тех пор усилила безопасность. Доходность на лаунчпадах распределена крайне неравномерно: победителей мало, проигравших много.",
     facts: [
@@ -924,15 +924,15 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   debank: {
     short:
-      "DeFi portfolio tracker — все wallets и chains в одном dashboard с social feed.",
+      "Трекер портфеля в DeFi — все кошельки и сети в одной панели, плюс социальная лента.",
     long:
       "DeBank — агрегатор портфеля в режиме чтения по 100+ сетям: общий капитал, позиции в DeFi, интерфейс свопов и социальный слой Web3.",
-    tagline: "Всё, что есть on-chain — один dashboard, все chain.",
+    tagline: "Всё, что у тебя есть ончейн, — одна панель на все сети.",
     highlight:
       "DeBank.com индексирует кошельки в Ethereum, сетях L2, Solana, BSC и десятках других — показывает общий капитал и разбивку по протоколам. Встроены свопы и мост. Социальная лента («профиль Web3») публично показывает ончейн-активность, пока не изменишь настройки приватности. Полезный исследовательский инструмент, чтобы следить за китами и проверять себя. По умолчанию работает только на чтение — кошелёк подключается лишь для подписи транзакции при свопе.",
     facts: [
       "DeBank стал стандартным способом «пробить кошелёк» — не один инфлюенсер раскрыл себя через публичный профиль.",
-      "Rank feature gamified net worth — культура демонстрации успеха в крипте, выраженная в USD в таблице лидеров.",
+      "Рейтинг превратил размер капитала в игру — культура демонстрации успеха, оцифрованная в долларах на доске лидеров.",
       "DeBank swap aggregator volume significant — portfolio app became trading entry point organically.",
     ],
     tips: [
@@ -944,10 +944,10 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   debridge: {
     short:
-      "Fast cross-chain bridge — swaps и transfers с DLN (DeBridge Liquidity Network) solver model.",
+      "Быстрый межсетевой мост — свопы и переводы на модели солверов из сети ликвидности deBridge.",
     long:
       "deBridge — протокол интероперабельности: межсетевые свопы, передача сообщений и исполнение интентов через DLN в 20+ сетях.",
-    tagline: "Cross-chain на скорости — DLN solvers исполняют intent.",
+    tagline: "Межсетевые операции на скорости — интент исполняют солверы сети ликвидности.",
     highlight:
       "deBridge.finance переносит активы и передаёт произвольные сообщения между EVM-сетями и Solana. DLN работает на офчейн-солверах с ончейн-расчётом, и по скорости это сопоставимо с Across. Кампания баллов deBridge разогнала объёмы в 2024 году. Интеграций в кошельках и dApps становится больше. Обязательно сверяйся со списком поддерживаемых активов — не каждый токен доступен на каждом маршруте.",
     facts: [
@@ -964,7 +964,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   dedust: {
     short:
-      "Leading DEX на TON — swap и pools для Telegram/crypto native TON ecosystem.",
+      "Ведущая биржа в TON — свопы и пулы для экосистемы, выросшей вокруг Telegram.",
     long:
       "DeDust.io — основной AMM в сети TON с глубокой интеграцией в Web3-экосистему Telegram.",
     tagline: "Главный swap TON — хаб ликвидности Telegram chain.",
@@ -984,9 +984,9 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   defibox: {
     short:
-      "DeFi suite на EOS — swap, lending, stablecoin в одной экосистеме Antelope chain.",
+      "Набор DeFi-сервисов в EOS — свопы, кредитование и стейблкоин в одной экосистеме сети Antelope.",
     long:
-      "Defibox — comprehensive DeFi platform на EOS/Antelope: swap, USN stablecoin, lending и resource management.",
+      "Defibox — комплексная DeFi-платформа в EOS и Antelope: свопы, стейблкоин USN, кредитование и управление ресурсами сети.",
     tagline: "EOS DeFi all-in-one — swap, lend, mint USN.",
     highlight:
       "Defibox.io — DeFi-хаб экосистемы EOS, который старше большинства DeFi на L2. Пулы свопов, алгоритмический стейблкоин USN, рынки кредитования. Продукт лояльного сообщества EOS: по масштабу крошечный на фоне Ethereum, но для нативных активов EOS вполне рабочий. Историческая ценность — один из первых DeFi за пределами Ethereum.",
@@ -999,12 +999,12 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Уточняй, в каком именно форке EOS развёрнут Defibox — фрагментация вокруг Antelope продолжается.",
     ],
     warnings: [
-      "EOS ecosystem shrunk — liquidity и developer activity far below peak.",
+      "Экосистема EOS сжалась: и ликвидность, и активность разработчиков далеко от прежних пиков.",
     ],
   },
   desyn: {
     short:
-      "Structured DeFi products — on-chain fund pools, LSD и yield strategies as vaults.",
+      "Структурные продукты DeFi — ончейн-фонды, ликвидный стейкинг и доходные стратегии в виде хранилищ.",
     long:
       "DeSyn Protocol — децентрализованная платформа структурных продуктов: здесь создают ончейн-фонды и доходные стратегии и вкладываются в них.",
     tagline: "Structured products DeFi — pools со стратегией, не просто APY.",
@@ -1016,30 +1016,30 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "On-chain fund manager reputation unenforceable — past performance ≠ future, especially in crypto.",
     ],
     tips: [
-      "Читай pool strategy contract и underlying assets — structured ≠ safe.",
+      "Читай контракт стратегии и смотри, из чего собран пул: структурный не значит безопасный.",
     ],
     warnings: [
-      "Custom strategy pools carry manager и smart contract risk — no FDIC.",
+      "Пулы с авторскими стратегиями несут риск и управляющего, и смарт-контракта — никакого страхования вкладов здесь нет.",
     ],
   },
   dexguru: {
     short:
       "Аналитический агрегатор для DEX — графики, данные по пулам и торговый интерфейс сразу для нескольких сетей.",
     long:
-      "DexGuru (dex.guru) — analytics и trading front-end aggregating DEX data, charts и swap execution multi-chain.",
-    tagline: "Chart, analyze, swap — DEX terminal с data layer.",
+      "DexGuru (dex.guru) — аналитический и торговый интерфейс, собирающий данные бирж, графики и исполнение свопов сразу в нескольких сетях.",
+    tagline: "Смотри график, анализируй, меняй — биржевой терминал со своим слоем данных.",
     highlight:
-      "Dex.guru объединяет TradingView-style charts для on-chain pairs с aggregated swap execution. Отслеживай new pools, liquidity changes и whale trades. Tool для power user DEX traders, которым нужны data + execution без смены tab. Supported chains: Ethereum, BSC, Polygon и др. Guru Network token для ecosystem incentives.",
+      "Dex.guru соединяет графики в стиле TradingView для ончейн-пар с исполнением свопов через агрегатор. Здесь можно отслеживать новые пулы, изменения ликвидности и сделки китов. Инструмент для продвинутых трейдеров, которым нужны данные и исполнение в одном окне. Поддерживаются Ethereum, BSC, Polygon и другие сети, а токен Guru Network отвечает за стимулы экосистемы.",
     facts: [
       "DexGuru rose as Dextools competitor — cleaner UI won segment active DEX traders.",
-      "New pool alerts saved дегены и created bag holders — speed to ape unchanged outcome variance.",
+      "Оповещения о новых пулах кого-то спасали, а кого-то оставляли с мешком неликвида: скорость входа не меняет разброс результатов.",
       "Aggregator analytics + swap: data moat harder than execution — DexGuru bet on both.",
     ],
     tips: [
-      "Проверь contract address на chart — совпадает ли с token, который хочешь купить; scam pairs клонируют names.",
+      "Сверяй адрес контракта прямо на графике: мошеннические пары копируют названия настоящих токенов.",
     ],
     warnings: [
-      "Charts показывают price, не legitimacy — обманные токены chart beautifully, пока не перестанут.",
+      "График показывает цену, а не добросовестность: скамные токены рисуют красивую картинку ровно до момента обвала.",
     ],
   },
 };
