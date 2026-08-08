@@ -927,64 +927,64 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Бери родной для Klaytn кошелёк Kaikas: MetaMask тоже работает, но с Kaikas всё заметно ровнее.",
     ],
     warnings: [
-      "Региональные regulatory changes могут повлиять на доступ к Klaytn — проверяй local rules.",
+      "Региональные изменения в регулировании могут перекрыть доступ к Klaytn — сверяйся с местными правилами.",
     ],
   },
   "koi-finance": {
     short:
-      "DEX на zkSync Era — swap, liquidity, native KOI token в zkSync DeFi stack.",
+      "Биржа в zkSync Era — свопы, ликвидность и нативный токен KOI внутри местного DeFi-стека.",
     long:
-      "KOI Finance (dapp.koi.finance) — AMM и фарминг на zkSync Era: ехал на хайпе zkSync, liquidity mining campaigns, гранты экосистемы.",
+      "KOI Finance (dapp.koi.finance) — AMM и фарминг в zkSync Era: проект ехал на хайпе сети, проводил кампании по добыче ликвидности и получал гранты экосистемы.",
     tagline: "zkSync Era DEX — KOI в L2 фарминг rotation.",
     highlight:
-      "KOI Finance — один из native DEX zkSync Era, конкурировавших за TVL в ожидании airdrop zkSync: swap, LP, boost campaigns. DeFi zkSync фрагментирован — KOI захватил долю через стимулы. После ZK airdrop объём нормализовался. Стандартные риски молодого L2 DEX: emissions, IL, contract upgrades.",
+      "KOI Finance — одна из нативных бирж zkSync Era, боровшихся за TVL в ожидании эйрдропа: свопы, пулы ликвидности, кампании с усиленными наградами. DeFi в zkSync раздроблен, и KOI отхватил свою долю за счёт стимулов. После эйрдропа ZK объёмы вернулись к норме. Риски стандартны для молодой биржи на L2: эмиссия, непостоянные потери и обновления контрактов.",
     facts: [
-      "zkSync Era mainnet 2023 — запуск KOI совпал с грантами ecosystem fund.",
-      "ZK token airdrop июнь 2024 — TVL KOI взлетел перед snapshot, упал после — знакомый паттерн.",
-      "Политика экосистемы Matter Labs — native DEXes боролись за статус «official partner».",
+      "Запуск мейннета zkSync Era в 2023 году совпал со стартом KOI и раздачей грантов из фонда экосистемы.",
+      "Эйрдроп токена ZK в июне 2024 года: TVL KOI взлетел перед снапшотом и осел сразу после — сценарий до боли знакомый.",
+      "Политика экосистемы Matter Labs: местные биржи бились за статус официального партнёра.",
     ],
     tips: [
-      "Проверяй emission schedule фарминг rewards — пороговое падения часты post-airdrop.",
+      "Смотри график эмиссии наград за фарминг — резкие снижения после эйрдропа случаются постоянно.",
     ],
     warnings: [
-      "Downtime sequencer zkSync затрагивает все dApps включая KOI — не DEX-specific fix.",
+      "Простой секвенсера zkSync задевает все приложения сети, включая KOI, и починить это на уровне отдельной биржи невозможно.",
     ],
   },
   "kokonut-swap": {
     short:
-      "DEX на Klaytn с coconut branding — swap, фарминг, Korean community DeFi.",
+      "Биржа в Klaytn с кокосовым брендингом — свопы, фарминг и DeFi для корейского сообщества.",
     long:
       "Kokonut Swap — альтернатива/компаньон KLAYswap на Klaytn: тропический брендинг, LP фарминг, фокус на региональное сообщество.",
-    tagline: "Klaytn DEX alt — Kokonut для community фарминг meta.",
+    tagline: "Альтернативная биржа в Klaytn: Kokonut под мету фарминга внутри сообщества.",
     highlight:
       "Kokonut Swap обслуживает пользователей Klaytn, которым нужен фарминг за пределами KLAYswap: нишевые пулы, запуски токенов сообщества и местная мем-культура. TVL меньше, чем у KLAYswap, поэтому на объёмах сильнее проскальзывание. Типичная картина для DEX региональной сети.",
     facts: [
-      "Multi-DEX экосистема Klaytn — Kokonut ловил meme token launches, которые KLAYswap листил медленнее.",
-      "Слухи о community airdrop гоняли периодический объём — планы токена mostly unconfirmed.",
+      "В экосистеме Klaytn несколько бирж, и Kokonut перехватывал запуски мем-токенов, которые KLAYswap листил медленнее.",
+      "Слухи об эйрдропе для сообщества периодически разгоняли объём, хотя планы по токену так и оставались неподтверждёнными.",
       "Низкий gas Klaytn — участники фарминга ротировали между KLAYswap и Kokonut за APR.",
     ],
     tips: [
-      "Верифицируй token contract на Klaytn scope перед LP.",
+      "Перед входом в пул сверь адрес контракта токена в обозревателе Klaytn.",
     ],
     warnings: [
-      "История обман на small DEX regional chains — сначала проверь audit status.",
+      "На небольших биржах региональных сетей хватало историй с обманом — сначала проверь статус аудита.",
     ],
   },
   "l2pass-by-l0": {
     short:
-      "LayerZero NFT passport — ончейн badge за кроссчейн-активность, символ множественные аккаунты и airdrop фарминг.",
+      "NFT-паспорт LayerZero — ончейн-значок за межсетевую активность и символ эпохи мультиаккаунтов и фарминга эйрдропов.",
     long:
-      "L2pass (l2pass.com, by L0) — mint passport NFT, отслеживающий omnichain activity LayerZero: уровни badge, сигнал eligibility кампаний.",
-    tagline: "LayerZero passport NFT — flex bridge history ончейн.",
+      "L2pass (l2pass.com) выпускает NFT-паспорт, который фиксирует твою омничейн-активность в LayerZero: уровни значка служат сигналом при отборе в кампании.",
+    tagline: "NFT-паспорт LayerZero — способ похвастаться историей переводов прямо ончейн.",
     highlight:
-      "L2pass minted как identity layer экосистемы LayerZero: докажи историю кроссчейн tx, повышай tier с активностью. Использовался в маркетинговых кампаниях и резюме фармеров рядом с Galxe. Не гарантирует ZRO или любой airdrop — косметика и сигнал eligibility. Mint cost + gas на нескольких chains складывается для множественные аккаунты armies.",
+      "L2pass задумывался как слой идентичности экосистемы LayerZero: подтверждаешь историю межсетевых транзакций и повышаешь уровень по мере активности. Его использовали в маркетинговых кампаниях и в резюме фармеров наравне с Galxe. Никакого ZRO или другого эйрдропа он не гарантирует — это косметика и сигнал при отборе. Стоимость минта вместе с газом в нескольких сетях быстро складывалась в серьёзную сумму для тех, кто вёл десятки аккаунтов.",
     facts: [
       "Ожидание airdrop LayerZero — mint L2pass обязательный пункт в чеклистах фармеров 2023.",
-      "Tier upgrade gas на 5+ chains — участники фарминга тратили сотни долларов на «gold passport».",
-      "Post-ZRO launch utility passport неясен — NFT floor рухнул, остался историческим артефактом.",
+      "Повышение уровня требовало газа сразу в пяти и более сетях, и фармеры спускали сотни долларов на золотой паспорт.",
+      "После запуска ZRO польза паспорта стала неочевидной: цена рухнула, и он остался историческим артефактом.",
     ],
     tips: [
-      "Не переплачивай за passport tiers, если не actively используешь LayerZero bridges.",
+      "Не переплачивай за уровни паспорта, если не пользуешься мостами LayerZero регулярно.",
     ],
     warnings: [
       "Passport не гарантирует аллокацию токена — официальные критерии LayerZero никогда не раскрывались заранее полностью.",
@@ -992,36 +992,36 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   layer3: {
     short:
-      "Quest и onboarding platform — XP, cubes, guided crypto journeys с gamification.",
+      "Платформа квестов и онбординга — опыт, кубы и пошаговые маршруты по крипте с игровой механикой.",
     long:
-      "Layer3.xyz — Web3 discovery: выполняй quests, копи XP, unlock rewards в DeFi, NFT, L2 onboarding tracks. Конкурент Galxe с фокусом на smoother UX.",
-    tagline: "Gamified Web3 onboarding — quests с лучшим UX, чем checkbox hell.",
+      "Layer3.xyz — площадка для знакомства с Web3: выполняешь квесты, копишь опыт и открываешь награды в маршрутах по DeFi, NFT и сетям L2. Конкурент Galxe, делающий ставку на более гладкий интерфейс.",
+    tagline: "Игровой онбординг в Web3 — квесты, устроенные удобнее, чем бесконечные галочки.",
     highlight:
-      "Layer3 CUBE campaigns проводят пользователей через swap, mint, stake с поясняющим UI — ниже барьер, чем raw dApp. Партнёрские протоколы покупают distribution. L3 token launched с governance. Критика: наёмный капитал выполняет quests ради наград без retention. Всё ещё эффективное привлечение пользователей для new L2 launches, нуждающихся в первых 10k wallets.",
+      "Кампании Layer3 проводят пользователя через своп, минт и стейкинг с поясняющим интерфейсом, и порог входа получается ниже, чем в самом приложении. Партнёрские протоколы платят за охват. Токен L3 запущен и даёт право голоса. Критика справедлива: наёмный капитал проходит квесты ради наград и не остаётся. Но для новой сети L2, которой нужны первые десять тысяч кошельков, это всё ещё работающий способ привлечения.",
     facts: [
-      "Спекуляции airdrop Layer3 CUBE — power users собирали XP на десятках кампаний pre-token.",
-      "Base и Optimism partnered с Layer3 для onboarding tracks — official endorsement boosted credibility vs pure фарминг platforms.",
-      "TGE L3 token — участники фарминга спорили ROI vs time/gas invested, типичный цикл quest platform.",
+      "Спекуляции вокруг эйрдропа Layer3: опытные пользователи собирали опыт в десятках кампаний ещё до выпуска токена.",
+      "Base и Optimism сделали с Layer3 обучающие маршруты, и официальная поддержка добавила площадке доверия на фоне чисто фарминговых платформ.",
+      "После выпуска токена L3 фармеры спорили, окупились ли потраченные время и газ, — типичный финал цикла для квест-платформы.",
     ],
     tips: [
-      "Фокусируй quests на сетях, которые ты реально используешь — XP на dead campaigns worthless.",
+      "Проходи квесты в тех сетях, которыми реально пользуешься: опыт, набранный в мёртвых кампаниях, не стоит ничего.",
       "Верифицируй ссылки layer3.xyz — phishing copies часты.",
     ],
     warnings: [
-      "Quest rewards часто малы vs gas на Ethereum mainnet — выбирай L2 quests.",
+      "Награды за квесты обычно меньше, чем газ в мейннете Ethereum, — выбирай задания в сетях L2.",
     ],
   },
   layerbank: {
     short:
-      "Lending protocol multi-L2 — supply/borrow на Linea, Mode, Scroll и emerging chains.",
+      "Кредитный протокол сразу в нескольких сетях L2 — вклады и займы в Linea, Mode, Scroll и других молодых сетях.",
     long:
-      "LayerBank Finance — бренд cross-chain lending aggregator, быстро разворачивается на новых L2: гонится за инсентивами, наращивает ликвидность, фарминг токена LB.",
-    tagline: "L2 lending hopper — LayerBank deploys там, где land grants.",
+      "LayerBank Finance — межсетевой кредитный агрегатор, который быстро заходит в новые сети L2: ловит стимулы, наращивает ликвидность и раздаёт фарминг токена LB.",
+    tagline: "Кочующее кредитование по сетям L2: LayerBank разворачивается там, где дают гранты.",
     highlight:
       "Стратегия LayerBank — заходить первым с кредитованием в новые L2 вроде Linea, Mode и Bob и подкреплять это усиленной эмиссией. Пользователи вносят стейблы и получают доходность плюс баллы. Риски складываются: новая сеть, новый код кредитования и волатильность токена эмиссии. Аудиты опубликованы, но молодые развёртывания проверены боем гораздо меньше, чем Aave v3 в мейннете.",
     facts: [
       "Всплеск Linea в 2023: LayerBank за считанные недели после запуска вошёл в лидеры по TVL среди кредитных протоколов новой L2.",
-      "Mode и L2 incentive wars — LayerBank rotated boosts chain to chain following grant money.",
+      "Войны стимулов между сетями L2: LayerBank перекидывал усиленные награды из сети в сеть вслед за грантовыми деньгами.",
       "Фарминг на эмиссии токена LB: графики показывали трёхзначный APY, но после дампа токена реальная доходность нередко уходила в минус.",
     ],
     tips: [
@@ -1039,10 +1039,10 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Layerswap.io — специализированный мост с централизованных бирж на L2/L1: выбери CEX, выбери сеть, получи в кошелёк. Решает боль «вывод с CEX на wrong network».",
     tagline: "CEX → L2 напрямую — Layerswap без рулетки выводов.",
     highlight:
-      "Layerswap интегрирует API бирж и chain deposits: пользователь отправляет с Coinbase/Binance в Layerswap, получает на Starknet/Arbitrum/Base. Быстрый onboarding для тех, кто не знаком с on-chain bridge. Прозрачные fees. Ограниченный набор пар vs универсальные мосты — сила в CEX-specific UX. Кастодиальный шаг во время transfer — доверие к процессу Layerswap.",
+      "Layerswap связывает биржевые API с депозитами в сетях: отправляешь средства с Coinbase или Binance, получаешь их в Starknet, Arbitrum или Base. Быстрый вход для тех, кто не разбирается в ончейн-мостах, комиссии прозрачные. Набор направлений уже, чем у универсальных мостов, зато сценарий вывода с биржи проработан. Во время перевода есть кастодиальный шаг — здесь приходится доверять самому сервису.",
     facts: [
-      "Онбординг Starknet 2024 — маршрут Layerswap Starknet-CEX был essential, когда официальные CEX withdrawal networks ограничены.",
-      "Ошибка пользователя с memo/tag — пик тикетов поддержки Layerswap во время busy campaigns.",
+      "Онбординг в Starknet в 2024 году: маршрут Layerswap между сетью и биржами был незаменим, пока биржи почти не поддерживали прямой вывод.",
+      "Ошибки с memo и тегом давали пик обращений в поддержку Layerswap в разгар кампаний.",
       "Конкуренция native L2 withdrawals на биржах — ниша Layerswap сжимается, когда CEX добавляют прямой Arbitrum/Base.",
     ],
     tips: [
@@ -1050,66 +1050,66 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Сравни комиссию Layerswap с прямым L2 withdrawal CEX, когда доступно.",
     ],
     warnings: [
-      "Transfer in progress требует solvency Layerswap — следи за status page.",
+      "Пока перевод в пути, всё держится на платёжеспособности самого сервиса — поглядывай на страницу статуса.",
     ],
   },
   lido: {
     short:
       "Liquid staking №1 — stake ETH, получи stETH, используй в DeFi без порога 32 ETH.",
     long:
-      "Lido Finance — доминирующий Ethereum liquid staking: stETH/wstETH, набор node operators, интеграции повсюду. Governance LDO. Критика централизации — вечная тема.",
-    tagline: "stETH everywhere — liquid stake по умолчанию, дебаты о децентрализации включены.",
+      "Lido Finance — доминирующий ликвидный стейкинг Ethereum: токены stETH и wstETH, собственный набор операторов нод и интеграции повсюду. Управление через LDO. Критика за централизацию звучит постоянно.",
+    tagline: "stETH повсюду — ликвидный стейкинг по умолчанию, со спорами о децентрализации в комплекте.",
     highlight:
-      "Lido держит largest share Ethereum staked через pool: stETH привязан к ETH, rebasing или wstETH wrapper для DeFi. Принят как collateral в Aave, Maker, Curve — системная важность огромна. Governance LDO над fees и node operators. Критика: концентрация stake, censorship risks post-MEV, systemic smart contract risk при exploit. Всё ещё default choice для passive ETH stake с ликвидностью.",
+      "Через пул Lido застейкана крупнейшая доля всего ETH: stETH привязан к эфиру и работает через ребазинг, а для DeFi есть обёртка wstETH. Токен принимают как залог в Aave, Maker и Curve, поэтому системная значимость протокола огромна. Держатели LDO управляют комиссиями и составом операторов. Критикуют его за концентрацию ставки, риски цензуры после появления MEV и системный риск смарт-контракта в случае эксплойта. И всё же для пассивного стейкинга ETH с сохранением ликвидности это по-прежнему выбор по умолчанию.",
     facts: [
-      "Depeg stETH в 2022 во время Terra/Celsius — торговался по 0.93 ETH, восстановился; stress test для всей LST ecosystem.",
-      "Merge 2022 — Lido beneficiaries massive после unlock staking; TVL десятки миллиардов.",
-      "Пул stETH/ETH на Curve в марте 2023 во время bank turmoil — снова brief depeg, Lido выжил, конкуренты получили нарратив «diversify LST».",
+      "Депег stETH в 2022 году на фоне краха Terra и Celsius: токен торговался по 0,93 ETH, но восстановился — это был стресс-тест для всей экосистемы ликвидного стейкинга.",
+      "После Merge в 2022 году и разблокировки вывода из стейкинга Lido оказался главным выгодоприобретателем: TVL измерялся десятками миллиардов.",
+      "Пул stETH/ETH на Curve в марте 2023 года, на фоне банковской турбулентности, снова ненадолго отвязался. Lido выстоял, а конкуренты получили удобный аргумент про диверсификацию LST.",
     ],
     tips: [
-      "wstETH для DeFi integrations — избегай сложности rebasing accounting.",
-      "Следи за peg stETH на Curve — red flag при sustained discount >1%.",
+      "Для интеграций в DeFi бери wstETH — так не придётся возиться с учётом ребазинга.",
+      "Следи за привязкой stETH на Curve: устойчивый дисконт больше процента — тревожный сигнал.",
     ],
     warnings: [
-      "Lido systemic — protocol risk затрагивает весь Ethereum DeFi stack.",
+      "Lido системно важен: риск протокола задевает весь DeFi-стек Ethereum.",
     ],
   },
   limitless: {
     short:
-      "Prediction market на Base — ставки на события, политику, crypto outcomes ончейн.",
+      "Рынок предсказаний в сети Base — ставки на события, политику и крипто-исходы ончейн.",
     long:
-      "Limitless.exchange — децентрализованные prediction markets на Base L2: цена shares отражает вероятность, collateral USDC, рынки событий для crypto-native аудитории.",
+      "Limitless.exchange — децентрализованные рынки предсказаний в сети Base: цена доли отражает вероятность исхода, залог вносится в USDC, а сами рынки рассчитаны на крипто-аудиторию.",
     tagline: "Кузен Polymarket на Base — ставь на исходы, не на графики.",
     highlight:
-      "Limitless приносит UX prediction market в экосистему Base: create/buy outcome shares, resolve через oracles или governance. Конкуренты Polymarket, Azuro. Regulatory gray area глобально — geoblocks могут применяться. Ликвидность на niche events тонкая. Crypto event markets (одобрение ETF, token launches) популярны. Споры resolution редки, но возможны — читай правила рынка.",
+      "Limitless приносит привычный опыт рынков предсказаний в экосистему Base: создаёшь или покупаешь доли исходов, а разрешается всё через оракулы или голосование. Конкуренты — Polymarket и Azuro. Регулирование по миру серое, поэтому возможны географические ограничения. На нишевых событиях ликвидность тонкая. Популярнее всего крипто-события: одобрение биржевых фондов, запуски токенов. Споры о разрешении редки, но случаются — читай правила конкретного рынка.",
     facts: [
-      "Возрождение prediction market в цикле US election 2024 — Limitless ехал на маркетинге Base рядом с доминированием Polymarket.",
-      "Драма wrong resolution industry-wide — споры UMA oracle учат «читай fine print».",
-      "Grants экосистемы Base — Limitless среди consumer apps, которые Coinbase L2 хотел showcase.",
+      "Возрождение рынков предсказаний в предвыборном цикле 2024 года: Limitless ехал на маркетинге Base, пока Polymarket доминировал в нише.",
+      "Скандалы с неверным разрешением споров случались по всей индустрии, и разбирательства вокруг оракула UMA научили читать примечания мелким шрифтом.",
+      "Гранты экосистемы Base: Limitless попал в число потребительских приложений, которые сеть от Coinbase хотела показать как витрину.",
     ],
     tips: [
-      "Начинай с малых сумм на illiquid markets — exit slippage brutal.",
-      "Пойми источник resolution перед ставкой — oracle vs manual.",
+      "На неликвидных рынках начинай с малых сумм — проскальзывание на выходе там беспощадное.",
+      "До ставки разберись, как разрешается рынок: автоматически через оракул или вручную.",
     ],
     warnings: [
-      "Prediction markets restricted во многих юрисдикциях — legal risk на пользователе.",
+      "Рынки предсказаний ограничены во многих юрисдикциях, и юридический риск несёт сам пользователь.",
     ],
   },
   linea: {
     short:
-      "zkEVM L2 от ConsenSys — MetaMask-native chain, ETH security, ecosystem incentives.",
+      "zkEVM-сеть L2 от ConsenSys — родная для MetaMask, с безопасностью Ethereum и стимулами для экосистемы.",
     long:
-      "Linea (linea.build) — zk rollup ConsenSys: EVM equivalent, MetaMask integration по умолчанию, программы поинтов Linea Surge/Voyage до токена.",
+      "Linea (linea.build) — zk-роллап от ConsenSys: полная совместимость с EVM, интеграция с MetaMask из коробки и программы баллов Surge и Voyage, шедшие до выпуска токена.",
     tagline: "ConsenSys L2 — Linea с встроенным MetaMask distribution.",
     highlight:
-      "Linea использует distribution ConsenSys: MetaMask default network, Infura infra, Ethereum alignment marketing. DeFi ecosystem вырос через LXP points campaigns. Конкуренты zkSync, Scroll, Starknet. Sequencer centralized как у peers. Canonical bridge с Ethereum. Developer focus — enterprise и Ethereum-native teams.",
+      "Linea пользуется каналами ConsenSys: сеть прописана в MetaMask по умолчанию, инфраструктуру даёт Infura, а маркетинг строится на близости к Ethereum. Экосистема DeFi выросла на кампаниях с баллами LXP. Конкуренты — zkSync, Scroll и Starknet. Секвенсер централизован, как и у соседей. Есть канонический мост в Ethereum. Ставка сделана на корпоративных разработчиков и команды, уже работающие с Ethereum.",
     facts: [
-      "Linea mainnet 2023 — immediate MetaMask visibility advantage vs zkSync, где нужно было manual add.",
-      "Linea Surge points program — участники фарминга bridged ETH, swapped, lent месяцами pre-token speculation.",
+      "Запуск мейннета Linea в 2023 года сразу дал преимущество в видимости: сеть уже была в MetaMask, тогда как zkSync приходилось добавлять вручную.",
+      "Программа баллов Linea Surge: фармеры месяцами перегоняли ETH, меняли токены и кредитовали в расчёте на будущий токен.",
       "Regulatory positioning ConsenSys — Linea marketed «Ethereum aligned» vs offshore L2 narratives.",
     ],
     tips: [
-      "Используй official bridge linea.build — phishing bridges часты во время points season.",
+      "Пользуйся официальным мостом на linea.build — в сезон баллов фишинговые мосты плодятся особенно активно.",
       "Отслеживай критерии аллокации LXP/LXP-L, если token pending — правила меняются.",
     ],
     warnings: [
@@ -1118,23 +1118,23 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   link3: {
     short:
-      "CyberConnect Link3 — verified Web3 link-in-bio, on-chain profile для creators и projects.",
+      "Link3 от CyberConnect — верифицированная страница ссылок для Web3 и ончейн-профиль для авторов и проектов.",
     long:
-      "Link3.to — Web3-native хаб ссылок: verified social links, кошелёк, витрина NFT, anti-phishing для идентичностей crypto Twitter.",
-    tagline: "Linktree для Web3 — verified, on-chain, меньше phishing.",
+      "Link3.to — крипто-нативный хаб ссылок: подтверждённые аккаунты в соцсетях, кошелёк, витрина NFT и защита от подделок для тех, кого знают по крипто-Twitter.",
+    tagline: "Linktree для Web3 — с проверкой, ончейн и с меньшим риском фишинга.",
     highlight:
-      "Link3 из стека CyberConnect: креаторы агрегируют Telegram, Twitter, Discord с verification badges, снижая impersonation. Проекты используют как единый official link. Интеграция с social graph CyberConnect. Free tier + premium verification. Помогает избежать fake mint links — если пользователи реально проверяют Link3.",
+      "Link3 входит в стек CyberConnect: авторы собирают на одной странице Telegram, соцсети и Discord со значками подтверждения, отсекая самозванцев. Проекты используют её как единственную официальную ссылку. Есть интеграция с социальным графом CyberConnect, бесплатный тариф и платная верификация. От поддельных ссылок на минт это спасает — но только если пользователи действительно сверяются со страницей.",
     facts: [
       "Эпидемия поддельных аккаунтов в крипто-Twitter превратила верификацию Link3 в мантру «проверь Link3 до минта».",
-      "Эра airdrop CyberConnect CC — профили Link3 связаны с дебатами о сборе данных social graph.",
-      "Phishing pages теперь подделывают сам Link3 — добавился meta-scam layer.",
+      "Эпоха эйрдропа токена CC: профили Link3 оказались в центре споров о том, сколько данных собирает социальный граф.",
+      "Фишинговые страницы теперь подделывают и сам Link3 — обман поднялся на уровень выше.",
     ],
     tips: [
       "Bookmark official Link3 URLs — не доверяй Google ads.",
-      "Проекты должны pin Link3 в Twitter bio — привычка сообщества verify.",
+      "Проектам стоит закреплять ссылку на Link3 в профиле соцсети — у сообщества уже выработалась привычка сверяться.",
     ],
     warnings: [
-      "Verification badge на Link3 не аудирует smart contracts — DYOR на mints.",
+      "Значок подтверждения в Link3 не заменяет аудит смарт-контракта — перед минтом проверяй всё сам.",
     ],
   },
 };
