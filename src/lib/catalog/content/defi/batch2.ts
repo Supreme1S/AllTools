@@ -608,9 +608,9 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Biconomy Hyphen — быстрый мост на пулах ликвидности между Ethereum, сетями L2 и Polygon, без классического семидневного ожидания вывода.",
     long:
       "Hyphen от Biconomy — мгновенные кроссчейн-переводы через LP на обеих сторонах: депозит на Polygon, получение на Ethereum быстро с небольшой комиссией.",
-    tagline: "Быстрый bridge — liquidity network, не optimistic rollup wait.",
+    tagline: "Быстрый мост на сети поставщиков ликвидности — без семидневного ожидания, как у оптимистичных роллапов.",
     highlight:
-      "Hyphen решал UX-боль медленных официальных мостов pre-2023: LP-сеть фронтит ликвидность, ребалансирует за кулисами. Интегрирован в стек Biconomy рядом с gasless meta-transactions. Конкуренция Hop, Across, Stargate снизила уникальное преимущество — поддержка продукта сместилась, когда Biconomy сфокусировался на account abstraction. Исторический инструмент для быстрых Polygon↔Ethereum moves.",
+      "Hyphen снимал главную боль медленных официальных мостов до 2023 года: сеть поставщиков выдаёт средства сразу, а ребалансировка идёт за кулисами. Продукт входил в стек Biconomy рядом с транзакциями без газа. Конкуренция с Hop, Across и Stargate размыла его преимущество, а поддержка ослабла, когда Biconomy сосредоточился на абстракции аккаунта. Сегодня это исторический инструмент для быстрых переводов между Polygon и Ethereum.",
     facts: [
       "Boom Polygon 2021: пик объёма Hyphen, когда официальный bridge занимал 30+ мин, а пользователи хотели instant.",
       "IL LP на Hyphen pools во время волатильных bridge — LP узнали, что кроссчейн IL — новый зверь.",
@@ -620,21 +620,21 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "Сравни комиссию Hyphen vs Across/Hop на том же маршруте — лидеры меняются по направлению.",
     ],
     warnings: [
-      "Instant bridge = smart contract и solvency risk LP — лимиты размера важны.",
+      "Мгновенный мост означает риск смарт-контракта и платёжеспособности поставщиков ликвидности — лимиты на размер перевода здесь не формальность.",
     ],
   },
   icecreamswap: {
     short:
       "Multi-chain DEX на Core DAO и BSC — swap, фарминг, экосистемный токен ICE.",
     long:
-      "IceCreamSwap — AMM на Core blockchain и BSC extensions: нативный swap, liquidity mining, кроссчейн-амбиции привязаны к росту экосистемы Core.",
+      "IceCreamSwap — AMM в сети Core с расширением на BSC: нативные свопы, добыча ликвидности и межсетевые амбиции, привязанные к росту экосистемы Core.",
     tagline: "Core chain DEX — swap там, где Core DAO строит.",
     highlight:
-      "IceCreamSwap ехал на запуске Core DAO: нарратив Satoshi Plus consensus, ICE token фарминг, BTC-aligned L1 marketing. DEX как якорь экосистемы — swap CORE, stable pairs, фарминг rewards. Dual chain BSC history для broader reach. Типичные риски L1-native DEX: молодая chain, сконцентрированная ликвидность, зависимость от token emissions.",
+      "IceCreamSwap ехал на запуске Core DAO: нарратив консенсуса Satoshi Plus, фарминг токена ICE и маркетинг вокруг близости к Bitcoin. Биржа выступала якорем экосистемы — свопы CORE, пары со стейблами, награды за фарминг. Прошлое присутствие на BSC давало более широкий охват. Риски типичны для DEX на молодой L1: незрелая сеть, сконцентрированная ликвидность и зависимость от эмиссии токена.",
     facts: [
-      "Core DAO mainnet 2023 — IceCreamSwap среди первых DEX, ранние LP участники программ видели extreme APR decay curve.",
+      "Запуск мейннета Core DAO в 2023 году: IceCreamSwap оказался среди первых бирж, и ранние поставщики ликвидности застали, как стремительно тает заявленная доходность.",
       "Цикл запуска ICE token накачка и доходность — типичная L1 DEX tokenomics, долгосрочная ценность спорна.",
-      "Dual deployment BSC + Core путал пользователей — swap на wrong network терял средства еженедельно в support channels.",
+      "Работа сразу в BSC и Core путала пользователей: своп не в той сети еженедельно оборачивался потерями и обращениями в поддержку.",
     ],
     tips: [
       "Подтверждай network в кошельке перед swap — Core vs BSC RPC разные.",
@@ -645,85 +645,85 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   immutable: {
     short:
-      "Immutable X и Immutable zkEVM — NFT и gaming L2 с gas-free mint и партнёрствами со студиями.",
+      "Immutable X и Immutable zkEVM — сети L2 для NFT и игр с минтом без газа и партнёрствами со студиями.",
     long:
-      "Immutable — инфраструктура для Web3 gaming: Immutable X (StarkEx L2), Immutable zkEVM (Polygon CDK), passport wallet, гранты студиям. Дом Gods Unchained.",
-    tagline: "Gaming NFT infra — mint и trade без ETH gas pain.",
+      "Immutable — инфраструктура для Web3-гейминга: сеть Immutable X на StarkEx, Immutable zkEVM на Polygon CDK, кошелёк Passport и гранты студиям. Здесь же живёт Gods Unchained.",
+    tagline: "Инфраструктура игровых NFT — минт и торговля без боли от газа в Ethereum.",
     highlight:
-      "Immutable построил вертикальный стек для game studios: SDK, marketplace, compliance-friendly NFT trading, zero gas mints на IMX для end users (студия платит или спонсирует). Крупные партнёрства — Guild of Guardians, история Illuvium. IMX token для staking и governance. Поворот к zkEVM для EVM compatibility при сохранении gaming focus. Конкуренты: Ronin, Beam, custom L2s.",
+      "Immutable собрал вертикальный стек для игровых студий: SDK, маркетплейс, торговлю NFT с оглядкой на требования регуляторов и минт без газа для конечного игрока — платит или субсидирует студия. Среди крупных партнёрств Guild of Guardians и история с Illuvium. Токен IMX используется для стейкинга и управления. Разворот в сторону zkEVM дал совместимость с EVM при сохранении игрового фокуса. Конкуренты — Ronin, Beam и собственные сети студий.",
     facts: [
-      "Gods Unchained запустился в 2019 до токена IMX — одна из longest running blockchain games, IMX airdrop игрокам 2021.",
-      "Gas-free mint на Immutable X породил эру NFT spam 2021 — студии minted millions, environmental debate сместился к «кто платит».",
-      "IMX token −80% от пика — gaming token sector в медведе, но pipeline студий продолжился через grants.",
+      "Gods Unchained вышла в 2019 году, ещё до токена IMX, и остаётся одной из самых долгоживущих блокчейн-игр; в 2021 году игроки получили эйрдроп.",
+      "Минт без газа в Immutable X породил эпоху NFT-спама 2021 года: студии выпускали миллионы токенов, а экологический спор сменился вопросом, кто за всё это платит.",
+      "Токен IMX потерял 80% от пика вместе со всем сегментом игровых токенов, но поток студий не иссяк благодаря грантам.",
     ],
     tips: [
       "Immutable Passport — единый вход сразу во все игры: один аккаунт, и не забывай следить за привязанными кошельками.",
-      "IMX vs zkEVM assets на разных chains — bridge перед listing на wrong marketplace.",
+      "Активы в IMX и в zkEVM лежат в разных сетях — переведи их мостом, иначе выставишь лот не на том маркетплейсе.",
     ],
     warnings: [
-      "Ликвидность game NFT часто нулевая после исхода игроков — floor meaningless.",
+      "После оттока игроков ликвидность игровых NFT нередко нулевая, и цена флора уже ничего не значит.",
     ],
   },
   "impossible-finance": {
     short:
       "Launchpad и DeFi на BSC — IDO, swap, stake в волну Binance Smart Chain.",
     long:
-      "Impossible Finance — BSC-era launchpad с KOL rounds, swap, vaults. Governance токеном IF. Пик во время конкуренции multi-chain launchpad 2021.",
-    tagline: "BSC launchpad relic — IDO memories и фарминг ghosts.",
+      "Impossible Finance — лаунчпад эпохи BSC с раундами для лидеров мнений, свопами и хранилищами. Управление через токен IF. Пик пришёлся на конкуренцию мультичейн-лаунчпадов в 2021 году.",
+    tagline: "Реликт эпохи лаунчпадов на BSC — воспоминания об IDO и призраки фарминга.",
     highlight:
-      "Impossible Finance конкурировал с DAO Maker, Polkastarter на BSC: tiered IDO access, stake IF для allocation, post-listing swap. Качество проектов варьировалось — доходность launchpad сильно skewed. Экосистема тише post-BSC decline и regulatory shift. Research tool для понимания динамики IDO cycle.",
+      "Impossible Finance конкурировал с DAO Maker и Polkastarter на BSC: доступ к продажам по уровням, стейкинг IF ради аллокации и свопы после листинга. Качество проектов сильно плавало, а доходность распределялась крайне неравномерно. После спада BSC и смены регуляторного климата экосистема притихла. Сегодня полезен скорее как материал для изучения того, как устроен цикл IDO.",
     facts: [
-      "IDO gold rush 2021: раунды Impossible oversubscribed за минуты — боты и tier staking wars.",
-      "IF token staking для allocation — мелкие holders часто получали dust, киты maxed tiers.",
+      "Золотая лихорадка IDO 2021 года: раунды Impossible переподписывались за минуты на фоне войн ботов и гонки за уровнями стейкинга.",
+      "Стейкинг IF ради аллокации: мелким держателям доставались крохи, а киты выкупали максимальные уровни.",
       "Репутационный удар по лаунчпадам после FTX: каждой площадке пришлось отвечать на вопрос, не второе ли это издание CeFi.",
     ],
     tips: [
       "Legacy IF staking — проверь, поддерживаются ли контракты, перед взаимодействием.",
     ],
     warnings: [
-      "IDO tokens mostly −95% — historical platform, не default для нового капитала.",
+      "Большинство токенов с тех продаж потеряли 95% — платформа скорее историческая, а не место для нового капитала.",
     ],
   },
   insurace: {
     short:
       "DeFi-страхование — покрытие взломов смарт-контрактов, отказа кастодиана и depeg stablecoin.",
     long:
-      "InsurAce.io — децентрализованный протокол страхования: stake INSUR, андеррайти риски, подавай claim при подтверждённых инцидентах. Multi-chain каталог покрытий.",
-    tagline: "Страхуй DeFi — claim при hack, если pool solvent.",
+      "InsurAce.io — децентрализованный протокол страхования: стейкаешь INSUR, берёшь на себя риски как андеррайтер и подаёшь заявку на выплату при подтверждённом инциденте. Каталог покрытий охватывает несколько сетей.",
+    tagline: "Страхование в DeFi — выплата при взломе, если в пуле хватает средств.",
     highlight:
-      "InsurAce выдаёт parametric covers на protocol hacks, exchange events и stable depegs: плати premium, получай payout при verified incident. Андеррайтеры зарабатывают premiums и несут claim risk. Конкуренты: Nexus Mutual, Unslashed. Процесс claim идёт через governance — не автоматическое bank insurance. Читай exclusions: admin key compromise и economic design failure часто excluded.",
+      "InsurAce продаёт параметрические покрытия от взломов протоколов, инцидентов на биржах и депега стейблов: платишь премию и получаешь выплату при подтверждённом событии. Андеррайтеры зарабатывают на премиях и принимают на себя риск выплат. Конкуренты — Nexus Mutual и Unslashed. Заявки проходят через голосование, а не автоматически, как в банковской страховке. Внимательно читай исключения: компрометацию административного ключа и провал экономической модели обычно не покрывают.",
     facts: [
-      "Крах Ust/Luna 2022 — страховые claims оспаривались по индустрии, полисы InsurAce тестировали пределы «depeg cover».",
-      "Множественные protocol hacks 2021–2023 — InsurAce выплачивал часть claims, отклонял другие, governance votes вызывали споры.",
+      "Крах UST и Luna в 2022 году: заявки на выплаты оспаривались по всей индустрии, а полисы InsurAce проверили на прочность само понятие покрытия от депега.",
+      "Череда взломов протоколов в 2021–2023 годах: часть заявок InsurAce оплатил, часть отклонил, и каждое голосование вызывало споры.",
       "Волатильность INSUR — андеррайтинг стал спекуляцией на сезон без hack'ов.",
     ],
     tips: [
-      "Читай формулировки cover byte-by-byte — определения «smart contract cover» различаются.",
+      "Читай формулировки покрытия слово за словом — понятие «страхование смарт-контракта» у разных протоколов означает разное.",
       "Диверсифицируй insurance между Nexus и InsurAce для крупных портфелей.",
     ],
     warnings: [
-      "Insolvency insurance pool возможна при correlated hacks — tail risk mutualized, но не eliminated.",
+      "При череде связанных взломов страховой пул может оказаться неплатёжеспособным: хвостовой риск здесь разделён между участниками, но не устранён.",
     ],
   },
   "interport-by-l0": {
     short:
-      "Кроссчейн bridge на LayerZero — swap и transfer между EVM chains через OFT messaging.",
+      "Межсетевой мост на LayerZero — свопы и переводы между EVM-сетями через омничейн-сообщения.",
     long:
-      "Interport Finance (by L0) — bridge aggregator на инфраструктуре LayerZero: быстрые кроссчейн swaps, liquidity routing, OFT token transfers.",
+      "Interport Finance — агрегатор мостов на инфраструктуре LayerZero: быстрые межсетевые свопы, маршрутизация ликвидности и переводы омничейн-токенов.",
     tagline: "LayerZero bridge UI — Interport переводит активы cross-chain.",
     highlight:
-      "Interport построен на omnichain messaging LayerZero: соединяет Ethereum, BSC, Arbitrum, Avalanche и др. в едином интерфейсе. Часть meta LayerZero ecosystem campaigns — bridge volume для potential ZRO-related rewards (проверяй актуальные программы). Конкуренты: Stargate, Across. Риски: зависимость от LayerZero, industry-wide concern bridge contract exploits.",
+      "Interport построен на омничейн-сообщениях LayerZero и сводит Ethereum, BSC, Arbitrum, Avalanche и другие сети в одном интерфейсе. Проект был частью экосистемных кампаний LayerZero, где объём переводов шёл в зачёт возможных наград — актуальные программы проверяй отдельно. Конкуренты — Stargate и Across. Риски: зависимость от самой LayerZero и общая для индустрии проблема эксплойтов в контрактах мостов.",
     facts: [
-      "LayerZero airdrop фарминг 2023–2024 — Interport среди top bridge volume sources, вечный спор о множественных аккаунтах.",
-      "Stargate vs Interport tribalism — та же L0 infra, разные liquidity networks.",
+      "Фарминг эйрдропа LayerZero в 2023–2024: Interport вошёл в число главных источников объёма, и вечный спор о мультиаккаунтах не обошёл его стороной.",
+      "Противостояние Stargate и Interport выглядело племенным: инфраструктура под ними одна и та же, различались лишь сети ликвидности.",
       "Эпоха взломов мостов: к Interport относились как к любому другому мосту — минимальный аппрув и обязательный отзыв после операции.",
     ],
     tips: [
-      "Для крупных transfers сравни fee и time vs native canonical bridge.",
-      "Отслеживай OFT token compatibility — не все токены bridge'ятся во все направления.",
+      "Для крупных переводов сравни комиссию и время с официальным каноническим мостом.",
+      "Проверяй совместимость омничейн-токенов — не каждый токен переводится в любом направлении.",
     ],
     warnings: [
-      "Bridge contracts — high-value targets — только official app.interport.fi.",
+      "Контракты мостов — лакомая цель для атак, поэтому заходи только через официальный app.interport.fi.",
     ],
   },
   iswap: {
@@ -733,55 +733,55 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
       "iSwap.tech — платформа кроссчейн-свапов, соединяющая несколько экосистем с фокусом на азиатские L1 и EVM-мосты.",
     tagline: "Кроссчейн swap — iSwap маршрутизирует, когда одного bridge недостаточно.",
     highlight:
-      "iSwap даёт интерфейс для обмена токенов между блокчейнами без ручных шагов «сначала bridge, потом swap». Интеграции с региональными сетями — часть дифференциации. Меньший бренд vs Jumper/LI.FI глобально — проверяй глубину ликвидности на маршруте. Стандартные bridge-риски: семантика wrapped assets, задержка finality, промежуточные smart contracts.",
+      "iSwap даёт интерфейс для обмена токенов между блокчейнами без ручной последовательности «сначала мост, потом своп». Отстраивается интеграциями с региональными сетями. Бренд слабее, чем у Jumper и LI.FI, поэтому глубину ликвидности на маршруте стоит проверять. Риски стандартные для мостов: семантика обёрнутых активов, задержка финальности и промежуточные смарт-контракты.",
     facts: [
       "Proliferation кроссчейн-агрегаторов в 2023 — iSwap конкурировал в long tail альтернатив LI.FI.",
       "Интеграции с региональными L1 (фокус на Азию) — объём следовал циклам листингов на локальных биржах.",
-      "Ошибка пользователя: отправка на wrong chain address — ticket №1 в support, UI warnings добавили после инцидентов.",
+      "Самая частая ошибка пользователя — отправка на адрес не в той сети. Это обращение номер один в поддержку, и предупреждения в интерфейсе появились именно после таких случаев.",
     ],
     tips: [
       "Тестируй с небольшой суммой на новом маршруте перед полным transfer.",
     ],
     warnings: [
-      "Obscure routes с низкой ликвидностью — max slippage settings критичны.",
+      "На малоизвестных маршрутах с низкой ликвидностью настройка максимального проскальзывания критична.",
     ],
   },
   izumi: {
     short:
       "Liquidity mining DEX в стиле Uniswap v3 — токен iZi, multi-chain фарминг на Ethereum, BNB, zkSync.",
     long:
-      "iZUMi Finance — concentrated liquidity DEX + фарминг: iziSwap, liquid boxing, cross-chain liquidity incentives. Поинты и эмиссии токена iZi.",
+      "iZUMi Finance — DEX с концентрированной ликвидностью и фармингом: iziSwap, структурные продукты LiquidBox и межсетевые стимулы. Плюс баллы и эмиссия токена iZi.",
     tagline: "CLMM DEX + фарминг — iZUMi на каждой модной chain сезона.",
     highlight:
-      "iZUMi агрессивно разворачивался на сети каждого hype cycle: кампании zkSync, Linea, Scroll с mining programs. iziSwap использует concentrated liquidity model. LiquidBox — structured products для passive LP. Активный маркетинг и Galxe quests. Farm APY emission-driven — цена токена определяет real yield. Пережил несколько chain pivots.",
+      "iZUMi агрессивно заходил в сеть каждого нового хайп-цикла: кампании в zkSync, Linea и Scroll со своими программами добычи ликвидности. iziSwap работает на модели концентрированной ликвидности, а LiquidBox предлагает структурные продукты для пассивных поставщиков. Маркетинг активный, с квестами в Galxe. Доходность фарминга держится на эмиссии, поэтому реальный доход определяется курсом токена. Проект пережил несколько смен основной сети.",
     facts: [
       "iZUMi фарминг эпохи zkSync — TVL на миллиарды ненадолго, collapsed post-mining после дамп iZi.",
-      "Партнёрство с Galxe campaigns — пик фарминг-меты quest completion в 2023.",
-      "Uniswap v3 license drama — iZUMi среди форков, разворачивавшихся на new L2 быстрее официального Uniswap.",
+      "Партнёрство с кампаниями Galxe пришлось на пик меты, когда все фармили выполнение квестов, — 2023 год.",
+      "История с лицензией Uniswap v3: iZUMi оказался среди форков, которые заходили в новые сети L2 быстрее самого Uniswap.",
     ],
     tips: [
       "Считай APY в стабильных терминах — награды iZi волатильны.",
       "Выходи из фарминг при пороговое падение emissions — обычно анонсируют заранее.",
     ],
     warnings: [
-      "Multi-chain deployment — верифицируй official contract на каждой chain, мошеннические схемы копируют адреса.",
+      "Проект развёрнут в нескольких сетях: сверяй официальный адрес контракта в каждой из них, мошенники копируют похожие.",
     ],
   },
   jumbo: {
     short:
-      "DEX на Near Protocol — swap, liquidity pools, вход в DeFi экосистемы Near.",
+      "DEX в сети NEAR — свопы, пулы ликвидности и точка входа в местное DeFi.",
     long:
-      "Jumbo Exchange — native AMM на NEAR: быстрые swaps с fast finality, фарминг programs, интеграция с NEAR-native wallet.",
+      "Jumbo Exchange — нативный AMM в NEAR: быстрые свопы с мгновенной финальностью, программы фарминга и интеграция с родным кошельком сети.",
     tagline: "NEAR DEX — swap, когда Aurora не твой путь.",
     highlight:
-      "Jumbo обслуживает пользователей NEAR DeFi: простой swap interface, LP фарминг, интеграция с NEAR wallet. Экосистема NEAR меньше EVM/Solana — ликвидность сконцентрирована в NEAR/STNEAR/stable pairs. Низкие fees и sub-second finality — преимущества NEAR. Кроссчейн через Rainbow Bridge — отдельный шаг.",
+      "Jumbo обслуживает пользователей DeFi в NEAR: простой интерфейс свопов, фарминг для поставщиков ликвидности и интеграция с кошельком сети. Экосистема NEAR меньше, чем у EVM-сетей и Solana, поэтому ликвидность сосредоточена в парах NEAR, STNEAR и стейблов. Сильные стороны сети — низкие комиссии и финальность меньше секунды. Переход в другие сети идёт через Rainbow Bridge отдельным шагом.",
     facts: [
-      "NEAR winter 2022–2024 — TVL Jumbo следовал циклам chain grants и developer incentives.",
-      "Split Aurora EVM vs native NEAR — Jumbo ловил native NEAR token flows, у Aurora были отдельные DEX.",
+      "Затишье в NEAR в 2022–2024 годах: TVL Jumbo двигался вслед за циклами грантов сети и стимулов для разработчиков.",
+      "Разделение на EVM-слой Aurora и нативный NEAR: Jumbo забирал потоки нативных токенов, а у Aurora были собственные биржи.",
       "Запуски фарминг token типичны для NEAR DeFi — быстрый паттерн decay APR повторялся.",
     ],
     tips: [
-      "Используй официальный NEAR wallet — account name human-readable, отличается от EVM.",
+      "Пользуйся официальным кошельком NEAR: имена аккаунтов здесь человекочитаемые и устроены иначе, чем адреса в EVM.",
     ],
     warnings: [
       "Тонкая ликвидность на альтах — высокое проскальзывание по умолчанию.",
@@ -789,82 +789,82 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   jumper: {
     short:
-      "Li.Fi Jumper — кроссчейн bridge и swap aggregator, default UI для маршрутов LI.FI protocol.",
+      "Jumper от LI.FI — межсетевой мост и агрегатор свопов, стандартный интерфейс для маршрутов протокола.",
     long:
-      "Jumper.exchange — frontend для LI.FI: bridge ETH на любой L2, swap по пути, gas refuel. Интегрирует Across, Stargate, Hop и десятки других.",
+      "Jumper.exchange — интерфейс поверх LI.FI: переводишь ETH в любую сеть L2, по пути меняешь токены и дозаправляешься газом. Под капотом Across, Stargate, Hop и десятки других.",
     tagline: "Один интерфейс для всех bridge — Jumper это LI.Fi для людей.",
     highlight:
       "Jumper стал популярен и как встроенный в кошельки модуль, и как отдельный сайт для межсетевых переводов: маршруты сравниваются по времени, стоимости и уровню безопасности. Под капотом многих кошельков работает SDK от LI.FI. Рекомендации маршрутов пересчитываются по мере того, как перетекает ликвидность мостов. Газ в сети назначения решается функцией refuel. Незаменимый инструмент мультичейн-эпохи, но риск каждого конкретного моста под ним никуда не девается.",
     facts: [
-      "Jumper спасал пользователей во время Arbitrum Odyssey — bridge+swap в один клик vs ад MetaMask network switching.",
-      "LI.FI привлёк institutional round — UI Jumper синонимичен категории aggregator наряду с Socket.",
-      "Страхи bridge exploit — Jumper добавил route safety labels после industry-wide травмы Ronin/Wormhole.",
+      "Jumper спасал пользователей во время Arbitrum Odyssey: перевод и обмен в один клик против мучительного переключения сетей в кошельке.",
+      "LI.FI привлёк институциональный раунд, и интерфейс Jumper стал синонимом всей категории агрегаторов наравне с Socket.",
+      "На фоне страха перед взломами мостов Jumper добавил метки безопасности маршрутов — после того как индустрия пережила истории Ronin и Wormhole.",
     ],
     tips: [
-      "Сравни «best route» vs «fastest» — cheapest может занять на 20 мин дольше.",
-      "Включай gas refuel на первой tx в new L2 — избегает stuck funds.",
+      "Сравнивай лучший маршрут и самый быстрый: самый дешёвый может идти на двадцать минут дольше.",
+      "На первой транзакции в новой сети включай дозаправку газом — иначе средства просто зависнут.",
     ],
     warnings: [
-      "Aggregator выбирает bridge — читай underlying protocol перед крупным transfer.",
+      "Мост за тебя выбирает агрегатор — перед крупным переводом посмотри, какой протокол он подставил.",
     ],
   },
   jupiter: {
     short:
-      "DEX aggregator №1 на Solana — лучший swap route, limit orders, DCA, perp и hub экосистемы.",
+      "Агрегатор DEX номер один на Solana — лучший маршрут обмена, лимитные ордера, усреднение, перпетуалы и хаб всей экосистемы.",
     long:
-      "Jupiter (jup.ag) — сердце Solana DeFi: swap aggregation по каждому SPL pool, limit orders, perpetuals Jup, launchpad, богатая история airdrop.",
-    tagline: "Если Solana торгует — Jupiter маршрутизирует, default swap brain.",
+      "Jupiter (jup.ag) — сердце DeFi на Solana: агрегация свопов по всем пулам SPL, лимитные ордера, собственные перпетуалы, лаунчпад и богатая история эйрдропов.",
+    tagline: "Если на Solana идёт торговля, маршрут почти наверняка строит Jupiter — это мозг свопов по умолчанию.",
     highlight:
-      "Jupiter доминирует в Solana trading: pathfinding по Orca, Raydium, Meteora, Phoenix и др.; limit orders, DCA, bridge portal. Airdrop JUP token 2024 — одно из крупнейших событий Solana — governance и fee meta. Jup.perps и LFG launchpad расширились за пределы swap. Интеграции в Phantom, Solflare по умолчанию. MEV protection и улучшения routing непрерывны.",
+      "Jupiter доминирует в торговле на Solana: строит маршруты через Orca, Raydium, Meteora, Phoenix и другие площадки, даёт лимитные ордера, усреднение и портал для межсетевых переводов. Эйрдроп токена JUP в 2024 году стал одним из крупнейших событий сети и задал мету вокруг управления и комиссий. Перпетуалы и лаунчпад LFG вывели проект за пределы простых свопов. В Phantom и Solflare он встроен по умолчанию. Защита от MEV и улучшения маршрутизации идут непрерывно.",
     facts: [
-      "Airdrop JUP в янв. 2024: ~1B tokens пользователям — критерии favor consistent swappers, DCA users, volume thresholds; охотники с множественными аккаунтами в основном разорены.",
-      "FOMO SOL memecoin season 2024 — Jupiter processed majority on-chain swap volume, infra strain и routing competition с Dflow.",
-      "Post-airdrop Jup DAO votes on fee distribution — дебаты «должны ли JUP stakers получать perp fees» сформировали культуру governance Solana.",
+      "Эйрдроп JUP в январе 2024 года раздал пользователям около миллиарда токенов. Критерии благоволили тем, кто регулярно менял токены и усреднял позиции, а также порогам по объёму: охотники с мультиаккаунтами в основном остались ни с чем.",
+      "Мемкоин-сезон на Solana в 2024 году: через Jupiter прошла большая часть ончейн-объёма, инфраструктура работала на пределе, а за маршрутизацию с ним начал конкурировать Dflow.",
+      "После эйрдропа DAO проекта голосовало по распределению комиссий, и спор о том, должны ли стейкеры JUP получать долю от перпетуалов, во многом сформировал культуру управления на Solana.",
     ],
     tips: [
-      "Используй limit order для входов на volatile memecoins — лучше market swap на пике.",
-      "DCA малыми суммами снижает timing risk на SOL pairs.",
+      "На волатильных мемкоинах заходи лимитным ордером — это лучше, чем рыночный своп на самом пике.",
+      "Усреднение небольшими суммами снижает риск неудачного входа на парах с SOL.",
     ],
     warnings: [
-      "Memecoin swap всё ещё может fail или fill badly — slippage и honeypot tokens существуют на Solana.",
+      "Своп мемкоина всё ещё может сорваться или исполниться по плохой цене — проскальзывание и токены-ловушки на Solana никуда не делись.",
     ],
   },
   "just-cryptos": {
     short:
       "Just Cryptos на Tron — wrapped BTC/ETH (jBTC, jETH) для DeFi в сети TRON.",
     long:
-      "Just Cryptos (just.network) — mint wrapped major crypto на Tron для JustLink и JustLend collateral: BTC/ETH экспозиция без выхода из экосистемы TRX.",
+      "Just Cryptos (just.network) выпускает обёрнутые версии крупных криптовалют в сети Tron под залог в JustLink и JustLend: экспозиция на BTC и ETH без выхода из экосистемы TRX.",
     tagline: "Wrapped majors на Tron — BTC экспозиция, TRX gas.",
     highlight:
-      "Just Cryptos повышает capital efficiency Tron DeFi: jBTC, jETH minted против custody model, используются в lending и swap на Tron. Привязан к JUST ecosystem и Sun/Tron foundation. Custodial wrap risk — прозрачность reserves спорна vs WBTC model. Популярен в Азии среди Tron-heavy user base.",
+      "Just Cryptos повышает эффективность капитала в DeFi на Tron: токены jBTC и jETH выпускаются по кастодиальной модели и используются в кредитовании и свопах. Проект завязан на экосистему JUST и фонды Sun и Tron. Риск здесь кастодиальный, а прозрачность резервов вызывает вопросы по сравнению с моделью WBTC. Популярен в Азии среди аудитории, плотно сидящей в Tron.",
     facts: [
       "Доминирование Tron USDT — трейдеры держали jBTC, расчёты в USDT-TRC20 в той же chain.",
-      "Периодические вопросы прозрачности кастодиана — пользователи Tron DeFi исторически ставили fees выше proof-of-reserves purity.",
-      "Интеграция JustLend — jBTC collateral enabled leveraged long в Tron-native стиле.",
+      "Вопросы к прозрачности кастодиана всплывают регулярно, но пользователи DeFi на Tron исторически ценили низкие комиссии выше чистоты доказательств резервов.",
+      "Интеграция с JustLend позволила использовать jBTC как залог и открывать длинные позиции с плечом, не выходя из Tron.",
     ],
     tips: [
-      "Разберись в mint/redeem mechanism и fees перед крупной jBTC position.",
+      "Разберись в механике выпуска и погашения и в комиссиях, прежде чем набирать крупную позицию в jBTC.",
     ],
     warnings: [
-      "Wrapped asset custodial risk — не эквивалент self-custody BTC.",
+      "Обёрнутый актив несёт кастодиальный риск — это не то же самое, что биткоин под собственным ключом.",
     ],
   },
   justlend: {
     short:
-      "Ведущий lending на Tron — supply TRX/USDT, borrow, liquidity mining для JustLink ecosystem.",
+      "Ведущий кредитный протокол в Tron — вносишь TRX или USDT, берёшь займы и участвуешь в добыче ликвидности для экосистемы JustLink.",
     long:
-      "JustLend.org — money market на TRON: депозит приносит interest, borrow против collateral, governance через токен JST.",
+      "JustLend.org — денежный рынок в TRON: депозит приносит проценты, под залог можно занять, а управление идёт через токен JST.",
     tagline: "Tron Aave analog — lend USDT там, где живёт объём Tron.",
     highlight:
       "JustLend держит основной TVL в DeFi на Tron: огромное предложение USDT-TRC20 делает кредитование под стейблкоины главным сценарием. Есть интеграции с JustStable и обёрнутыми активами JustCryptos. На управление влияет политика экосистемы Sun. Ставки формирует спрос, характерный именно для Tron, и они часто расходятся с кривыми Aave на Ethereum. Аудиты смарт-контрактов есть, но DeFi на Tron исследуют публично куда менее пристально, чем мейннет Ethereum.",
     facts: [
-      "Нарратив Tron USDT > Ethereum USDT supply 2023 — TVL JustLend выиграл от stock TRC20 stablecoin.",
-      "Публичный маркетинг Justin Sun — кампании JustLend tied to TRX price cycles и exchange promotions.",
-      "Liquidation во время волатильности TRX — заёмщики поняли, что on-chain liquidity Tron тоньше Ethereum для крупных collateral sales.",
+      "В 2023 году предложение USDT в Tron обошло Ethereum, и TVL JustLend выиграл от этого запаса стейблкоинов стандарта TRC-20.",
+      "Публичный маркетинг Джастина Сана: кампании JustLend всегда шли в такт ценовым циклам TRX и биржевым акциям.",
+      "Ликвидации на волатильности TRX показали заёмщикам, что ончейн-ликвидности в Tron не хватает для распродажи крупного залога так, как в Ethereum.",
     ],
     tips: [
-      "Следи за health factor на TRX collateral — volatility spikes быстро.",
-      "USDT supply rate часто низкий — real yield может быть mining rewards, а не base APY.",
+      "Следи за фактором здоровья позиции, если в залоге TRX, — волатильность здесь разгоняется мгновенно.",
+      "Ставка по вкладам в USDT обычно низкая, и реальный доход чаще складывается из наград за добычу ликвидности, а не из базового процента.",
     ],
     warnings: [
       "Путаница адресов Tron — verify TRC20, не ERC20 deposit.",
@@ -872,12 +872,12 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   justmoney: {
     short:
-      "Stablecoin и swap на Tron — потоки токенов JUST ecosystem, on-chain exchange utility.",
+      "Стейблкоины и свопы в Tron — потоки токенов экосистемы JUST и обменные функции ончейн.",
     long:
-      "Just.money — компонент Tron DeFi для stable swap и JUST-related token mechanics в портфеле Sun/JustLink.",
-    tagline: "Tron stable swap — маленькая часть JUST puzzle.",
+      "Just.money — часть DeFi-стека Tron для обмена стейблкоинов и механик токенов JUST в портфеле проектов Sun и JustLink.",
+    tagline: "Обмен стейблкоинов в Tron — небольшой фрагмент общей мозаики JUST.",
     highlight:
-      "Just.money работает в стеке Tron DeFi рядом с JustSwap и JustLend: обмен stablecoin, маршрутизация токенов JST ecosystem. Меньше глобальной видимости, чем Ethereum DeFi, но обслуживает Tron-native пользователей без кроссчейн bridge. Проверяй актуальный статус продукта — приложения Tron эволюционируют с приоритетами foundation.",
+      "Just.money работает в стеке DeFi на Tron рядом с JustSwap и JustLend: обмен стейблкоинов и маршрутизация токенов экосистемы JST. Заметности на мировом уровне меньше, чем у DeFi на Ethereum, зато местные пользователи обходятся без межсетевых мостов. Актуальный статус продукта стоит проверять: приложения в Tron меняются вслед за приоритетами фонда.",
     facts: [
       "Экосистема JST token взаимосвязана — пулы just.money привязаны к roadmap JustLink.",
       "Пик Tron DeFi 2021 — объём just.money рос с бычьим TRX, тихие медвежьи годы.",
@@ -892,39 +892,39 @@ export const DEFI_BATCH_2: Record<string, PlatformContent> = {
   },
   "katana-roninchain-com": {
     short:
-      "Katana DEX на Ronin — swap для Axie ecosystem, RON/WETH liquidity hub gaming chain.",
+      "Katana — биржа в сети Ronin: свопы для экосистемы Axie и главный узел ликвидности по парам RON и WETH в этой игровой сети.",
     long:
-      "Katana (Ronin chain DEX) — official AMM на Ronin для AXS, SLP, RON, ETH pairs: gaming economy liquidity backbone.",
+      "Katana — официальный AMM в сети Ronin для пар AXS, SLP, RON и ETH: несущая конструкция ликвидности всей игровой экономики.",
     tagline: "Ronin DEX — swap токенов Axie там, где живёт игра.",
     highlight:
-      "Katana DEX запустился с Ronin для экономики Axie Infinity: игроки обменивают SLP, AXS без bridge на Ethereum. Ronin hack 2022 ($625M) потряс доверие — chain восстановилась, Katana остался primary on-chain venue. Ликвидность RON token сконцентрирована здесь. Gaming DeFi узкий — ликвидность следует за числом игроков, спад Axie снизил глубину.",
+      "Katana запустилась вместе с Ronin под экономику Axie Infinity: игроки меняют SLP и AXS, не переходя мостом в Ethereum. Взлом Ronin в 2022 году на $625 млн подорвал доверие, но сеть восстановилась, и Katana осталась основной торговой площадкой. Здесь же сосредоточена ликвидность токена RON. Игровое DeFi устроено узко: ликвидность идёт за числом игроков, и спад Axie заметно уменьшил глубину рынка.",
     facts: [
-      "Ronin bridge hack март 2022 — one of largest crypto thefts ever; Katana kept running, но TVL trust cratered.",
-      "Гиперинфляция Axie SLP — пулы SLP на Katana стали case study мёртвой ликвидности game token.",
-      "Запуск RON 2022 — пары RON на Katana стали primary price discovery для native token Ronin.",
+      "Взлом моста Ronin в марте 2022 года стал одной из крупнейших краж в истории крипты: Katana продолжила работать, но доверие и TVL рухнули.",
+      "Гиперинфляция SLP в Axie превратила пулы этого токена на Katana в наглядный пример того, как умирает ликвидность игрового токена.",
+      "После запуска RON в 2022 году пары на Katana стали основной площадкой ценообразования для нативного токена сети.",
     ],
     tips: [
       "Проверяй проскальзывание на SLP/AXS — спреды широкие после исхода игроков.",
     ],
     warnings: [
-      "История Ronin bridge — разберись в custody model отдельно от swap-контрактов Katana.",
+      "Учитывая историю моста Ronin, разбирайся в модели хранения отдельно от контрактов свопа Katana.",
     ],
   },
   klayswap: {
     short:
       "Ведущий DEX Klaytn — пары KLAY, ликвидность корейской экосистемы, governance KSP token.",
     long:
-      "KLAYswap — dominant AMM на Klaytn blockchain popular в Korea: swap, LP, stake KSP. Enterprise chain DeFi entry point.",
+      "KLAYswap — доминирующий AMM в сети Klaytn, популярной в Корее: свопы, пулы ликвидности и стейкинг KSP. Точка входа в DeFi корпоративной сети.",
     tagline: "Klaytn DEX — swap по умолчанию для корейской chain.",
     highlight:
       "KLAYswap держит на себе DeFi в сети Klaytn: партнёрства с Klaytn Foundation, устойчивые пулы KLAY/USDT и связь с нарративом экосистемы Kakao. Стейкеры KSP получают долю комиссий. Регуляторная определённость в Корее влияет на потоки в Klaytn иначе, чем на офшорные сети. Ликвидности хватает по основным парам с KLAY, а в длинном хвосте она тонкая.",
     facts: [
       "Маркетинг с backing Kakao — KLAYswap выиграл от нарратива «корейский Ethereum».",
       "Contagion Luna 2022 ударил по KLAY — TVL KLAYswap упал с региональным sentiment.",
-      "Циклы выращивания доходности KSP token — типичный паттерн emission DEX token.",
+      "Циклы доходности вокруг токена KSP — типичная картина для биржевого токена, живущего на эмиссии.",
     ],
     tips: [
-      "Используй Kaikas wallet native Klaytn — MetaMask possible, но Kaikas smoother.",
+      "Бери родной для Klaytn кошелёк Kaikas: MetaMask тоже работает, но с Kaikas всё заметно ровнее.",
     ],
     warnings: [
       "Региональные regulatory changes могут повлиять на доступ к Klaytn — проверяй local rules.",
