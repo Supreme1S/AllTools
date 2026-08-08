@@ -236,107 +236,107 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Блокировка на четыре года ради максимального веса голоса: годы в крипте ощущаются как десятилетия, и до конца срока досиживают немногие.",
     ],
     tips: [
-      "Перед LP проверь breakdown gauge APR — fees vs emissions vs bribes, а не headline number.",
+      "Перед входом в пул разложи доходность на составляющие — комиссии, эмиссия и подкуп голосов — вместо того чтобы смотреть на итоговую цифру.",
     ],
     warnings: [
-      "ve-token locks длинные — early exit часто невозможен; не lock средства, которые нужны ликвидными.",
+      "Блокировки ve-токенов длинные, и выйти раньше срока обычно нельзя — не запирай средства, которые могут понадобиться.",
     ],
   },
   arkm: {
     short:
-      "Arkham Intelligence — on-chain analytics и deanonymization labels, когда нужно знать, кто стоит за wallet.",
+      "Arkham Intelligence — ончейн-аналитика с метками деанонимизации, когда нужно понять, кто стоит за кошельком.",
     long:
-      "Arkham — blockchain analytics platform с entity labels, wallet profiling и Intel Marketplace. Токен ARKM для доступа к platform и rewards.",
-    tagline: "Чей это wallet? — on-chain intelligence для детективов.",
+      "Arkham — платформа блокчейн-аналитики с метками владельцев, профилированием кошельков и собственным рынком разведданных. Токен ARKM открывает доступ к платформе и наградам.",
+    tagline: "Чей это кошелёк? Ончейн-разведка для тех, кто любит расследования.",
     highlight:
-      "Arkham.com агрегирует публичные chain data и применяет ML/heuristics для entity attribution — биржи, фонды, хакеры labeled. Intel Exchange позволяет покупать/продавать alpha о wallet identities. Спорно: privacy advocates ненавидят, трейдеры и compliance любят. Полезен для tracking smart money, hack fund flows, whale movements. Не trading venue — research tool.",
+      "Arkham.com собирает публичные данные из блокчейнов и применяет машинное обучение и эвристики, чтобы связать адреса с их владельцами: биржи, фонды и хакеры получают метки. На бирже разведданных можно купить или продать информацию о том, кому принадлежит кошелёк. Проект спорный: сторонники приватности его терпеть не могут, а трейдеры и комплаенс-службы обожают. Полезен для отслеживания умных денег, движения украденных средств и перемещений китов. Это не торговая площадка, а исследовательский инструмент.",
     facts: [
-      "Arkham раскрытие личности drama 2023: платформа случайно слила planned dashboard раньше срока — паника crypto Twitter про «surveillance state».",
+      "История с раскрытием личностей в 2023 году: платформа случайно выкатила запланированную панель раньше срока, и крипто-Twitter захлестнула паника про государство тотальной слежки.",
       "Запуск ARKM через Binance Launchpad — аналитический токен, который охотники за эйрдропами тут же слили по факту новости.",
-      "Intel Marketplace: кто-то продал «кто этот hack wallet» за ETH — bounty hunter economy on-chain.",
+      "Рынок разведданных: кто-то продал за ETH ответ на вопрос, чей это кошелёк после взлома, — экономика охотников за головами прямо ончейн.",
     ],
     tips: [
-      "Сверь labels Arkham с raw Etherscan — ML labels могут быть wrong или outdated.",
+      "Сверяй метки Arkham с сырыми данными в обозревателе: разметка машинного обучения бывает ошибочной или устаревшей.",
     ],
     warnings: [
-      "Entity attribution ≠ proof — false positives случаются; не обвиняй только по label.",
+      "Привязка адреса к владельцу — не доказательство: ложные срабатывания случаются, и обвинять кого-то по одной метке не стоит.",
     ],
   },
   arthswap: {
     short:
-      "Ведущий DEX на Astar Network — свапы и liquidity для Polkadot ecosystem parachain.",
+      "Ведущая биржа в сети Astar — свопы и ликвидность для парачейна экосистемы Polkadot.",
     long:
-      "ArthSwap — primary AMM на Astar (Polkadot parachain) с multi-token pools и фарминг programs. Gateway для Substrate-ecosystem DeFi.",
+      "ArthSwap — основной AMM в сети Astar, парачейне Polkadot, с многотокенными пулами и программами фарминга. Точка входа в DeFi экосистемы Substrate.",
     tagline: "Домашний DEX Astar — свап в multi-chain backyard Polkadot.",
     highlight:
-      "ArthSwap на Astar Network обслуживает Polkadot-adjacent liquidity: DOT derivatives, ASTR, ecosystem tokens. Cross-chain через Polkadot XCM расширяет reach. Fees ниже, чем на Ethereum, TVL меньше, чем у top L2 DEX. Нужен, если ты в экосистеме Astar; optional иначе.",
+      "ArthSwap в сети Astar обслуживает ликвидность вокруг Polkadot: деривативы DOT, токен ASTR и активы экосистемы. Межсетевые операции через XCM расширяют охват. Комиссии ниже, чем в Ethereum, но и TVL меньше, чем у ведущих бирж на L2. Нужен, если ты уже в экосистеме Astar, и не обязателен во всех остальных случаях.",
     facts: [
-      "Astar $22M+ raised от Polychain и других — победитель parachain auction нуждался в native DeFi; ArthSwap занял слот.",
-      "Polkadot DeFi vs Ethereum: доля объёма меньше, но loyal builders; ArthSwap пережил bear, когда многие parachain dApps — нет.",
-      "ASTR token incentives гнали TVL peaks — post-incentive retention всегда главный тест.",
+      "Astar привлекла более $22 млн от Polychain и других фондов. Победителю аукциона парачейнов требовалось собственное DeFi, и этот слот занял ArthSwap.",
+      "DeFi в Polkadot против Ethereum: доля объёма заметно меньше, зато разработчики преданные. ArthSwap пережил медвежий рынок, чего не удалось многим приложениям парачейнов.",
+      "Стимулы в токене ASTR разгоняли пики TVL, но настоящий экзамен — сколько людей останется после их окончания.",
     ],
     tips: [
-      "Bridge assets на Astar через official Polkadot routes перед swap — проверь token contract.",
+      "Переводи активы в Astar официальными маршрутами Polkadot и перед свопом сверяй адрес контракта токена.",
     ],
     warnings: [
-      "Parachain liquidity тоньше, чем на Ethereum L2 — size accordingly.",
+      "Ликвидность в парачейнах тоньше, чем в сетях L2 на Ethereum, — соизмеряй с этим размер позиции.",
     ],
   },
   atomichub: {
     short:
-      "NFT marketplace на WAX — mint, buy и sell digital collectibles с zero gas fee UX.",
+      "Маркетплейс NFT в сети WAX — выпуск, покупка и продажа коллекционных предметов вообще без комиссии за газ.",
     long:
-      "AtomicHub — крупнейший NFT marketplace на WAX blockchain. Gaming items, collectibles, drops без Ethereum gas pain.",
-    tagline: "NFT без gas pain — WAX marketplace для gaming collectibles.",
+      "AtomicHub — крупнейший маркетплейс NFT в сети WAX: игровые предметы, коллекционки и дропы без мучений с газом, как в Ethereum.",
+    tagline: "NFT без боли от газа — маркетплейс WAX для игровых коллекционок.",
     highlight:
-      "AtomicHub на wax.atomichub.io — NFT infrastructure для WAX: creators mint collections, users trade через WAX Cloud Wallet в пару кликов. Zero gas model через resource staking. Dominant venue для gaming NFTs (Alien Worlds и др.). Не fine art OpenSea — functional gaming assets и collectibles at scale.",
+      "AtomicHub на wax.atomichub.io — инфраструктура NFT для сети WAX: авторы выпускают коллекции, пользователи торгуют через облачный кошелёк в пару кликов. Отсутствие комиссии обеспечивается стейкингом ресурсов сети. Это главная площадка игровых NFT, включая Alien Worlds. Никакого высокого искусства, как на OpenSea, — здесь функциональные игровые активы и коллекционки в промышленных масштабах.",
     facts: [
-      "WAX NFT volume peaked 2021–2022 с play-to-earn — AtomicHub обработал миллионы txs, когда Ethereum NFTs стоили $50 gas.",
-      "AtomicAssets standard на WAX — template-based NFTs позволили game studios mint миллионы дёшево.",
-      "P2E collapse: volume AtomicHub рухнул с ценами токенов — infrastructure осталась, hype — нет.",
+      "Объём NFT в WAX достиг пика в 2021–2022 годах вместе с play-to-earn: AtomicHub обработал миллионы транзакций в то время, когда минт в Ethereum стоил полсотни долларов газа.",
+      "Стандарт AtomicAssets в WAX построен на шаблонах и позволил игровым студиям дёшево выпускать миллионы NFT.",
+      "Крах play-to-earn: объёмы AtomicHub рухнули вместе с курсами токенов. Инфраструктура осталась, а хайп испарился.",
     ],
     tips: [
-      "Проверь creator коллекции перед покупкой — scam collections копируют popular game assets.",
+      "Проверяй автора коллекции перед покупкой — мошеннические коллекции копируют популярные игровые предметы.",
     ],
     warnings: [
-      "Gaming NFTs часто illiquid — floor price ≠ exit price для твоего specific asset.",
+      "Игровые NFT часто неликвидны, и цена флора вовсе не равна той, по которой ты сможешь выйти из конкретного предмета.",
     ],
   },
   aurigami: {
     short:
-      "Lending protocol на Aurora (Near) — supply, borrow и yield на EVM-compatible Near L2.",
+      "Кредитный протокол в сети Aurora — вклады, займы и доходность в EVM-совместимом слое поверх NEAR.",
     long:
-      "Aurigami — money market на Aurora chain с algorithmic interest rates. Модель как Aave/Compound в экосистеме Near.",
-    tagline: "Lend и borrow на Aurora — money market Near на EVM.",
+      "Aurigami — денежный рынок в сети Aurora с алгоритмическими ставками. По модели это Aave или Compound, но в экосистеме NEAR.",
+    tagline: "Кредитование и займы в Aurora — денежный рынок NEAR на движке EVM.",
     highlight:
-      "Aurigami Finance на Aurora предлагает supply/borrow для NEAR-wrapped и bridged assets. Aurora приносит EVM на Near — Aurigami native DeFi layer. Меньше Aave, но закрывает gap для Near community. Liquidation risks, utilization dynamics — standard lending playbook. Проверяй oracle sources и collateral factors.",
+      "Aurigami Finance в сети Aurora принимает вклады и выдаёт займы под обёрнутые и мостовые активы NEAR. Aurora приносит в NEAR совместимость с EVM, а Aurigami закрывает слой DeFi. Протокол меньше Aave, но закрывает потребность местного сообщества. Риски ликвидации и динамика загрузки пулов здесь стандартные для кредитования. Проверяй источники оракулов и коэффициенты залога.",
     facts: [
-      "Aurora launch as Near EVM: Aurigami среди первых lending protocols — first mover на small chain.",
+      "С запуском Aurora как EVM-слоя для NEAR Aurigami оказался среди первых кредитных протоколов — преимущество первого хода в небольшой сети.",
       "TVL экосистемы Near так и не дотянул до звёзд из мира L2 — Aurigami тихо обслуживает свою нишу и без громких взломов.",
-      "Медвежий 2022: Near-native protocols потеряли users на миграцию в Arbitrum — Aurigami удержал core Near believers.",
+      "Медвежий 2022 год: протоколы NEAR теряли пользователей, уходивших в Arbitrum, но Aurigami удержал ядро тех, кто верил в сеть.",
     ],
     tips: [
       "Сравни ставки по займам в разных протоколах Aurora — экосистема небольшая, и ставки могут заметно расходиться.",
     ],
     warnings: [
-      "Малые lending markets = thinner liquidation liquidity — volatile collateral extra risky.",
+      "На небольших кредитных рынках ликвидности для ликвидаций меньше, поэтому волатильный залог рискован вдвойне.",
     ],
   },
   avalaunch: {
     short:
       "Launchpad на Avalanche — IDO и продажи токенов для новых проектов экосистемы AVAX.",
     long:
-      "Avalaunch — децентрализованная fundraising platform на Avalanche. Stakers получают allocation в IDO через tier system.",
-    tagline: "IDO pad экосистемы AVAX — stake за allocation, ape responsibly.",
+      "Avalaunch — децентрализованная площадка привлечения средств в сети Avalanche. Стейкеры получают аллокацию в размещениях по системе уровней.",
+    tagline: "Лаунчпад экосистемы AVAX — стейкаешь ради аллокации, но заходишь с головой.",
     highlight:
-      "Avalaunch.app проводит IDO для Avalanche-native projects: stake AVAX или platform token за tier, участвуй в sales, claim tokens на TGE. Реальность launchpad post-2021: большинство IDO underperform, gems единицы. Due diligence по fundamentals проекта обязателен. KYC иногда требуется в зависимости от sale.",
+      "Avalaunch.app проводит размещения проектов, выросших в Avalanche: стейкаешь AVAX или токен площадки ради уровня, участвуешь в продаже и забираешь токены на старте. Реальность лаунчпадов после 2021 года такова, что большинство размещений разочаровывают, а по-настоящему удачных единицы. Разбираться в фундаментальных показателях проекта обязательно. Для части продаж требуется проверка личности.",
     facts: [
-      "Launchpad golden era 2021: sales Avalaunch sold out за секунды — average ROI positive тогда, negative сейчас.",
-      "AVAX ATH $146 → launchpad hype correlated — tier stakers felt rich on paper, illiquid на порог.",
-      "Rug IDOs на каждой chain: Avalaunch delisted projects после community outrage — reputation management ongoing.",
+      "Золотая эра лаунчпадов в 2021 году: продажи Avalaunch разбирали за секунды, и средняя доходность тогда была положительной, а сейчас отрицательная.",
+      "Исторический максимум AVAX в $146 шёл рука об руку с хайпом вокруг лаунчпада: держатели уровней чувствовали себя богатыми на бумаге, но выйти из позиции было не так просто.",
+      "Скамные размещения случались в каждой сети: Avalaunch убирал проекты из списка после возмущения сообщества, и работа над репутацией продолжается до сих пор.",
     ],
     tips: [
-      "Читай vesting schedule перед IDO — liquid на TGE vs 12-month порог меняет math полностью.",
+      "Изучи график вестинга до участия: полностью ликвидный токен на старте и разблокировка через год — это совершенно разная математика.",
     ],
     warnings: [
       "IDO ≠ investment advice — majority launchpad tokens trend to zero; size as lottery ticket.",
@@ -353,7 +353,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
     facts: [
       "Свой агрегатор рано или поздно появляется в каждой L2 — Avnu стал «1inch для Starknet» за считанные месяцы взросления экосистемы.",
       "В сезон эйрдропов объём агрегатора обгоняет отдельные DEX — на кампаниях STRK число маршрутизируемых транзакций резко растёт.",
-      "Split routing saved users single-digit % на large swaps — adds up на whale size, invisible на $10 trades.",
+      "Дробление маршрута экономит на крупных свопах единицы процентов: на объёмах кита это заметная сумма, а на сделке в десять долларов незаметно вовсе.",
     ],
     tips: [
       "Допуск по проскальзыванию: в Starknet обычно хватает 0,5%, а на волатильных токенах нужен 1% и выше.",
@@ -364,49 +364,49 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   axiom: {
     short:
-      "Pro trading terminal на Solana — perps, spot и analytics в одном UI для speed traders.",
+      "Профессиональный торговый терминал на Solana — перпетуалы, спот и аналитика в одном окне для тех, кто торгует на скорость.",
     long:
-      "Axiom.trade — advanced trading interface для Solana ecosystem: fast execution, perp access, wallet tracking. Популярен среди memecoin и perp traders.",
-    tagline: "Speed trading Solana — terminal для clicks per second.",
+      "Axiom.trade — продвинутый торговый интерфейс для экосистемы Solana: быстрое исполнение, доступ к перпетуалам и отслеживание кошельков. Популярен у тех, кто торгует мемкоинами и бессрочными контрактами.",
+    tagline: "Скоростная торговля на Solana — терминал, где считаются клики в секунду.",
     highlight:
-      "Axiom агрегирует Solana trading workflows: connect wallet, trade tokens и perps с minimal latency UI. Charting, order flow и social features target active traders, не long-term holders. Solana meme season drove adoption — speed matters когда token moves 50% за minutes. Не DEX сам по себе — frontend и routing layer.",
+      "Axiom собирает в одном месте всё, что нужно для торговли на Solana: подключаешь кошелёк и торгуешь токенами и перпетуалами в интерфейсе с минимальной задержкой. Графики, поток заявок и социальные функции рассчитаны на активных трейдеров, а не на долгосрочных держателей. Внедрение разогнал мемкоин-сезон: когда токен ходит на 50% за минуты, скорость решает. Сам по себе это не биржа, а интерфейс и слой маршрутизации.",
     facts: [
       "Solana meme mania 2024–2025: terminals like Axiom, Photon, BullX competed — UX war as fierce as chain TPS war.",
       "Копитрейдинг на Solana: подписался на кошелёк, покупки идут автоматически — на одной и той же неделе это делало и миллионеров, и пострадавших.",
       "axiom.trade phishing clones rampant during SOL peaks — bookmark official domain.",
     ],
     tips: [
-      "Set slippage и priority fee перед FOMO click — Solana congested = failed or sandwiched txs.",
+      "Выставь проскальзывание и приоритетную комиссию до того, как нажмёшь на кнопку в порыве: при заторах в Solana транзакция либо сорвётся, либо попадёт под сэндвич.",
     ],
     warnings: [
-      "Memecoin trading — gambling — terminal speed doesn't fix 99% loss rate на random tokens.",
+      "Торговля мемкоинами — азартная игра, и скорость терминала не отменяет того, что на случайных токенах теряют почти все.",
     ],
   },
   "base-name-service": {
     short:
-      "ENS на Base — human-readable .base names для wallet и on-chain identity.",
+      "Аналог ENS в сети Base — человекочитаемые имена на .base для кошелька и ончейн-идентичности.",
     long:
-      "Base Name Service (Basenames) — naming protocol на Base L2 от Coinbase ecosystem. Register username.base linked to address.",
+      "Base Name Service — протокол имён в сети Base от экосистемы Coinbase. Регистрируешь имя на .base и привязываешь его к своему адресу.",
     tagline: "Yourname.base — identity на L2 от Coinbase.",
     highlight:
       "Basenames на basename.app — ончейн-имена в сети Base: отправляешь на «alice.base» вместо длинного 0x… Интегрировано с Coinbase Wallet и приложениями экосистемы Base. Регистрация дешевле, чем у ENS в мейннете. Это слой идентичности для социальных и платёжных сценариев в Base. Резолверы, поддомены и продления работают по модели, знакомой по ENS.",
     facts: [
       "Coinbase pushed Basenames hard at Base launch — free/discounted names drove millions of registrations.",
       "ENS vs Basenames: two namespaces, potential confusion — alice.eth ≠ alice.base.",
-      "Onchain Summer 2023: basename became flex PFP equivalent для Base builders.",
+      "Onchain Summer 2023 года: имя на .base стало для разработчиков Base тем же, чем раньше была картинка на аватарке.",
     ],
     tips: [
       "Зарегистрируй основное имя, пока твой бренд не занял сквоттер — дешёвая страховка.",
     ],
     warnings: [
-      "Names expire без renewal — set reminder like domain registration.",
+      "Имена истекают, если их не продлить, — поставь напоминание, как для обычного домена.",
     ],
   },
   "bastion-protocol": {
     short:
-      "Lending на Aurora/Near — algorithmic rates для supply и borrow в Near EVM ecosystem.",
+      "Кредитование в Aurora и NEAR — алгоритмические ставки по вкладам и займам в EVM-экосистеме сети.",
     long:
-      "Bastion Protocol — money market на Aurora с cToken model similar to Compound. Near-native DeFi lending option.",
+      "Bastion Protocol — денежный рынок в Aurora на модели токенов-квитанций, знакомой по Compound. Вариант кредитования, выросший внутри экосистемы NEAR.",
     tagline: "Compound vibes на Aurora — lending экосистемы Near.",
     highlight:
       "Bastion на Aurora даёт рынки кредитования и займов для мостовых активов в EVM-слое Near. Ставки считаются алгоритмически по загрузке пулов. Конкурирует с Aurigami за одну и ту же аудиторию. TVL меньше, а относительный риск на экзотическом залоге выше. Один из старожилов экосистемы Near — пережил несколько рыночных циклов на нишевой сети.",
@@ -416,7 +416,7 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Bastion против Aurigami в одной сети — расщепление ликвидности бьёт по обоим, классическая беда маленькой экосистемы.",
     ],
     tips: [
-      "Проверь utilization на borrow asset — high utilization spikes borrow APR fast.",
+      "Проверь загрузку пула по активу, который занимаешь: при высокой загрузке ставка взлетает очень быстро.",
     ],
     warnings: [
       "Кредитование в нишевой сети: и ликвидность на выходе, и надёжность оракулов ниже, чем у голубых фишек Ethereum.",
@@ -424,12 +424,12 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
   },
   bebop: {
     short:
-      "Professional DEX aggregator — RFQ и aggregated liquidity для size trades с minimal slippage.",
+      "Профессиональный агрегатор DEX — запрос котировок и собранная ликвидность для крупных сделок с минимальным проскальзыванием.",
     long:
-      "Bebop — liquidity aggregator targeting professional и semi-pro traders. Request-for-quote model alongside AMM aggregation для better execution на size.",
+      "Bebop — агрегатор ликвидности для профессионалов и продвинутых любителей. Модель запроса котировок работает рядом с агрегацией AMM и даёт лучшее исполнение на объёме.",
     tagline: "Размер имеет значение — RFQ aggregation для тех, кто двигает рынок.",
     highlight:
-      "Bebop.xyz routes large swaps через market maker quotes и DEX liquidity — minimizes price impact vs single-pool AMM. Supports multiple chains и pairs. PMM и RFQ hybrid reduces MEV exposure для takers. Built для traders frustrated с Uniswap slippage на $100K+ trades. Gas и approval flow optimized для repeat users.",
+      "Bebop.xyz проводит крупные свопы через котировки маркет-мейкеров и ликвидность бирж, минимизируя влияние на цену по сравнению с одним пулом AMM. Поддерживает несколько сетей и множество пар. Гибрид проактивного маркет-мейкинга и запроса котировок снижает экспозицию на MEV. Сделан для трейдеров, которых бесило проскальзывание на Uniswap при сделках от ста тысяч долларов. Работа с газом и аппрувами оптимизирована под тех, кто торгует регулярно.",
     facts: [
       "RFQ models gained share post-MEV awareness — Bebop rode «private market maker fills your trade» narrative.",
       "Wintermute и другие маркет-мейкеры интегрированы с Bebop — институциональная ликвидность становится доступна рознице.",
@@ -447,46 +447,46 @@ export const DEFI_BATCH_1: Record<string, PlatformContent> = {
       "Оптимизатор доходности — хранилища с автокомпаундингом в разных сетях для тех, кто не хочет собирать награды вручную каждый день.",
     long:
       "Beefy Finance — multi-chain yield aggregator. Deposit LP or single assets, vault auto-compounds rewards into more yield.",
-    tagline: "Поставил vault — забыл harvest — auto-compound на 30+ chain.",
+    tagline: "Положил в хранилище и забыл про ручной сбор наград — автокомпаундинг в тридцати с лишним сетях.",
     highlight:
-      "Beefy.finance разворачивает vault-стратегии на BSC, Ethereum, Arbitrum, Polygon, Fantom и десятках других сетей. Принимает LP-токены или активы, участвует в фарминге, продаёт и реинвестирует автоматически — экономит gas и время по сравнению с ручным compound. Токен BIFI даёт долю revenue. Стратегии различаются по риску: stable pools безопаснее, дегень фарминг — выше APY и выше риск обмана. Всегда читай strategy contract и underlying protocol.",
+      "Beefy.finance разворачивает стратегии-хранилища в BSC, Ethereum, Arbitrum, Polygon, Fantom и десятках других сетей. Хранилище принимает токены пула или обычные активы, участвует в фарминге, продаёт награды и реинвестирует их автоматически, экономя время и газ по сравнению с ручным сбором. Токен BIFI даёт долю в выручке. Риск стратегий разный: пулы стейблов безопаснее, а дегень-фарминг сулит и более высокую доходность, и более высокий шанс нарваться на скам. Всегда читай контракт стратегии и разбирайся, на каком протоколе она стоит.",
     facts: [
-      "Beefy пережил медвежий 2022, когда многие yield aggregators умерли — мем «billion dollar compounding» стал брендом доверия.",
-      "Vault hack 2021 на старой стратегии — Beefy компенсировала и ужесточила approval process; playbook прозрачности.",
-      "Multi-chain vault count 1000+: вручную не аудируешь все — держись blue chip underlying pools.",
+      "Beefy пережил медвежий 2022 год, когда многие агрегаторы доходности закрылись, и шутка про миллиард на автокомпаундинге превратилась в знак доверия.",
+      "Взлом хранилища в 2021 году на старой стратегии: Beefy компенсировала потери и ужесточила процесс одобрения стратегий — образцовый пример прозрачности.",
+      "Хранилищ во всех сетях больше тысячи, и проверить каждое вручную невозможно — держись стратегий на проверенных пулах.",
     ],
     tips: [
-      "Предпочитай vaults с audited underlying (Curve, Uniswap) экзотическим single-audit фарминг.",
+      "Выбирай хранилища, стоящие на аудированных протоколах вроде Curve и Uniswap, а не экзотический фарминг с единственным аудитом.",
     ],
     warnings: [
-      "Auto-compound ≠ safe — vault strategy может потерять, если underlying фарминг обман или взлом.",
+      "Автокомпаундинг не равен безопасности: стратегия потеряет деньги, если протокол под ней окажется скамом или его взломают.",
     ],
   },
   benqi: {
     short:
-      "Core lending и liquid staking на Avalanche — QI markets plus sAVAX для staking liquidity.",
+      "Базовое кредитование и ликвидный стейкинг в Avalanche — рынки QI плюс токен sAVAX, сохраняющий ликвидность застейканного актива.",
     long:
       "Benqi — leading Avalanche DeFi: money markets for supply/borrow and sAVAX liquid staking token. AVAX ecosystem pillar.",
-    tagline: "Опора DeFi Avalanche — lend, borrow, stake без lock AVAX.",
+    tagline: "Опора DeFi в Avalanche — вклады, займы и стейкинг без заморозки AVAX.",
     highlight:
-      "Benqi.fi ведёт supply/borrow markets (QI) и liquid staking (sAVAX) на Avalanche C-Chain. sAVAX представляет заблокированный в стейкинге AVAX, пригодный в DeFi — composability win. Глубокая интеграция с Avalanche DeFi stack. Механика ликвидации стандартная; волатильность AVAX движет collateral risk. Native AVAX yield + DeFi leverage в одной точке экосистемы.",
+      "Benqi.fi держит рынки вкладов и займов вместе с ликвидным стейкингом в основной сети Avalanche. Токен sAVAX представляет застейканный AVAX и при этом остаётся пригодным для DeFi — выигрыш в совместимости. Протокол глубоко интегрирован в местный DeFi-стек. Механика ликвидаций стандартная, а риск залога определяется волатильностью самого AVAX. По сути это одна точка, где сходятся нативная доходность сети и плечо из DeFi.",
     facts: [
       "Benqi годами доминировал в Avalanche lending TVL — неофициальное звание «Aave of AVAX».",
       "AVAX -90% от ATH stress-tested ликвидации Benqi — протокол выстоял, часть пользователей — нет.",
       "sAVAX depeg scare во время хаоса FTX — восстановился; момент доверия к LST для Avalanche.",
     ],
     tips: [
-      "sAVAX полезен как DeFi collateral; сравни borrow rate vs staking yield перед leverage loop.",
+      "sAVAX удобен как залог в DeFi, но перед тем как строить цикл с плечом, сравни ставку по займу с доходностью стейкинга.",
     ],
     warnings: [
-      "Depeg liquid staking token в панике рынка — не считай 1:1 AVAX гарантией всегда.",
+      "В рыночную панику токен ликвидного стейкинга может отвязаться — не считай соотношение один к одному с AVAX вечной гарантией.",
     ],
   },
   bitcow: {
     short:
-      "MEV-aware trading на Bitcoin L2 — свапы с защитой от sandwich на emerging BTC DeFi.",
+      "Торговля с учётом MEV в сетях L2 на Bitcoin — свопы с защитой от сэндвич-атак в молодом биткоин-DeFi.",
     long:
-      "BitCow — DEX/trading на Bitcoin Layer 2 с фокусом на честное исполнение и MEV mitigation для BTC trades.",
+      "BitCow — биржа в сети второго уровня на Bitcoin с упором на честное исполнение и снижение MEV при сделках с BTC.",
     tagline: "Честные свапы на Bitcoin L2 — меньше sandwich, больше satoshis.",
     highlight:
       "BitCow.xyz работает в пространстве Bitcoin L2 DeFi: свапы и ликвидность, пока BTC ecosystem расширяется за пределы store of value. MEV protection narrative похож на CowSwap на Ethereum. Инфраструктура BTC DeFi на ранней стадии — ликвидность растёт, но тоньше, чем на Ethereum. Для пионеров, исследующих programmable money на Bitcoin.",
