@@ -851,69 +851,69 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     highlight:
       "Математика Wombat рассчитана на связанные активы: обмен USDT, BUSD и DAI идёт с минимальным проскальзыванием. Токен WOM блокируется ради веса голоса и стимулов поставщикам. Развёртывания в других сетях были попыткой собрать общую ликвидность стейблов. Конкурируют с ним Thena и пулы стейблов в Pancake. Непостоянные потери на стейблах ниже, но риски смарт-контракта и депега никуда не деваются.",
     facts: [
-      "BNB stableswap wars: Wombat vs Pancake v3 stables — Wombat выиграл specialist reputation на size trades.",
-      "WOM price cycles привязаны к emission APY — участники программ участвовали, сбрасывали, repeat.",
-      "Arbitrum expansion — multichain WOM logistics добавили complexity для voters и LP.",
+      "Войны обмена стейблов в BNB: Wombat против пулов Pancake v3 — репутацию специалиста по крупным сделкам забрал Wombat.",
+      "Ценовые циклы WOM повторяли график эмиссии: заходили, забирали награды, сливали и по новой.",
+      "Выход в Arbitrum усложнил жизнь и голосующим, и поставщикам ликвидности: токен пришлось учитывать сразу в нескольких сетях.",
     ],
     tips: [
-      "Stable pools всё ещё depeg — мониторьте историю BUSD/TUSD на BNB stress events.",
+      "Пулы стейблов всё равно отвязываются — посмотри историю BUSD и TUSD в стрессовые моменты этой сети.",
     ],
     warnings: [
-      "Algorithmic stables в pools — один depeg drains correlated LP.",
+      "Алгоритмические стейблы в пуле опасны: один депег вычищает всю связанную ликвидность.",
     ],
   },
   woofi: {
     short:
       "DEX WOO Network — WOOFi swap с sPMM-ликвидностью, multichain-агрегатор.",
     long:
-      "WooFi (WOOFi Swap) — DEX-продукт WOO Network с synthetic proactive market maker. Низкий slippage на мажорах; стейкинг WOO за долю комиссий.",
+      "WooFi — биржевой продукт WOO Network на синтетическом проактивном маркет-мейкере. Низкое проскальзывание на основных парах, а стейкинг WOO даёт долю комиссий.",
     tagline: "sPMM DEX — market maker math on-chain, multichain.",
     highlight:
-      "WOOFi разворачивает sPMM (synthetic Proactive Market Maker) для конкурентных цен на BTC/ETH/stables между сетями. Часть broader WOO Network (CeFi MM + DeFi). Стейкинг WOO захватывает комиссии протокола. Cross-chain WOOFi через мосты WOO. Гибридная CeFi-DeFi зависимость — market makers WOO Network обеспечивают ликвидность; учитывайте trade-offs централизации.",
+      "WooFi использует синтетический проактивный маркет-мейкер, чтобы держать конкурентные цены на BTC, ETH и стейблкоины сразу в нескольких сетях. Это часть более широкой WOO Network, соединяющей централизованный маркет-мейкинг с DeFi. Стейкинг WOO приносит долю комиссий протокола, а межсетевые операции идут через собственные мосты. Модель гибридная: ликвидность обеспечивают маркет-мейкеры сети, и связанные с этим компромиссы по централизации стоит учитывать.",
     facts: [
-      "CeFi-корни WOO Network: ликвидность WOOFi частично от professional MMs — иная trust model vs pure AMM.",
+      "Корни WOO Network лежат в централизованной торговле: часть ликвидности WooFi приходит от профессиональных маркет-мейкеров, и модель доверия здесь иная, чем у чистого AMM.",
       "Multichain rollout WOOFi — тот же бренд на BNB, Avalanche, Polygon; WOO emissions координируются.",
-      "Bear market 2022: просадка WOO token ударила по нарративу staker yield — fee share реален, но цена токена волатильна.",
+      "Медвежий рынок 2022 года просадил токен WOO и подорвал историю про доход стейкеров: доля комиссий реальна, но курс самого токена волатилен.",
     ],
     tips: [
       "Крупные свапы на WOOFi — сравните с aggregators 1inch/OpenOcean на той же сети.",
     ],
     warnings: [
-      "sPMM опирается на участников WOO Network — не fully permissionless liquidity.",
+      "Маркет-мейкер здесь опирается на участников WOO Network, так что ликвидность нельзя назвать полностью открытой.",
     ],
   },
   xexchange: {
     short:
       "Ведущий DEX на MultiversX (Elrond) — свапы EGLD, интеграция Maiar.",
     long:
-      "xExchange — native DEX на MultiversX blockchain (formerly Elrond). EGLD pairs, liquidity токенов экосистемы; UX xPortal/Maiar wallet.",
+      "xExchange — нативная биржа сети MultiversX, ранее известной как Elrond. Пары с EGLD, ликвидность токенов экосистемы и работа через кошелёк xPortal.",
     tagline: "DEX MultiversX — swap hub экосистемы EGLD.",
     highlight:
       "MultiversX — высокопроизводительная сеть с шардингом, а xExchange даёт инфраструктуру AMM для EGLD и проектов экосистемы. Плотная интеграция с кошельком xPortal ориентирована на мобильную аудиторию. Токен MEX сыграл свою историческую роль. В мировом DeFi доля скромная, но внутри MultiversX площадка доминирует. Активы переводи официальным мостом MultiversX до того, как менять их.",
     facts: [
       "Rebrand Elrond → MultiversX 2022 — xExchange удержал пользователей через путаницу при смене названия.",
-      "Maiar app integration — xExchange swaps embedded в mobile UX, редкость среди chains.",
-      "EGLD price correlation с xExchange TVL — chain-native reflexivity standard.",
+      "Интеграция с мобильным приложением встроила свопы прямо в телефон — редкость для блокчейн-сетей.",
+      "TVL биржи ходит вслед за курсом EGLD — обычная рефлексивность для проекта, завязанного на одну сеть.",
     ],
     tips: [
-      "xPortal wallet для smoothest MultiversX DeFi — backup seed обязателен.",
+      "С кошельком xPortal работать с местным DeFi удобнее всего, но резервная копия seed-фразы обязательна.",
     ],
     warnings: [
-      "Меньшая сеть — token scams листятся на xExchange быстро; verify official channels проекта.",
+      "Сеть небольшая, и скам-токены попадают на биржу быстро — сверяйся с официальными каналами проекта.",
     ],
   },
   "xy-finance": {
     short:
-      "Cross-chain bridge aggregator — XY Finance маршрутизирует активы через 20+ сетей.",
+      "Агрегатор межсетевых мостов — XY Finance проводит активы через два десятка сетей.",
     long:
-      "XY Finance — one-stop cross-chain transfer и swap aggregator. Токен XY; конкурирует с Socket, Bungee, Rubic на route optimization.",
+      "XY Finance — единая точка для межсетевых переводов и обменов. Есть токен XY, а конкурировать приходится с Socket, Bungee и Rubic в качестве маршрутов.",
     tagline: "Bridge aggregator — лучший маршрут, много провайдеров под капотом.",
     highlight:
-      "XY Finance агрегирует ликвидность нескольких мостов и DEX — пользователи получают quoted path для кроссчейн-переводов. Покрывает EVM и отдельные non-EVM сети. Слой агрегатора добавляет удобство и наценку на комиссию vs прямой мост. История эксплойтов partner bridge по отрасли — прозрачность маршрута XY показывает underlying protocols, которые стоит аудировать.",
+      "XY Finance собирает ликвидность нескольких мостов и бирж и показывает пользователю готовый маршрут с ценой. Покрывает сети на EVM и отчасти те, что вне её. Слой агрегации добавляет удобство, но и наценку к комиссии прямого моста. С учётом отраслевой истории взломов у партнёрских мостов важно, что маршрут раскрывается: видно, какие протоколы стоит проверить.",
     facts: [
-      "Cross-chain aggregator boom 2022: XY среди SDK integrations в wallets — volume partly invisible на website.",
+      "Бум межсетевых агрегаторов в 2022 году: XY встроился в кошельки через SDK, и часть его объёма на самом сайте попросту не видна.",
       "Стимулы в токене XY для маршрутизаторов и поставщиков ликвидности — TVL рос рефлексивно вместе с курсом токена.",
-      "Сбой partner bridge 2023 по отрасли — пользователи XY научились читать underlying route hops.",
+      "Сбои партнёрских мостов в 2023 году научили пользователей XY читать, через какие именно узлы идёт маршрут.",
     ],
     tips: [
       "Раскрывайте детали маршрута в UI — для крупных переводов предпочитайте меньше hops.",
@@ -926,57 +926,57 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     short:
       "Платформа квестов и роста сообщества — задачи, XP, leaderboard для Web3-проектов.",
     long:
-      "Zealy (ex-Crew3) — платформа, где проекты проводят квесты (Twitter, Discord, on-chain tasks) за награды и рост сообщества. Не DeFi-протокол — growth infra.",
-    tagline: "Quest board для crypto-маркетинга — сбор XP, возможно airdrop.",
+      "Zealy (бывший Crew3) — площадка, где проекты проводят квесты в соцсетях, Discord и ончейн ради наград и роста сообщества. Это не DeFi-протокол, а инфраструктура роста.",
+    tagline: "Доска квестов для крипто-маркетинга — копишь опыт и, возможно, получаешь эйрдроп.",
     highlight:
-      "Zealy хостит тысячи кампаний проектов: выполняйте social tasks, зарабатывайте XP, поднимайтесь в leaderboard за потенциальные token rewards. фарминг с множественными аккаунтами повсюду — проекты иногда плохо фильтруют. Пользователи подключают кошелёк и socials — компромисс приватности. Полезно для открытия новых проектов; затраты времени высоки при неопределённой отдаче. Токен ZEALY — если применимо к governance платформы.",
+      "На Zealy идут тысячи кампаний: выполняешь задания в соцсетях, зарабатываешь опыт и поднимаешься в таблице лидеров в расчёте на награды в токенах. Фарминг с мультиаккаунтов здесь повсюду, и отсеивают его проекты по-разному. Пользователю приходится подключать и кошелёк, и аккаунты в соцсетях — компромисс по приватности налицо. Площадка полезна, чтобы находить новые проекты, но время тратится большое, а отдача неопределённая.",
     facts: [
-      "Rebrand Crew3 → Zealy 2023 — войны quest-платформ с Galxe, Layer3 за marketing budgets проектов.",
-      "Airdrop-участники фарминга с multi-account Zealy — проекты ответили anti-множественные аккаунты on-chain task requirements.",
+      "Ребрендинг Crew3 в Zealy в 2023 году пришёлся на разгар войны квест-платформ с Galxe и Layer3 за маркетинговые бюджеты проектов.",
+      "Эйрдроп-фармеры проходили квесты с десятков аккаунтов, и проекты ответили заданиями, которые требуют реальной активности ончейн.",
       "Медвежий рынок: участие в квестах оставалось высоким, качество token rewards падало — дебаты труд vs награда.",
     ],
     tips: [
       "Приоритет квестам от funded projects с подтверждённым токеном — XP сам по себе бесполезен.",
     ],
     warnings: [
-      "Подключение кошелька к quest platforms — используйте burner для подозрительных новых проектов.",
+      "Подключая кошелёк к квест-платформе, для незнакомых проектов бери одноразовый.",
     ],
   },
   zeta: {
     short:
       "Perp DEX на Solana — Zeta Markets, orderbook perps с низкой задержкой.",
     long:
-      "Zeta Markets — биржа perpetual futures на Solana с orderbook interface. Токен ZEX; конкурирует с Drift, Jupiter perps за SOL-деривативы.",
+      "Zeta Markets — биржа бессрочных фьючерсов на Solana с интерфейсом ордербука. Токен ZEX, а за рынок деривативов приходится бороться с Drift и перпетуалами Jupiter.",
     tagline: "Orderbook perps Solana — скорость сети = скорость исполнения.",
     highlight:
-      "Zeta предлагает perp trading на Solana с cross-margin и конкурентными комиссиями на SOL, BTC, ETH perps. Orderbook model vs AMM perps. Интеграции с экосистемой кошельков Solana. Insurance fund и liquidation engine — стандартный perp stack. Доля объёма смещается с point campaigns и запуском Jupiter perps.",
+      "Zeta даёт торговлю перпетуалами на Solana с кросс-маржой и конкурентными комиссиями по SOL, BTC и ETH. В основе ордербук, а не AMM. Есть интеграции с местными кошельками, страховой фонд и движок ликвидаций — стандартный набор. Доля рынка колеблется вслед за кампаниями с баллами и запуском перпетуалов Jupiter.",
     facts: [
       "Zeta — ранний Solana perp рядом с Mango (pre-hack) — выжившие поделили долю рынка после коллапса Mango.",
-      "История outage Solana: perp-трейдеры не могли adjust margin — liveness сети = trading risk.",
-      "Токен ZEX и incentives — фарминг meta гнала всплески объёма между паузами organic traders.",
+      "История с остановками Solana: трейдеры не могли поправить маржу — доступность сети сама по себе становится торговым риском.",
+      "Токен ZEX и стимулы к нему: мета фарминга давала всплески объёма в промежутках между активностью настоящих трейдеров.",
     ],
     tips: [
-      "Держите extra SOL для liquidation guard в волатильные сессии.",
+      "Держи запас SOL на случай защиты от ликвидации в волатильные сессии.",
     ],
     warnings: [
-      "Orderbook тонкий на альтах — slippage и funding swings усилены.",
+      "На альткоинах ордербук тонкий, поэтому и проскальзывание, и скачки ставок финансирования усилены.",
     ],
   },
   zklend: {
     short:
-      "Native lending на zkSync Era — borrow/lend с security model zkSync.",
+      "Нативное кредитование в zkSync Era — вклады и займы под моделью безопасности самой сети.",
     long:
       "zkLend — денежный рынок в zkSync Era: вносишь ETH или стейблы, берёшь займ под залог. Есть токен ZK, а конкурировать приходится с растущим DeFi-стеком самой Era.",
     tagline: "Lending zkSync Era — Aave-like на ZK L2.",
     highlight:
-      "zkLend приносит isolated и cross-collateral lending на zkSync Era — знакомые DeFi primitives с экономией gas на L2. Points и ZK token aligned с incentive экосистемы zkSync. Oracle и liquidation parameters по каждому активу. TVL меньше Aave на mainnet, но native для Era фармеров. Мост через official zkSync portal.",
+      "zkLend приносит в zkSync Era изолированные рынки и общий залог — привычные примитивы DeFi, но с экономией на газе. Баллы и токен ZK увязаны со стимулами всей экосистемы. Параметры оракулов и ликвидации задаются по каждому активу отдельно. TVL меньше, чем у Aave в мейннете, зато протокол родной для местных фармеров. Средства заводятся через официальный портал сети.",
     facts: [
       "zkSync Era DeFi 2023–2024: zkLend среди первых lending protocols — захватил ранние депозиты фармеров.",
       "Запуск ZK token привязан к активности экосистемы — пользователи zkLend следили за критериями аллокации.",
-      "Exploits L2 lending по отрасли редки, но oracle misconfigurations — аудиты zkLend публичны, всё равно DYOR.",
+      "Эксплойты кредитных протоколов на L2 по отрасли редки, а вот неверно настроенные оракулы встречаются. Аудиты zkLend опубликованы, но проверять всё равно стоит самому.",
     ],
     tips: [
-      "Используйте тот же кошелёк, что и для zkSync airdrop activity — иногда correlated с future rewards.",
+      "Работай тем же кошельком, которым набирал активность в сети: иногда это связано с будущими наградами.",
     ],
     warnings: [
       "Новый protocol на новом L2 — увеличивайте депозиты постепенно, не рискуйте залогом безрассудно.",
@@ -984,36 +984,36 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
   },
   zksync: {
     short:
-      "ZK rollup L2 от Matter Labs — zkSync Era EVM, нативный account abstraction.",
+      "ZK-роллап от Matter Labs — сеть zkSync Era с поддержкой EVM и нативной абстракцией аккаунта.",
     long:
-      "zkSync — Ethereum L2 с zkSync Era (EVM) и Lite (payments). Токен ZK, масштабный airdrop 2024, экосистема DEX/lending/perps растёт.",
+      "zkSync — сеть L2 для Ethereum, состоящая из Era с поддержкой EVM и облегчённой версии для платежей. Токен ZK, масштабный эйрдроп 2024 года и растущая экосистема бирж, кредитования и перпетуалов.",
     tagline: "Matter Labs ZK L2 — Era mainnet, ZK cred, EVM compat.",
     highlight:
-      "Mainnet zkSync Era принёс EVM dApps с ZK validity proofs — SyncSwap, iZUMi, zkLend и др. Нативный account abstraction и paymasters — UX со спонсорством gas. Распределение ZK token спорное, но масштабное. Мост через official portal.zksync.io. Конкуренция с Scroll, Linea, Base за liquidity. Hyperchains roadmap для ZK Stack app chains.",
+      "Мейннет zkSync Era принёс приложения на EVM с доказательствами корректности: SyncSwap, iZUMi, zkLend и другие. Нативная абстракция аккаунта и механизм оплаты за пользователя позволяют спонсировать газ. Распределение токена ZK получилось масштабным, хотя и спорным. Мост живёт на portal.zksync.io. За ликвидность приходится бороться со Scroll, Linea и Base. В дорожной карте — гиперцепочки для приложений на ZK Stack.",
     facts: [
-      "Июнь 2024 ZK airdrop: одно из крупнейших L2 token events — eligibility drama длилась неделями в CT.",
+      "Эйрдроп ZK в июне 2024 года стал одним из крупнейших событий среди сетей L2, а споры о критериях отбора не утихали в крипто-Twitter неделями.",
       "OG-пользователи zkSync Lite годами ждали Era — терпение вознаградилось неравномерно.",
-      "Дебаты Matter Labs vs community о decentralization sequencing — narrative battle продолжается.",
+      "Споры Matter Labs с сообществом о том, когда децентрализуют секвенсер, продолжаются до сих пор.",
     ],
     tips: [
-      "Только official bridge для первых средств — fake zkSync sites — вечная цель фишинга.",
+      "Первые средства заводи только через официальный мост: поддельные сайты сети — вечная мишень фишеров.",
     ],
     warnings: [
-      "Не все «zkSync» tokens official — scam tokens airdrop'ят в кошельки свободно.",
+      "Не каждый токен с приставкой zkSync официален — скам-токены свободно рассылают по кошелькам.",
     ],
   },
   zorascan: {
     short:
       "Мост и explorer Zora Network — L2 для создателей, культура NFT-выпусков.",
     long:
-      "ZoraScan (bridge.zora.energy) — интерфейс моста и explorer для Zora Network L2. Подключите Ethereum к Zora для дешёвых NFT-выпусков и creator coins.",
+      "ZoraScan (bridge.zora.energy) — интерфейс моста и обозреватель сети Zora. Связывает Ethereum с Zora ради дешёвого выпуска NFT и авторских монет.",
     tagline: "Вход в Zora L2 — создатели переводят через мост ETH, минтят onchain.",
     highlight:
-      "Zora эволюционировала от NFT-протокола к creator-focused L2 — ZoraScan/bridge онбордит ETH в Zora Network. Superbridge тоже поддерживает OP Stack маршрут Zora. Creator coins и комиссии за минт ниже, чем на Ethereum mainnet. Экосистема токена ZORA. Explorer отслеживает txs на Zora chain — полезен для отладки выпусков.",
+      "Zora прошла путь от протокола NFT до сети L2 для авторов, а мост заводит в неё ETH. Маршрут через OP Stack поддерживает и Superbridge. Авторские монеты и выпуск NFT обходятся дешевле, чем в мейннете Ethereum. Вокруг всего этого экосистема токена ZORA. Обозреватель показывает транзакции сети и удобен при отладке выпусков.",
     facts: [
-      "Запуск Zora Network 2023: pitch creator economy — трафик моста взлетел на hyped mint weeks.",
+      "Запуск сети Zora в 2023 году под лозунгом экономики авторов: трафик моста взлетал в недели громких выпусков.",
       "Base и Zora обе гонятся за creator mindshare — разные сети, пересекающиеся художественные сообщества.",
-      "Спам-минты Zora vs quality art — explorer показывает объём, кураторство остаётся человеческой задачей.",
+      "Спам-выпуски против настоящего искусства: обозреватель покажет объём, а вот отбирать стоящее по-прежнему приходится человеку.",
     ],
     tips: [
       "Бриджите небольшой ETH сначала — подтвердите workflow минта перед крупным депозитом создателя.",
