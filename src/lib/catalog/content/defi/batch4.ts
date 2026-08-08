@@ -687,11 +687,11 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
       "Ведущая биржа в сети Celo, заточенной под мобильные устройства, — пары со стейблкоинами cUSD и cEUR.",
     long:
       "Ubeswap — основная биржа в Celo для мобильных пользователей и развивающихся рынков. Пулы по CELO, cUSD и cEUR, есть интеграция с кошельком Valora.",
-    tagline: "DEX Celo — stablecoins и mobile money DeFi.",
+    tagline: "Биржа в Celo — стейблкоины и DeFi для мобильных платежей.",
     highlight:
-      "Celo спроектирован для кошельков по номеру телефона и stable-активов; Ubeswap даёт swap и liquidity infrastructure. Governance токена UBE. Real-world adoption Celo (Mento stables) отделён от DeFi TVL. Комиссии ниже Ethereum; нишевое, но лояльное сообщество. MiniPay и Valora onboarding paths.",
+      "Celo спроектирована под кошельки, привязанные к номеру телефона, и стабильные активы, а Ubeswap даёт инфраструктуру обмена и ликвидности. Управление идёт через токен UBE. Реальное использование сети через стейблкоины Mento существует отдельно от показателей TVL в DeFi. Комиссии ниже, чем в Ethereum, сообщество нишевое, но преданное. Заходят сюда обычно через MiniPay или Valora.",
     facts: [
-      "Нарратив Celo «mobile DeFi» 2020–2022: Ubeswap — центральная swap-площадка до обсуждений pivot Celo в L2.",
+      "Нарратив мобильного DeFi в Celo в 2020–2022 годах: Ubeswap оставался главной площадкой обмена до того, как сеть заговорила о переходе в статус L2.",
       "Интеграция Mento stablecoin — cUSD pools глубоки относительно размера сети.",
       "Celo governance drama и смены фокуса — Ubeswap адаптировал пулы по мере эволюции экосистемы.",
     ],
@@ -704,19 +704,19 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
   },
   unframed: {
     short:
-      "NFT-маркетплейс на Starknet — native Cairo ecosystem art и collectibles.",
+      "Маркетплейс NFT в Starknet — искусство и коллекционки, выросшие внутри экосистемы Cairo.",
     long:
-      "Unframed — Starknet-native NFT marketplace с минтом, торговлей и creator tools. Кошелёк Argent/Braavos; культурный хаб экосистемы STRK.",
-    tagline: "NFT home Starknet — Cairo creators, L2 gas дешевле vs Ethereum.",
+      "Unframed — маркетплейс NFT, выросший внутри Starknet: выпуск, торговля и инструменты для авторов. Работает с кошельками Argent и Braavos и служит культурным центром экосистемы.",
+    tagline: "Дом для NFT в Starknet — авторы на Cairo и газ дешевле, чем в Ethereum.",
     highlight:
-      "Unframed построил NFT-инфраструктуру для Starknet до созревания экосистемы — галереи, drops, вторичная торговля. Выигрывает от низкого gas в STRK-эру vs Ethereum mainnet mints. Объём следует волнам роста пользователей Starknet. Конкуренция от Ekubo-adjacent и multichain маркетплейсов. UX кошелька Starknet улучшается, но трение vs только MetaMask.",
+      "Unframed построил инфраструктуру NFT для Starknet ещё до того, как экосистема созрела: галереи, дропы, вторичная торговля. Проект выигрывает от дешёвого газа по сравнению с выпуском в мейннете Ethereum. Объёмы идут вслед за волнами прироста пользователей сети. Конкурировать приходится и с соседями по экосистеме, и с мультичейн-маркетплейсами. Работа с местными кошельками становится удобнее, но трения по сравнению с привычным MetaMask остаются.",
     facts: [
       "Ранние дни Starknet NFT: Unframed среди немногих маркетплейсов — пустые полки до прихода STRK airdrop пользователей.",
       "STRK airdrop 2024: всплеск объёма выпусков, когда новые пользователи исследовали Starknet NFT scene.",
       "Эволюция стандартов Cairo NFT — ранние коллекции требовали апгрейдов, путаница покупателей с metadata.",
     ],
     tips: [
-      "Минтите на Starknet, когда сеть спокойна — даже L2 congested во время hyped drops.",
+      "Выпускай NFT в Starknet, когда сеть спокойна: даже L2 забивается во время хайповых дропов.",
     ],
     warnings: [
       "Проверяйте коллекцию по официальным ссылкам Unframed — Starknet phishing молод, но растёт.",
@@ -726,17 +726,17 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
     short:
       "Протокол межсетевой торговли — единая ликвидность в Ethereum, BNB, Tron и других сетях.",
     long:
-      "Unifi Protocol — cross-chain AMM и trading с uTokens, связывающими ликвидность. Токен UNFI; B2B integrations с multichain проектами.",
+      "Unifi Protocol — межсетевой AMM, где ликвидность связывают токены-представления. Управление через UNFI, есть B2B-интеграции с мультичейн-проектами.",
     tagline: "Cross-chain AMM — uToken model связывает ликвидность пулов.",
     highlight:
-      "Unifi создаёт uTokens, представляющие активы на разных сетях в unified pools — трейдеры обменивают с кроссчейн-settlement через validators/relayers протокола. Старая cross-chain DeFi архитектура до доминирования LayerZero. TVL скромен vs эра Stargate; всё ещё работает на Tron, BNB, Ethereum interfaces. Риски смарт-контрактов и validator set; governance UNFI.",
+      "Unifi выпускает токены-представления, которые собирают активы разных сетей в общие пулы, а расчёты между сетями проводят валидаторы и релееры протокола. Это архитектура межсетевого DeFi времён до доминирования LayerZero. TVL скромен по меркам эпохи Stargate, но интерфейсы для Tron, BNB и Ethereum продолжают работать. Риски связаны со смарт-контрактами и составом валидаторов, управление идёт через UNFI.",
     facts: [
-      "Unifi early cross-chain AMM 2020 — до LayerZero команды широко экспериментировали с uToken architecture.",
+      "Unifi был одним из первых межсетевых AMM ещё в 2020 году: до появления LayerZero команды активно экспериментировали с токенами-представлениями.",
       "Tron и BNB integrations — Unifi нашёл ниши, где Ethereum-centric мосты слабы.",
       "Падение цены UNFI от ATH — коммодитизация cross-chain infra била меньшие протоколы.",
     ],
     tips: [
-      "Проверяйте, какой chain interface используете — ликвидность не всегда равна cross-chain.",
+      "Смотри, интерфейсом какой сети пользуешься: ликвидность в разных сетях не одинакова.",
     ],
     warnings: [
       "Legacy cross-chain протоколы — проверяйте текущий статус аудита перед крупными свапами.",
@@ -744,79 +744,79 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
   },
   "unstoppable-domains": {
     short:
-      "Web3 domains — .crypto, .nft, .x и др., адреса кошельков как human names.",
+      "Домены для Web3 — .crypto, .nft, .x и другие, превращающие адрес кошелька в человеческое имя.",
     long:
-      "Unstoppable Domains — покупка NFT-доменов (.crypto, .polygon и др.) для crypto payments и identity. Без renewal fees на многих TLD; интеграция с 800+ apps.",
+      "Unstoppable Domains продаёт домены в виде NFT — .crypto, .polygon и другие — для платежей и идентичности. По многим зонам продлевать не нужно, а интеграций набралось больше восьмисот.",
     tagline: "Купи раз — владей навсегда: домены для payments и identity.",
     highlight:
-      "Unstoppable Domains продал миллионы доменов как NFT на Polygon — без recurring renewal в отличие от ENS. Домены принимают 300+ cryptocurrencies, Web3-сайты, верификация identity. Корпоративные партнёрства (Brave, Opera). Запуск .x TLD в 2024 расширил бренд. Domain flipping и trademark disputes знакомы. Не та же архитектура, что ENS на Ethereum L1.",
+      "Unstoppable Domains продал миллионы доменов в виде NFT в сети Polygon, и, в отличие от ENS, платить за продление не нужно. Домены принимают платежи в трёх сотнях криптовалют, работают как адреса Web3-сайтов и подтверждают личность. Есть корпоративные партнёрства с Brave и Opera, а запуск зоны .x в 2024 году расширил бренд. Перепродажа доменов и споры вокруг торговых марок здесь дело обычное. Архитектурно это не то же самое, что ENS в мейннете Ethereum.",
     facts: [
-      "Domain gold rush 2021: Unstoppable и ENS оба на пике — нарратив «digital real estate» до краха.",
-      "Выбор Polygon для минта: gas дёшев, но purists предпочитают ENS на Ethereum L1 для credibility.",
-      "UD free claim promos — миллионы выпусков; вторичный рынок flooded, premium-имена всё ещё торгуются.",
+      "Доменная лихорадка 2021 года: и Unstoppable, и ENS были на пике, а нарратив цифровой недвижимости жил до самого обвала.",
+      "Выпуск в Polygon делает газ дешёвым, но пуристы всё равно предпочитают ENS в мейннете Ethereum — ради репутации.",
+      "Акции с бесплатной выдачей доменов дали миллионы выпусков и затопили вторичный рынок, хотя премиальные имена всё ещё в цене.",
     ],
     tips: [
-      "Привязывайте домен только к primary wallet — приём payments раскрывает историю связанного адреса.",
+      "Привязывай домен только к основному кошельку осознанно: принимая платежи, ты раскрываешь всю историю этого адреса.",
     ],
     warnings: [
-      "Trademark squatting legal risk — покупка nike.crypto ≠ владение брендом Nike.",
+      "Захват чужих торговых марок несёт юридический риск: купить домен с чужим брендом не значит получить права на него.",
     ],
   },
   "vector-finance": {
     short:
       "Yield и leverage на Avalanche — Vector pools, связь с экосистемой Platypus.",
     long:
-      "Vector Finance — Avalanche DeFi для boosted yields и leveraged strategies, исторически связан с экосистемой Platypus Finance. Токен VTOR; сложная механика пулов.",
+      "Vector Finance — проект DeFi в Avalanche для усиленной доходности и стратегий с плечом, исторически связанный с экосистемой Platypus Finance. Токен VTOR и довольно сложная механика пулов.",
     tagline: "Yield booster Avalanche — leverage на знакомых Platypus активах.",
     highlight:
-      "Vector предлагал leveraged yield на stableswap LP tokens и активах экосистемы AVAX — усиливает доходность и риски. Platypus exploit 2023 повредил доверие к смежной экосистеме. VTOR emissions стимулировали LP. Только для опытных пользователей; ликвидация и depeg cascades возможны на stablecoin leverage plays.",
+      "Vector давал доходность с плечом на токенах пулов стейблов и активах экосистемы AVAX, усиливая и прибыль, и риск. Эксплойт Platypus в 2023 году подорвал доверие ко всей смежной экосистеме. Поставщиков ликвидности стимулировали эмиссией VTOR. Продукт только для опытных: на стратегиях с плечом по стейблкоинам возможны и ликвидации, и каскадные депеги.",
     facts: [
-      "Platypus hack февраль 2023: Vector и ecosystem TVL рухнули за ночь — урок contagion для Avalanche DeFi.",
-      "Stablecoin leverage loops на Vector — работали до depeg или exploit; risk managers содрогались.",
-      "Post-hack recovery медленный — Vector напомнил: leveraged yield ≠ safe yield.",
+      "Взлом Platypus в феврале 2023 года обрушил TVL Vector и всей экосистемы за одну ночь — наглядный урок о том, как беда расползается по DeFi.",
+      "Циклы с плечом по стейблкоинам в Vector работали ровно до первого депега или эксплойта — риск-менеджеры хватались за голову.",
+      "Восстановление после взлома идёт медленно, и Vector лишний раз напомнил: доходность с плечом безопасной не бывает.",
     ],
     tips: [
-      "При использовании leverage — мониторьте health factor intraday в волатильные дни AVAX.",
+      "Работая с плечом, проверяй фактор здоровья позиции в течение дня, особенно когда AVAX штормит.",
     ],
     warnings: [
-      "Leveraged stable pools могут потерять peg correlation — max loss > vanilla LP.",
+      "Пулы стейблов с плечом теряют связку между активами при депеге, и потери там выше, чем в обычном пуле.",
     ],
   },
   velocore: {
     short:
       "ve(3,3) DEX на Linea и zkSync — Velocore AMM с vote-escrow emissions.",
     long:
-      "Velocore — solidly-style DEX на Linea и zkSync Era с veVC tokenomics. LP подкупают voters за emissions; multichain ve(3,3) experiment.",
+      "Velocore — биржа в стиле Solidly в сетях Linea и zkSync Era с токеномикой на заблокированных голосах. Поставщики ликвидности подкупают голосующих ради эмиссии — мультичейн-эксперимент с моделью ve(3,3).",
     tagline: "ve(3,3) on L2s — формула Velodrome, экспортированная на восток.",
     highlight:
-      "Velocore приносит vote-escrow DEX model на новые L2 — concentrated liquidity, gauge voting, bribe markets. Конкурирует с native ростом SyncSwap и Aerodrome на Base (другая сеть). Наёмный капитал следует за emissions; цена VC token волатильна. Forks Solidly требуют audit scrutiny на каждое deployment.",
+      "Velocore приносит модель биржи с заблокированными голосами в новые сети L2: концентрированная ликвидность, голосование за распределение наград и рынки подкупа. Конкурирует с растущим SyncSwap, а на Base — с Aerodrome. Наёмный капитал идёт за эмиссией, а курс токена волатилен. Каждое развёртывание форка Solidly требует отдельной проверки аудитов.",
     facts: [
       "Solidly fork wave 2022–2024: Velocore на Linea/zkSync — каждая сеть получила свою ve(3,3) главу.",
-      "Bribe markets на Velocore — протоколы платили за gauge votes; DeFi politica mini drama еженедельно.",
-      "Multichain ve token logistics путают voters — какой chain veVC важен для какого пула?",
+      "Рынки подкупа в Velocore: протоколы платили за голоса, и маленькая политическая драма разыгрывалась там каждую неделю.",
+      "Логистика заблокированных токенов в разных сетях путает голосующих: попробуй разберись, голоса из какой сети влияют на какой пул.",
     ],
     tips: [
-      "Vote escrow lock duration — длиннее lock = больше power, нулевая ликвидность до unlock.",
+      "Срок блокировки голосов работает просто: чем дольше заперты токены, тем больше вес, но до разблокировки ликвидности нет вообще.",
     ],
     warnings: [
-      "Dump emission token на пороги разблокировки — APR chart врёт без прогноза цены токена.",
+      "Токен эмиссии сливают на каждой разблокировке, поэтому график доходности без прогноза его курса просто врёт.",
     ],
   },
   velodrome: {
     short:
       "Доминирующий ve(3,3) DEX на Optimism — токен VELO, хаб ликвидности OP Mainnet.",
     long:
-      "Velodrome Finance — основной слой ликвидности Optimism: свапы с низким slippage, gauge voting, bribe marketplace. Aerodrome — аналог на Base.",
+      "Velodrome Finance — основной слой ликвидности в Optimism: свопы с низким проскальзыванием, голосование за распределение наград и рынок подкупа голосов. На Base ту же роль играет Aerodrome.",
     tagline: "Движок ликвидности Optimism — ve(3,3) сделан правильно на OP.",
     highlight:
-      "Velodrome успешно скопировал модель Solidly на Optimism — глубокая ликвидность на нативных парах OP, блокировка veVELO за vote power, протоколы подкупают за emissions. Интеграции с Optimism governance и ecosystem grants. Апгрейд Slipstream concentrated liquidity. Цена VELO и график emission двигают LP economics. Aerodrome на Base делит фокус команды, но общее codebase lineage.",
+      "Velodrome удачно перенёс модель Solidly в Optimism: глубокая ликвидность на нативных парах, блокировка токена ради веса голоса и протоколы, которые платят за направление эмиссии. Есть интеграции с управлением сети и её грантовыми программами. Обновление Slipstream добавило концентрированную ликвидность. Экономику поставщиков определяют курс VELO и график эмиссии. Aerodrome в сети Base оттягивает часть внимания команды, но кодовая база у них общая.",
     facts: [
-      "Запуск Velodrome спас DEX-ликвидность Optimism post-Synthetix epoch — стал маршрутизатором по умолчанию для OP tokens.",
-      "Optimism RetroPGF: Velodrome неоднократно получал гранты — нарратив public goods для DEX infra.",
+      "Запуск Velodrome спас биржевую ликвидность Optimism после эпохи Synthetix и сделал протокол маршрутизатором по умолчанию для местных токенов.",
+      "Ретроактивное финансирование общественного блага в Optimism: Velodrome не раз получал гранты, и инфраструктура биржи вписалась в этот нарратив.",
       "Aerodrome на Base 2023 — команда доказала, что ve(3,3) playbook переносим на OP Stack chains.",
     ],
     tips: [
-      "Проверяйте slipstream vs classic pools — лучшая capital efficiency на поддерживаемых парах.",
+      "Сравнивай пулы Slipstream с классическими: на поддерживаемых парах эффективность капитала выше.",
     ],
     warnings: [
       "Hype Bribe APY игнорирует риск цены VELO — расчёт net yield обязателен.",
@@ -824,32 +824,32 @@ export const DEFI_BATCH_4: Record<string, PlatformContent> = {
   },
   "venus-protocol": {
     short:
-      "Ведущий lending на BNB Chain — залог BNB, займы в stables, governance XVS.",
+      "Ведущее кредитование в BNB Chain — залог в BNB, займы в стейблкоинах, управление через XVS.",
     long:
-      "Venus Protocol — Compound/Aave на BSC: supply BNB и BEP-20, borrow stables, liquid staking tokens. Токен XVS; пережил несколько stress events.",
+      "Venus Protocol — местный аналог Compound и Aave: вносишь BNB и токены стандарта BEP-20, занимаешь стейблкоины, работаешь с токенами ликвидного стейкинга. Управление через XVS, за плечами несколько пережитых стрессов.",
     tagline: "OG money market BSC — baseline lending BNB DeFi.",
     highlight:
-      "Venus исторически доминирует в lending BNB Chain — глубокие рынки BNB и stablecoin. vBNB, vUSDT vaults знакомы BSC фармеров. May 2021 LUNA/UST contagion ударил Venus жёстко — bad debt socialized, уроки oracle design. Восстановился и эволюционировал risk parameters. Близость к экосистеме Binance — marketing и scrutiny оба высоки.",
+      "Venus исторически доминирует в кредитовании BNB Chain: рынки BNB и стейблкоинов здесь самые глубокие, а хранилища вроде vBNB и vUSDT знакомы каждому местному фармеру. В мае 2021 года кризис вокруг LUNA и UST ударил по протоколу тяжело: безнадёжный долг раскидали на всех, а выводы по устройству оракулов пришлось делать на ходу. Протокол восстановился и переработал параметры риска. Близость к экосистеме Binance даёт и мощный маркетинг, и повышенное внимание.",
     facts: [
-      "May 2021 Venus cascade: проблемы LUNA price oracle — $200M+ bad debt, trauma event BNB chain DeFi.",
-      "BNB bull runs: Venus TVL следует за ценой BNB — reflexive loop для chain-native lending.",
-      "История VAI stablecoin неровная — эпизоды depeg научили пользователей BSC: риск стейблкоина касается и algo stables.",
+      "Каскад в Venus в мае 2021 года: сбой ценового оракула обернулся безнадёжным долгом более чем на $200 млн и стал травмой для всего DeFi в этой сети.",
+      "На росте BNB TVL Venus идёт следом за курсом — рефлексивная петля, типичная для кредитования, завязанного на одну сеть.",
+      "История стейблкоина VAI вышла неровной: эпизоды депега показали пользователям сети, что алгоритмические стейблы несут тот же риск, что и все остальные.",
     ],
     tips: [
-      "Мониторьте collateral factors после Venus governance votes — parameters меняются тихо.",
+      "Проверяй коэффициенты залога после каждого голосования: параметры меняют тихо.",
     ],
     warnings: [
-      "Крупные движения цены BNB — liquidation cascades быстры на crowded BNB collateral.",
+      "На резких движениях курса BNB каскады ликвидаций разгоняются мгновенно — слишком много позиций стоит на одном и том же залоге.",
     ],
   },
   "wombat-exchange": {
     short:
-      "Stableswap на BNB Chain — stables с низким slippage, токен WOM, multichain expansion.",
+      "Обмен стейблкоинов в BNB Chain — низкое проскальзывание, токен WOM и выход в другие сети.",
     long:
-      "Wombat Exchange — Curve-style stableswap, оптимизирован для BEP-20 stables и LSTs. WOM emissions; расширился за BNB на Arbitrum.",
-    tagline: "Stableswap specialist BNB — USDT/BUSD pools глубоки для size.",
+      "Wombat Exchange — обмен стейблкоинов в стиле Curve, заточенный под стейблы стандарта BEP-20 и токены ликвидного стейкинга. Живёт на эмиссии WOM и вышел за пределы BNB в Arbitrum.",
+    tagline: "Специалист по обмену стейблов в BNB — пулы USDT и BUSD достаточно глубоки для крупных сумм.",
     highlight:
-      "Invariant Wombat для correlated assets — USDT/BUSD/DAI swaps с minimal slippage на BNB Chain. WOM token vote-escrow и LP incentives. Cross-chain Wombat deployments пытались multichain stable liquidity. Конкуренция Thenafi и Pancake stable pools. IL ниже на stables, но smart contract и depeg risk остаются.",
+      "Математика Wombat рассчитана на связанные активы: обмен USDT, BUSD и DAI идёт с минимальным проскальзыванием. Токен WOM блокируется ради веса голоса и стимулов поставщикам. Развёртывания в других сетях были попыткой собрать общую ликвидность стейблов. Конкурируют с ним Thena и пулы стейблов в Pancake. Непостоянные потери на стейблах ниже, но риски смарт-контракта и депега никуда не деваются.",
     facts: [
       "BNB stableswap wars: Wombat vs Pancake v3 stables — Wombat выиграл specialist reputation на size trades.",
       "WOM price cycles привязаны к emission APY — участники программ участвовали, сбрасывали, repeat.",
