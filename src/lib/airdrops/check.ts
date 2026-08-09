@@ -13,6 +13,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { EVM_CHAINS, getChain, type EvmChain } from "./chains";
 import { fetchTokenTransfers, type TokenTransfer } from "./transfers";
+import { getDailyPrices, priceOnDay } from "./prices";
 
 export interface AirdropRecord {
   id: string;
@@ -30,6 +31,16 @@ export interface AirdropRecord {
 /** Как классифицирован приход токена. */
 export type HitKind = "claim" | "later";
 
+/** Один приход раздачи: раздачи часто выдают частями с разницей в месяцы. */
+export interface Tranche {
+  receivedAt: string;
+  amount: number;
+  /** Цена закрытия того дня. null — пары на бирже нет. */
+  price: number | null;
+  /** Стоимость этого транша в день получения. */
+  value: number | null;
+}
+
 export interface AirdropHit {
   id: string;
   name: string;
@@ -45,12 +56,16 @@ export interface AirdropHit {
   transfers: number;
   /** Пришло того же токена уже вне окна раздачи: покупки, бриджи, переводы. */
   laterAmount: number;
+  /** Каждый приход отдельно: сколько, когда и по какой цене того дня. */
+  tranches: Tranche[];
   /** Стоимость полученного по историческому максимуму цены. */
   valueAtHigh: number;
-  /** Стоимость по цене на день раздачи. null — цену за ту дату найти не удалось. */
+  /**
+   * Стоимость на моменты получения: сумма траншей, каждый по цене своего дня.
+   * null — цен не нашлось ни на один транш.
+   */
   valueAtDrop: number | null;
   athPrice: number;
-  dropPrice: number | null;
   /** Какие из проверяемых кошельков получили эту раздачу. */
   wallets: string[];
   /** Держит ли адрес токен сейчас. */
@@ -306,6 +321,7 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
       let total = 0;
       let laterTotal = 0;
       let count = 0;
+      const claimed: TokenTransfer[] = [];
       let firstAt = Number.POSITIVE_INFINITY;
       let firstHash = "";
       // Запасная дата на случай, когда в окно раздачи не попало ничего:
@@ -329,6 +345,7 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
         }
         total += amount;
         count++;
+        claimed.push(transfer);
         if (transfer.timestamp < firstAt) {
           firstAt = transfer.timestamp;
           firstHash = transfer.hash;
@@ -338,6 +355,7 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
       return {
         chain: entry.chain,
         wallets: entry.wallets,
+        claimed,
         total,
         laterTotal,
         count,
@@ -382,10 +400,18 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
       transfers: best.count,
       laterAmount: best.laterTotal,
       valueAtHigh: Math.round(best.total * drop.athPrice),
-      valueAtDrop:
-        typeof drop.dropPrice === "number" ? Math.round(best.total * drop.dropPrice) : null,
+      // Считается ниже, когда приедут дневные цены по всем траншам.
+      valueAtDrop: null,
+      tranches: best.claimed
+        .slice()
+        .sort((a, b) => a.timestamp - b.timestamp)
+        .map((t) => ({
+          receivedAt: new Date(t.timestamp).toISOString(),
+          amount: toAmount(t.value, t.decimals),
+          price: null,
+          value: null,
+        })),
       athPrice: drop.athPrice,
-      dropPrice: typeof drop.dropPrice === "number" ? drop.dropPrice : null,
       wallets: [...best.wallets],
       // Заполняется ниже одним заходом: последовательные RPC-вызовы
       // в этом цикле добавляли по секунде на каждое попадание.
@@ -409,6 +435,28 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
   holdingChecks.forEach((c, i) => {
     c.hit.stillHolding = holdings[i]!;
   });
+
+  // Каждый транш оцениваем по закрытию его собственного дня. Одна цена «на дату
+  // раздачи» на всю раздачу врала тем сильнее, чем дольше её выдавали: у AEVO
+  // между первым и последним траншем прошло три месяца.
+  await Promise.all(
+    hits.map(async (hit) => {
+      const stamps = hit.tranches.map((t) => new Date(t.receivedAt).getTime());
+      const prices = await getDailyPrices(hit.token, stamps);
+
+      let total = 0;
+      let priced = 0;
+      for (const tranche of hit.tranches) {
+        const price = priceOnDay(prices, new Date(tranche.receivedAt).getTime());
+        if (price === null) continue;
+        tranche.price = price;
+        tranche.value = Math.round(tranche.amount * price);
+        total += tranche.amount * price;
+        priced++;
+      }
+      hit.valueAtDrop = priced > 0 ? Math.round(total) : null;
+    }),
+  );
 
   hits.sort((a, b) => b.valueAtHigh - a.valueAtHigh);
   missed.sort((a, b) => a.airdropDate.localeCompare(b.airdropDate));

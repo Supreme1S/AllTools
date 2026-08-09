@@ -5345,6 +5345,15 @@ a.news-card:hover .news-arrow {
 }
 .drop-empty { font-size: 15px; color: var(--c-text-dim); margin: 0; }
 
+/* Оговорки об ограничениях: видно, но не спорит с цифрами. */
+.drop-fineprint {
+  max-width: 52ch;
+  margin: 14px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--c-text-dim);
+}
+
 /* ── Список раздач ── */
 .drop-list {
   display: flex;
@@ -5638,14 +5647,24 @@ a.news-card:hover .news-arrow {
   max-width: 640px;
   margin-top: 10px;
 }
+/* Траншей бывает три десятка — даём горизонтальную прокрутку,
+   чтобы столбики не сплющивались до нечитаемых полосок. Правый край
+   затушёван, иначе обрыв читается как ошибка вёрстки, а не как «дальше есть». */
+.drop-timeline-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 40px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 40px), transparent 100%);
+}
+.drop-timeline-scroll:not(:hover) { scrollbar-color: transparent transparent; }
 .drop-timeline-groups {
   display: flex;
   align-items: stretch;
   gap: 14px;
+  min-width: min-content;
 }
 .drop-timeline-group {
-  flex-basis: 0;
-  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -5655,12 +5674,12 @@ a.news-card:hover .news-arrow {
 .drop-timeline-bars {
   display: flex;
   align-items: stretch;
-  gap: 6px;
+  gap: 4px;
   height: 210px;
 }
 .drop-timeline-col {
-  flex: 1 1 0;
-  min-width: 30px;
+  flex: 0 0 auto;
+  width: 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -5702,6 +5721,12 @@ a.news-card:hover .news-arrow {
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 .drop-timeline-col:hover .drop-timeline-value { opacity: 1; }
+.drop-timeline-date {
+  font-size: 9px;
+  color: var(--c-text-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .drop-timeline-token {
   font-size: 9px;
   font-weight: 600;

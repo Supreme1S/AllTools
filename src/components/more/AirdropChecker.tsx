@@ -14,10 +14,10 @@ const DEMO_WALLETS = [
   "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B",
 ];
 
-type Step = "input" | "loading" | "total" | "stats" | "timeline" | "top" | "shares" | "held" | "missed" | "method" | "share";
+type Step = "input" | "loading" | "total" | "stats" | "timeline" | "top" | "shares" | "share";
 
-const STEP_ORDER: Step[] = ["total", "stats", "timeline", "top", "shares", "held", "missed", "method", "share"];
-const STEP_LABELS = ["Сумма", "Итоги", "Таймлайн", "Лучшее", "Доли", "Судьба", "Мимо", "Как считаем", "Поделиться"];
+const STEP_ORDER: Step[] = ["total", "stats", "timeline", "top", "shares", "share"];
+const STEP_LABELS = ["Сумма", "Итоги", "Таймлайн", "Лучшее", "Доли", "Поделиться"];
 
 const LOADING_PHRASES = [
   "Читаем историю переводов…",
@@ -52,6 +52,15 @@ function shortAddress(value: string): string {
   return `${value.slice(0, 6)}…${value.slice(-4)}`;
 }
 
+/** Короткая дата под столбиком: 13.03.24. */
+function shortDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("ru-RU", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "2-digit",
+  });
+}
+
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
 }
@@ -65,54 +74,84 @@ function getBadge(total: number) {
 }
 
 /**
- * Таймлайн раздач: столбик на каждую, сгруппированы по годам.
+ * Таймлайн: столбик на каждый приход, а не на раздачу целиком.
  *
- * Высота логарифмическая. При линейной шкале одна раздача на $184 000
- * прижимает все остальные к нулю, и график перестаёт что-либо показывать.
+ * Раздачу часто выдают частями: AEVO приходил восемью траншами за три месяца,
+ * и цена между первым и последним успела измениться вдвое. Один столбик на всю
+ * раздачу это скрывал, поэтому каждый приход стоит отдельно — со своей датой и
+ * ценой своего дня.
  *
- * Столбики разложены по годам вложенными группами, а не одним рядом с
- * подписями через space-between: так год стоит ровно под своими раздачами,
- * а не там, куда его вытолкнет выключка.
+ * Высота логарифмическая: при линейной один транш на $60 000 прижимает
+ * остальные к нулю, и график перестаёт что-либо показывать.
  */
 function Timeline({ hits }: { hits: WalletReport["hits"] }) {
-  const sorted = [...hits].sort((a, b) => a.receivedAt.localeCompare(b.receivedAt));
-  if (sorted.length === 0) return null;
+  const points = hits
+    .flatMap((hit) =>
+      hit.tranches.map((tranche) => ({
+        key: `${hit.id}-${tranche.receivedAt}`,
+        token: hit.token,
+        name: hit.name,
+        receivedAt: tranche.receivedAt,
+        amount: tranche.amount,
+        price: tranche.price,
+        value: tranche.value,
+        valueAtHigh: Math.round(tranche.amount * hit.athPrice),
+      })),
+    )
+    .sort((a, b) => a.receivedAt.localeCompare(b.receivedAt));
 
-  const max = Math.max(...sorted.map((h) => h.valueAtHigh), 1);
+  if (points.length === 0) return null;
+
+  const max = Math.max(...points.map((p) => p.valueAtHigh), 1);
   const scale = (value: number) =>
     Math.max(6, (Math.log10(Math.max(value, 1) + 1) / Math.log10(max + 1)) * 100);
 
-  const groups = new Map<string, typeof sorted>();
-  for (const hit of sorted) {
-    const year = hit.receivedAt.slice(0, 4);
+  const groups = new Map<string, typeof points>();
+  for (const point of points) {
+    const year = point.receivedAt.slice(0, 4);
     const list = groups.get(year);
-    if (list) list.push(hit);
-    else groups.set(year, [hit]);
+    if (list) list.push(point);
+    else groups.set(year, [point]);
   }
 
   return (
     <div className="drop-timeline">
-      <div className="drop-timeline-groups">
-        {[...groups].map(([year, items]) => (
-          <div key={year} className="drop-timeline-group" style={{ flexGrow: items.length }}>
-            <div className="drop-timeline-bars">
-              {items.map((hit) => (
-                <div
-                  key={hit.id}
-                  className="drop-timeline-col"
-                  title={`${hit.name} · ${formatDollar(hit.valueAtHigh)}`}
-                >
-                  <span className="drop-timeline-value">{formatDollar(hit.valueAtHigh)}</span>
-                  <span className="drop-timeline-track">
-                    <span className="drop-timeline-bar" style={{ height: `${scale(hit.valueAtHigh)}%` }} />
-                  </span>
-                  <span className="drop-timeline-token">{hit.token}</span>
-                </div>
-              ))}
+      <div className="drop-timeline-scroll">
+        <div className="drop-timeline-groups">
+          {[...groups].map(([year, items]) => (
+            <div key={year} className="drop-timeline-group">
+              <div className="drop-timeline-bars">
+                {items.map((point) => (
+                  <div
+                    key={point.key}
+                    className="drop-timeline-col"
+                    title={
+                      `${point.name} · ${formatDate(point.receivedAt)}\n` +
+                      `${formatAmount(point.amount)} ${point.token}` +
+                      (point.price !== null
+                        ? ` по $${point.price.toFixed(point.price < 1 ? 4 : 2)} = ${formatDollar(point.value ?? 0)}`
+                        : "") +
+                      `\nна пике: ${formatDollar(point.valueAtHigh)}`
+                    }
+                  >
+                    <span className="drop-timeline-value">
+                      {point.value !== null ? formatDollar(point.value) : formatDollar(point.valueAtHigh)}
+                    </span>
+                    <span className="drop-timeline-track">
+                      <span
+                        className="drop-timeline-bar"
+                        style={{ height: `${scale(point.valueAtHigh)}%` }}
+                      />
+                    </span>
+                    <span className="drop-timeline-token">{point.token}</span>
+                    <span className="drop-timeline-date">{shortDate(point.receivedAt)}</span>
+                  </div>
+                ))}
+              </div>
+              <span className="drop-timeline-year">{year}</span>
             </div>
-            <span className="drop-timeline-year">{year}</span>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -268,7 +307,9 @@ export function AirdropChecker() {
     const badge = getBadge(report.totalValueAtHigh);
     const text =
       `${badge.label} — аирдропы ${report.wallets.length > 1 ? `${report.wallets.length} кошельков` : shortAddress(report.wallets[0] ?? "")}\n` +
-      `${formatDollar(report.totalValueAtHigh)} по историческим пикам\n` +
+      `${formatDollar(report.totalValueAtHigh)} по историческим пикам` +
+      (report.pricedAtDrop > 0 ? `, ${formatDollar(report.totalValueAtDrop)} на момент получения` : "") +
+      "\n" +
       `${report.hits.length} раздач из ${report.checked} проверенных\n\n` +
       `Проверить свой: alltools.tools/more`;
     navigator.clipboard.writeText(text).then(() => {
@@ -288,7 +329,7 @@ export function AirdropChecker() {
       <div className="more-section-head">
         <h2 className="more-section-title">Чекер аирдропов</h2>
         <p className="more-section-desc">
-          История раздач по EVM-кошельку: что приходило, когда и сколько это стоило на пике
+          История раздач по EVM-кошелькам: что приходило, когда и сколько это стоило
         </p>
       </div>
 
@@ -412,7 +453,7 @@ export function AirdropChecker() {
               {report.pricedAtDrop > 0 && (
                 <div className="drop-pillars">
                   <div className="drop-pillar">
-                    <span className="drop-pillar-label">В день раздачи</span>
+                    <span className="drop-pillar-label">При получении</span>
                     <span className="drop-pillar-value">{formatDollar(report.totalValueAtDrop)}</span>
                     <span className="drop-pillar-note">
                       {report.pricedAtDrop < report.hits.length
@@ -468,6 +509,15 @@ export function AirdropChecker() {
                   Не удалось прочитать: {report.skippedChains.join(", ")} — эти сети в отчёт не вошли
                 </p>
               )}
+
+              {/* Отдельной вкладки с методикой больше нет, но умолчать об
+                  ограничениях нельзя — здесь то же самое в двух строках. */}
+              <p className="drop-fineprint">
+                Считаем по приходам токенов на адрес. Сумма по пикам — верхняя граница, а не то,
+                что выручено. Покупку в дни раздачи от клейма не отличить.
+                {report.unsupportedCount > 0 &&
+                  ` Раздачи вне EVM (${report.unsupportedCount}) не покрываются.`}
+              </p>
             </div>
           )}
 
@@ -477,9 +527,17 @@ export function AirdropChecker() {
               <h3 className="drop-slide-title">
                 {(() => {
                   const years = new Set(report.hits.map((h) => h.receivedAt.slice(0, 4))).size;
-                  return `${report.hits.length} ${plural(report.hits.length, "раздача", "раздачи", "раздач")} за ${years} ${plural(years, "год", "года", "лет")}`;
+                  const parts = report.hits.reduce((sum, h) => sum + h.tranches.length, 0);
+                  const base = `${report.hits.length} ${plural(report.hits.length, "раздача", "раздачи", "раздач")} за ${years} ${plural(years, "год", "года", "лет")}`;
+                  return parts > report.hits.length
+                    ? `${base}, ${parts} ${plural(parts, "приход", "прихода", "приходов")}`
+                    : base;
                 })()}
               </h3>
+              <p className="drop-missed-note">
+                Столбик — один приход. Раздачу часто выдают частями, и цена между
+                первой и последней успевает измениться
+              </p>
               <Timeline hits={report.hits} />
             </div>
           )}
@@ -511,7 +569,7 @@ export function AirdropChecker() {
                         <span className="drop-top3-value">{formatDollar(hit.valueAtHigh)}</span>
                         {hit.valueAtDrop !== null && (
                           <span className="drop-top3-drop">
-                            {formatDollar(hit.valueAtDrop)} в день раздачи
+                            {formatDollar(hit.valueAtDrop)} при получении
                           </span>
                         )}
                       </span>
@@ -538,117 +596,6 @@ export function AirdropChecker() {
             </div>
           )}
 
-          {step === "held" && (
-            <div className="drop-slide">
-              <span className="drop-slide-icon">{held.length > 0 ? "💎" : "💸"}</span>
-              <h3 className="drop-slide-title">
-                {report.hits.length === 0
-                  ? "Держать нечего"
-                  : `${held.length} из ${report.hits.length} токенов ещё в кошельке`}
-              </h3>
-              {report.laterOnly.length > 0 && (
-                <p className="drop-missed-note">
-                  Ещё {report.laterOnly.length} токенов раздач появлялись на кошельке позже —
-                  это покупки, бриджи или переводы, в сумму они не входят
-                </p>
-              )}
-              {report.hits.length > 0 && (
-                <div className="drop-split">
-                  <div className="drop-split-bar">
-                    <span
-                      className="drop-split-held"
-                      style={{ width: `${(held.length / report.hits.length) * 100}%` }}
-                    />
-                    <span
-                      className="drop-split-gone"
-                      style={{ width: `${((report.hits.length - held.length) / report.hits.length) * 100}%` }}
-                    />
-                  </div>
-                  <div className="drop-split-legend">
-                    <span>
-                      <b>{held.length}</b> ещё в кошельке
-                    </span>
-                    <span>
-                      <b>{report.hits.length - held.length}</b> вышли
-                    </span>
-                  </div>
-                </div>
-              )}
-              {report.hits.length > 0 && (
-                <div className="drop-list">
-                  {report.hits.map((hit) => (
-                    <div key={hit.id} className="drop-item">
-                      <span className="drop-item-name">
-                        {hit.name} <span className="drop-item-token">{hit.token}</span>
-                      </span>
-                      <span className={cn("drop-item-meta", hit.stillHolding && "drop-item-held")}>
-                        {hit.stillHolding ? "держит" : "вышел"}
-
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          {step === "missed" && (
-            <div className="drop-slide">
-              <span className="drop-slide-icon">🙈</span>
-              <h3 className="drop-slide-title">Мимо прошло {report.missed.length}</h3>
-              <p className="drop-missed-note">
-                Токен этих раздач на адрес не приходил. Это не значит, что вы что-то потеряли:
-                под условия каждой раздачи адрес мог и не подходить
-              </p>
-              <div className="drop-list">
-                {report.missed.slice(0, 6).map((miss) => (
-                  <div key={miss.id} className="drop-item drop-item-missed">
-                    <span className="drop-item-name">
-                      {miss.name} <span className="drop-item-token">{miss.token}</span>
-                    </span>
-                    <span className="drop-item-meta">
-                      {formatDate(miss.airdropDate)} · {miss.chainTitle}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {step === "method" && (
-            <div className="drop-slide">
-              <span className="drop-slide-icon">🔍</span>
-              <h3 className="drop-slide-title">Как это считается</h3>
-              <ul className="drop-method">
-                <li>
-                  Читаем историю ERC-20 переводов адреса и ищем первый приход токена каждой раздачи.
-                  Балансы «на сейчас» тут не при чём — продажа не стирает факт получения.
-                </li>
-                <li>
-                  Если токен пришёл вскоре после раздачи, это отмечено как клейм. Покупку в тот же
-                  период от клейма мы отличить не можем и не делаем вид, что можем.
-                </li>
-                <li>
-                  Показываем две цифры: по цене в день раздачи — это близко к тому, что вы
-                  реально получили на руки, — и по историческому пику, то есть верхнюю границу,
-                  если бы вы угадали момент продажи.
-                </li>
-                <li>
-                  Приходы одной раздачи складываются в окне 90 дней от её даты. Что пришло позже —
-                  это уже покупки, бриджи и переводы, и в сумму они не идут.
-                </li>
-                <li>
-                  Покрываются только EVM-сети. Раздачи в Solana, Cosmos, TON и других сетях
-                  ({report.unsupportedCount} шт.) сюда не входят.
-                </li>
-                <li>
-                  Места в общем рейтинге получателей нет намеренно: без базы всех клеймеров такая
-                  цифра была бы выдуманной.
-                </li>
-              </ul>
-            </div>
-          )}
-
           {step === "share" && (
             <div className="drop-slide drop-slide-share">
               <div className="drop-card">
@@ -667,7 +614,7 @@ export function AirdropChecker() {
                     </span>
                   </div>
                   <div className="drop-card-figure">
-                    <span className="drop-card-figure-label">В день раздачи</span>
+                    <span className="drop-card-figure-label">При получении</span>
                     <span className="drop-card-figure-value">
                       {report.pricedAtDrop > 0 ? formatDollar(report.totalValueAtDrop) : "—"}
                     </span>
