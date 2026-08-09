@@ -46,6 +46,7 @@ export function ProtocolIcon({
   domain,
   size = 40,
   className,
+  priority = false,
 }: ProtocolIconProps) {
   const domainFavicon = domain ? resolveProtocolIconUrl(null, domain) : null;
 
@@ -75,9 +76,23 @@ export function ProtocolIcon({
       }
       aria-hidden="true"
     >
-      {/* ALWAYS an <img> — ultimate fallback is an inline SVG, never a <span> */}
+      {/*
+        ALWAYS an <img> — ultimate fallback is an inline SVG, never a <span>.
+        loading="lazy": в каталоге разом рендерится ~880 карточек, из них
+        сотни ведут на внешний CDN фавиконок. Без ленивой загрузки браузер
+        тянет их все сразу.
+        referrerPolicy: не сообщаем стороннему CDN, какую страницу смотрит
+        пользователь.
+      */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" onError={handleError} />
+      <img
+        src={src}
+        alt=""
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={handleError}
+      />
     </div>
   );
 }
