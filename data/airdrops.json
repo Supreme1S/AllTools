@@ -7,8 +7,7 @@
     "chain": "ethereum",
     "minAmount": 400,
     "athPrice": 44.92,
-    "contract": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
-    "snapshotBlock": 0
+    "contract": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984"
   },
   {
     "id": "1inch",
@@ -18,8 +17,7 @@
     "chain": "ethereum",
     "minAmount": 300,
     "athPrice": 8.65,
-    "contract": "0x111111111117dC0aa78b770fA6A738034120C302",
-    "snapshotBlock": 0
+    "contract": "0x111111111117dC0aa78b770fA6A738034120C302"
   },
   {
     "id": "tornado",
@@ -29,8 +27,7 @@
     "chain": "ethereum",
     "minAmount": 200,
     "athPrice": 436,
-    "contract": "0x77777FeDdddFfC19Ff86DB637967013e6C6A116C",
-    "snapshotBlock": 0
+    "contract": "0x77777FeDdddFfC19Ff86DB637967013e6C6A116C"
   },
   {
     "id": "badger",
@@ -40,8 +37,7 @@
     "chain": "ethereum",
     "minAmount": 150,
     "athPrice": 88,
-    "contract": "0x3472A5A71965499acd81997a54BBA8D852C6E53d",
-    "snapshotBlock": 0
+    "contract": "0x3472A5A71965499acd81997a54BBA8D852C6E53d"
   },
   {
     "id": "bonfida",
@@ -50,8 +46,7 @@
     "date": "2020-12-22",
     "chain": "solana",
     "minAmount": 100,
-    "athPrice": 18.77,
-    "snapshotBlock": 0
+    "athPrice": 18.77
   },
   {
     "id": "pooltogether",
@@ -61,8 +56,7 @@
     "chain": "ethereum",
     "minAmount": 200,
     "athPrice": 55,
-    "contract": "0x0cEC1A9154Ff802e7934Fc916Ed7Ca50bDE6844e",
-    "snapshotBlock": 0
+    "contract": "0x0cEC1A9154Ff802e7934Fc916Ed7Ca50bDE6844e"
   },
   {
     "id": "safepal",
@@ -72,8 +66,7 @@
     "chain": "bsc",
     "minAmount": 100,
     "athPrice": 4.35,
-    "contract": "0xAC8Ea871e2d5F4Be618905F36f73c760f8cFdC9e",
-    "snapshotBlock": 0
+    "contract": "0xAC8Ea871e2d5F4Be618905F36f73c760f8cFdC9e"
   },
   {
     "id": "gitcoin",
@@ -83,8 +76,7 @@
     "chain": "ethereum",
     "minAmount": 150,
     "athPrice": 60,
-    "contract": "0xDe30da39c46104798bB5aA3fe8B9e0e1F348163F",
-    "snapshotBlock": 0
+    "contract": "0xDe30da39c46104798bB5aA3fe8B9e0e1F348163F"
   },
   {
     "id": "convex",
@@ -94,8 +86,7 @@
     "chain": "ethereum",
     "minAmount": 200,
     "athPrice": 63,
-    "contract": "0x4e3FBD56CD56c3e72c1403e103b45Db9da5B9D2B",
-    "snapshotBlock": 0
+    "contract": "0x4e3FBD56CD56c3e72c1403e103b45Db9da5B9D2B"
   },
   {
     "id": "osmosis",
@@ -104,8 +95,7 @@
     "date": "2021-06-18",
     "chain": "cosmos",
     "minAmount": 300,
-    "athPrice": 11.25,
-    "snapshotBlock": 0
+    "athPrice": 11.25
   },
   {
     "id": "orca",
@@ -114,8 +104,7 @@
     "date": "2021-08-09",
     "chain": "solana",
     "minAmount": 100,
-    "athPrice": 21,
-    "snapshotBlock": 0
+    "athPrice": 21
   },
   {
     "id": "superrare",
@@ -125,7 +114,7 @@
     "chain": "ethereum",
     "minAmount": 200,
     "athPrice": 3.65,
-    "snapshotBlock": 0
+    "contract": "0xba5bde662c17e2adff1075610382b9b691296350"
   },
   {
     "id": "dydx",
@@ -134,8 +123,7 @@
     "date": "2021-09-08",
     "chain": "ethereum",
     "minAmount": 500,
-    "athPrice": 28,
-    "snapshotBlock": 0
+    "athPrice": 28
   },
   {
     "id": "juno",
@@ -144,8 +132,7 @@
     "date": "2021-10-01",
     "chain": "cosmos",
     "minAmount": 200,
-    "athPrice": 45,
-    "snapshotBlock": 0
+    "athPrice": 45
   },
   {
     "id": "paraswap",
@@ -155,8 +142,7 @@
     "chain": "ethereum",
     "minAmount": 150,
     "athPrice": 2.1,
-    "contract": "0xcAfE001067cDEF266AfB7Eb5A286dCFD277f3dE5",
-    "snapshotBlock": 0
+    "contract": "0xcAfE001067cDEF266AfB7Eb5A286dCFD277f3dE5"
   },
   {
     "id": "ens",
@@ -166,8 +152,7 @@
     "chain": "ethereum",
     "minAmount": 200,
     "athPrice": 85,
-    "contract": "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72",
-    "snapshotBlock": 0
+    "contract": "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72"
   },
   {
     "id": "aurora",
@@ -176,8 +161,7 @@
     "date": "2021-11-18",
     "chain": "near",
     "minAmount": 150,
-    "athPrice": 35,
-    "snapshotBlock": 0
+    "athPrice": 35
   },
   {
     "id": "comdex",
@@ -186,8 +170,7 @@
     "date": "2021-12-01",
     "chain": "cosmos",
     "minAmount": 100,
-    "athPrice": 6,
-    "snapshotBlock": 0
+    "athPrice": 6
   },
   {
     "id": "opendao",
@@ -196,9 +179,8 @@
     "date": "2021-12-24",
     "chain": "ethereum",
     "minAmount": 50,
-    "athPrice": 0.00001,
-    "contract": "0x3b484b82567a09e2588A13D54D032153f0c0aEe0",
-    "snapshotBlock": 0
+    "athPrice": 1e-05,
+    "contract": "0x3b484b82567a09e2588A13D54D032153f0c0aEe0"
   },
   {
     "id": "gasdao",
@@ -207,9 +189,8 @@
     "date": "2021-12-29",
     "chain": "ethereum",
     "minAmount": 50,
-    "athPrice": 0.00002,
-    "contract": "0x6Bba316c48b49BD1eAc44573c5c871ff02958469",
-    "snapshotBlock": 0
+    "athPrice": 2e-05,
+    "contract": "0x6Bba316c48b49BD1eAc44573c5c871ff02958469"
   },
   {
     "id": "looksrare",
@@ -219,7 +200,7 @@
     "chain": "ethereum",
     "minAmount": 300,
     "athPrice": 7,
-    "snapshotBlock": 0
+    "contract": "0xf4d2888d29d722226fafa5d9b24f9164c092421e"
   },
   {
     "id": "stargaze",
@@ -228,8 +209,7 @@
     "date": "2022-01-12",
     "chain": "cosmos",
     "minAmount": 150,
-    "athPrice": 0.85,
-    "snapshotBlock": 0
+    "athPrice": 0.85
   },
   {
     "id": "threshold",
@@ -239,8 +219,7 @@
     "chain": "ethereum",
     "minAmount": 200,
     "athPrice": 0.17,
-    "contract": "0xCdF7028ceAB81fA0C6971208e83fa7872994beE5",
-    "snapshotBlock": 0
+    "contract": "0xCdF7028ceAB81fA0C6971208e83fa7872994beE5"
   },
   {
     "id": "x2y2",
@@ -250,8 +229,7 @@
     "chain": "ethereum",
     "minAmount": 150,
     "athPrice": 0.55,
-    "contract": "0x1fE44FbAaF5DC4D958ca61faaA29CeF0D0d5B1fD",
-    "snapshotBlock": 0
+    "contract": "0x1fE44FbAaF5DC4D958ca61faaA29CeF0D0d5B1fD"
   },
   {
     "id": "umee",
@@ -260,8 +238,7 @@
     "date": "2022-02-15",
     "chain": "cosmos",
     "minAmount": 100,
-    "athPrice": 0.35,
-    "snapshotBlock": 0
+    "athPrice": 0.35
   },
   {
     "id": "shade",
@@ -270,8 +247,7 @@
     "date": "2022-02-21",
     "chain": "secret",
     "minAmount": 100,
-    "athPrice": 45,
-    "snapshotBlock": 0
+    "athPrice": 45
   },
   {
     "id": "stargate",
@@ -281,8 +257,7 @@
     "chain": "layerzero",
     "minAmount": 200,
     "athPrice": 4.3,
-    "contract": "0xAf5191B0De278C7286d6C7CC6ab6BB8A73bA2Cd6",
-    "snapshotBlock": 0
+    "contract": "0xAf5191B0De278C7286d6C7CC6ab6BB8A73bA2Cd6"
   },
   {
     "id": "evmos",
@@ -291,8 +266,7 @@
     "date": "2022-03-02",
     "chain": "cosmos",
     "minAmount": 150,
-    "athPrice": 4,
-    "snapshotBlock": 0
+    "athPrice": 4
   },
   {
     "id": "cowswap",
@@ -302,7 +276,7 @@
     "chain": "ethereum",
     "minAmount": 200,
     "athPrice": 0.7,
-    "snapshotBlock": 0
+    "contract": "0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab"
   },
   {
     "id": "crescent",
@@ -311,8 +285,7 @@
     "date": "2022-04-14",
     "chain": "cosmos",
     "minAmount": 100,
-    "athPrice": 1.2,
-    "snapshotBlock": 0
+    "athPrice": 1.2
   },
   {
     "id": "optimism1",
@@ -322,8 +295,7 @@
     "chain": "optimism",
     "minAmount": 500,
     "athPrice": 4.85,
-    "contract": "0x4200000000000000000000000000000000000042",
-    "snapshotBlock": 0
+    "contract": "0x4200000000000000000000000000000000000042"
   },
   {
     "id": "hop",
@@ -333,8 +305,7 @@
     "chain": "ethereum",
     "minAmount": 200,
     "athPrice": 0.47,
-    "contract": "0xc5102fE9359FD9a28f877a67E36B0F050d81a3CC",
-    "snapshotBlock": 0
+    "contract": "0xc5102fE9359FD9a28f877a67E36B0F050d81a3CC"
   },
   {
     "id": "aura",
@@ -344,8 +315,7 @@
     "chain": "ethereum",
     "minAmount": 150,
     "athPrice": 1.1,
-    "contract": "0xC0c293ce456fF0Ed870ADd98a0828Dd4d2903DBF",
-    "snapshotBlock": 0
+    "contract": "0xC0c293ce456fF0Ed870ADd98a0828Dd4d2903DBF"
   },
   {
     "id": "stride",
@@ -354,8 +324,7 @@
     "date": "2022-07-01",
     "chain": "cosmos",
     "minAmount": 150,
-    "athPrice": 8,
-    "snapshotBlock": 0
+    "athPrice": 8
   },
   {
     "id": "kujira",
@@ -364,8 +333,7 @@
     "date": "2022-07-01",
     "chain": "cosmos",
     "minAmount": 150,
-    "athPrice": 5.5,
-    "snapshotBlock": 0
+    "athPrice": 5.5
   },
   {
     "id": "sweat",
@@ -374,8 +342,7 @@
     "date": "2022-09-13",
     "chain": "near",
     "minAmount": 100,
-    "athPrice": 0.09,
-    "snapshotBlock": 0
+    "athPrice": 0.09
   },
   {
     "id": "safe",
@@ -385,8 +352,7 @@
     "chain": "ethereum",
     "minAmount": 200,
     "athPrice": 50,
-    "contract": "0x5aFE3855358E112B5647B952709E6165e1c1eEEe",
-    "snapshotBlock": 0
+    "contract": "0x5aFE3855358E112B5647B952709E6165e1c1eEEe"
   },
   {
     "id": "aptos",
@@ -396,8 +362,7 @@
     "chain": "aptos",
     "minAmount": 150,
     "athPrice": 20,
-    "contract": "0x7Ab889DCFaC5b0B6e5c7F5A5a19187Ea7c0A1d7A",
-    "snapshotBlock": 0
+    "contract": "0x7Ab889DCFaC5b0B6e5c7F5A5a19187Ea7c0A1d7A"
   },
   {
     "id": "hashflow",
@@ -407,8 +372,7 @@
     "chain": "ethereum",
     "minAmount": 150,
     "athPrice": 3.5,
-    "contract": "0xb3999F658C0391d94A37F7FF328F3feC942BcADC",
-    "snapshotBlock": 0
+    "contract": "0xb3999F658C0391d94A37F7FF328F3feC942BcADC"
   },
   {
     "id": "across",
@@ -418,8 +382,7 @@
     "chain": "ethereum",
     "minAmount": 200,
     "athPrice": 0.8,
-    "contract": "0x44108f0223A3C3028F5Fe7AEC7f9bb2E66beF82F",
-    "snapshotBlock": 0
+    "contract": "0x44108f0223A3C3028F5Fe7AEC7f9bb2E66beF82F"
   },
   {
     "id": "axelar",
@@ -428,8 +391,7 @@
     "date": "2022-12-01",
     "chain": "cosmos",
     "minAmount": 150,
-    "athPrice": 2.7,
-    "snapshotBlock": 0
+    "athPrice": 2.7
   },
   {
     "id": "passage",
@@ -438,8 +400,7 @@
     "date": "2022-12-01",
     "chain": "cosmos",
     "minAmount": 100,
-    "athPrice": 0.22,
-    "snapshotBlock": 0
+    "athPrice": 0.22
   },
   {
     "id": "gelotto",
@@ -448,8 +409,7 @@
     "date": "2022-12-01",
     "chain": "cosmos",
     "minAmount": 100,
-    "athPrice": 0.15,
-    "snapshotBlock": 0
+    "athPrice": 0.15
   },
   {
     "id": "bonk",
@@ -458,9 +418,8 @@
     "date": "2023-01-03",
     "chain": "solana",
     "minAmount": 50,
-    "athPrice": 0.000058,
-    "contract": "0xDcB57Cc1638c58e02dFdD5eD8A0E8B2CFe7baD10",
-    "snapshotBlock": 0
+    "athPrice": 5.8e-05,
+    "contract": "0xDcB57Cc1638c58e02dFdD5eD8A0E8B2CFe7baD10"
   },
   {
     "id": "mars-protocol",
@@ -469,8 +428,7 @@
     "date": "2023-01-31",
     "chain": "cosmos",
     "minAmount": 200,
-    "athPrice": 1.8,
-    "snapshotBlock": 0
+    "athPrice": 1.8
   },
   {
     "id": "blur",
@@ -480,8 +438,7 @@
     "chain": "ethereum",
     "minAmount": 2000,
     "athPrice": 50,
-    "contract": "0x5283D291DBCF85356A21bA090E6db59121208b44",
-    "snapshotBlock": 0
+    "contract": "0x5283D291DBCF85356A21bA090E6db59121208b44"
   },
   {
     "id": "spaceid",
@@ -491,8 +448,7 @@
     "chain": "bsc",
     "minAmount": 150,
     "athPrice": 1.8,
-    "contract": "0x2dfF88A56769323A552B3EeEcAe21cBeFe5bC3D4",
-    "snapshotBlock": 0
+    "contract": "0x2dfF88A56769323A552B3EeEcAe21cBeFe5bC3D4"
   },
   {
     "id": "arbitrum",
@@ -502,7 +458,7 @@
     "chain": "arbitrum",
     "minAmount": 625,
     "athPrice": 2.4,
-    "snapshotBlock": 0
+    "contract": "0x912ce59144191c1204e64559fe8253a0e49e6548"
   },
   {
     "id": "sui",
@@ -512,8 +468,7 @@
     "chain": "sui",
     "minAmount": 500,
     "athPrice": 5.3,
-    "contract": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
-    "snapshotBlock": 0
+    "contract": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc"
   },
   {
     "id": "archway",
@@ -522,8 +477,7 @@
     "date": "2023-05-01",
     "chain": "cosmos",
     "minAmount": 100,
-    "athPrice": 0.35,
-    "snapshotBlock": 0
+    "athPrice": 0.35
   },
   {
     "id": "neutron",
@@ -532,8 +486,7 @@
     "date": "2023-07-01",
     "chain": "cosmos",
     "minAmount": 200,
-    "athPrice": 2.2,
-    "snapshotBlock": 0
+    "athPrice": 2.2
   },
   {
     "id": "worldcoin",
@@ -543,7 +496,7 @@
     "chain": "optimism",
     "minAmount": 100,
     "athPrice": 12,
-    "snapshotBlock": 0
+    "contract": "0xdc6ff44d5d932cbd77b52e5612ba0529dc6226f1"
   },
   {
     "id": "cyberconnect",
@@ -553,8 +506,7 @@
     "chain": "ethereum",
     "minAmount": 150,
     "athPrice": 16,
-    "contract": "0x14778860E937f509e651192a90589dE711Fb88a9",
-    "snapshotBlock": 0
+    "contract": "0x14778860E937f509e651192a90589dE711Fb88a9"
   },
   {
     "id": "sei",
@@ -563,8 +515,7 @@
     "date": "2023-08-15",
     "chain": "cosmos",
     "minAmount": 200,
-    "athPrice": 1.14,
-    "snapshotBlock": 0
+    "athPrice": 1.14
   },
   {
     "id": "celestia",
@@ -574,8 +525,7 @@
     "chain": "cosmos",
     "minAmount": 2000,
     "athPrice": 21,
-    "contract": "0x47b4d7dB6baADF2a553E34DEdFa8e725eEe6743A",
-    "snapshotBlock": 0
+    "contract": "0x47b4d7dB6baADF2a553E34DEdFa8e725eEe6743A"
   },
   {
     "id": "pyth",
@@ -585,8 +535,7 @@
     "chain": "solana",
     "minAmount": 500,
     "athPrice": 1.16,
-    "contract": "0x4305fB66699C3B2702D4d05CF36551390a4c69C6",
-    "snapshotBlock": 0
+    "contract": "0x4305fB66699C3B2702D4d05CF36551390a4c69C6"
   },
   {
     "id": "jito",
@@ -595,8 +544,7 @@
     "date": "2023-12-07",
     "chain": "solana",
     "minAmount": 2000,
-    "athPrice": 6,
-    "snapshotBlock": 0
+    "athPrice": 6
   },
   {
     "id": "nolus",
@@ -605,8 +553,7 @@
     "date": "2023-12-01",
     "chain": "cosmos",
     "minAmount": 100,
-    "athPrice": 0.15,
-    "snapshotBlock": 0
+    "athPrice": 0.15
   },
   {
     "id": "whitewhale",
@@ -615,8 +562,7 @@
     "date": "2023-12-01",
     "chain": "cosmos",
     "minAmount": 100,
-    "athPrice": 0.08,
-    "snapshotBlock": 0
+    "athPrice": 0.08
   },
   {
     "id": "manta",
@@ -626,8 +572,7 @@
     "chain": "ethereum",
     "minAmount": 500,
     "athPrice": 4,
-    "contract": "0x95cEF15241be50aC97DA74052caCcffDA5A2ba01",
-    "snapshotBlock": 0
+    "contract": "0x95cEF15241be50aC97DA74052caCcffDA5A2ba01"
   },
   {
     "id": "altlayer",
@@ -637,8 +582,7 @@
     "chain": "ethereum",
     "minAmount": 500,
     "athPrice": 0.7,
-    "contract": "0x8457CA5040ad67fdebbCC8EdCE889A335Bc0fbFB",
-    "snapshotBlock": 0
+    "contract": "0x8457CA5040ad67fdebbCC8EdCE889A335Bc0fbFB"
   },
   {
     "id": "wen",
@@ -647,8 +591,7 @@
     "date": "2024-01-26",
     "chain": "solana",
     "minAmount": 50,
-    "athPrice": 0.0005,
-    "snapshotBlock": 0
+    "athPrice": 0.0005
   },
   {
     "id": "jupiter",
@@ -657,8 +600,7 @@
     "date": "2024-01-31",
     "chain": "solana",
     "minAmount": 200,
-    "athPrice": 1.85,
-    "snapshotBlock": 0
+    "athPrice": 1.85
   },
   {
     "id": "zetachain",
@@ -667,8 +609,7 @@
     "date": "2024-02-01",
     "chain": "cosmos",
     "minAmount": 200,
-    "athPrice": 2.8,
-    "snapshotBlock": 0
+    "athPrice": 2.8
   },
   {
     "id": "dymension",
@@ -678,8 +619,7 @@
     "chain": "cosmos",
     "minAmount": 1000,
     "athPrice": 8.5,
-    "contract": "0x5AaA2A2d8f7D6cB3e5F9e8d0A1F4C6b87E4e1F3C",
-    "snapshotBlock": 0
+    "contract": "0x5AaA2A2d8f7D6cB3e5F9e8d0A1F4C6b87E4e1F3C"
   },
   {
     "id": "starknet",
@@ -689,8 +629,7 @@
     "chain": "starknet",
     "minAmount": 800,
     "athPrice": 4.4,
-    "contract": "0xCa14007Eff0dB1f8135f4C25B34De49AB0d42766",
-    "snapshotBlock": 0
+    "contract": "0xCa14007Eff0dB1f8135f4C25B34De49AB0d42766"
   },
   {
     "id": "aevo",
@@ -700,8 +639,7 @@
     "chain": "ethereum",
     "minAmount": 300,
     "athPrice": 3.7,
-    "contract": "0xB528edBef013aff855ac3c50b381f253aF13b997",
-    "snapshotBlock": 0
+    "contract": "0xB528edBef013aff855ac3c50b381f253aF13b997"
   },
   {
     "id": "ether-fi",
@@ -711,7 +649,7 @@
     "chain": "ethereum",
     "minAmount": 1000,
     "athPrice": 8.5,
-    "snapshotBlock": 0
+    "contract": "0xfe0c30065b384f05761f15d0cc899d4f9f9cc0eb"
   },
   {
     "id": "ethena",
@@ -721,8 +659,7 @@
     "chain": "ethereum",
     "minAmount": 800,
     "athPrice": 1.5,
-    "contract": "0x57e114B691Db790C35207b2e685D4A43181e6061",
-    "snapshotBlock": 0
+    "contract": "0x57e114B691Db790C35207b2e685D4A43181e6061"
   },
   {
     "id": "wormhole",
@@ -732,8 +669,7 @@
     "chain": "solana",
     "minAmount": 1000,
     "athPrice": 1.8,
-    "contract": "0xb0fFa8000886e57F86dd5264b9582b2Ad87b2b91",
-    "snapshotBlock": 0
+    "contract": "0xb0fFa8000886e57F86dd5264b9582b2Ad87b2b91"
   },
   {
     "id": "parcl",
@@ -742,8 +678,7 @@
     "date": "2024-04-16",
     "chain": "solana",
     "minAmount": 300,
-    "athPrice": 0.9,
-    "snapshotBlock": 0
+    "athPrice": 0.9
   },
   {
     "id": "tensor",
@@ -752,8 +687,7 @@
     "date": "2024-04-08",
     "chain": "solana",
     "minAmount": 300,
-    "athPrice": 2.2,
-    "snapshotBlock": 0
+    "athPrice": 2.2
   },
   {
     "id": "renzo",
@@ -763,8 +697,7 @@
     "chain": "ethereum",
     "minAmount": 800,
     "athPrice": 0.28,
-    "contract": "0x3b50805453023a91a8bf641e279401a0b23FA6F9",
-    "snapshotBlock": 0
+    "contract": "0x3b50805453023a91a8bf641e279401a0b23FA6F9"
   },
   {
     "id": "kamino",
@@ -773,8 +706,7 @@
     "date": "2024-04-30",
     "chain": "solana",
     "minAmount": 400,
-    "athPrice": 0.18,
-    "snapshotBlock": 0
+    "athPrice": 0.18
   },
   {
     "id": "saga",
@@ -784,8 +716,7 @@
     "chain": "cosmos",
     "minAmount": 200,
     "athPrice": 7.9,
-    "contract": "0xb16bF1261C3C5Aa7f8d1B1d1Dfb7E88aE4b7b46b",
-    "snapshotBlock": 0
+    "contract": "0xb16bF1261C3C5Aa7f8d1B1d1Dfb7E88aE4b7b46b"
   },
   {
     "id": "omni",
@@ -794,8 +725,7 @@
     "date": "2024-04-17",
     "chain": "ethereum",
     "minAmount": 300,
-    "athPrice": 40,
-    "snapshotBlock": 0
+    "athPrice": 40
   },
   {
     "id": "mode",
@@ -805,8 +735,7 @@
     "chain": "ethereum",
     "minAmount": 400,
     "athPrice": 0.07,
-    "contract": "0xDfc7C877a950e49D2610114102175A06C2e3167a",
-    "snapshotBlock": 0
+    "contract": "0xDfc7C877a950e49D2610114102175A06C2e3167a"
   },
   {
     "id": "eigenlayer",
@@ -816,8 +745,7 @@
     "chain": "ethereum",
     "minAmount": 100,
     "athPrice": 4.5,
-    "contract": "0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83",
-    "snapshotBlock": 0
+    "contract": "0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83"
   },
   {
     "id": "friendtech",
@@ -827,8 +755,7 @@
     "chain": "base",
     "minAmount": 150,
     "athPrice": 3.2,
-    "contract": "0x0Bd4887F7D41B35CD75DFF9FfeE2857306f27270",
-    "snapshotBlock": 0
+    "contract": "0x0Bd4887F7D41B35CD75DFF9FfeE2857306f27270"
   },
   {
     "id": "drift",
@@ -837,8 +764,7 @@
     "date": "2024-05-16",
     "chain": "solana",
     "minAmount": 500,
-    "athPrice": 2.7,
-    "snapshotBlock": 0
+    "athPrice": 2.7
   },
   {
     "id": "notcoin",
@@ -847,8 +773,7 @@
     "date": "2024-05-16",
     "chain": "ton",
     "minAmount": 50,
-    "athPrice": 0.03,
-    "snapshotBlock": 0
+    "athPrice": 0.03
   },
   {
     "id": "lista",
@@ -858,7 +783,7 @@
     "chain": "bsc",
     "minAmount": 200,
     "athPrice": 0.8,
-    "snapshotBlock": 0
+    "contract": "0xfceb31a79f71ac9cbdcf853519c1b12d379edc46"
   },
   {
     "id": "zksync",
@@ -868,8 +793,7 @@
     "chain": "zksync",
     "minAmount": 800,
     "athPrice": 0.32,
-    "contract": "0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
-    "snapshotBlock": 0
+    "contract": "0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E"
   },
   {
     "id": "layerzero",
@@ -879,8 +803,7 @@
     "chain": "layerzero",
     "minAmount": 250,
     "athPrice": 6.5,
-    "contract": "0x6985884C4392D348587B19cb9eAAf157F13271cd",
-    "snapshotBlock": 0
+    "contract": "0x6985884C4392D348587B19cb9eAAf157F13271cd"
   },
   {
     "id": "blast",
@@ -890,8 +813,7 @@
     "chain": "ethereum",
     "minAmount": 500,
     "athPrice": 0.03,
-    "contract": "0xb1a5700fA2358173Fe465e6eA4Ff52E36e88E2ad",
-    "snapshotBlock": 0
+    "contract": "0xb1a5700fA2358173Fe465e6eA4Ff52E36e88E2ad"
   },
   {
     "id": "zeta-markets",
@@ -900,8 +822,7 @@
     "date": "2024-06-27",
     "chain": "solana",
     "minAmount": 300,
-    "athPrice": 0.25,
-    "snapshotBlock": 0
+    "athPrice": 0.25
   },
   {
     "id": "sanctum",
@@ -910,8 +831,7 @@
     "date": "2024-07-18",
     "chain": "solana",
     "minAmount": 400,
-    "athPrice": 0.45,
-    "snapshotBlock": 0
+    "athPrice": 0.45
   },
   {
     "id": "hamster",
@@ -920,8 +840,7 @@
     "date": "2024-09-26",
     "chain": "ton",
     "minAmount": 50,
-    "athPrice": 0.012,
-    "snapshotBlock": 0
+    "athPrice": 0.012
   },
   {
     "id": "puffer",
@@ -931,8 +850,7 @@
     "chain": "ethereum",
     "minAmount": 600,
     "athPrice": 0.9,
-    "contract": "0x4d1C297d39C5c1277964D0E3f8Aa901493664530",
-    "snapshotBlock": 0
+    "contract": "0x4d1C297d39C5c1277964D0E3f8Aa901493664530"
   },
   {
     "id": "scroll",
@@ -942,8 +860,7 @@
     "chain": "scroll",
     "minAmount": 800,
     "athPrice": 1.4,
-    "contract": "0xd29687c813D741E2F938F4aC377128810E217b1b",
-    "snapshotBlock": 0
+    "contract": "0xd29687c813D741E2F938F4aC377128810E217b1b"
   },
   {
     "id": "grass",
@@ -952,8 +869,7 @@
     "date": "2024-10-28",
     "chain": "solana",
     "minAmount": 1000,
-    "athPrice": 3.9,
-    "snapshotBlock": 0
+    "athPrice": 3.9
   },
   {
     "id": "hyperliquid",
@@ -962,8 +878,7 @@
     "date": "2024-11-29",
     "chain": "hyperliquid",
     "minAmount": 5000,
-    "athPrice": 35.7,
-    "snapshotBlock": 0
+    "athPrice": 35.7
   },
   {
     "id": "movement",
@@ -973,8 +888,7 @@
     "chain": "ethereum",
     "minAmount": 1000,
     "athPrice": 1.1,
-    "contract": "0x307D35C583f0b88C14483f9C5Cb5Fb33C6cF4B9a",
-    "snapshotBlock": 0
+    "contract": "0x307D35C583f0b88C14483f9C5Cb5Fb33C6cF4B9a"
   },
   {
     "id": "magiceden",
@@ -983,8 +897,7 @@
     "date": "2024-12-10",
     "chain": "solana",
     "minAmount": 500,
-    "athPrice": 8.5,
-    "snapshotBlock": 0
+    "athPrice": 8.5
   },
   {
     "id": "pengu",
@@ -993,8 +906,7 @@
     "date": "2024-12-17",
     "chain": "solana",
     "minAmount": 300,
-    "athPrice": 0.07,
-    "snapshotBlock": 0
+    "athPrice": 0.07
   },
   {
     "id": "swell",
@@ -1004,8 +916,7 @@
     "chain": "ethereum",
     "minAmount": 500,
     "athPrice": 0.65,
-    "contract": "0x0a6E7Ba5042B38349e437ec6Db6214AEC7B35676",
-    "snapshotBlock": 0
+    "contract": "0x0a6E7Ba5042B38349e437ec6Db6214AEC7B35676"
   },
   {
     "id": "debridge",
@@ -1014,8 +925,7 @@
     "date": "2024-10-17",
     "chain": "solana",
     "minAmount": 300,
-    "athPrice": 0.04,
-    "snapshotBlock": 0
+    "athPrice": 0.04
   },
   {
     "id": "sharkyfi",
@@ -1024,8 +934,7 @@
     "date": "2024-12-01",
     "chain": "solana",
     "minAmount": 200,
-    "athPrice": 0.35,
-    "snapshotBlock": 0
+    "athPrice": 0.35
   },
   {
     "id": "bluefin",
@@ -1034,8 +943,7 @@
     "date": "2024-12-01",
     "chain": "sui",
     "minAmount": 200,
-    "athPrice": 0.55,
-    "snapshotBlock": 0
+    "athPrice": 0.55
   },
   {
     "id": "jupiter2",
@@ -1044,8 +952,7 @@
     "date": "2025-01-22",
     "chain": "solana",
     "minAmount": 200,
-    "athPrice": 1.85,
-    "snapshotBlock": 0
+    "athPrice": 1.85
   },
   {
     "id": "berachain",
@@ -1054,8 +961,7 @@
     "date": "2025-02-06",
     "chain": "berachain",
     "minAmount": 500,
-    "athPrice": 10,
-    "snapshotBlock": 0
+    "athPrice": 10
   },
   {
     "id": "story",
@@ -1064,18 +970,17 @@
     "date": "2025-02-13",
     "chain": "ethereum",
     "minAmount": 2000,
-    "athPrice": 3.5,
-    "snapshotBlock": 0
+    "athPrice": 3.5
   },
   {
     "id": "kaito",
     "name": "Kaito",
     "token": "KAITO",
     "date": "2025-02-20",
-    "chain": "ethereum",
+    "chain": "base",
     "minAmount": 300,
     "athPrice": 2.8,
-    "snapshotBlock": 0
+    "contract": "0x98d0baa52b2d063e780de12f615f963fe8537553"
   },
   {
     "id": "solayer",
@@ -1084,8 +989,7 @@
     "date": "2025-02-17",
     "chain": "solana",
     "minAmount": 1500,
-    "athPrice": 1.9,
-    "snapshotBlock": 0
+    "athPrice": 1.9
   },
   {
     "id": "initia",
@@ -1094,8 +998,7 @@
     "date": "2025-03-01",
     "chain": "cosmos",
     "minAmount": 300,
-    "athPrice": 0.85,
-    "snapshotBlock": 0
+    "athPrice": 0.85
   },
   {
     "id": "nillion",
@@ -1105,7 +1008,7 @@
     "chain": "ethereum",
     "minAmount": 400,
     "athPrice": 0.45,
-    "snapshotBlock": 0
+    "contract": "0x7cf9a80db3b29ee8efe3710aadb7b95270572d47"
   },
   {
     "id": "polymarket",
@@ -1114,8 +1017,7 @@
     "date": "2026-12-01",
     "chain": "polygon",
     "minAmount": 500,
-    "athPrice": 1.5,
-    "snapshotBlock": 0
+    "athPrice": 1.5
   },
   {
     "id": "metamask",
@@ -1124,7 +1026,6 @@
     "date": "2026-12-01",
     "chain": "ethereum",
     "minAmount": 300,
-    "athPrice": 5,
-    "snapshotBlock": 0
+    "athPrice": 5
   }
 ]

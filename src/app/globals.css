@@ -5183,6 +5183,49 @@ a.news-card:hover .news-arrow {
 .drop-item-missed { background: rgb(var(--color-accent-rgb) / calc(0.04 * var(--accent-boost))); }
 
 /* ── Drop progress + controls ── */
+.drop-error {
+  width: 100%;
+  font-size: 13px;
+  color: #f87171;
+  margin: 0;
+}
+
+/* Токен ещё лежит в кошельке — подсвечиваем, иначе строки неотличимы. */
+.drop-item-held {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* Методика: что чекер измеряет, а что нет. */
+.drop-method {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.drop-method li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--c-text-muted);
+}
+.drop-method li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+
 .drop-controls {
   display: flex; align-items: center; justify-content: space-between;
   margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--c-divider);

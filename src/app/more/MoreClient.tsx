@@ -5,6 +5,7 @@ import { Sword, Gift, Calculator, Newspaper } from "lucide-react";
 import { TradingCalc } from "@/components/more/TradingCalc";
 import { ProjectBattle } from "@/components/more/ProjectBattle";
 import { CryptoNews } from "@/components/more/CryptoNews";
+import { AirdropChecker } from "@/components/more/AirdropChecker";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/types";
 
@@ -23,7 +24,7 @@ const BATTLE_TILES = [
     id: "drops" as const,
     icon: Gift,
     title: "Чекер аирдропов",
-    subtitle: "Скоро запуск — оставайтесь на связи.",
+    subtitle: "История раздач по EVM-кошельку.",
     cardClass: "hub-card-drops",
     cardDelay: "0.32s",
   },
@@ -97,26 +98,11 @@ function MoreHubTile({
 }
 
 function RevealSection({ id, tools }: { id: TileId; tools: Service[] }) {
-  const [dropClick, setDropClick] = useState(0);
-  const DROP_MESSAGES = [
-    "когда-нибудь позже..",
-    "ты реально надеешься?",
-    "окунь ещё глубже...",
-    "🤡",
-  ];
-
   return (
     <div className="more-reveal" key={id}>
       <div className="more-reveal-inner">
         {id === "battle" && <ProjectBattle tools={tools} />}
-{id === "drops" && (
-  <section className="more-section more-section-clickable" onClick={() => setDropClick((p) => Math.min(p + 1, DROP_MESSAGES.length - 1))}>
-            <div className="more-section-head">
-              <h2 className="more-section-title">Чекер аирдропов</h2>
-            </div>
-            <p className="more-placeholder-text">{DROP_MESSAGES[dropClick]}</p>
-          </section>
-        )}
+        {id === "drops" && <AirdropChecker />}
         {id === "calc" && <TradingCalc />}
         {id === "news" && <CryptoNews />}
       </div>
