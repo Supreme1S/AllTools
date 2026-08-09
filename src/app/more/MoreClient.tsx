@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import { Sword, Gift, Calculator, Newspaper } from "lucide-react";
 import { TradingCalc } from "@/components/more/TradingCalc";
 import { ProjectBattle } from "@/components/more/ProjectBattle";
+import { CryptoNews } from "@/components/more/CryptoNews";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/types";
 
@@ -14,7 +15,7 @@ const BATTLE_TILES = [
     id: "battle" as const,
     icon: Sword,
     title: "Битва",
-    subtitle: "King of the hill: два проекта, один победитель.",
+    subtitle: "Турнир на 16: голосуй и найди чемпиона.",
     cardClass: "hub-card-battle",
     cardDelay: "0.2s",
   },
@@ -38,7 +39,7 @@ const BATTLE_TILES = [
     id: "news" as const,
     icon: Newspaper,
     title: "Новости",
-    subtitle: "Релизы, листинги, апдейты и анонсы.",
+    subtitle: "Живая лента крипто-изданий на русском.",
     cardClass: "hub-card-news",
     cardDelay: "0.52s",
   },
@@ -117,14 +118,7 @@ function RevealSection({ id, tools }: { id: TileId; tools: Service[] }) {
           </section>
         )}
         {id === "calc" && <TradingCalc />}
-        {id === "news" && (
-          <section className="more-section">
-            <div className="more-section-head">
-              <h2 className="more-section-title">Новости</h2>
-            </div>
-            <p className="more-placeholder-text">ну это не новостной сайт, нечего тут смотреть!</p>
-          </section>
-        )}
+        {id === "news" && <CryptoNews />}
       </div>
     </div>
   );
