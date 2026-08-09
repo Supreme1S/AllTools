@@ -137,6 +137,7 @@ export function GuidesClient({
               <ChevronDown size={18} className="tier-chevron" />
             </div>
             <div className={cn("tier-body", isOpen && "tier-body-open")}>
+              <div className="tier-body-clip">
               <div className="catalog-card-grid tierlist-grid">
                 {levelResources.map((r, i) => {
                   const isDimmed =
@@ -196,6 +197,7 @@ export function GuidesClient({
                     </a>
                   );
                 })}
+              </div>
               </div>
             </div>
           </div>

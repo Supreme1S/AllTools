@@ -3,6 +3,9 @@ import { ArrowUpRight } from "lucide-react";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
 import type { Service } from "@/types";
 
+/** Сколько карточек анимируем на входе — примерно один экран на широком мониторе. */
+const ENTRANCE_ANIMATED_COUNT = 24;
+
 export function CatalogServiceCard({
   service,
   index,
@@ -10,10 +13,20 @@ export function CatalogServiceCard({
   service: Service;
   index: number;
 }) {
+  // Анимируем появление только у карточек первого экрана.
+  // Раньше класс висел на всех — в каталоге это 883 элемента, которые
+  // стартовали одним залпом (лесенка задержек обрывается на 12-й),
+  // да ещё и держались в opacity: 0 далеко за пределами экрана.
+  const animateEntrance = index < ENTRANCE_ANIMATED_COUNT;
+
   return (
     <Link
       href={`/tools/${service.slug}`}
-      className={`catalog-card-shell catalog-card-enter stagger-${Math.min(index + 1, 12)}`}
+      className={
+        animateEntrance
+          ? `catalog-card-shell catalog-card-enter stagger-${Math.min(index + 1, 12)}`
+          : "catalog-card-shell"
+      }
     >
       <article className="catalog-card">
         <div className="catalog-card-head">

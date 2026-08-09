@@ -119,6 +119,23 @@
 
 :root {
   --theme-color-duration: 500ms;
+
+  /* ── Шкала движения ────────────────────────────────────────────────
+     Три длительности вместо девяти разрозненных значений.
+     Дорогой интерфейс ощущается быстрым и точным, а не медленным.
+     --dur-fast   отклик на действие: наведение, нажатие
+     --dur-base   смена состояния: вкладка, фильтр, появление
+     --dur-expand раскрытие: аккордеон, выпадающее меню
+
+     Выход всегда быстрее входа — так делают в iOS и Material,
+     иначе закрытие ощущается ленивым.                                */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-expand: 400ms;
+  --dur-exit: 200ms;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
 }
 
 html.theme-color-transition {
@@ -2601,7 +2618,7 @@ body {
   display: flex; align-items: center; gap: 14px; padding: 16px 20px;
   cursor: pointer; position: relative; z-index: 2;
   border-radius: 16px;
-  transition: border-radius 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-radius var(--dur-expand) var(--ease-out);
 }
 .tier-open .tier-header {
   border-radius: 16px 16px 0 0;
@@ -2618,28 +2635,34 @@ body {
 .tier-info > * { position: relative; z-index: 1; }
 .tier-chevron {
   color: rgb(var(--c-fg-rgb) / 0.3);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--dur-expand) var(--ease-out);
   flex-shrink: 0;
   position: relative; z-index: 1;
 }
 .tier-card:hover .tier-chevron { color: rgb(var(--c-fg-rgb) / 0.55); }
 .tier-open .tier-chevron { transform: rotate(180deg); }
 
-/* Body — smooth open/close via grid-template-rows */
+/* Body — smooth open/close via grid-template-rows.
+   Паддинг живёт на .tierlist-grid ВНУТРИ клипующей обёртки и никогда не
+   меняется. Раньше он переключался с 0 на 16/20/20 мгновенно, пока сама
+   коробка ехала 0.7s, — из-за этого содержимое дёргалось при клике. */
 .tier-body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: grid-template-rows;
+  /* Закрытие — быстрее и с другой кривой, чем открытие: симметричная
+     анимация ощущается ленивой на выходе. */
+  transition: grid-template-rows var(--dur-exit) var(--ease-in);
   position: relative; z-index: 3;
   overflow: clip;
 }
-.tier-body-open { grid-template-rows: 1fr; }
-.tier-body-open > * { overflow: visible; min-height: 0; }
-.tier-body > * { overflow: hidden; min-height: 0; }
+.tier-body-open {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--dur-expand) var(--ease-out);
+}
 
-.tier-body .tierlist-grid { padding: 0; }
-.tier-body-open .tierlist-grid { padding: 16px 20px 20px; }
+.tier-body-clip { overflow: hidden; min-height: 0; }
+
+.tier-body .tierlist-grid { padding: 16px 20px 20px; }
 
 /* ---- Tier-list card tweaks on top of catalog-card ---- */
 .tier-catalog-card { min-height: 140px; }
@@ -3123,28 +3146,32 @@ body {
 
 .ai-collapse-chevron {
   color: rgb(var(--c-fg-rgb) / 0.3); flex-shrink: 0;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--dur-expand) var(--ease-out);
   position: relative; z-index: 1;
 }
 .ai-collapse-card:hover .ai-collapse-chevron { color: rgb(var(--c-fg-rgb) / 0.55); }
 .ai-collapse-chevron-open { transform: rotate(180deg); }
 
+/* Тот же приём, что и у .tier-body: постоянный паддинг внутри клипующей
+   обёртки, иначе содержимое прыгает в момент клика. */
 .ai-collapse-body-wrap {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: grid-template-rows;
+  transition: grid-template-rows var(--dur-exit) var(--ease-in);
   position: relative; z-index: 3;
   overflow: clip;
 }
-.ai-collapse-body-wrap-open { grid-template-rows: 1fr; }
-.ai-collapse-body-wrap-open > * { overflow: visible; min-height: 0; }
-.ai-collapse-body-wrap > * { overflow: hidden; min-height: 0; }
+.ai-collapse-body-wrap-open {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--dur-expand) var(--ease-out);
+}
+
+.ai-collapse-clip { overflow: hidden; min-height: 0; }
 
 .ai-collapse-body {
   position: relative; z-index: 2;
+  padding: 0 28px 28px 28px;
 }
-.ai-collapse-body-wrap-open .ai-collapse-body { padding: 0 28px 28px 28px; }
 
 /* ── Guides grid ── */
 .ai-guides-grid {
@@ -5177,4 +5204,38 @@ body:has(.hub-stage) .footer-lead {
 @keyframes calc-egg-in {
   from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ================================================================
+   ДВИЖЕНИЕ: ОБЩЕЕ ПРАВИЛО ДЛЯ prefers-reduced-motion
+
+   Точечные блоки выше покрывали 6 классов из 30 анимированных.
+   Этот блок ловит всё остальное: бесконечные пульсации, лесенку
+   появления карточек, спиннеры, вылеты модалок.
+
+   Важно: движение убираем, но не убиваем анимации совсем —
+   forwards-состояния должны примениться, иначе элементы с
+   animation-fill-mode: both останутся в opacity: 0 и просто
+   исчезнут со страницы.
+   ================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Зерно и фоновые переливы просто выключаем — они чистый декор. */
+  #grain-wrap,
+  .hub-bg-aurora,
+  .hub-bg-aurora-alt,
+  .hub-bg-shimmer {
+    animation: none !important;
+  }
 }

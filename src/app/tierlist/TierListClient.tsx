@@ -124,6 +124,7 @@ export function TierListClient({
               <ChevronDown size={18} className="tier-chevron" />
             </div>
             <div className={cn("tier-body", isOpen && "tier-body-open")}>
+              <div className="tier-body-clip">
               <div className="catalog-card-grid tierlist-grid">
                 {entry.services.map((s, i) => {
                   const meta = getTopPlatformMeta(s.domain);
@@ -178,6 +179,7 @@ export function TierListClient({
                     </Link>
                   );
                 })}
+              </div>
               </div>
             </div>
           </div>

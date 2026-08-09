@@ -324,6 +324,7 @@ export function AiPageClient({
             />
           </button>
           <div className={`ai-collapse-body-wrap${guidesOpen ? " ai-collapse-body-wrap-open" : ""}`}>
+            <div className="ai-collapse-clip">
             <div className="ai-collapse-body">
               <div className="ai-guides-grid">
                 {Object.entries(YOUTUBE_GUIDES_ALL).map(([lang, guides]) => (
@@ -354,6 +355,7 @@ export function AiPageClient({
                 ))}
               </div>
             </div>
+            </div>
           </div>
         </div>
 
@@ -375,6 +377,7 @@ export function AiPageClient({
             />
           </button>
           <div className={`ai-collapse-body-wrap${docsOpen ? " ai-collapse-body-wrap-open" : ""}`}>
+            <div className="ai-collapse-clip">
             <div className="ai-collapse-body">
               <div className="ai-resource-row">
                 {AI_RESOURCE_LINKS.map((link) => (
@@ -390,6 +393,7 @@ export function AiPageClient({
                   </a>
                 ))}
               </div>
+            </div>
             </div>
           </div>
         </div>
