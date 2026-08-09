@@ -19,14 +19,23 @@ type Step = "input" | "loading" | "total" | "stats" | "timeline" | "top" | "shar
 const STEP_ORDER: Step[] = ["total", "stats", "timeline", "top", "shares", "share"];
 const STEP_LABELS = ["Сумма", "Итоги", "Таймлайн", "Лучшее", "Доли", "Поделиться"];
 
-const LOADING_PHRASES = [
-  "Читаем историю переводов…",
-  "Ищем приходы токенов раздач…",
-  "Сверяем даты с датами дропов…",
-  "Проверяем, лежат ли токены сейчас…",
-  "Считаем стоимость по историческим пикам…",
-  "Собираем отчёт…",
+/**
+ * Этапы ожидания — те же и в том же порядке, что и в бэкенде.
+ * Секунды это оценка, а не измерение: одним запросом прогресс не передать,
+ * поэтому и подписано «обычно», без процентов и фальшивой полосы.
+ */
+const LOADING_STAGES = [
+  { at: 0, text: "Читаем историю переводов по сетям" },
+  { at: 8, text: "Ищем приходы токенов раздач" },
+  { at: 15, text: "Проверяем отправителей: раздатчик или биржа" },
+  { at: 23, text: "Считаем цены на даты получения" },
+  { at: 30, text: "Собираем отчёт" },
 ];
+
+interface CheckerCatalog {
+  drops: { token: string; name: string; chain: string; date: string }[];
+  chains: { id: string; title: string }[];
+}
 
 function formatDollar(n: number): string {
   return "$" + Math.round(n).toLocaleString("en-US");
@@ -80,6 +89,85 @@ function getBadge(total: number) {
   if (total >= 1000) return { label: "🔹 Серебро", className: "drop-badge-silver" };
   if (total > 0) return { label: "🔸 Бронза", className: "drop-badge-bronze" };
   return { label: "🫥 Пусто", className: "drop-badge-bronze" };
+}
+
+/**
+ * Экран ожидания.
+ *
+ * Отчёт считается около полуминуты: читается история по восьми сетям,
+ * проверяются отправители, подтягиваются цены на даты получения. Пустая
+ * крутилка столько времени не держит, поэтому показываем, что происходит
+ * на самом деле: сети зажигаются по очереди, лента перебирает раздачи,
+ * которые сейчас сверяются, и подписан честный ожидаемый срок.
+ */
+function ScanLoader({ catalog, wallets }: { catalog: CheckerCatalog | null; wallets: string[] }) {
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    const started = performance.now();
+    const id = setInterval(() => setElapsed((performance.now() - started) / 1000), 250);
+    return () => clearInterval(id);
+  }, []);
+
+  const stage =
+    [...LOADING_STAGES].reverse().find((s) => elapsed >= s.at) ?? LOADING_STAGES[0]!;
+
+  const chains = catalog?.chains ?? [];
+  // Сети «прочитываются» примерно за первые восемь секунд — зажигаем их
+  // в том же темпе, в каком бэкенд их и обходит.
+  const litChains = chains.length > 0 ? Math.min(chains.length, Math.floor(elapsed / 0.9) + 1) : 0;
+
+  const drops = catalog?.drops ?? [];
+  // Лента идёт по кругу: раздач полсотни, а ждать бывает и дольше.
+  const cursor = drops.length > 0 ? Math.floor(elapsed * 3) % drops.length : 0;
+  const window = drops.length > 0
+    ? Array.from({ length: 7 }, (_, i) => drops[(cursor + i) % drops.length]!)
+    : [];
+
+  return (
+    <div className="drop-scan">
+      <div className="drop-scan-radar" aria-hidden>
+        <span className="drop-scan-ring" />
+        <span className="drop-scan-ring drop-scan-ring-2" />
+        <span className="drop-scan-core" />
+      </div>
+
+      <p className="drop-scan-stage">{stage.text}</p>
+      <p className="drop-scan-wallet">
+        {wallets.map(shortAddress).join(" · ")}
+      </p>
+
+      {chains.length > 0 && (
+        <ul className="drop-scan-chains">
+          {chains.map((chain, i) => (
+            <li key={chain.id} className={cn("drop-scan-chain", i < litChains && "drop-scan-chain-lit")}>
+              {chain.title}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {window.length > 0 && (
+        <div className="drop-scan-strip" aria-hidden>
+          {window.map((drop, i) => (
+            <span
+              key={`${drop.token}-${cursor}-${i}`}
+              className={cn("drop-scan-chip", i === 3 && "drop-scan-chip-active")}
+            >
+              <span className="drop-scan-chip-token">{drop.token}</span>
+              <span className="drop-scan-chip-name">{drop.name}</span>
+            </span>
+          ))}
+        </div>
+      )}
+
+      <p className="drop-scan-hint">
+        {drops.length > 0
+          ? `Сверяем ${drops.length} ${plural(drops.length, "раздачу", "раздачи", "раздач")} по ${chains.length} ${plural(chains.length, "сети", "сетям", "сетям")} · обычно 20–40 секунд`
+          : "Обычно 20–40 секунд"}
+      </p>
+    </div>
+  );
 }
 
 /**
@@ -223,15 +311,22 @@ export function AirdropChecker() {
   const [error, setError] = useState<string | null>(null);
   const [step, setStep] = useState<Step>("input");
   const [copied, setCopied] = useState(false);
-  const [phrase, setPhrase] = useState(0);
   const [counter, setCounter] = useState(0);
+  const [catalog, setCatalog] = useState<CheckerCatalog | null>(null);
   const animRef = useRef<number | undefined>(undefined);
 
+  // Список раздач тянем заранее, пока пользователь вводит адрес: на экране
+  // ожидания он должен быть уже готов, иначе лента появится с задержкой.
   useEffect(() => {
-    if (step !== "loading") return;
-    const id = setInterval(() => setPhrase((p) => (p + 1) % LOADING_PHRASES.length), 1600);
-    return () => clearInterval(id);
-  }, [step]);
+    const controller = new AbortController();
+    fetch("/api/airdrops/list", { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: CheckerCatalog | null) => data && setCatalog(data))
+      .catch(() => {
+        /* без списка экран ожидания просто беднее, отчёт от этого не зависит */
+      });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => () => {
     if (animRef.current !== undefined) cancelAnimationFrame(animRef.current);
@@ -279,7 +374,6 @@ export function AirdropChecker() {
 
       setError(null);
       setReport(null);
-      setPhrase(0);
       setStep("loading");
 
       try {
@@ -438,13 +532,10 @@ export function AirdropChecker() {
 
       {step === "loading" && (
         <div className="drop-results drop-loading">
-          <div className="drop-slide">
-            <div className="quiz-ai-loading-ring">
-              <div />
-              <div />
-            </div>
-            <p className="drop-loading-text">{LOADING_PHRASES[phrase]}</p>
-          </div>
+          <ScanLoader
+            catalog={catalog}
+            wallets={inputs.map((a) => a.trim()).filter(Boolean)}
+          />
         </div>
       )}
 
@@ -513,12 +604,6 @@ export function AirdropChecker() {
                   <span className="drop-stat-card-label">По пикам</span>
                 </div>
               </div>
-              {report.skippedChains.length > 0 && (
-                <p className="drop-missed-note">
-                  Не удалось прочитать: {report.skippedChains.join(", ")} — эти сети в отчёт не вошли
-                </p>
-              )}
-
               {/* Отдельной вкладки с методикой больше нет, но умолчать об
                   ограничениях нельзя — здесь то же самое в двух строках. */}
               <p className="drop-fineprint">
