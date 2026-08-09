@@ -1,19 +1,23 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
-import { Search, Copy, Check, ChevronRight } from "lucide-react";
+import { Search, Copy, Check, ChevronRight, Plus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { WalletReport } from "@/lib/airdrops/check";
+
+/** Столько же кошельков принимает и бэкенд. */
+const MAX_WALLETS = 5;
+const EVM_ADDRESS = /^0x[0-9a-fA-F]{40}$/;
 
 const DEMO_WALLETS = [
   "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
   "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B",
 ];
 
-type Step = "input" | "loading" | "total" | "stats" | "top" | "held" | "missed" | "method" | "share";
+type Step = "input" | "loading" | "total" | "stats" | "timeline" | "top" | "held" | "missed" | "method" | "share";
 
-const STEP_ORDER: Step[] = ["total", "stats", "top", "held", "missed", "method", "share"];
-const STEP_LABELS = ["Сумма", "Итоги", "Лучшее", "Судьба", "Мимо", "Как считаем", "Поделиться"];
+const STEP_ORDER: Step[] = ["total", "stats", "timeline", "top", "held", "missed", "method", "share"];
+const STEP_LABELS = ["Сумма", "Итоги", "Таймлайн", "Лучшее", "Судьба", "Мимо", "Как считаем", "Поделиться"];
 
 const LOADING_PHRASES = [
   "Читаем историю переводов…",
@@ -34,6 +38,16 @@ function formatAmount(n: number): string {
   return n.toLocaleString("ru-RU", { maximumFractionDigits: 6 });
 }
 
+/** Русское склонение по числу: 1 год, 2 года, 5 лет. */
+function plural(n: number, one: string, few: string, many: string): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 14) return many;
+  const mod10 = n % 10;
+  if (mod10 === 1) return one;
+  if (mod10 >= 2 && mod10 <= 4) return few;
+  return many;
+}
+
 function shortAddress(value: string): string {
   return `${value.slice(0, 6)}…${value.slice(-4)}`;
 }
@@ -50,8 +64,46 @@ function getBadge(total: number) {
   return { label: "🫥 Пусто", className: "drop-badge-bronze" };
 }
 
+/**
+ * Таймлайн раздач: столбик на каждую, сгруппированы по годам.
+ *
+ * Высота — логарифмическая. При линейной шкале одна раздача на $185 000
+ * прижимает все остальные к нулю, и график перестаёт что-либо показывать.
+ */
+function Timeline({ hits }: { hits: WalletReport["hits"] }) {
+  const sorted = [...hits].sort((a, b) => a.receivedAt.localeCompare(b.receivedAt));
+  if (sorted.length === 0) return null;
+
+  const max = Math.max(...sorted.map((h) => h.valueAtHigh), 1);
+  const scale = (value: number) =>
+    Math.max(4, (Math.log10(Math.max(value, 1) + 1) / Math.log10(max + 1)) * 100);
+
+  const years = [...new Set(sorted.map((h) => h.receivedAt.slice(0, 4)))];
+
+  return (
+    <div className="drop-timeline">
+      <div className="drop-timeline-bars">
+        {sorted.map((hit) => (
+          <div key={hit.id} className="drop-timeline-col" title={`${hit.name} · ${formatDollar(hit.valueAtHigh)}`}>
+            <span className="drop-timeline-value">{formatDollar(hit.valueAtHigh)}</span>
+            <span className="drop-timeline-bar" style={{ height: `${scale(hit.valueAtHigh)}%` }} />
+            <span className="drop-timeline-token">{hit.token}</span>
+          </div>
+        ))}
+      </div>
+      <div className="drop-timeline-years">
+        {years.map((year) => (
+          <span key={year} className="drop-timeline-year">
+            {year}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function AirdropChecker() {
-  const [input, setInput] = useState("");
+  const [inputs, setInputs] = useState<string[]>([""]);
   const [report, setReport] = useState<WalletReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [step, setStep] = useState<Step>("input");
@@ -97,10 +149,16 @@ export function AirdropChecker() {
   }, []);
 
   const check = useCallback(
-    async (raw?: string) => {
-      const address = (raw ?? input).trim();
-      if (!/^0x[0-9a-fA-F]{40}$/.test(address)) {
-        setError("Нужен EVM-адрес: 0x и 40 символов");
+    async (raw?: string[]) => {
+      const list = [...new Set((raw ?? inputs).map((a) => a.trim()).filter(Boolean))];
+
+      if (list.length === 0) {
+        setError("Введите хотя бы один адрес");
+        return;
+      }
+      const bad = list.find((a) => !EVM_ADDRESS.test(a));
+      if (bad) {
+        setError(`Не похоже на EVM-адрес: ${bad.slice(0, 12)}…`);
         return;
       }
 
@@ -110,7 +168,7 @@ export function AirdropChecker() {
       setStep("loading");
 
       try {
-        const response = await fetch(`/api/airdrops/check?address=${address}`);
+        const response = await fetch(`/api/airdrops/check?addresses=${list.join(",")}`);
         const data: unknown = await response.json();
         if (!response.ok) {
           const message = (data as { error?: string }).error;
@@ -125,7 +183,7 @@ export function AirdropChecker() {
         setStep("input");
       }
     },
-    [input, runCounter],
+    [inputs, runCounter],
   );
 
   const goToStep = (next: Step) => {
@@ -142,7 +200,7 @@ export function AirdropChecker() {
     if (!report) return;
     const badge = getBadge(report.totalValueAtHigh);
     const text =
-      `${badge.label} — аирдропы кошелька ${shortAddress(report.wallet)}\n` +
+      `${badge.label} — аирдропы ${report.wallets.length > 1 ? `${report.wallets.length} кошельков` : shortAddress(report.wallets[0] ?? "")}\n` +
       `${formatDollar(report.totalValueAtHigh)} по историческим пикам\n` +
       `${report.hits.length} раздач из ${report.checked} проверенных\n\n` +
       `Проверить свой: alltools.tools/more`;
@@ -169,23 +227,69 @@ export function AirdropChecker() {
 
       {step === "input" && (
         <div className="drop-check-inputs">
-          <div className="drop-wallet-input">
-            <Search size={18} className="drop-input-icon" />
-            <input
-              type="text"
-              className="drop-input"
-              placeholder="0x…"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && check()}
-              spellCheck={false}
-              autoComplete="off"
-            />
+          <div className="drop-wallet-rows">
+            {inputs.map((value, i) => (
+              <div key={i} className="drop-wallet-input">
+                <Search size={18} className="drop-input-icon" />
+                <input
+                  type="text"
+                  className="drop-input"
+                  placeholder={i === 0 ? "0x…" : "ещё один адрес"}
+                  value={value}
+                  onChange={(e) =>
+                    setInputs((prev) => prev.map((v, j) => (j === i ? e.target.value : v)))
+                  }
+                  onPaste={(e) => {
+                    // Список адресов из заметок вставляется целиком — разложим по строкам.
+                    const chunks = e.clipboardData
+                      .getData("text")
+                      .split(/[\s,;]+/)
+                      .map((c) => c.trim())
+                      .filter(Boolean);
+                    if (chunks.length < 2) return;
+                    e.preventDefault();
+                    setInputs((prev) => {
+                      const next = [...prev];
+                      next.splice(i, 1, ...chunks);
+                      return next.slice(0, MAX_WALLETS);
+                    });
+                  }}
+                  onKeyDown={(e) => e.key === "Enter" && check()}
+                  spellCheck={false}
+                  autoComplete="off"
+                />
+                {inputs.length > 1 && (
+                  <button
+                    type="button"
+                    className="drop-wallet-remove"
+                    aria-label="Убрать адрес"
+                    onClick={() => setInputs((prev) => prev.filter((_, j) => j !== i))}
+                  >
+                    <X size={15} strokeWidth={2.4} />
+                  </button>
+                )}
+              </div>
+            ))}
           </div>
-          <button type="button" className="more-cta-btn" onClick={() => check()}>
-            Проверить
-          </button>
+
+          <div className="drop-wallet-actions">
+            {inputs.length < MAX_WALLETS && (
+              <button
+                type="button"
+                className="drop-add-wallet"
+                onClick={() => setInputs((prev) => [...prev, ""])}
+              >
+                <Plus size={15} strokeWidth={2.4} />
+                Добавить кошелёк
+              </button>
+            )}
+            <button type="button" className="more-cta-btn" onClick={() => check()}>
+              Проверить
+            </button>
+          </div>
+
           {error && <p className="drop-error">{error}</p>}
+
           <div className="drop-demo-wallets">
             <span className="drop-demo-label">Примеры:</span>
             {DEMO_WALLETS.map((w) => (
@@ -194,13 +298,23 @@ export function AirdropChecker() {
                 type="button"
                 className="drop-demo-chip"
                 onClick={() => {
-                  setInput(w);
-                  void check(w);
+                  setInputs([w]);
+                  void check([w]);
                 }}
               >
                 {shortAddress(w)}
               </button>
             ))}
+            <button
+              type="button"
+              className="drop-demo-chip"
+              onClick={() => {
+                setInputs([...DEMO_WALLETS]);
+                void check([...DEMO_WALLETS]);
+              }}
+            >
+              оба сразу
+            </button>
           </div>
         </div>
       )}
@@ -228,7 +342,14 @@ export function AirdropChecker() {
               <span className="drop-total-label">
                 стоили полученные раздачи на исторических пиках цены
               </span>
-              <span className="drop-wallet-addr">{shortAddress(report.wallet)}</span>
+              {report.pricedAtDrop > 0 && (
+                <span className="drop-total-secondary">
+                  в день раздачи это было {formatDollar(report.totalValueAtDrop)}
+                  {report.pricedAtDrop < report.hits.length &&
+                    ` (по ${report.pricedAtDrop} из ${report.hits.length})`}
+                </span>
+              )}
+              <span className="drop-wallet-addr">{report.wallets.map(shortAddress).join(" · ")}</span>
             </div>
           )}
 
@@ -268,6 +389,19 @@ export function AirdropChecker() {
             </div>
           )}
 
+          {step === "timeline" && (
+            <div className="drop-slide">
+              <span className="drop-slide-icon">📈</span>
+              <h3 className="drop-slide-title">
+                {(() => {
+                  const years = new Set(report.hits.map((h) => h.receivedAt.slice(0, 4))).size;
+                  return `${report.hits.length} ${plural(report.hits.length, "раздача", "раздачи", "раздач")} за ${years} ${plural(years, "год", "года", "лет")}`;
+                })()}
+              </h3>
+              <Timeline hits={report.hits} />
+            </div>
+          )}
+
           {step === "top" && (
             <div className="drop-slide">
               <span className="drop-slide-icon">🥇</span>
@@ -285,7 +419,14 @@ export function AirdropChecker() {
                           {formatAmount(hit.amount)} {hit.token} · {formatDate(hit.receivedAt)}
                         </span>
                       </div>
-                      <span className="drop-top3-value">{formatDollar(hit.valueAtHigh)}</span>
+                      <span className="drop-top3-values">
+                        <span className="drop-top3-value">{formatDollar(hit.valueAtHigh)}</span>
+                        {hit.valueAtDrop !== null && (
+                          <span className="drop-top3-drop">
+                            {formatDollar(hit.valueAtDrop)} в день раздачи
+                          </span>
+                        )}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -306,6 +447,12 @@ export function AirdropChecker() {
                   ? "Держать нечего"
                   : `${held.length} из ${report.hits.length} токенов ещё в кошельке`}
               </h3>
+              {report.laterOnly.length > 0 && (
+                <p className="drop-missed-note">
+                  Ещё {report.laterOnly.length} токенов раздач появлялись на кошельке позже —
+                  это покупки, бриджи или переводы, в сумму они не входят
+                </p>
+              )}
               {report.hits.length > 0 && (
                 <div className="drop-list">
                   {report.hits.map((hit) => (
@@ -315,7 +462,7 @@ export function AirdropChecker() {
                       </span>
                       <span className={cn("drop-item-meta", hit.stillHolding && "drop-item-held")}>
                         {hit.stillHolding ? "держит" : "вышел"}
-                        {hit.kind === "later" && " · получен позже раздачи"}
+
                       </span>
                     </div>
                   ))}
@@ -361,8 +508,13 @@ export function AirdropChecker() {
                   период от клейма мы отличить не можем и не делаем вид, что можем.
                 </li>
                 <li>
-                  Стоимость — количество, умноженное на исторический максимум цены. Это не то, что
-                  вы выручили, а верхняя граница.
+                  Показываем две цифры: по цене в день раздачи — это близко к тому, что вы
+                  реально получили на руки, — и по историческому пику, то есть верхнюю границу,
+                  если бы вы угадали момент продажи.
+                </li>
+                <li>
+                  Приходы одной раздачи складываются в окне 90 дней от её даты. Что пришло позже —
+                  это уже покупки, бриджи и переводы, и в сумму они не идут.
                 </li>
                 <li>
                   Покрываются только EVM-сети. Раздачи в Solana, Cosmos, TON и других сетях
@@ -397,7 +549,7 @@ export function AirdropChecker() {
                   className="more-secondary-btn"
                   onClick={() => {
                     setReport(null);
-                    setInput("");
+                    setInputs([""]);
                     setStep("input");
                   }}
                 >
