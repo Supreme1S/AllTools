@@ -97,14 +97,18 @@ export async function fetchTokenTransfers(
       `${base}${base.includes("?") ? "&" : "?"}module=account&action=tokentx` +
       `&address=${address}&sort=asc&page=${page}&offset=${PAGE_SIZE}`;
 
-    let rows: RawTransfer[];
-    try {
-      rows = readRows(await fetchJson(url));
-    } catch {
-      // Сеть не ответила — отдаём то, что успели собрать: отчёт соберётся
-      // по остальным цепочкам, а не упадёт целиком.
-      break;
+    // Обозреватель периодически отвечает ошибкой или притормаживает под
+    // нагрузкой. Без повтора сеть выпадала из отчёта целиком, и один и тот
+    // же кошелёк давал то 22 раздачи, то 8 — разброс был именно отсюда.
+    let rows: RawTransfer[] | null = null;
+    for (let attempt = 0; attempt < 2 && rows === null; attempt++) {
+      try {
+        rows = readRows(await fetchJson(url));
+      } catch {
+        if (attempt === 0) await new Promise((r) => setTimeout(r, 700));
+      }
     }
+    if (rows === null) break;
 
     for (const row of rows) {
       const normalized = normalizeRow(row);

@@ -5788,9 +5788,10 @@ a.news-card:hover .news-arrow {
 
 /* ── Таймлайн раздач ── */
 .drop-timeline {
+  /* Главная инфографика отчёта — занимает всю ширину карточки, а не колонку
+     по центру: столбиков бывает под полсотни, и в 640px они не помещались. */
   width: 100%;
-  max-width: 640px;
-  margin-top: 10px;
+  margin-top: 14px;
 }
 /* Траншей бывает три десятка — даём горизонтальную прокрутку,
    чтобы столбики не сплющивались до нечитаемых полосок. Правый край
@@ -5806,7 +5807,7 @@ a.news-card:hover .news-arrow {
 .drop-timeline-groups {
   display: flex;
   align-items: stretch;
-  gap: 14px;
+  gap: 20px;
   min-width: min-content;
 }
 .drop-timeline-group {
@@ -5814,17 +5815,17 @@ a.news-card:hover .news-arrow {
   flex-direction: column;
   gap: 8px;
 }
-.drop-timeline-group + .drop-timeline-group { border-left: 1px solid var(--c-divider); padding-left: 14px; }
+.drop-timeline-group + .drop-timeline-group { border-left: 1px solid var(--c-divider); padding-left: 20px; }
 
 .drop-timeline-bars {
   display: flex;
   align-items: stretch;
-  gap: 4px;
-  height: 210px;
+  gap: 6px;
+  height: 264px;
 }
 .drop-timeline-col {
   flex: 0 0 auto;
-  width: 44px;
+  width: 62px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -5843,7 +5844,7 @@ a.news-card:hover .news-arrow {
 }
 .drop-timeline-bar {
   width: 100%;
-  max-width: 22px;
+  max-width: 30px;
   border-radius: 5px 5px 2px 2px;
   background: linear-gradient(
     180deg,
@@ -5858,7 +5859,7 @@ a.news-card:hover .news-arrow {
   to   { transform: scaleY(1); }
 }
 .drop-timeline-value {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--c-text-dim);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -5867,23 +5868,23 @@ a.news-card:hover .news-arrow {
 }
 .drop-timeline-col:hover .drop-timeline-value { opacity: 1; }
 .drop-timeline-date {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--c-text-dim);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .drop-timeline-token {
-  font-size: 9px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--c-text-muted);
+  color: var(--c-heading);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
 }
 .drop-timeline-year {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--c-text-dim);
   text-align: center;
