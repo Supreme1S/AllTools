@@ -67,8 +67,12 @@ function getBadge(total: number) {
 /**
  * Таймлайн раздач: столбик на каждую, сгруппированы по годам.
  *
- * Высота — логарифмическая. При линейной шкале одна раздача на $185 000
+ * Высота логарифмическая. При линейной шкале одна раздача на $184 000
  * прижимает все остальные к нулю, и график перестаёт что-либо показывать.
+ *
+ * Столбики разложены по годам вложенными группами, а не одним рядом с
+ * подписями через space-between: так год стоит ровно под своими раздачами,
+ * а не там, куда его вытолкнет выключка.
  */
 function Timeline({ hits }: { hits: WalletReport["hits"] }) {
   const sorted = [...hits].sort((a, b) => a.receivedAt.localeCompare(b.receivedAt));
@@ -76,26 +80,38 @@ function Timeline({ hits }: { hits: WalletReport["hits"] }) {
 
   const max = Math.max(...sorted.map((h) => h.valueAtHigh), 1);
   const scale = (value: number) =>
-    Math.max(4, (Math.log10(Math.max(value, 1) + 1) / Math.log10(max + 1)) * 100);
+    Math.max(6, (Math.log10(Math.max(value, 1) + 1) / Math.log10(max + 1)) * 100);
 
-  const years = [...new Set(sorted.map((h) => h.receivedAt.slice(0, 4)))];
+  const groups = new Map<string, typeof sorted>();
+  for (const hit of sorted) {
+    const year = hit.receivedAt.slice(0, 4);
+    const list = groups.get(year);
+    if (list) list.push(hit);
+    else groups.set(year, [hit]);
+  }
 
   return (
     <div className="drop-timeline">
-      <div className="drop-timeline-bars">
-        {sorted.map((hit) => (
-          <div key={hit.id} className="drop-timeline-col" title={`${hit.name} · ${formatDollar(hit.valueAtHigh)}`}>
-            <span className="drop-timeline-value">{formatDollar(hit.valueAtHigh)}</span>
-            <span className="drop-timeline-bar" style={{ height: `${scale(hit.valueAtHigh)}%` }} />
-            <span className="drop-timeline-token">{hit.token}</span>
+      <div className="drop-timeline-groups">
+        {[...groups].map(([year, items]) => (
+          <div key={year} className="drop-timeline-group" style={{ flexGrow: items.length }}>
+            <div className="drop-timeline-bars">
+              {items.map((hit) => (
+                <div
+                  key={hit.id}
+                  className="drop-timeline-col"
+                  title={`${hit.name} · ${formatDollar(hit.valueAtHigh)}`}
+                >
+                  <span className="drop-timeline-value">{formatDollar(hit.valueAtHigh)}</span>
+                  <span className="drop-timeline-track">
+                    <span className="drop-timeline-bar" style={{ height: `${scale(hit.valueAtHigh)}%` }} />
+                  </span>
+                  <span className="drop-timeline-token">{hit.token}</span>
+                </div>
+              ))}
+            </div>
+            <span className="drop-timeline-year">{year}</span>
           </div>
-        ))}
-      </div>
-      <div className="drop-timeline-years">
-        {years.map((year) => (
-          <span key={year} className="drop-timeline-year">
-            {year}
-          </span>
         ))}
       </div>
     </div>
@@ -343,11 +359,26 @@ export function AirdropChecker() {
                 стоили полученные раздачи на исторических пиках цены
               </span>
               {report.pricedAtDrop > 0 && (
-                <span className="drop-total-secondary">
-                  в день раздачи это было {formatDollar(report.totalValueAtDrop)}
-                  {report.pricedAtDrop < report.hits.length &&
-                    ` (по ${report.pricedAtDrop} из ${report.hits.length})`}
-                </span>
+                <div className="drop-pillars">
+                  <div className="drop-pillar">
+                    <span className="drop-pillar-label">В день раздачи</span>
+                    <span className="drop-pillar-value">{formatDollar(report.totalValueAtDrop)}</span>
+                    <span className="drop-pillar-note">
+                      {report.pricedAtDrop < report.hits.length
+                        ? `по ${report.pricedAtDrop} из ${report.hits.length}`
+                        : "по всем раздачам"}
+                    </span>
+                  </div>
+                  <div className="drop-pillar drop-pillar-accent">
+                    <span className="drop-pillar-label">На пике цены</span>
+                    <span className="drop-pillar-value">{formatDollar(report.totalValueAtHigh)}</span>
+                    <span className="drop-pillar-note">
+                      {report.totalValueAtDrop > 0
+                        ? `в ${(report.totalValueAtHigh / report.totalValueAtDrop).toFixed(1)} раза больше`
+                        : "верхняя граница"}
+                    </span>
+                  </div>
+                </div>
               )}
               <span className="drop-wallet-addr">{report.wallets.map(shortAddress).join(" · ")}</span>
             </div>
@@ -410,8 +441,14 @@ export function AirdropChecker() {
                 <p className="drop-empty">По этому адресу раздач не нашлось.</p>
               ) : (
                 <div className="drop-top3-list">
-                  {report.hits.slice(0, 3).map((hit, i) => (
-                    <div key={hit.id} className={cn("drop-top3-card", i === 0 && "drop-top3-best")}>
+                  {report.hits.slice(0, 5).map((hit, i) => (
+                    <div
+                      key={hit.id}
+                      className={cn("drop-top3-card", i === 0 && "drop-top3-best")}
+                      style={{
+                        "--share": `${Math.max(4, (hit.valueAtHigh / Math.max(report.hits[0]?.valueAtHigh ?? 1, 1)) * 100)}%`,
+                      } as React.CSSProperties}
+                    >
                       <span className="drop-top3-rank">#{i + 1}</span>
                       <div className="drop-top3-info">
                         <span className="drop-top3-name">{hit.name}</span>
@@ -452,6 +489,28 @@ export function AirdropChecker() {
                   Ещё {report.laterOnly.length} токенов раздач появлялись на кошельке позже —
                   это покупки, бриджи или переводы, в сумму они не входят
                 </p>
+              )}
+              {report.hits.length > 0 && (
+                <div className="drop-split">
+                  <div className="drop-split-bar">
+                    <span
+                      className="drop-split-held"
+                      style={{ width: `${(held.length / report.hits.length) * 100}%` }}
+                    />
+                    <span
+                      className="drop-split-gone"
+                      style={{ width: `${((report.hits.length - held.length) / report.hits.length) * 100}%` }}
+                    />
+                  </div>
+                  <div className="drop-split-legend">
+                    <span>
+                      <b>{held.length}</b> ещё в кошельке
+                    </span>
+                    <span>
+                      <b>{report.hits.length - held.length}</b> вышли
+                    </span>
+                  </div>
+                </div>
               )}
               {report.hits.length > 0 && (
                 <div className="drop-list">
@@ -530,8 +589,50 @@ export function AirdropChecker() {
 
           {step === "share" && (
             <div className="drop-slide drop-slide-share">
-              <span className="drop-slide-icon">🎉</span>
-              <h3 className="drop-slide-title">Готово</h3>
+              <div className="drop-card">
+                <div className="drop-card-top">
+                  <span className={cn("drop-badge-reveal", getBadge(report.totalValueAtHigh).className)}>
+                    {getBadge(report.totalValueAtHigh).label}
+                  </span>
+                  <span className="drop-card-brand">alltools.tools</span>
+                </div>
+
+                <div className="drop-card-figures">
+                  <div className="drop-card-figure">
+                    <span className="drop-card-figure-label">На пике</span>
+                    <span className="drop-card-figure-value">
+                      {formatDollar(report.totalValueAtHigh)}
+                    </span>
+                  </div>
+                  <div className="drop-card-figure">
+                    <span className="drop-card-figure-label">В день раздачи</span>
+                    <span className="drop-card-figure-value">
+                      {report.pricedAtDrop > 0 ? formatDollar(report.totalValueAtDrop) : "—"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="drop-card-row">
+                  <span>
+                    <b>{report.hits.length}</b>{" "}
+                    {plural(report.hits.length, "раздача", "раздачи", "раздач")}
+                  </span>
+                  <span>
+                    <b>{report.chains.length}</b>{" "}
+                    {plural(report.chains.length, "сеть", "сети", "сетей")}
+                  </span>
+                  <span>
+                    <b>{held.length}</b> ещё в кошельке
+                  </span>
+                </div>
+
+                {earliest && (
+                  <div className="drop-card-foot">
+                    Первая раздача — {earliest.name}, {formatDate(earliest.receivedAt)}
+                  </div>
+                )}
+              </div>
+
               <div className="drop-actions">
                 <button type="button" className="more-cta-btn" onClick={copyShare}>
                   {copied ? (
@@ -569,13 +670,16 @@ export function AirdropChecker() {
                     className={cn(
                       "drop-progress-dot",
                       STEP_ORDER.indexOf(step) >= i && "drop-progress-dot-active",
+                      step === id && "drop-progress-dot-current",
                     )}
                     title={STEP_LABELS[i]}
+                    aria-label={STEP_LABELS[i]}
                     onClick={() => goToStep(id)}
-                  >
-                    {i + 1}
-                  </button>
+                  />
                 ))}
+                <span className="drop-progress-label">
+                  {STEP_LABELS[STEP_ORDER.indexOf(step)]}
+                </span>
               </div>
               <button type="button" className="more-secondary-btn" onClick={goNext}>
                 Далее <ChevronRight size={14} />
