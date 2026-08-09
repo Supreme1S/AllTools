@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { formatCategoryTabLabel } from "@/lib/catalog/category-labels";
 import { CatalogServiceCard } from "@/components/catalog/CatalogServiceCard";
 import { SearchField } from "@/components/search/SearchField";
+import { buildHaystack, expandQuery, haystackMatches } from "@/lib/search";
 import type { Service } from "@/types";
 
 const PAGE_SIZE = 10000;
@@ -52,21 +53,32 @@ export function CatalogPageClient({
 
   const totalCount = services.length;
 
+  // Нормализованный текст для поиска считаем один раз на список,
+  // а не заново на каждое нажатие клавиши.
+  const searchIndex = useMemo(
+    () =>
+      services.map((s) =>
+        buildHaystack([
+          s.name,
+          s.domain,
+          s.category,
+          s.subcategory,
+          s.short_description,
+          s.detail_tagline,
+          s.long_description,
+        ]),
+      ),
+    [services],
+  );
+
   const filtered = useMemo(() => {
-    return services.filter((s) => {
+    const variants = expandQuery(search);
+    return services.filter((s, i) => {
       if (activeCategory && s.category !== activeCategory) return false;
-      if (search.trim()) {
-        const q = search.toLowerCase();
-        return (
-          s.name.toLowerCase().includes(q) ||
-          s.domain.toLowerCase().includes(q) ||
-          s.short_description.toLowerCase().includes(q) ||
-          s.category.toLowerCase().includes(q)
-        );
-      }
-      return true;
+      if (variants.length === 0) return true;
+      return haystackMatches(searchIndex[i]!, variants);
     });
-  }, [services, activeCategory, search]);
+  }, [services, searchIndex, activeCategory, search]);
 
   const visible = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
