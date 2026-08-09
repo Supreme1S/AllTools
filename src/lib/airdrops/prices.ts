@@ -19,6 +19,17 @@ const MAX_CANDLES = 1000;
 /** Котировки, в которых ищем пару. Первая найденная выигрывает. */
 const QUOTES = ["USDT", "USDC"];
 
+/**
+ * Хосты Binance по порядку. Первым идёт публичный data-api: основной домен
+ * отвечает не из всех регионов, и на Vercel запросы к нему возвращались
+ * пустыми — отчёт показывал ноль вместо стоимости при получении.
+ */
+const HOSTS = [
+  "https://data-api.binance.vision",
+  "https://api.binance.com",
+  "https://api-gcp.binance.com",
+];
+
 export type DailyPrices = Map<string, number>;
 
 /** Ключ дня в UTC: YYYY-MM-DD. */
@@ -31,30 +42,32 @@ const cache = new Map<string, Promise<DailyPrices>>();
 async function fetchRange(symbol: string, from: number, to: number): Promise<DailyPrices> {
   const prices: DailyPrices = new Map();
 
-  for (const quote of QUOTES) {
-    try {
-      const url =
-        `https://api.binance.com/api/v3/klines?symbol=${symbol}${quote}` +
-        `&interval=1d&startTime=${from}&endTime=${to}&limit=${MAX_CANDLES}`;
-      const response = await fetch(url, {
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-        cache: "no-store",
-      });
-      if (!response.ok) continue;
+  for (const host of HOSTS) {
+    for (const quote of QUOTES) {
+      try {
+        const url =
+          `${host}/api/v3/klines?symbol=${symbol}${quote}` +
+          `&interval=1d&startTime=${from}&endTime=${to}&limit=${MAX_CANDLES}`;
+        const response = await fetch(url, {
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+          cache: "no-store",
+        });
+        if (!response.ok) continue;
 
-      const rows: unknown = await response.json();
-      if (!Array.isArray(rows) || rows.length === 0) continue;
+        const rows: unknown = await response.json();
+        if (!Array.isArray(rows) || rows.length === 0) continue;
 
-      for (const row of rows as unknown[][]) {
-        const openTime = Number(row[0]);
-        const close = Number(row[4]);
-        if (Number.isFinite(openTime) && Number.isFinite(close)) {
-          prices.set(dayKey(openTime), close);
+        for (const row of rows as unknown[][]) {
+          const openTime = Number(row[0]);
+          const close = Number(row[4]);
+          if (Number.isFinite(openTime) && Number.isFinite(close)) {
+            prices.set(dayKey(openTime), close);
+          }
         }
+        if (prices.size > 0) return prices;
+      } catch {
+        continue;
       }
-      if (prices.size > 0) return prices;
-    } catch {
-      continue;
     }
   }
 

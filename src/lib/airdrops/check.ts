@@ -454,6 +454,21 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
         total += tranche.amount * price;
         priced++;
       }
+
+      // Биржа не ответила или пары нет — падаем на цену дня раздачи из
+      // справочника. Она грубее (одна на все транши), но это лучше нуля.
+      if (priced === 0) {
+        const fallback = airdrops.find((d) => d.id === hit.id)?.dropPrice;
+        if (typeof fallback === "number") {
+          for (const tranche of hit.tranches) {
+            tranche.price = fallback;
+            tranche.value = Math.round(tranche.amount * fallback);
+            total += tranche.amount * fallback;
+            priced++;
+          }
+        }
+      }
+
       hit.valueAtDrop = priced > 0 ? Math.round(total) : null;
     }),
   );
