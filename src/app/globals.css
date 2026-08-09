@@ -5071,10 +5071,14 @@ body:has(.hub-stage) .footer-lead {
   color: var(--c-heading);
   letter-spacing: -0.03em;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 .calc-result-delta {
   font-size: 18px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .calc-details {
@@ -5084,11 +5088,21 @@ body:has(.hub-stage) .footer-lead {
 }
 .calc-detail-row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  /* Фиксированные колонки вместо auto auto: иначе «40 × $30.00» и
+     «10 × $10.00» имеют разную ширину и суммы справа не встают в столбец. */
+  grid-template-columns: 1fr minmax(96px, max-content) minmax(104px, max-content);
   gap: 10px;
   font-size: 15px;
   color: var(--c-text-muted);
   align-items: center;
+}
+/* Цифры одной ширины — колонка чисел перестаёт «плясать» при вводе. */
+.calc-detail-row > span:nth-child(2),
+.calc-detail-row > span:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  text-align: right;
+  white-space: nowrap;
 }
 .calc-detail-total {
   padding-top: 6px;
@@ -5104,6 +5118,9 @@ body:has(.hub-stage) .footer-lead {
 .calc-stat {
   display: flex;
   flex-direction: column;
+  /* подпись сверху, значение прижато вниз — базовые линии совпадают,
+     даже если подпись переносится на две строки */
+  justify-content: space-between;
   gap: 3px;
   padding: 10px;
   border-radius: 14px;
@@ -5120,6 +5137,8 @@ body:has(.hub-stage) .footer-lead {
   font-size: 20px;
   font-weight: 700;
   color: var(--c-heading);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .calc-tip {
