@@ -726,7 +726,7 @@ export const DEPLOY_HOSTING: DeployService[] = [
 export const DEPLOY_INSPIRATION: DeployService[] = [
   { name: "Dribbble", url: "https://dribbble.com", price: "Бесплатно", note: "Дизайн-работы UI/UX — лучший источник визуальных референсов", domain: "dribbble.com" },
   { name: "Awwwards", url: "https://www.awwwards.com", price: "Бесплатно", note: "Сайты-победители в дизайне — вдохновение для лендингов и веб-приложений", domain: "awwwards.com" },
-  { name: "Variant", url: "https://dribbble.com", price: "Бесплатно", note: "Крупнейшая площадка для дизайн-вдохновения и портфолио", domain: "dribbble.com" },
+  { name: "Behance", url: "https://www.behance.net", price: "Бесплатно", note: "Крупнейшая площадка для дизайн-вдохновения и портфолио", domain: "behance.net" },
 ];
 
 // ═══════════════════════════════════════════════════════════════

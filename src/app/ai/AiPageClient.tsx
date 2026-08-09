@@ -185,7 +185,7 @@ export function AiPageClient({
         <div className="ai-ide-grid">
           {AI_IDE_TOOLS.map((tool) => (
             <a
-              key={tool.url}
+              key={tool.name}
               href={resolveOutboundUrl(tool.domain, tool.url)}
               target="_blank"
               rel="noopener noreferrer"
@@ -223,7 +223,7 @@ export function AiPageClient({
             <div className="ai-deploy-list">
               {DEPLOY_DOMAINS.map((d) => (
                 <a
-                  key={d.url}
+                  key={d.name}
                   href={resolveOutboundUrl(d.domain, d.url)}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -248,7 +248,7 @@ export function AiPageClient({
             <div className="ai-deploy-list">
               {DEPLOY_HOSTING.map((d) => (
                 <a
-                  key={d.url}
+                  key={d.name}
                   href={resolveOutboundUrl(d.domain, d.url)}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -273,7 +273,7 @@ export function AiPageClient({
             <div className="ai-deploy-list">
               {DEPLOY_INSPIRATION.map((d) => (
                 <a
-                  key={d.url}
+                  key={d.name}
                   href={resolveOutboundUrl(d.domain, d.url)}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -338,7 +338,7 @@ export function AiPageClient({
                     <div className="ai-resource-row">
                       {guides.map((g) => (
                         <a
-                          key={g.url}
+                          key={g.label}
                           href={g.url}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -382,7 +382,7 @@ export function AiPageClient({
               <div className="ai-resource-row">
                 {AI_RESOURCE_LINKS.map((link) => (
                   <a
-                    key={link.url}
+                    key={link.label}
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
