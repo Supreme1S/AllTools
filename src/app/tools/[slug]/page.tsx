@@ -5,6 +5,7 @@ import {
   getTopServices,
 } from "@/lib/catalog/queries";
 import { getEventsByService } from "@/lib/mock-data";
+import { SITE_NAME } from "@/lib/constants";
 import { ServiceDetailClient } from "./ServiceDetailClient";
 
 type Props = {
@@ -26,9 +27,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) return { title: "Сервис не найден" };
+
+  const description = service.short_description;
+  const url = `/tools/${service.slug}`;
+
   return {
     title: service.name,
-    description: service.short_description,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${service.name} — ${SITE_NAME}`,
+      description,
+      url,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${service.name} — ${SITE_NAME}`,
+      description,
+    },
   };
 }
 

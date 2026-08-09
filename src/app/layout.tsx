@@ -4,26 +4,41 @@ import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SITE_NAME } from "@/lib/constants";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = GeistSans;
 const geistMono = GeistMono;
 
+const SITE_DESCRIPTION =
+  "Каталог крипто-сервисов: биржи, кошельки, DeFi, ИИ и инфраструктура. Тир-лист, разборы и гайды — с акцентом на практику и риски.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "AllTools — каталог крипто-сервисов: биржи, кошельки, DeFi, AI, NFT и инфраструктура. Тир-лист, сравнение, гайды и чекер дропов. Без рефералок и партнёрских подборок.",
+    default: `${SITE_NAME} — каталог крипто-сервисов`,
     template: `%s — ${SITE_NAME}`,
   },
-  description:
-    "AllTools — каталог крипто-сервисов: биржи, кошельки, DeFi, AI, NFT и инфраструктура. Тир-лист, каталог, гайды и много другого полезного.",
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "AllTools — каталог крипто-сервисов",
-    description: "AllTools — каталог крипто-сервисов: биржи, кошельки, DeFi, AI, NFT и инфраструктура. Тир-лист, каталог, гайды и много другого полезного.",
-    siteName: "AllTools",
+    title: `${SITE_NAME} — каталог крипто-сервисов`,
+    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
+    url: "/",
+    locale: "ru_RU",
     type: "website",
+    // Картинку превью отдаёт app/opengraph-image.tsx (PNG 1200×630).
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — каталог крипто-сервисов`,
+    description: SITE_DESCRIPTION,
   },
 };
 
