@@ -4626,41 +4626,179 @@ body:has(.hub-stage) .footer-lead {
 }
 
 /* ── Battle Arena ── */
-.battle-stats { display: none; }
-
 .battle-arena {
   display: flex;
   align-items: center;
   gap: 24px;
   justify-content: center;
+  /* Ключ на арене — номер боя, поэтому пара пересобирается и заезжает заново. */
+  animation: battle-pair-in var(--dur-base) var(--ease-out) both;
+}
+@keyframes battle-pair-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
 }
 
-
-/* ── Battle footer — project counter ── */
-.battle-footer {
+/* ── Прогресс турнира ── */
+.battle-progress {
+  max-width: 720px;
+  margin: 0 auto 20px;
+}
+.battle-progress-head {
   display: flex;
-  justify-content: center;
-  margin-top: 20px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
 }
-.battle-remaining {
+.battle-round {
   font-size: 14px;
+  font-weight: 700;
+  color: var(--c-heading);
+  letter-spacing: 0.02em;
+}
+.battle-counter {
+  font-size: 13px;
+  color: var(--c-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.battle-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(var(--c-fg-rgb) / 0.08);
+  overflow: hidden;
+}
+.battle-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-text);
+  transition: width var(--dur-base) var(--ease-out);
+}
+
+/* ── Финал турнира ── */
+.battle-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  animation: battle-final-in var(--dur-expand) var(--ease-out) both;
+}
+@keyframes battle-final-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+.battle-champion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 40px;
+  border-radius: 28px;
+  border: 2px solid var(--accent-text);
+  background: rgb(var(--color-accent-rgb) / calc(0.1 * var(--accent-boost)));
+  box-shadow: 0 0 48px -8px rgb(var(--color-accent-rgb) / calc(0.28 * var(--accent-boost)));
+}
+.battle-champion-crown {
+  font-size: 30px;
+  line-height: 1;
+}
+.battle-champion-name {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--c-heading);
+  text-align: center;
+}
+.battle-champion-sub {
+  font-size: 13px;
   color: var(--c-text-dim);
 }
-.battle-crowned-msg {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--accent-text);
+
+/* Путь чемпиона — кого он выбил по дороге. */
+.battle-path {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.battle-path-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--c-border);
+  font-size: 14px;
+}
+.battle-path-row:last-child { border-bottom: none; }
+.battle-path-round {
+  color: var(--c-text-dim);
+  font-size: 13px;
+}
+.battle-path-loser {
+  color: var(--c-heading);
+  font-weight: 600;
+  text-align: right;
 }
 
-/* ── Crowned champion card ── */
-.battle-card-crowned {
-  border-color: var(--accent-text) !important;
-  background: rgb(var(--color-accent-rgb) / calc(0.1 * var(--accent-boost)));
-  animation: battle-crown-pulse 2s ease-in-out infinite;
+.battle-restart {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--c-border);
+  background: var(--c-card);
+  color: var(--c-heading);
+  font-family: var(--font-geist-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
 }
-@keyframes battle-crown-pulse {
-  0%, 100% { box-shadow: 0 0 24px -4px rgb(var(--color-accent-rgb) / calc(0.18 * var(--accent-boost))); }
-  50%      { box-shadow: 0 0 48px 0px rgb(var(--color-accent-rgb) / calc(0.32 * var(--accent-boost))); }
+.battle-restart:hover {
+  border-color: var(--accent-text);
+  background: rgb(var(--color-accent-rgb) / calc(0.08 * var(--accent-boost)));
+  transform: translateY(-1px);
+}
+
+/* ── Зал славы: чемпионы прошлых турниров ── */
+.battle-hall {
+  max-width: 420px;
+  margin: 32px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--c-border);
+}
+.battle-hall-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text-dim);
+  margin-bottom: 10px;
+}
+.battle-hall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.battle-hall-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font-size: 14px;
+}
+.battle-hall-name { color: var(--c-heading); }
+.battle-hall-wins {
+  color: var(--accent-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── Winner animation ── */
@@ -4755,6 +4893,143 @@ body:has(.hub-stage) .footer-lead {
   font-weight: 800;
   color: rgb(var(--c-fg-rgb) / 0.2);
   letter-spacing: 0.08em;
+}
+
+/* ── Лента новостей ── */
+.news-tabs {
+  margin-bottom: 20px;
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--c-border);
+  background: var(--c-card);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+a.news-card:hover {
+  border-color: rgb(var(--color-accent-rgb) / calc(0.35 * var(--accent-boost)));
+  background: rgb(var(--color-accent-rgb) / calc(0.04 * var(--accent-boost)));
+  transform: translateY(-1px);
+}
+
+.news-thumb {
+  flex: 0 0 auto;
+  width: 84px;
+  height: 62px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgb(var(--c-fg-rgb) / 0.06);
+}
+.news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.news-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.news-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--c-text-dim);
+}
+.news-source {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.news-dot {
+  opacity: 0.5;
+}
+
+.news-title {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--c-heading);
+}
+.news-summary {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--c-text-dim);
+  /* Анонс — две строки, дальше уже статья у источника. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-arrow {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--c-text-dim);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+a.news-card:hover .news-arrow {
+  opacity: 1;
+  color: var(--accent-text);
+}
+
+/* Скелет на время загрузки — чтобы блок не прыгал, когда приедут карточки. */
+.news-card-skeleton {
+  flex-direction: column;
+  gap: 8px;
+  cursor: default;
+}
+.news-skeleton-line {
+  height: 11px;
+  border-radius: 6px;
+  background: rgb(var(--c-fg-rgb) / 0.07);
+  animation: news-skeleton 1.4s ease-in-out infinite;
+}
+.news-skeleton-meta  { width: 22%; }
+.news-skeleton-title { width: 68%; height: 14px; }
+.news-skeleton-text  { width: 90%; }
+@keyframes news-skeleton {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+.news-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 20px;
+  color: var(--c-text-dim);
+  font-size: 14px;
+  text-align: center;
+}
+.news-empty .battle-restart {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* ── Drop Checker ── */
@@ -5071,10 +5346,14 @@ body:has(.hub-stage) .footer-lead {
   color: var(--c-heading);
   letter-spacing: -0.03em;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 .calc-result-delta {
   font-size: 18px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .calc-details {
@@ -5084,11 +5363,21 @@ body:has(.hub-stage) .footer-lead {
 }
 .calc-detail-row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  /* Фиксированные колонки вместо auto auto: иначе «40 × $30.00» и
+     «10 × $10.00» имеют разную ширину и суммы справа не встают в столбец. */
+  grid-template-columns: 1fr minmax(96px, max-content) minmax(104px, max-content);
   gap: 10px;
   font-size: 15px;
   color: var(--c-text-muted);
   align-items: center;
+}
+/* Цифры одной ширины — колонка чисел перестаёт «плясать» при вводе. */
+.calc-detail-row > span:nth-child(2),
+.calc-detail-row > span:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  text-align: right;
+  white-space: nowrap;
 }
 .calc-detail-total {
   padding-top: 6px;
@@ -5104,6 +5393,9 @@ body:has(.hub-stage) .footer-lead {
 .calc-stat {
   display: flex;
   flex-direction: column;
+  /* подпись сверху, значение прижато вниз — базовые линии совпадают,
+     даже если подпись переносится на две строки */
+  justify-content: space-between;
   gap: 3px;
   padding: 10px;
   border-radius: 14px;
@@ -5120,6 +5412,8 @@ body:has(.hub-stage) .footer-lead {
   font-size: 20px;
   font-weight: 700;
   color: var(--c-heading);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .calc-tip {

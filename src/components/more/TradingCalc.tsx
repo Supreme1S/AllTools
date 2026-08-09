@@ -68,7 +68,6 @@ export function TradingCalc() {
   const [state, setState] = useState<CalcState>({ capital: 1000, riskPercent: 1, riskReward: 3, winRate: 80, trades: 50 });
   const [egg, setEgg] = useState<string | null>(null);
   const eggTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const lastEggTime = useRef(0);
   const eggCooldown = useRef(false);
 
   const showEgg = useCallback((msg: string) => {
@@ -100,8 +99,10 @@ export function TradingCalc() {
   const totalLoss = losses * riskAmount;
   const netProfit = totalProfit - totalLoss;
   const finalCapital = state.capital + netProfit;
-  const roi = (netProfit / state.capital) * 100;
+  // При капитале 0 деление давало NaN, и «+NaN% ROI» попадало прямо в интерфейс.
+  const roi = state.capital > 0 ? (netProfit / state.capital) * 100 : 0;
   const profitFactor = totalLoss > 0 ? totalProfit / totalLoss : Infinity;
+  const avgProfit = state.trades > 0 ? netProfit / state.trades : 0;
 
   return (
     <section className="more-section">
@@ -129,7 +130,7 @@ export function TradingCalc() {
           <div className="calc-stats">
             <div className="calc-stat"><span className="calc-stat-label">Процент выигрышей</span><span className="calc-stat-value">{state.winRate}%</span></div>
             <div className="calc-stat"><span className="calc-stat-label">Profit Factor</span><span className="calc-stat-value">{profitFactor === Infinity ? "∞" : profitFactor.toFixed(2)}</span></div>
-            <div className="calc-stat"><span className="calc-stat-label">Средняя прибыль</span><span className="calc-stat-value">${(netProfit / state.trades).toFixed(2)}</span></div>
+            <div className="calc-stat"><span className="calc-stat-label">Средняя прибыль</span><span className="calc-stat-value">${avgProfit.toFixed(2)}</span></div>
           </div>
           <div className="calc-tip"><span>{profitFactor >= 2 ? "Отличная система: Profit Factor выше 2.0." : profitFactor >= 1.3 ? "Рабочая система: Profit Factor выше 1.3." : "Система требует доработки."}</span></div>
         </div>
