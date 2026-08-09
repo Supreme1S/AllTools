@@ -41,6 +41,14 @@ function formatDollar(n: number): string {
   return "$" + Math.round(n).toLocaleString("en-US");
 }
 
+/** Короткая запись суммы для подписей графика: $21.0K вместо $20 967. */
+function formatCompact(n: number): string {
+  const abs = Math.abs(n);
+  if (abs >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`;
+  if (abs >= 1_000) return `$${(n / 1_000).toFixed(abs >= 10_000 ? 0 : 1)}K`;
+  return `$${Math.round(n)}`;
+}
+
 function formatAmount(n: number): string {
   if (n >= 1000) return n.toLocaleString("ru-RU", { maximumFractionDigits: 0 });
   if (n >= 1) return n.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
@@ -231,8 +239,9 @@ function Timeline({ hits }: { hits: WalletReport["hits"] }) {
                       `\nна пике: ${formatDollar(point.valueAtHigh)}`
                     }
                   >
-                    <span className="drop-timeline-value">
-                      {point.value !== null ? formatDollar(point.value) : formatDollar(point.valueAtHigh)}
+                    <span className="drop-timeline-peak">{formatCompact(point.valueAtHigh)}</span>
+                    <span className="drop-timeline-drop">
+                      {point.value !== null ? formatCompact(point.value) : "—"}
                     </span>
                     <span className="drop-timeline-track">
                       <span
@@ -241,6 +250,7 @@ function Timeline({ hits }: { hits: WalletReport["hits"] }) {
                       />
                     </span>
                     <span className="drop-timeline-token">{point.token}</span>
+                    <span className="drop-timeline-amount">{formatAmount(point.amount)}</span>
                     <span className="drop-timeline-date">{shortDate(point.receivedAt)}</span>
                   </div>
                 ))}
@@ -629,7 +639,8 @@ export function AirdropChecker() {
                 })()}
               </h3>
               <p className="drop-missed-note">
-                Столбик — один приход. Раздачу часто выдают частями, и цена между
+                Столбик — один приход: сверху стоимость на пике, под ней при получении,
+                снизу количество и дата. Раздачу часто выдают частями, и цена между
                 первой и последней успевает измениться
               </p>
               <Timeline hits={report.hits} />

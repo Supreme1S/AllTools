@@ -149,6 +149,15 @@ export interface WalletReport {
  */
 const CLAIM_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
 
+/**
+ * Приход дешевле доллара по пиковой цене считаем пылью.
+ *
+ * На кошельки постоянно сыплются мелкие остатки и спам: 0.000009 OP за
+ * ноль долларов ничем не отличается от раздачи по данным цепочки, но на
+ * графике даёт пустой столбик, а в счётчике приходов — лишнюю единицу.
+ */
+const DUST_VALUE_USD = 1;
+
 const BALANCE_OF = "0x70a08231";
 
 export function isEvmAddress(value: string): boolean {
@@ -432,7 +441,9 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
 
       for (const transfer of entry.transfers) {
         if (waveOf(transfer.timestamp) !== wave) continue;
-        total += toAmount(transfer.value, transfer.decimals);
+        const amount = toAmount(transfer.value, transfer.decimals);
+        if (amount * drop.athPrice < DUST_VALUE_USD) continue;
+        total += amount;
         claimed.push(transfer);
         if (transfer.timestamp < firstAt) {
           firstAt = transfer.timestamp;

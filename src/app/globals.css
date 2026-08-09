@@ -5821,15 +5821,15 @@ a.news-card:hover .news-arrow {
   display: flex;
   align-items: stretch;
   gap: 6px;
-  height: 264px;
+  height: 300px;
 }
 .drop-timeline-col {
   flex: 0 0 auto;
-  width: 62px;
+  width: 78px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
   height: 100%;
 }
 /* Дорожка занимает всю оставшуюся высоту, поэтому проценты столбика
@@ -5858,20 +5858,39 @@ a.news-card:hover .news-arrow {
   from { transform: scaleY(0); }
   to   { transform: scaleY(1); }
 }
-.drop-timeline-value {
+/* Обе суммы стоят прямо на столбике, без наведения: наводить мышью на
+   каждый из полусотни приходов, чтобы узнать цифру, никто не станет.
+   Сверху пик, под ним стоимость при получении — разница между ними и есть
+   то, ради чего отчёт читают. */
+.drop-timeline-peak {
   font-size: 11px;
-  color: var(--c-text-dim);
+  font-weight: 700;
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-out);
+  line-height: 1.2;
 }
-.drop-timeline-col:hover .drop-timeline-value { opacity: 1; }
-.drop-timeline-date {
-  font-size: 11px;
+.drop-timeline-drop {
+  font-size: 10px;
   color: var(--c-text-dim);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+.drop-timeline-amount {
+  font-size: 10px;
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.drop-timeline-date {
+  font-size: 10px;
+  color: var(--c-text-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1.2;
 }
 .drop-timeline-token {
   font-size: 12px;
