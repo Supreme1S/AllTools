@@ -62,15 +62,22 @@ export const EVM_CHAINS: EvmChain[] = [
     id: "optimism",
     chainId: 10,
     title: "Optimism",
-    blockscout: null,
+    blockscout: "https://optimism.blockscout.com",
     rpc: ["https://optimism-rpc.publicnode.com", "https://optimism.drpc.org"],
   },
   {
     id: "scroll",
     chainId: 534352,
     title: "Scroll",
-    blockscout: null,
+    blockscout: "https://blockscout.scroll.io",
     rpc: ["https://scroll-rpc.publicnode.com", "https://scroll.drpc.org"],
+  },
+  {
+    id: "mode",
+    chainId: 34443,
+    title: "Mode",
+    blockscout: "https://explorer.mode.network",
+    rpc: ["https://mainnet.mode.network"],
   },
   {
     id: "bsc",
@@ -78,6 +85,20 @@ export const EVM_CHAINS: EvmChain[] = [
     title: "BNB Chain",
     blockscout: null,
     rpc: ["https://bsc-rpc.publicnode.com", "https://bsc.drpc.org"],
+  },
+  {
+    id: "linea",
+    chainId: 59144,
+    title: "Linea",
+    blockscout: null,
+    rpc: ["https://linea-rpc.publicnode.com", "https://linea.drpc.org"],
+  },
+  {
+    id: "taiko",
+    chainId: 167000,
+    title: "Taiko",
+    blockscout: null,
+    rpc: ["https://rpc.mainnet.taiko.xyz"],
   },
 ];
 

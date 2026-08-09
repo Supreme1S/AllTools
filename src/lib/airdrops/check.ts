@@ -39,6 +39,10 @@ export interface AirdropHit {
   /** Когда токен впервые пришёл на адрес. */
   receivedAt: string;
   amount: number;
+  /** Сколько приходов сложено — раздачи часто выдают частями. */
+  transfers: number;
+  /** Пришло того же токена уже вне окна раздачи: покупки, бриджи, переводы. */
+  laterAmount: number;
   /** Стоимость полученного по историческому максимуму цены. */
   valueAtHigh: number;
   athPrice: number;
@@ -55,8 +59,15 @@ export interface MissedAirdrop {
   chain: string;
   chainTitle: string;
   airdropDate: string;
-  /** Сколько стоила типичная доля на пике — справочная величина, не обещание. */
-  typicalValueAtHigh: number;
+  /**
+   * Минимальная доля этой раздачи в токенах — справочная величина.
+   *
+   * Раньше тут лежали доллары (minAmount × пик цены), и в интерфейсе они
+   * стояли рядом с раздачей, которую кошелёк не получал. Читалось это как
+   * «вы потеряли $17 968», хотя адрес мог вообще не подходить под условия.
+   * Денег, которых не было, мы не показываем.
+   */
+  minAmount: number;
 }
 
 export interface WalletReport {
@@ -74,8 +85,19 @@ export interface WalletReport {
   checkedAt: string;
 }
 
-/** Разрыв между раздачей и приходом токена, после которого это уже похоже на покупку. */
-const CLAIM_WINDOW_MS = 400 * 24 * 60 * 60 * 1000;
+/**
+ * Окно, внутри которого приход токена считаем клеймом.
+ *
+ * Было 400 дней, и это оказалось слишком широко: на кошельке-трейдере ZRO
+ * так набирал 56 657 токенов вместо 202.5, потому что в счёт шли бриджи
+ * спустя полгода и год. Настоящий клейм пришёл ровно в день раздачи, и с
+ * узким окном сумма сходится с эталоном (202.5 × $7.47 = $1 513).
+ *
+ * Раздачи с растянутой выдачей (AEVO раздавал еженедельно почти три месяца)
+ * при этом недосчитываются — без справочника контрактов-раздатчиков точнее
+ * не получится, и лучше недобрать, чем показать сумму, завышенную в 200 раз.
+ */
+const CLAIM_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
 
 const BALANCE_OF = "0x70a08231";
 
@@ -132,21 +154,52 @@ async function holdsToken(chain: EvmChain, contract: string, address: string): P
   }
 }
 
-/** Первый приход каждого токена на адрес: контракт → перевод. */
-function indexFirstReceipts(transfers: TokenTransfer[], address: string): Map<string, TokenTransfer> {
-  const wallet = address.toLowerCase();
-  const first = new Map<string, TokenTransfer>();
+/** Все приходы одного токена на адрес. */
+interface Receipts {
+  chain: EvmChain;
+  transfers: TokenTransfer[];
+}
 
-  for (const transfer of transfers) {
-    if (transfer.to !== wallet) continue;
-    // Переводы на ноль токенов рассылают спамеры и контракты-обёртки.
-    // Без этой отсечки ARB на кошельке Виталика показывался как «получен, 0 штук».
-    if (transfer.value === 0n) continue;
-    const seen = first.get(transfer.contract);
-    if (!seen || transfer.timestamp < seen.timestamp) first.set(transfer.contract, transfer);
+/**
+ * Приходы токенов: контракт → по каждой сети отдельно.
+ *
+ * Раскладка именно по сетям принципиальна. У многих токенов адрес контракта
+ * одинаков во всех сетях (у ZRO он один на Ethereum, Arbitrum, Base и BSC),
+ * и если складывать их вместе, то перевод токена между сетями считается
+ * дважды: на этом кошельке ZRO так вырастал со 179 штук до 56 666.
+ *
+ * Ключ при этом не привязан к полю chain из справочника — оно местами врёт
+ * (MODE записан на Ethereum, ZRO на «layerzero»), а адрес контракта надёжнее.
+ */
+function indexReceipts(
+  perChain: { chain: EvmChain; transfers: TokenTransfer[] }[],
+  address: string,
+): Map<string, Receipts[]> {
+  const wallet = address.toLowerCase();
+  const index = new Map<string, Receipts[]>();
+
+  for (const { chain, transfers } of perChain) {
+    const perContract = new Map<string, TokenTransfer[]>();
+
+    for (const transfer of transfers) {
+      if (transfer.to !== wallet) continue;
+      // Переводы на ноль токенов рассылают спамеры и контракты-обёртки.
+      // Без этой отсечки ARB на кошельке Виталика показывался как «получен, 0 штук».
+      if (transfer.value === 0n) continue;
+
+      const list = perContract.get(transfer.contract);
+      if (list) list.push(transfer);
+      else perContract.set(transfer.contract, [transfer]);
+    }
+
+    for (const [contract, list] of perContract) {
+      const entry = index.get(contract);
+      if (entry) entry.push({ chain, transfers: list });
+      else index.set(contract, [{ chain, transfers: list }]);
+    }
   }
 
-  return first;
+  return index;
 }
 
 export async function buildWalletReport(address: string): Promise<WalletReport> {
@@ -154,103 +207,152 @@ export async function buildWalletReport(address: string): Promise<WalletReport> 
   const etherscanKey = process.env.ETHERSCAN_API_KEY?.trim() || null;
   const airdrops = await loadAirdrops();
 
-  // Группируем раздачи по сетям — историю читаем один раз на сеть, а не на токен.
-  const byChain = new Map<string, AirdropRecord[]>();
-  let unsupportedCount = 0;
+  // Читаем каждую доступную сеть один раз, а не по разу на токен.
+  const readableChains = EVM_CHAINS.filter((c) => c.blockscout !== null || etherscanKey);
+  const perChain = await Promise.all(
+    readableChains.map(async (chain) => ({
+      chain,
+      transfers: await fetchTokenTransfers(chain, wallet, etherscanKey),
+    })),
+  );
 
-  for (const drop of airdrops) {
-    const chain = getChain(drop.chain);
-    if (!chain || !drop.contract) {
-      unsupportedCount++;
-      continue;
-    }
-    if (!chain.blockscout && !etherscanKey) {
-      unsupportedCount++;
-      continue;
-    }
-    const list = byChain.get(drop.chain) ?? [];
-    list.push(drop);
-    byChain.set(drop.chain, list);
-  }
+  // Пустая история неотличима от сбоя источника, поэтому такую сеть помечаем
+  // пропущенной, а не считаем, что раздач там не было.
+  const liveChains = perChain.filter((c) => c.transfers.length > 0);
+  const skippedChains = perChain
+    .filter((c) => c.transfers.length === 0)
+    .map((c) => c.chain.title);
+
+  const receiptsByContract = indexReceipts(liveChains, wallet);
+  const liveChainIds = new Set(liveChains.map((c) => c.chain.id));
 
   const hits: AirdropHit[] = [];
   const missed: MissedAirdrop[] = [];
-  const skippedChains: string[] = [];
+  const holdingChecks: { hit: AirdropHit; chain: EvmChain; contract: string }[] = [];
+  let unsupportedCount = 0;
   let checked = 0;
 
-  const perChain = await Promise.all(
-    [...byChain.entries()].map(async ([chainId, drops]) => {
-      const chain = EVM_CHAINS.find((c) => c.id === chainId)!;
-      const transfers = await fetchTokenTransfers(chain, wallet, etherscanKey);
-      return { chain, drops, transfers };
-    }),
-  );
-
-  for (const { chain, drops, transfers } of perChain) {
-    // Пустая история на активной сети неотличима от сбоя источника, поэтому
-    // такую сеть помечаем пропущенной, а не считаем, что дропов не было.
-    if (transfers.length === 0) {
-      skippedChains.push(chain.title);
+  for (const drop of airdrops) {
+    if (!drop.contract) {
+      unsupportedCount++;
       continue;
     }
 
-    const receipts = indexFirstReceipts(transfers, wallet);
+    const perChainReceipts = receiptsByContract.get(drop.contract.toLowerCase());
 
-    for (const drop of drops) {
-      checked++;
-      const receipt = receipts.get(drop.contract!.toLowerCase());
-
-      if (!receipt) {
-        missed.push({
-          id: drop.id,
-          name: drop.name,
-          token: drop.token,
-          chain: drop.chain,
-          chainTitle: chain.title,
-          airdropDate: drop.date,
-          typicalValueAtHigh: Math.round(drop.minAmount * drop.athPrice),
-        });
+    if (!perChainReceipts || perChainReceipts.length === 0) {
+      // Токена не видели. Отличаем «не участвовал» от «не смогли посмотреть»:
+      // если объявленная сеть не прочиталась, промахом это считать нельзя.
+      const declared = getChain(drop.chain);
+      if (!declared || !liveChainIds.has(declared.id)) {
+        unsupportedCount++;
         continue;
       }
-
-      const amount = toAmount(receipt.value, receipt.decimals);
-      const airdropTime = new Date(drop.date).getTime();
-      const gap = receipt.timestamp - airdropTime;
-
-      hits.push({
+      checked++;
+      missed.push({
         id: drop.id,
         name: drop.name,
         token: drop.token,
         chain: drop.chain,
-        chainTitle: chain.title,
+        chainTitle: declared.title,
         airdropDate: drop.date,
-        receivedAt: new Date(receipt.timestamp).toISOString(),
-        amount,
-        valueAtHigh: Math.round(amount * drop.athPrice),
-        athPrice: drop.athPrice,
-        // Заполняется ниже одним заходом: последовательные RPC-вызовы
-        // в этом цикле добавляли по секунде на каждое попадание.
-        stillHolding: false,
-        kind: Number.isFinite(gap) && gap <= CLAIM_WINDOW_MS ? "claim" : "later",
-        txHash: receipt.hash,
+        minAmount: drop.minAmount,
       });
+      continue;
     }
+
+    checked++;
+
+    const airdropTime = new Date(drop.date).getTime();
+
+    // Раздачи часто приходят частями: у AEVO кошелёк получал токены
+    // еженедельно почти три месяца, и по первому приходу выходило 323 токена
+    // вместо 49 000. Поэтому внутри сети приходы складываем, а между сетями —
+    // берём одну, где получено больше всего, иначе бридж посчитается дважды.
+    const summarized = perChainReceipts.map((entry) => {
+      let total = 0;
+      let laterTotal = 0;
+      let count = 0;
+      let firstAt = Number.POSITIVE_INFINITY;
+      let firstHash = "";
+      // Запасная дата на случай, когда в окно раздачи не попало ничего:
+      // без неё firstAt оставался Infinity и toISOString() падал с RangeError.
+      let earliestAt = Number.POSITIVE_INFINITY;
+      let earliestHash = "";
+
+      for (const transfer of entry.transfers) {
+        const amount = toAmount(transfer.value, transfer.decimals);
+        const inWindow =
+          !Number.isFinite(airdropTime) || transfer.timestamp - airdropTime <= CLAIM_WINDOW_MS;
+
+        if (transfer.timestamp < earliestAt) {
+          earliestAt = transfer.timestamp;
+          earliestHash = transfer.hash;
+        }
+
+        if (!inWindow) {
+          laterTotal += amount;
+          continue;
+        }
+        total += amount;
+        count++;
+        if (transfer.timestamp < firstAt) {
+          firstAt = transfer.timestamp;
+          firstHash = transfer.hash;
+        }
+      }
+
+      return {
+        chain: entry.chain,
+        total,
+        laterTotal,
+        count,
+        firstAt: count > 0 ? firstAt : earliestAt,
+        firstHash: count > 0 ? firstHash : earliestHash,
+      };
+    });
+
+    // Сеть выбираем только среди тех, где приход попал в окно раздачи.
+    // Отката «нет попаданий — считаем все переводы» тут быть не должно: именно
+    // он возвращал ZRO через Arbitrum, где были одни бриджи годом позже.
+    const withClaim = summarized.filter((s) => s.count > 0);
+    const best = withClaim.length > 0
+      ? withClaim.reduce((a, b) => (b.total > a.total ? b : a))
+      : summarized.reduce((a, b) => (b.laterTotal > a.laterTotal ? b : a));
+
+    const hit: AirdropHit = {
+      id: drop.id,
+      name: drop.name,
+      token: drop.token,
+      chain: best.chain.id,
+      chainTitle: best.chain.title,
+      airdropDate: drop.date,
+      receivedAt: new Date(best.firstAt).toISOString(),
+      amount: best.total,
+      transfers: best.count,
+      laterAmount: best.laterTotal,
+      valueAtHigh: Math.round(best.total * drop.athPrice),
+      athPrice: drop.athPrice,
+      // Заполняется ниже одним заходом: последовательные RPC-вызовы
+      // в этом цикле добавляли по секунде на каждое попадание.
+      stillHolding: false,
+      kind: best.firstAt - airdropTime <= CLAIM_WINDOW_MS ? "claim" : "later",
+      txHash: best.firstHash,
+    };
+
+    hits.push(hit);
+    holdingChecks.push({ hit, chain: best.chain, contract: drop.contract });
   }
 
   const holdings = await Promise.all(
-    hits.map((hit) => {
-      const chain = getChain(hit.chain);
-      const drop = airdrops.find((d) => d.id === hit.id);
-      if (!chain || !drop?.contract) return Promise.resolve(false);
-      return holdsToken(chain, drop.contract, wallet);
-    }),
+    holdingChecks.map((c) => holdsToken(c.chain, c.contract, wallet)),
   );
-  hits.forEach((hit, i) => {
-    hit.stillHolding = holdings[i]!;
+  holdingChecks.forEach((c, i) => {
+    c.hit.stillHolding = holdings[i]!;
   });
 
   hits.sort((a, b) => b.valueAtHigh - a.valueAtHigh);
-  missed.sort((a, b) => b.typicalValueAtHigh - a.typicalValueAtHigh);
+  missed.sort((a, b) => a.airdropDate.localeCompare(b.airdropDate));
 
   return {
     wallet,

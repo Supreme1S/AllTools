@@ -329,8 +329,8 @@ export function AirdropChecker() {
               <span className="drop-slide-icon">🙈</span>
               <h3 className="drop-slide-title">Мимо прошло {report.missed.length}</h3>
               <p className="drop-missed-note">
-                Токен этих раздач на адрес не приходил. Суммы — сколько стоила типичная доля на пике,
-                а не то, что вам причиталось
+                Токен этих раздач на адрес не приходил. Это не значит, что вы что-то потеряли:
+                под условия каждой раздачи адрес мог и не подходить
               </p>
               <div className="drop-list">
                 {report.missed.slice(0, 6).map((miss) => (
@@ -339,7 +339,7 @@ export function AirdropChecker() {
                       {miss.name} <span className="drop-item-token">{miss.token}</span>
                     </span>
                     <span className="drop-item-meta">
-                      ~{formatDollar(miss.typicalValueAtHigh)} · {miss.chainTitle}
+                      {formatDate(miss.airdropDate)} · {miss.chainTitle}
                     </span>
                   </div>
                 ))}

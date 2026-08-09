@@ -799,7 +799,7 @@
     "name": "Mode Network",
     "token": "MODE",
     "date": "2024-05-07",
-    "chain": "ethereum",
+    "chain": "mode",
     "minAmount": 400,
     "athPrice": 0.147725,
     "contract": "0xDfc7C877a950e49D2610114102175A06C2e3167a",
@@ -874,7 +874,7 @@
     "name": "LayerZero",
     "token": "ZRO",
     "date": "2024-06-20",
-    "chain": "layerzero",
+    "chain": "ethereum",
     "minAmount": 250,
     "athPrice": 7.47,
     "contract": "0x6985884C4392D348587B19cb9eAAf157F13271cd",
@@ -1121,5 +1121,71 @@
     "chain": "ethereum",
     "minAmount": 300,
     "athPrice": 5
+  },
+  {
+    "id": "linea",
+    "name": "Linea",
+    "token": "LINEA",
+    "date": "2025-09-10",
+    "chain": "ethereum",
+    "minAmount": 1000,
+    "athPrice": 0.04666898,
+    "athDate": "2025-09-10",
+    "contract": "0x1789e0043623282d5dcc7f213d703c6d8bafbb04"
+  },
+  {
+    "id": "zora",
+    "name": "Zora",
+    "token": "ZORA",
+    "date": "2025-04-23",
+    "chain": "base",
+    "minAmount": 1000,
+    "athPrice": 0.145579,
+    "athDate": "2025-08-11",
+    "contract": "0x1111111111166b7fe7bd91427724b487980afc69"
+  },
+  {
+    "id": "taiko",
+    "name": "Taiko",
+    "token": "TAIKO",
+    "date": "2024-06-05",
+    "chain": "ethereum",
+    "minAmount": 100,
+    "athPrice": 3.8,
+    "athDate": "2024-06-05",
+    "contract": "0x10dea67478c5f8c5e2d90e5e9b26dbe60c54d800"
+  },
+  {
+    "id": "zircuit",
+    "name": "Zircuit",
+    "token": "ZRC",
+    "date": "2024-11-25",
+    "chain": "ethereum",
+    "minAmount": 500,
+    "athPrice": 0.09726,
+    "athDate": "2024-11-25",
+    "contract": "0xfd418e42783382e86ae91e445406600ba144d162"
+  },
+  {
+    "id": "resolv",
+    "name": "Resolv",
+    "token": "RESOLV",
+    "date": "2025-06-11",
+    "chain": "ethereum",
+    "minAmount": 500,
+    "athPrice": 0.408541,
+    "athDate": "2025-06-11",
+    "contract": "0x259338656198ec7a76c729514d3cb45dfbf768a1"
+  },
+  {
+    "id": "space-id",
+    "name": "SPACE ID",
+    "token": "ID",
+    "date": "2023-03-22",
+    "chain": "ethereum",
+    "minAmount": 100,
+    "athPrice": 1.84,
+    "athDate": "2024-03-17",
+    "contract": "0x2dff88a56767223a5529ea5960da7a3f5f766406"
   }
 ]
