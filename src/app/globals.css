@@ -5555,6 +5555,83 @@ a.news-card:hover .news-arrow {
   color: var(--c-text-dim);
 }
 
+/* ── Доли раздач в собственном итоге ── */
+.drop-shares {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.drop-share-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.drop-share-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+.drop-share-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-heading);
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drop-share-sub {
+  margin-left: 7px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-text-dim);
+  font-family: var(--font-geist-mono);
+}
+.drop-share-figures {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.drop-share-percent {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-text);
+  font-family: var(--font-geist-mono);
+}
+.drop-share-value {
+  font-size: 12px;
+  color: var(--c-text-dim);
+  min-width: 74px;
+  text-align: right;
+}
+.drop-share-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(var(--c-fg-rgb) / 0.07);
+  overflow: hidden;
+}
+.drop-share-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-text) 0%,
+    rgb(var(--color-accent-rgb) / calc(0.45 * var(--accent-boost))) 100%
+  );
+  transform-origin: left;
+  animation: drop-share-grow var(--dur-expand) var(--ease-out) both;
+}
+
 /* ── Таймлайн раздач ── */
 .drop-timeline {
   width: 100%;

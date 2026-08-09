@@ -14,10 +14,10 @@ const DEMO_WALLETS = [
   "0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B",
 ];
 
-type Step = "input" | "loading" | "total" | "stats" | "timeline" | "top" | "held" | "missed" | "method" | "share";
+type Step = "input" | "loading" | "total" | "stats" | "timeline" | "top" | "shares" | "held" | "missed" | "method" | "share";
 
-const STEP_ORDER: Step[] = ["total", "stats", "timeline", "top", "held", "missed", "method", "share"];
-const STEP_LABELS = ["Сумма", "Итоги", "Таймлайн", "Лучшее", "Судьба", "Мимо", "Как считаем", "Поделиться"];
+const STEP_ORDER: Step[] = ["total", "stats", "timeline", "top", "shares", "held", "missed", "method", "share"];
+const STEP_LABELS = ["Сумма", "Итоги", "Таймлайн", "Лучшее", "Доли", "Судьба", "Мимо", "Как считаем", "Поделиться"];
 
 const LOADING_PHRASES = [
   "Читаем историю переводов…",
@@ -115,6 +115,57 @@ function Timeline({ hits }: { hits: WalletReport["hits"] }) {
         ))}
       </div>
     </div>
+  );
+}
+
+/**
+ * Из чего сложилась сумма: доля каждой раздачи в собственном итоге.
+ *
+ * Именно в собственном — сравнения с чужими кошельками тут нет и быть не
+ * может: для него нужна база всех получателей, а без неё процент был бы
+ * нарисованным. Эта же доля считается из наших цифр и проверяема.
+ */
+function Distribution({ hits, total }: { hits: WalletReport["hits"]; total: number }) {
+  if (hits.length === 0 || total <= 0) return null;
+
+  const shown = hits.slice(0, 12);
+  const rest = hits.slice(12);
+  const restValue = rest.reduce((sum, h) => sum + h.valueAtHigh, 0);
+
+  const row = (key: string, label: string, sub: string, value: number) => {
+    const share = (value / total) * 100;
+    return (
+      <li key={key} className="drop-share-row">
+        <div className="drop-share-head">
+          <span className="drop-share-name">
+            {label}
+            <span className="drop-share-sub">{sub}</span>
+          </span>
+          <span className="drop-share-figures">
+            <span className="drop-share-percent">
+              {share >= 1 ? share.toFixed(share >= 10 ? 0 : 1) : "<1"}%
+            </span>
+            <span className="drop-share-value">{formatDollar(value)}</span>
+          </span>
+        </div>
+        <div className="drop-share-track">
+          <span className="drop-share-fill" style={{ width: `${Math.max(share, 0.6)}%` }} />
+        </div>
+      </li>
+    );
+  };
+
+  return (
+    <ul className="drop-shares">
+      {shown.map((hit) => row(hit.id, hit.name, hit.token, hit.valueAtHigh))}
+      {rest.length > 0 &&
+        row(
+          "rest",
+          `Ещё ${rest.length} ${plural(rest.length, "раздача", "раздачи", "раздач")}`,
+          "суммарно",
+          restValue,
+        )}
+    </ul>
   );
 }
 
@@ -473,6 +524,17 @@ export function AirdropChecker() {
                   Самая ранняя — {earliest.name}, {formatDate(earliest.receivedAt)}
                 </p>
               )}
+            </div>
+          )}
+
+          {step === "shares" && (
+            <div className="drop-slide">
+              <span className="drop-slide-icon">🧩</span>
+              <h3 className="drop-slide-title">Из чего сложилась сумма</h3>
+              <p className="drop-missed-note">
+                Доля каждой раздачи в вашем же итоге по пикам — без сравнения с чужими кошельками
+              </p>
+              <Distribution hits={report.hits} total={report.totalValueAtHigh} />
             </div>
           )}
 
