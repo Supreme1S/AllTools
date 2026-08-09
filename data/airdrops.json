@@ -345,7 +345,7 @@
   },
   {
     "id": "optimism1",
-    "name": "Optimism (Drop 1)",
+    "name": "Optimism",
     "token": "OP",
     "date": "2022-05-31",
     "chain": "optimism",

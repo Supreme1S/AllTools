@@ -14,6 +14,7 @@ import path from "node:path";
 import { EVM_CHAINS, getChain, type EvmChain } from "./chains";
 import { fetchTokenTransfers, type TokenTransfer } from "./transfers";
 import { getDailyPrices, priceOnDay } from "./prices";
+import { isDistributor } from "./distributor";
 
 export interface AirdropRecord {
   id: string;
@@ -22,6 +23,12 @@ export interface AirdropRecord {
   date: string;
   chain: string;
   minAmount: number;
+  /**
+   * Даты последующих волн. Многие программы раздавали не один раз:
+   * у Optimism пять раундов за три года, и без этих дат всё, кроме
+   * первого, выпадало из окна и терялось.
+   */
+  waves?: string[];
   athPrice: number;
   /** Цена токена в день раздачи — вторая опора отчёта рядом с пиком. */
   dropPrice?: number | null;
@@ -45,6 +52,10 @@ export interface AirdropHit {
   id: string;
   name: string;
   token: string;
+  /** Номер волны, начиная с первой. У однократных раздач всегда 1. */
+  wave: number;
+  /** Сколько волн у этой программы всего. */
+  waveCount: number;
   chain: string;
   chainTitle: string;
   /** Дата раздачи из справочника. */
@@ -280,6 +291,58 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
   let unsupportedCount = 0;
   let checked = 0;
 
+  /**
+   * Отправители, которых стоит проверить на раздатчика.
+   *
+   * Дат всех волн у нас нет, поэтому поздние раунды выпадали из окон. Но волну
+   * видно по отправителю: он рассылает токен сотням адресов. Проверяем только
+   * тех, чьи приходы не попали ни в одно известное окно, — остальные и так
+   * засчитаны, а лишние запросы к обозревателю ни к чему.
+   */
+  const senderProbe = new Map<string, { chain: EvmChain; contract: string; sender: string; amount: number }>();
+
+  for (const drop of airdrops) {
+    if (!drop.contract) continue;
+    const entries = receiptsByContract.get(drop.contract.toLowerCase());
+    if (!entries) continue;
+
+    const dates = [drop.date, ...(drop.waves ?? [])]
+      .map((d) => new Date(d).getTime())
+      .filter((t) => Number.isFinite(t));
+
+    for (const entry of entries) {
+      for (const transfer of entry.transfers) {
+        const inKnownWave = dates.some(
+          (start) => transfer.timestamp >= start && transfer.timestamp - start <= CLAIM_WINDOW_MS,
+        );
+        if (inKnownWave) continue;
+
+        const key = `${entry.chain.id}:${drop.contract.toLowerCase()}:${transfer.from}`;
+        // Взвешиваем по деньгам, а не по числу токенов: 225 OP стоят
+        // дороже 6 500 ZK, и сортировка по штукам выкидывала волны OP
+        // из очереди на проверку.
+        const value = toAmount(transfer.value, transfer.decimals) * drop.athPrice;
+        const seen = senderProbe.get(key);
+        if (seen) seen.amount += value;
+        else senderProbe.set(key, { chain: entry.chain, contract: drop.contract, sender: transfer.from, amount: value });
+      }
+    }
+  }
+
+  // Ограничиваем число проверок: отчёт не должен превращаться в обход
+  // обозревателя по всем адресам. Берём самые крупные приходы.
+  const MAX_SENDER_PROBES = 18;
+  const probes = [...senderProbe.entries()]
+    .sort((a, b) => b[1].amount - a[1].amount)
+    .slice(0, MAX_SENDER_PROBES);
+
+  const distributors = new Set<string>();
+  await Promise.all(
+    probes.map(async ([key, probe]) => {
+      if (await isDistributor(probe.chain, probe.contract, probe.sender)) distributors.add(key);
+    }),
+  );
+
   for (const drop of airdrops) {
     if (!drop.contract) {
       unsupportedCount++;
@@ -309,42 +372,67 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
       continue;
     }
 
+    // Волны раздачи. Многие программы раздавали по нескольку раз, и раньше
+    // всё, кроме первого раунда, выпадало из окна: у Optimism так терялись
+    // четыре раунда из пяти. Каждая волна разбирается отдельно и попадает
+    // в отчёт своей строкой — как это и было на самом деле.
+    const waveDates: number[] = [drop.date, ...(drop.waves ?? [])]
+      .map((d) => new Date(d).getTime())
+      .filter((t) => Number.isFinite(t))
+      .sort((a, b) => a - b);
+
     checked++;
 
-    const airdropTime = new Date(drop.date).getTime();
+    // Приходы от подтверждённых раздатчиков — тоже волны, просто их даты
+    // в справочнике не записаны. Собираем их в отдельные окна и добавляем
+    // к известным: так поздние раунды перестают теряться, а даты при этом
+    // берутся из цепочки, а не выдумываются.
+    const fromDistributors: number[] = [];
+    for (const entry of perChainReceipts) {
+      for (const transfer of entry.transfers) {
+        const key = `${entry.chain.id}:${drop.contract.toLowerCase()}:${transfer.from}`;
+        if (distributors.has(key)) fromDistributors.push(transfer.timestamp);
+      }
+    }
+    fromDistributors.sort((a, b) => a - b);
 
-    // Раздачи часто приходят частями: у AEVO кошелёк получал токены
-    // еженедельно почти три месяца, и по первому приходу выходило 323 токена
-    // вместо 49 000. Поэтому внутри сети приходы складываем, а между сетями —
-    // берём одну, где получено больше всего, иначе бридж посчитается дважды.
-    const summarized = perChainReceipts.map((entry) => {
+    for (const stamp of fromDistributors) {
+      const covered = waveDates.some(
+        (start) => stamp >= start && stamp - start <= CLAIM_WINDOW_MS,
+      );
+      if (!covered) waveDates.push(stamp);
+    }
+    waveDates.sort((a, b) => a - b);
+
+    // Приход относим к волне, в чьё окно он попал. Окно — 90 дней, но не
+    // длиннее, чем до следующей волны, иначе раунды перекрывались бы.
+    const waveOf = (timestamp: number): number => {
+      for (let i = waveDates.length - 1; i >= 0; i--) {
+        const start = waveDates[i]!;
+        if (timestamp < start) continue;
+        const nextStart = waveDates[i + 1];
+        const limit = nextStart !== undefined
+          ? Math.min(CLAIM_WINDOW_MS, nextStart - start)
+          : CLAIM_WINDOW_MS;
+        return timestamp - start <= limit ? i : -1;
+      }
+      return -1;
+    };
+
+    const perWave = new Map<number, ReturnType<typeof summarize>[]>();
+    let anyLater = 0;
+    let laterChain = perChainReceipts[0]!.chain;
+    let laterFirst = Number.POSITIVE_INFINITY;
+
+    function summarize(entry: Receipts, wave: number) {
       let total = 0;
-      let laterTotal = 0;
-      let count = 0;
-      const claimed: TokenTransfer[] = [];
       let firstAt = Number.POSITIVE_INFINITY;
       let firstHash = "";
-      // Запасная дата на случай, когда в окно раздачи не попало ничего:
-      // без неё firstAt оставался Infinity и toISOString() падал с RangeError.
-      let earliestAt = Number.POSITIVE_INFINITY;
-      let earliestHash = "";
+      const claimed: TokenTransfer[] = [];
 
       for (const transfer of entry.transfers) {
-        const amount = toAmount(transfer.value, transfer.decimals);
-        const inWindow =
-          !Number.isFinite(airdropTime) || transfer.timestamp - airdropTime <= CLAIM_WINDOW_MS;
-
-        if (transfer.timestamp < earliestAt) {
-          earliestAt = transfer.timestamp;
-          earliestHash = transfer.hash;
-        }
-
-        if (!inWindow) {
-          laterTotal += amount;
-          continue;
-        }
-        total += amount;
-        count++;
+        if (waveOf(transfer.timestamp) !== wave) continue;
+        total += toAmount(transfer.value, transfer.decimals);
         claimed.push(transfer);
         if (transfer.timestamp < firstAt) {
           firstAt = transfer.timestamp;
@@ -357,71 +445,89 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
         wallets: entry.wallets,
         claimed,
         total,
-        laterTotal,
-        count,
-        firstAt: count > 0 ? firstAt : earliestAt,
-        firstHash: count > 0 ? firstHash : earliestHash,
+        count: claimed.length,
+        firstAt,
+        firstHash,
       };
-    });
+    }
 
-    // Сеть выбираем только среди тех, где приход попал в окно раздачи.
-    // Отката «нет попаданий — считаем все переводы» тут быть не должно: именно
-    // он возвращал ZRO через Arbitrum, где были одни бриджи годом позже.
-    const withClaim = summarized.filter((s) => s.count > 0);
+    for (const entry of perChainReceipts) {
+      for (const transfer of entry.transfers) {
+        if (waveOf(transfer.timestamp) >= 0) continue;
+        anyLater += toAmount(transfer.value, transfer.decimals);
+        if (transfer.timestamp < laterFirst) {
+          laterFirst = transfer.timestamp;
+          laterChain = entry.chain;
+        }
+      }
+      for (let wave = 0; wave < waveDates.length; wave++) {
+        const summary = summarize(entry, wave);
+        if (summary.count === 0) continue;
+        const list = perWave.get(wave) ?? [];
+        list.push(summary);
+        perWave.set(wave, list);
+      }
+    }
 
-    if (withClaim.length === 0) {
-      // Токен на кошельке есть, но в окно раздачи не попал ни один приход —
+    if (perWave.size === 0) {
+      // Токен на кошельке есть, но ни в одно окно волны он не попал —
       // это покупка, бридж или перевод. В попадания такое класть нельзя:
       // список забивался строками «получено 0, стоит $0».
-      const late = summarized.reduce((a, b) => (b.laterTotal > a.laterTotal ? b : a));
       laterOnly.push({
         id: drop.id,
         name: drop.name,
         token: drop.token,
-        chainTitle: late.chain.title,
+        chainTitle: laterChain.title,
         airdropDate: drop.date,
-        amount: late.laterTotal,
-        receivedAt: new Date(late.firstAt).toISOString(),
+        amount: anyLater,
+        receivedAt: new Date(Number.isFinite(laterFirst) ? laterFirst : Date.now()).toISOString(),
       });
       continue;
     }
 
-    const best = withClaim.reduce((a, b) => (b.total > a.total ? b : a));
+    for (const [wave, summaries] of [...perWave].sort((a, b) => a[0] - b[0])) {
+      // Сеть выбираем ту, где по этой волне получено больше всего: адрес
+      // контракта у многих токенов одинаков во всех сетях, и без этого
+      // бридж между сетями считался бы дважды.
+      const best = summaries.reduce((a, b) => (b.total > a.total ? b : a));
 
-    const hit: AirdropHit = {
-      id: drop.id,
-      name: drop.name,
-      token: drop.token,
-      chain: best.chain.id,
-      chainTitle: best.chain.title,
-      airdropDate: drop.date,
-      receivedAt: new Date(best.firstAt).toISOString(),
-      amount: best.total,
-      transfers: best.count,
-      laterAmount: best.laterTotal,
-      valueAtHigh: Math.round(best.total * drop.athPrice),
-      // Считается ниже, когда приедут дневные цены по всем траншам.
-      valueAtDrop: null,
-      tranches: best.claimed
-        .slice()
-        .sort((a, b) => a.timestamp - b.timestamp)
-        .map((t) => ({
-          receivedAt: new Date(t.timestamp).toISOString(),
-          amount: toAmount(t.value, t.decimals),
-          price: null,
-          value: null,
-        })),
-      athPrice: drop.athPrice,
-      wallets: [...best.wallets],
-      // Заполняется ниже одним заходом: последовательные RPC-вызовы
-      // в этом цикле добавляли по секунде на каждое попадание.
-      stillHolding: false,
-      kind: "claim",
-      txHash: best.firstHash,
-    };
+      const hit: AirdropHit = {
+        id: waveDates.length > 1 ? `${drop.id}-${wave + 1}` : drop.id,
+        name: drop.name,
+        token: drop.token,
+        wave: wave + 1,
+        waveCount: waveDates.length,
+        chain: best.chain.id,
+        chainTitle: best.chain.title,
+        airdropDate: new Date(waveDates[wave]!).toISOString().slice(0, 10),
+        receivedAt: new Date(best.firstAt).toISOString(),
+        amount: best.total,
+        transfers: best.count,
+        laterAmount: anyLater,
+        valueAtHigh: Math.round(best.total * drop.athPrice),
+        // Считается ниже, когда приедут дневные цены по всем траншам.
+        valueAtDrop: null,
+        tranches: best.claimed
+          .slice()
+          .sort((a, b) => a.timestamp - b.timestamp)
+          .map((t) => ({
+            receivedAt: new Date(t.timestamp).toISOString(),
+            amount: toAmount(t.value, t.decimals),
+            price: null,
+            value: null,
+          })),
+        athPrice: drop.athPrice,
+        wallets: [...best.wallets],
+        // Заполняется ниже одним заходом: последовательные RPC-вызовы
+        // в этом цикле добавляли по секунде на каждое попадание.
+        stillHolding: false,
+        kind: "claim",
+        txHash: best.firstHash,
+      };
 
-    hits.push(hit);
-    holdingChecks.push({ hit, chain: best.chain, contract: drop.contract });
+      hits.push(hit);
+      holdingChecks.push({ hit, chain: best.chain, contract: drop.contract });
+    }
   }
 
   // Баланс проверяем по тому кошельку, который эту раздачу и получил.
@@ -458,7 +564,7 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
       // Биржа не ответила или пары нет — падаем на цену дня раздачи из
       // справочника. Она грубее (одна на все транши), но это лучше нуля.
       if (priced === 0) {
-        const fallback = airdrops.find((d) => d.id === hit.id)?.dropPrice;
+        const fallback = airdrops.find((d) => hit.id === d.id || hit.id.startsWith(`${d.id}-`))?.dropPrice;
         if (typeof fallback === "number") {
           for (const tranche of hit.tranches) {
             tranche.price = fallback;

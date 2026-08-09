@@ -65,6 +65,15 @@ function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
 }
 
+/**
+ * Подпись раздачи. У программ с несколькими раундами к названию добавляется
+ * дата: нумеровать волны своими номерами нельзя — они не совпадают с
+ * официальными, и «#2» читалось бы как второй раунд проекта.
+ */
+function hitLabel(hit: WalletReport["hits"][number]): string {
+  return hit.waveCount > 1 ? `${hit.name} · ${shortDate(hit.receivedAt)}` : hit.name;
+}
+
 function getBadge(total: number) {
   if (total >= 50000) return { label: "🏆 Легенда", className: "drop-badge-legendary" };
   if (total >= 10000) return { label: "⭐ Золото", className: "drop-badge-gold" };
@@ -196,7 +205,7 @@ function Distribution({ hits, total }: { hits: WalletReport["hits"]; total: numb
 
   return (
     <ul className="drop-shares">
-      {shown.map((hit) => row(hit.id, hit.name, hit.token, hit.valueAtHigh))}
+      {shown.map((hit) => row(hit.id, hitLabel(hit), hit.token, hit.valueAtHigh))}
       {rest.length > 0 &&
         row(
           "rest",
@@ -560,7 +569,7 @@ export function AirdropChecker() {
                     >
                       <span className="drop-top3-rank">#{i + 1}</span>
                       <div className="drop-top3-info">
-                        <span className="drop-top3-name">{hit.name}</span>
+                        <span className="drop-top3-name">{hitLabel(hit)}</span>
                         <span className="drop-top3-token">
                           {formatAmount(hit.amount)} {hit.token} · {formatDate(hit.receivedAt)}
                         </span>
