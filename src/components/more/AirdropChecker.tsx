@@ -236,8 +236,16 @@ export function AirdropChecker() {
             <div className="drop-slide">
               <span className="drop-slide-icon">📊</span>
               <h3 className="drop-slide-title">
-                {report.hits.length} из {report.checked} проверенных раздач
+                {report.checked === 0
+                  ? "Проверить не по чему"
+                  : `${report.hits.length} из ${report.checked} проверенных раздач`}
               </h3>
+              {report.checked === 0 && (
+                <p className="drop-missed-note">
+                  По этому адресу не нашлось ни одного перевода токенов — либо кошелёк пуст,
+                  либо источники данных сейчас недоступны
+                </p>
+              )}
               <div className="drop-stats-grid">
                 <div className="drop-stat-card">
                   <span className="drop-stat-card-value">{report.hits.length}</span>
