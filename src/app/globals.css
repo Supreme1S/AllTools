@@ -4626,41 +4626,179 @@ body:has(.hub-stage) .footer-lead {
 }
 
 /* ── Battle Arena ── */
-.battle-stats { display: none; }
-
 .battle-arena {
   display: flex;
   align-items: center;
   gap: 24px;
   justify-content: center;
+  /* Ключ на арене — номер боя, поэтому пара пересобирается и заезжает заново. */
+  animation: battle-pair-in var(--dur-base) var(--ease-out) both;
+}
+@keyframes battle-pair-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
 }
 
-
-/* ── Battle footer — project counter ── */
-.battle-footer {
+/* ── Прогресс турнира ── */
+.battle-progress {
+  max-width: 720px;
+  margin: 0 auto 20px;
+}
+.battle-progress-head {
   display: flex;
-  justify-content: center;
-  margin-top: 20px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
 }
-.battle-remaining {
+.battle-round {
   font-size: 14px;
+  font-weight: 700;
+  color: var(--c-heading);
+  letter-spacing: 0.02em;
+}
+.battle-counter {
+  font-size: 13px;
+  color: var(--c-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.battle-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(var(--c-fg-rgb) / 0.08);
+  overflow: hidden;
+}
+.battle-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-text);
+  transition: width var(--dur-base) var(--ease-out);
+}
+
+/* ── Финал турнира ── */
+.battle-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  animation: battle-final-in var(--dur-expand) var(--ease-out) both;
+}
+@keyframes battle-final-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+.battle-champion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 40px;
+  border-radius: 28px;
+  border: 2px solid var(--accent-text);
+  background: rgb(var(--color-accent-rgb) / calc(0.1 * var(--accent-boost)));
+  box-shadow: 0 0 48px -8px rgb(var(--color-accent-rgb) / calc(0.28 * var(--accent-boost)));
+}
+.battle-champion-crown {
+  font-size: 30px;
+  line-height: 1;
+}
+.battle-champion-name {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--c-heading);
+  text-align: center;
+}
+.battle-champion-sub {
+  font-size: 13px;
   color: var(--c-text-dim);
 }
-.battle-crowned-msg {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--accent-text);
+
+/* Путь чемпиона — кого он выбил по дороге. */
+.battle-path {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.battle-path-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--c-border);
+  font-size: 14px;
+}
+.battle-path-row:last-child { border-bottom: none; }
+.battle-path-round {
+  color: var(--c-text-dim);
+  font-size: 13px;
+}
+.battle-path-loser {
+  color: var(--c-heading);
+  font-weight: 600;
+  text-align: right;
 }
 
-/* ── Crowned champion card ── */
-.battle-card-crowned {
-  border-color: var(--accent-text) !important;
-  background: rgb(var(--color-accent-rgb) / calc(0.1 * var(--accent-boost)));
-  animation: battle-crown-pulse 2s ease-in-out infinite;
+.battle-restart {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--c-border);
+  background: var(--c-card);
+  color: var(--c-heading);
+  font-family: var(--font-geist-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
 }
-@keyframes battle-crown-pulse {
-  0%, 100% { box-shadow: 0 0 24px -4px rgb(var(--color-accent-rgb) / calc(0.18 * var(--accent-boost))); }
-  50%      { box-shadow: 0 0 48px 0px rgb(var(--color-accent-rgb) / calc(0.32 * var(--accent-boost))); }
+.battle-restart:hover {
+  border-color: var(--accent-text);
+  background: rgb(var(--color-accent-rgb) / calc(0.08 * var(--accent-boost)));
+  transform: translateY(-1px);
+}
+
+/* ── Зал славы: чемпионы прошлых турниров ── */
+.battle-hall {
+  max-width: 420px;
+  margin: 32px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--c-border);
+}
+.battle-hall-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text-dim);
+  margin-bottom: 10px;
+}
+.battle-hall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.battle-hall-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font-size: 14px;
+}
+.battle-hall-name { color: var(--c-heading); }
+.battle-hall-wins {
+  color: var(--accent-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── Winner animation ── */

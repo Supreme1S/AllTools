@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/types";
 
@@ -198,21 +198,124 @@ interface BattleProject {
   image?: string | null;
 }
 
-function pickRandom<T>(arr: T[], exclude?: T): T {
-  const pool = exclude ? arr.filter((x) => x !== exclude) : arr;
-  return pool[Math.floor(Math.random() * pool.length)];
+const EXCLUDED_ALL = ["Инструменты", "Сервисы", "Web3"];
+
+/**
+ * Сколько участников попадает в сетку.
+ *
+ * Раньше в битву заходил весь пул — 449 проектов, то есть 448 кликов до конца.
+ * До финала не доходил никто, и результата не оставалось. Теперь это турнир
+ * на выбывание с фиксированной длиной: 16 участников — 15 боёв и настоящий финал.
+ */
+const BRACKET_SIZES = [16, 8, 4] as const;
+
+/** Названия раундов от финала к началу — берём столько, сколько нужно сетке. */
+const ROUND_NAMES = ["Финал", "Полуфинал", "Четвертьфинал", "1/8 финала"];
+
+const HALL_KEY = "alltools:battle:hall";
+const HALL_LIMIT = 5;
+
+interface Fight {
+  winner: BattleProject;
+  loser: BattleProject;
+  round: number;
 }
 
-const EXCLUDED_ALL = ["Инструменты", "Сервисы", "Web3"];
+function shuffle<T>(arr: readonly T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j]!, copy[i]!];
+  }
+  return copy;
+}
+
+function roundLabel(participants: number): string {
+  const rounds = Math.log2(participants);
+  return ROUND_NAMES[rounds - 1] ?? `1/${participants / 2} финала`;
+}
+
+function readHall(): Record<string, number> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(HALL_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const out: Record<string, number> = {};
+    for (const [name, count] of Object.entries(parsed as Record<string, unknown>)) {
+      if (typeof count === "number" && Number.isFinite(count) && count > 0) out[name] = count;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Зал славы читается из localStorage, которого нет на сервере, поэтому он живёт
+ * внешним стором: на пререндере отдаём пустой снимок, а после гидратации React
+ * сам перечитает настоящий. Так обходимся без setState в эффекте.
+ */
+const HALL_EMPTY: Record<string, number> = {};
+const hallListeners = new Set<() => void>();
+let hallCache: Record<string, number> | null = null;
+
+function hallSnapshot(): Record<string, number> {
+  if (hallCache === null) hallCache = readHall();
+  return hallCache;
+}
+
+function subscribeHall(onChange: () => void) {
+  hallListeners.add(onChange);
+  return () => {
+    hallListeners.delete(onChange);
+  };
+}
+
+function recordChampion(name: string) {
+  const current = hallSnapshot();
+  hallCache = { ...current, [name]: (current[name] ?? 0) + 1 };
+  try {
+    window.localStorage.setItem(HALL_KEY, JSON.stringify(hallCache));
+  } catch {
+    /* приватный режим — зал славы просто не сохранится */
+  }
+  for (const listener of hallListeners) listener();
+}
+
+function BattleIcon({ project }: { project: BattleProject | null }) {
+  if (!project) return null;
+  const src = project.image || (project.domain.includes(".")
+    ? `https://www.google.com/s2/favicons?domain=${project.domain}&sz=64`
+    : null);
+  return (
+    <div className="battle-card-icon">
+      {src ? (
+        <img src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+      ) : project.icon ? (
+        <span className="battle-card-emoji">{project.icon}</span>
+      ) : (
+        <span className="battle-card-initials">{project.name.slice(0, 2).toUpperCase()}</span>
+      )}
+    </div>
+  );
+}
 
 export function ProjectBattle({ tools }: { tools: Service[] }) {
   const [category, setCategory] = useState("all");
-  const [left, setLeft] = useState<BattleProject | null>(null);
-  const [right, setRight] = useState<BattleProject | null>(null);
+  /** Участники текущего раунда. */
+  const [queue, setQueue] = useState<BattleProject[]>([]);
+  /** Победители текущего раунда — станут очередью следующего. */
+  const [nextRound, setNextRound] = useState<BattleProject[]>([]);
+  /** Индекс левого участника текущей пары внутри очереди. */
+  const [cursor, setCursor] = useState(0);
+  const [fights, setFights] = useState<Fight[]>([]);
   const [champion, setChampion] = useState<BattleProject | null>(null);
-  const [voted, setVoted] = useState(false);
   const [winnerSide, setWinnerSide] = useState<"left" | "right" | null>(null);
-  const [losers, setLosers] = useState<BattleProject[]>([]);
+  const [bracketSize, setBracketSize] = useState(0);
+  const hall = useSyncExternalStore(subscribeHall, hallSnapshot, () => HALL_EMPTY);
+  const advanceTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const pool = useMemo((): BattleProject[] => {
     if (category === "token") return TOP_100_TOKENS.map((t) => ({ ...t, category: "token" }));
@@ -235,118 +338,182 @@ export function ProjectBattle({ tools }: { tools: Service[] }) {
     return filtered.map((t) => ({ name: t.name, domain: t.domain, category: t.category, image: t.image }));
   }, [tools, category]);
 
-  const reset = useCallback(() => {
-    setLosers([]);
+  /** Собирает новую сетку из случайной выборки пула. */
+  const startTournament = useCallback(() => {
+    clearTimeout(advanceTimer.current);
+    const size = BRACKET_SIZES.find((s) => pool.length >= s) ?? 0;
+    setBracketSize(size);
+    setQueue(size ? shuffle(pool).slice(0, size) : []);
+    setNextRound([]);
+    setCursor(0);
+    setFights([]);
     setChampion(null);
     setWinnerSide(null);
-  }, []);
+  }, [pool]);
 
   useEffect(() => {
-    if (pool.length < 2) return;
-    const a = pickRandom(pool);
-    const b = pickRandom(pool, a);
-    setLeft(a);
-    setRight(b);
-    setVoted(false);
-    setWinnerSide(null);
-  }, [pool, reset]);
+    startTournament();
+  }, [startTournament]);
+
+  // Таймер продвижения сетки живёт дольше рендера — гасим его при размонтировании,
+  // иначе смена категории посреди анимации дописывала бой в уже сброшенный турнир.
+  useEffect(() => () => clearTimeout(advanceTimer.current), []);
+
+  const left = queue[cursor] ?? null;
+  const right = queue[cursor + 1] ?? null;
+  const totalFights = bracketSize > 0 ? bracketSize - 1 : 0;
+  const done = fights.length;
 
   const vote = (side: "left" | "right") => {
-    if (voted || !left || !right) return;
-    setVoted(true);
+    if (winnerSide || !left || !right || champion) return;
     const winner = side === "left" ? left : right;
     const loser = side === "left" ? right : left;
     setWinnerSide(side);
-    setLosers((prev) => [...prev, loser]);
+    setFights((prev) => [...prev, { winner, loser, round: queue.length }]);
 
-    setTimeout(() => {
-      setChampion(winner);
-      const remaining = pool.filter(
-        (p) => p.name !== winner.name && !losers.includes(p) && p.name !== loser.name,
-      );
-      if (remaining.length === 0) {
-        setRight(null);
+    advanceTimer.current = setTimeout(() => {
+      const winners = [...nextRound, winner];
+      const nextCursor = cursor + 2;
+
+      if (nextCursor < queue.length) {
+        // Раунд продолжается — следующая пара.
+        setNextRound(winners);
+        setCursor(nextCursor);
+      } else if (winners.length === 1) {
+        // Сетка сыграна.
+        setChampion(winners[0]!);
+        recordChampion(winners[0]!.name);
       } else {
-        const next = pickRandom(remaining);
-        if (side === "left") setRight(next);
-        else setLeft(next);
+        // Раунд закрыт — победители идут дальше.
+        setQueue(winners);
+        setNextRound([]);
+        setCursor(0);
       }
-      setVoted(false);
       setWinnerSide(null);
-    }, 800);
+    }, 420);
   };
 
-  if (pool.length < 2) {
+  const topHall = useMemo(
+    () => Object.entries(hall).sort((a, b) => b[1] - a[1]).slice(0, HALL_LIMIT),
+    [hall],
+  );
+
+  const championPath = useMemo(
+    () => (champion ? fights.filter((f) => f.winner.name === champion.name) : []),
+    [fights, champion],
+  );
+
+  const isAirdrop = category === "airdrops";
+
+  const tabs = (
+    <div className="tab-bar more-battle-tabs">
+      {CATEGORIES.map((cat) => (
+        <button key={cat.id} type="button" className={cn("tab", category === cat.id && "tab-active")}
+          onClick={() => setCategory(cat.id)}>
+          {cat.label}
+        </button>
+      ))}
+    </div>
+  );
+
+  if (bracketSize === 0) {
     return (
       <section className="more-section">
         <div className="more-section-head">
           <h2 className="more-section-title">Битва проектов</h2>
           <p className="more-section-desc">Недостаточно проектов в этой категории</p>
         </div>
+        {tabs}
       </section>
     );
   }
-
-  const remaining = pool.length - losers.length - (champion ? 1 : 0);
-
-  const isAirdrop = category === "airdrops";
 
   return (
     <section className="more-section">
       <div className="more-section-head">
         <h2 className="more-section-title">Битва проектов</h2>
-        <p className="more-section-desc">King of the hill: победитель остаётся, challenger меняется</p>
+        <p className="more-section-desc">
+          Турнир на выбывание: {bracketSize} участников, {totalFights} боёв, один чемпион
+        </p>
       </div>
 
-      <div className="tab-bar more-battle-tabs">
-        {CATEGORIES.map((cat) => (
-          <button key={cat.id} type="button" className={cn("tab", category === cat.id && "tab-active")}
-            onClick={() => { setCategory(cat.id); reset(); }}>
-            {cat.label}
-          </button>
-        ))}
-      </div>
+      {tabs}
 
-      <div className={cn("battle-arena", isAirdrop && "battle-arena-airdrops")}>
-        <button type="button" className={cn("battle-card", isAirdrop && "battle-card-airdrop", winnerSide === "left" && "battle-card-winner", winnerSide === "right" && "battle-card-fade")}
-          onClick={() => vote("left")} disabled={voted}>
-          {!isAirdrop && (
-            <div className="battle-card-icon">
-              {left?.image ? <img src={left.image} alt="" /> : left?.domain ? <img src={`https://www.google.com/s2/favicons?domain=${left.domain}&sz=64`} alt="" /> : left?.icon ? <span className="battle-card-emoji">{left.icon}</span> : <span className="battle-card-initials">{left?.name?.slice(0, 2).toUpperCase()}</span>}
-            </div>
-          )}
-          <span className={cn("battle-card-name", isAirdrop && "battle-card-name-airdrop")}>{left?.name ?? "—"}</span>
-          <span className="battle-card-domain">{left?.domain ?? ""}</span>
-        </button>
-        <div className="battle-vs"><span>VS</span></div>
-        {right ? (
-          <button type="button" className={cn("battle-card", isAirdrop && "battle-card-airdrop", winnerSide === "right" && "battle-card-winner", winnerSide === "left" && "battle-card-fade")}
-            onClick={() => vote("right")} disabled={voted}>
-            {!isAirdrop && (
-              <div className="battle-card-icon">
-                {right?.image ? <img src={right.image} alt="" /> : right?.domain ? <img src={`https://www.google.com/s2/favicons?domain=${right.domain}&sz=64`} alt="" /> : right?.icon ? <span className="battle-card-emoji">{right.icon}</span> : <span className="battle-card-initials">{right?.name?.slice(0, 2).toUpperCase()}</span>}
-              </div>
-            )}
-            <span className={cn("battle-card-name", isAirdrop && "battle-card-name-airdrop")}>{right.name}</span>
-            <span className="battle-card-domain">{right.domain}</span>
-          </button>
-        ) : (
-          <div className={cn("battle-card battle-card-winner battle-card-crowned", isAirdrop && "battle-card-airdrop")}>
-            {!isAirdrop && (
-              <div className="battle-card-icon">
-                {champion?.image ? <img src={champion.image} alt="" /> : champion?.domain ? <img src={`https://www.google.com/s2/favicons?domain=${champion.domain}&sz=64`} alt="" /> : champion?.icon ? <span className="battle-card-emoji">{champion.icon}</span> : <span className="battle-card-initials">{champion?.name?.slice(0, 2).toUpperCase()}</span>}
-              </div>
-            )}
-            <span className={cn("battle-card-name", isAirdrop && "battle-card-name-airdrop")}>{champion?.name}</span>
-            <span className="battle-card-domain">👑 Победитель</span>
+      {champion ? (
+        <div className="battle-final">
+          <div className="battle-champion">
+            <span className="battle-champion-crown" aria-hidden>👑</span>
+            <BattleIcon project={isAirdrop ? null : champion} />
+            <span className="battle-champion-name">{champion.name}</span>
+            <span className="battle-champion-sub">чемпион турнира</span>
           </div>
-        )}
-      </div>
 
-      <div className="battle-footer">
-        {remaining > 0 && <span className="battle-remaining">Осталось проектов: {remaining + 1}</span>}
-        {remaining === 0 && champion && <span className="battle-crowned-msg">🏆 {champion.name} — абсолютный чемпион!</span>}
-      </div>
+          <ol className="battle-path">
+            {championPath.map((f) => (
+              <li key={`${f.round}-${f.loser.name}`} className="battle-path-row">
+                <span className="battle-path-round">{roundLabel(f.round)}</span>
+                <span className="battle-path-loser">{f.loser.name}</span>
+              </li>
+            ))}
+          </ol>
+
+          <button type="button" className="battle-restart" onClick={startTournament}>
+            Ещё турнир
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="battle-progress">
+            <div className="battle-progress-head">
+              <span className="battle-round">{roundLabel(queue.length)}</span>
+              <span className="battle-counter">
+                бой {done + 1} из {totalFights}
+              </span>
+            </div>
+            <div className="battle-progress-track">
+              <div className="battle-progress-fill" style={{ width: `${(done / totalFights) * 100}%` }} />
+            </div>
+          </div>
+
+          {/* Ключ — сама пара, а не номер боя: номер растёт сразу по клику,
+              и арена пересобиралась бы, обрывая анимацию победителя. */}
+          <div key={`${queue.length}-${cursor}`} className={cn("battle-arena", isAirdrop && "battle-arena-airdrops")}>
+            <button type="button"
+              className={cn("battle-card", isAirdrop && "battle-card-airdrop",
+                winnerSide === "left" && "battle-card-winner",
+                winnerSide === "right" && "battle-card-fade")}
+              onClick={() => vote("left")} disabled={winnerSide !== null}>
+              {!isAirdrop && <BattleIcon project={left} />}
+              <span className={cn("battle-card-name", isAirdrop && "battle-card-name-airdrop")}>{left?.name ?? "—"}</span>
+              <span className="battle-card-domain">{left?.domain ?? ""}</span>
+            </button>
+            <div className="battle-vs"><span>VS</span></div>
+            <button type="button"
+              className={cn("battle-card", isAirdrop && "battle-card-airdrop",
+                winnerSide === "right" && "battle-card-winner",
+                winnerSide === "left" && "battle-card-fade")}
+              onClick={() => vote("right")} disabled={winnerSide !== null}>
+              {!isAirdrop && <BattleIcon project={right} />}
+              <span className={cn("battle-card-name", isAirdrop && "battle-card-name-airdrop")}>{right?.name ?? "—"}</span>
+              <span className="battle-card-domain">{right?.domain ?? ""}</span>
+            </button>
+          </div>
+        </>
+      )}
+
+      {topHall.length > 0 && (
+        <div className="battle-hall">
+          <span className="battle-hall-title">Ваш зал славы</span>
+          <ul className="battle-hall-list">
+            {topHall.map(([name, wins]) => (
+              <li key={name} className="battle-hall-row">
+                <span className="battle-hall-name">{name}</span>
+                <span className="battle-hall-wins">{wins}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }
