@@ -78,6 +78,7 @@ export function ServiceDetailClient({
   service: Service;
   events: ServiceEvent[];
 }) {
+  const referral = lookupReferralUrl(service.domain) ?? service.referral_url;
   const outbound =
     (service.domain ? lookupReferralUrl(service.domain) : null) ??
     (service.outbound_url ||
@@ -115,11 +116,11 @@ export function ServiceDetailClient({
             <a
               href={outbound}
               target="_blank"
-              rel="noopener noreferrer"
+              rel={referral === outbound ? "sponsored noopener noreferrer" : "noopener noreferrer"}
               className="service-detail-cta"
             >
               <ExternalLink size={16} aria-hidden />
-              Открыть платформу
+              {referral && referral === outbound ? "Партнёрская ссылка" : "Открыть платформу"}
             </a>
           )}
         </div>

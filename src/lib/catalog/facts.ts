@@ -60,15 +60,15 @@ const LEGACY_DEEP_DIVES: Record<
     ],
   },
   openai: {
-    tagline: "ChatGPT и экосystem — baseline AI для текста, кода и картинок.",
+    tagline: "ChatGPT и инструменты для текста, кода и изображений.",
     insights: [
       {
         kind: "highlight",
-        text: "GPT-4o / o-series — default для миллионов; API powers пол-инternet'а AI-продуктов под капотом. Custom GPTs и Projects underrated для повторяемых workflow.",
+        text: "ChatGPT подходит для работы с текстом, кодом и файлами. Доступ к API оплачивается отдельно.",
       },
       {
         kind: "tip",
-        text: "Не заливай private keys и corporate secrets в публичные чаты — logs и training policy vary.",
+        text: "Не загружайте приватные ключи и конфиденциальные документы в общедоступные ИИ-чаты.",
       },
     ],
   },

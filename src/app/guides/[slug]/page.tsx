@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = getGuideBySlug(slug);
   if (!guide) return { title: "Гайд не найден" };
   return {
+    alternates: { canonical: `/guides/${guide.slug}` },
     title: guide.title,
     description: guide.excerpt,
   };

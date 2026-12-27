@@ -1,3 +1,4 @@
+import { getVerifiedAiPlan } from "@/lib/ai/verified-plans";
 import type { CatalogTool } from "@/lib/catalog/types";
 import { AI_CONTENT } from "@/lib/catalog/content/ai/ai-content";
 import { ANALYTICS_CONTENT } from "@/lib/catalog/content/analytics/analytics-content";
@@ -23,7 +24,7 @@ const REGISTRY: Record<string, PlatformContent> = {
 };
 
 export function getPlatformContent(slug: string): PlatformContent | null {
-  return REGISTRY[slug] ?? null;
+  return getVerifiedAiPlan(slug)?.content ?? REGISTRY[slug] ?? null;
 }
 
 export function hasPlatformContent(slug: string): boolean {

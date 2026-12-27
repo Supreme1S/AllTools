@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, GraduationCap, TrendingUp, Zap } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, russianPlural } from "@/lib/utils";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
 import {
   type TrainingResource,
@@ -70,8 +70,8 @@ export function GuidesClient({
     <div className="page-wrap">
       <h1 className="page-title">Гайды</h1>
       <p className="page-subtitle">
-        3 уровня обучения по всем разделам платформы — от первого кошелька до
-        DeFi-тактик и ИИ-билдинга. Выбери свой уровень и начни.
+        Три уровня обучения: от первого кошелька до
+        стратегий DeFi и разработки с ИИ.
       </p>
 
       {/* Category filter tabs — 1:1 as TierListClient */}
@@ -131,7 +131,7 @@ export function GuidesClient({
                 <div className="tier-count">
                   {activeCategory
                     ? `${visible} из ${levelResources.length}`
-                    : `${levelResources.length} ресурс${levelResources.length !== 1 ? "ов" : ""}`}
+                    : `${levelResources.length} ${russianPlural(levelResources.length, ["ресурс", "ресурса", "ресурсов"])}`}
                 </div>
               </div>
               <ChevronDown size={18} className="tier-chevron" />

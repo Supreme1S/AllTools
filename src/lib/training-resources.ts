@@ -122,7 +122,7 @@ export const trainingResources: TrainingResource[] = [
     id: "tr-beginner-04",
     title: "Whiteboard Crypto",
     description:
-      "Сложные крипто-концепции объясняются белым маркером на доске: DeFi, блокчейн, токеномика. Визуально, понятно, без терминов.",
+      "Сложные понятия крипторынка объясняются белым маркером на доске: DeFi, блокчейн, токеномика. Визуально, понятно, без терминов.",
     url: "https://www.youtube.com/@WhiteboardCrypto",
     domain: "youtube.com",
     level: "beginner",
@@ -306,7 +306,7 @@ export const trainingResources: TrainingResource[] = [
     id: "tr-inter-07",
     title: "Claude Code Docs",
     description:
-      "Интерактивный AI-агент в терминале от Anthropic: установка, IDE-интеграция, best practices. Полное руководство.",
+      "Интерактивный AI-агент в терминале от Anthropic: установка, интеграция с IDE и рекомендации. Полное руководство.",
     url: "https://docs.anthropic.com/en/docs/claude-code",
     domain: "docs.anthropic.com",
     level: "intermediate",

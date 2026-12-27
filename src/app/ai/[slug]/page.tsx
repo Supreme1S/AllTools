@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getServiceBySlug } from "@/lib/catalog/queries";
 import { getPlatformContent } from "@/lib/catalog/content";
-import { AI_CONTENT } from "@/lib/catalog/content/ai/ai-content";
 import { AiDetailClient } from "./AiDetailClient";
 import type { Service } from "@/types";
 
@@ -20,12 +19,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (catalogService) {
     return {
+      alternates: { canonical: `/ai/${slug}` },
       title: `${catalogService.name} — ИИ`,
       description: aiContent?.short ?? catalogService.short_description,
     };
   }
   if (aiContent) {
     return {
+      alternates: { canonical: `/ai/${slug}` },
       title: `${slug} — ИИ`,
       description: aiContent.short,
     };

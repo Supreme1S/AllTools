@@ -1,3 +1,4 @@
+import { getVerifiedAiPlan } from "@/lib/ai/verified-plans";
 import type { CatalogTool } from "@/lib/catalog/types";
 import { normalizeCategoryKey } from "@/lib/catalog/category-labels";
 import { getPlatformContent } from "@/lib/catalog/content";
@@ -171,6 +172,8 @@ function fillTemplate(template: string, tool: CatalogTool): string {
 }
 
 export function buildShortDescription(tool: CatalogTool): string {
+  const verified = getVerifiedAiPlan(tool.slug);
+  if (verified) return verified.content.short;
   if (tool.description?.trim()) return tool.description.trim();
 
   const curated = getPlatformContent(tool.slug);
@@ -185,6 +188,8 @@ export function buildShortDescription(tool: CatalogTool): string {
 }
 
 export function buildLongDescription(tool: CatalogTool): string {
+  const verified = getVerifiedAiPlan(tool.slug);
+  if (verified) return verified.content.long;
   if (tool.description?.trim()) return tool.description.trim();
 
   const curated = getPlatformContent(tool.slug);

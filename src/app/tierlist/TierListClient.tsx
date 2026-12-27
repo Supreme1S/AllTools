@@ -6,7 +6,7 @@ import { ChevronDown, ArrowUpRight } from "lucide-react";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
 import { getTopPlatformMeta, getCategoryLabel } from "@/lib/catalog/top-platforms";
 import { TIER_COLORS } from "@/lib/constants";
-import { cn } from "@/lib/utils";
+import { cn, russianPlural } from "@/lib/utils";
 import type { TierEntry } from "@/types";
 
 type CategoryFilter = {
@@ -118,7 +118,7 @@ export function TierListClient({
                 <div className="tier-count">
                   {activeCategory
                     ? `${visible} из ${entry.services.length}`
-                    : `${entry.services.length} сервис${entry.services.length !== 1 ? "ов" : ""}`}
+                    : `${entry.services.length} ${russianPlural(entry.services.length, ["сервис", "сервиса", "сервисов"])}`}
                 </div>
               </div>
               <ChevronDown size={18} className="tier-chevron" />

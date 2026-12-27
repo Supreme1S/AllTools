@@ -473,9 +473,9 @@ export const SHORTCUT_RESULTS: QuizResult[] = [
   {
     name: "ChatGPT",
     domain: "chat.openai.com",
-    slug: "openai",
+    slug: "chatgpt",
     image: "https://www.google.com/s2/favicons?domain=chat.openai.com&sz=128",
-    why: "Универсальный чат: генерация идей, текст, код, перевод. Бесплатного тира достаточно для ежедневного общения.",
+    why: "Универсальный чат: генерация идей, текст, код, перевод. Есть бесплатный тариф с лимитами.",
   },
   {
     name: "DeepSeek",
@@ -489,7 +489,7 @@ export const SHORTCUT_RESULTS: QuizResult[] = [
     domain: "claude.ai",
     slug: "claude",
     image: "https://www.google.com/s2/favicons?domain=claude.ai&sz=128",
-    why: "Лучший для длинных вдумчивых диалогов. Бесплатный тир — десятки разговоров в день.",
+    why: "Подходит для вдумчивых диалогов и работы с текстом. На бесплатном тарифе есть лимиты.",
   },
 ];
 
@@ -582,12 +582,12 @@ export type ModelCompareEntry = {
 export const MODEL_COMPARISONS: ModelCompareEntry[] = [
   {
     task: "Текст и ресёрч",
-    best: { name: "Claude", domain: "claude.ai", price: "$20/мес", strength: "Лучший в длинных текстах и аналитике. Контекст до 200K токенов — можно скормить книгу и задавать вопросы." },
-    budget: { name: "DeepSeek", domain: "deepseek.com", price: "Бесплатно", strength: "Мощная бесплатная альтернатива. Хорош в аналитике и сложных запросах, уступает Claude в точности." },
+    best: { name: "Claude", domain: "claude.ai", price: "$20/мес", strength: "Для длинных текстов и анализа документов. Claude Pro стоит $20 в месяц в США." },
+    budget: { name: "DeepSeek", domain: "deepseek.com", price: "Бесплатно", strength: "Бесплатный чат для текстов и анализа. Критичные выводы нужно сверять с источниками." },
   },
   {
     task: "Код и разработка",
-    best: { name: "Cursor + Claude", domain: "cursor.com", price: "$20/мес", strength: "IDE с AI-агентом: автодополнение, рефакторинг, поиск по кодовой базе. Стандарт индустрии." },
+    best: { name: "Claude Code", domain: "claude.ai", price: "В Claude Pro ($20/мес в США)", strength: "Агент для работы с репозиторием: правки, поиск по коду и запуск тестов." },
     budget: { name: "GitHub Copilot Free", domain: "github.com", price: "Бесплатно", strength: "Бесплатное автодополнение в VS Code. Базовые подсказки и генерация — хватит для обучения." },
   },
   {
@@ -597,7 +597,7 @@ export const MODEL_COMPARISONS: ModelCompareEntry[] = [
   },
   {
     task: "Видео и аудио",
-    best: { name: "Runway + ElevenLabs", domain: "runwayml.com", price: "$15+ и $6+/мес", strength: "Генерация видео из текста + озвучка с клонированием голоса. Связка для создателей контента." },
+    best: { name: "Google Flow", domain: "labs.google", price: "Кредиты зависят от тарифа", strength: "Генерация видеосцен. Доступность зависит от страны и аккаунта." },
     budget: { name: "Pika + Suno", domain: "pika.art", price: "Бесплатно", strength: "Бесплатная генерация коротких видео и музыки. Достаточно для экспериментов и прототипов." },
   },
 ];
@@ -616,7 +616,7 @@ export const HOW_TO_START_STEPS: HowToStep[] = [
   {
     num: 1,
     title: "Выбери AI-модель и IDE",
-    body: "Подписка ChatGPT Plus $20/мес или Claude Pro $20/мес (год $17/мес). Бесплатно — DeepSeek, Copilot Free или Devin Desktop. Установи Cursor или VS Code — и можешь начинать писать код голосом.",
+    body: "Для старта хватит бесплатного чата и редактора. Если нужен агент для работы с проектом, сравни ChatGPT Plus и Claude Pro: оба стоят $20 в месяц в США.",
   },
   {
     num: 2,
@@ -626,7 +626,7 @@ export const HOW_TO_START_STEPS: HowToStep[] = [
   {
     num: 3,
     title: "Деплой и итерации",
-    body: "Покажи AI референсы дизайна с Dribbble или Awwwards. Он напишет код, задеплоит на Vercel и объяснит каждый шаг. Не зацикливайся на идеале — релизь MVP и улучшай.",
+    body: "Покажи ИИ примеры дизайна и опиши один рабочий сценарий. Проверь код и сборку перед публикацией. Выпусти простую версию и улучшай её по обратной связи.",
   },
 ];
 

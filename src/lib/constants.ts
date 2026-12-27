@@ -107,7 +107,7 @@ export const NAV_ITEMS = [
   {
     href: "/tools",
     label: "Каталог",
-    description: "900+ платформ: биржи, DeFi, кошельки, AI, антидетект, VPS и сервисы",
+    description: "Биржи, DeFi, кошельки, ИИ и инфраструктура",
   },
   {
     href: "/tierlist",
@@ -144,7 +144,7 @@ export const HUB_CARDS: {
     slug: "/tools",
     title: ["Каталог"],
     subtitle:
-      "900+ сервисов — биржи, DeFi, кошельки, AI, инфра. Поиск, фильтры по категориям, ссылки на каждый протокол.",
+      "Биржи, DeFi, кошельки, ИИ и инфраструктура. Поиск, фильтры и ссылки на сервисы.",
     size: "lg",
     cardClass: "hub-card-tools",
     cardDelay: "50ms",

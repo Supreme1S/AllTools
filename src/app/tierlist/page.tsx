@@ -6,6 +6,7 @@ import type { TierEntry, Service } from "@/types";
 import { TIER_CONFIG, TIER_ORDER } from "@/lib/constants";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/tierlist" },
   title: "Тир-лист",
   description:
     "Лучшие площадки по уровням S/A/B/C/D — биржи, DeFi, кошельки, аналитика, инфраструктура и AI.",

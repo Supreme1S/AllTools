@@ -4,6 +4,7 @@ import { getAllGuides } from "@/lib/mock-data";
 import { GuidesClient } from "./GuidesClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/guides" },
   title: "Гайды",
   description:
     "Лучшие обучающие ресурсы: академии, wiki, курсы и документация по крипте, DeFi, ИИ и не только.",

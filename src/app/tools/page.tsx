@@ -7,6 +7,7 @@ import {
 import { CatalogPageClient } from "./CatalogPageClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/tools" },
   title: "Каталог",
   description:
     "Биржи, DeFi, кошельки, AI и инфра — в одном каталоге. Человечные описания и прямые ссылки.",

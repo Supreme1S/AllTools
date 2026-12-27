@@ -1,3 +1,4 @@
+import { aiComparisonGuide } from "@/lib/ai/comparison-guide";
 import type { Service, Guide, ServiceEvent } from "@/types";
 
 type RawService = Omit<Service, "domain" | "outbound_url" | "image"> &
@@ -478,6 +479,7 @@ const services: Service[] = rawServices.map(normalizeService);
 const events: ServiceEvent[] = [];
 
 const guides: Guide[] = [
+  aiComparisonGuide,
   {
     id: "g1",
     slug: "koshelki-bezopasnost",
@@ -1057,7 +1059,7 @@ FDV (Fully Diluted Valuation) — рыночная цена × все токен
 | Perplexity | Поиск с живыми ссылками | Бесплатно / от $20/мес |
 | DeepSeek | Бюджетный аналог, open-source | Бесплатно |
 
-> 📌 Начните с ChatGPT или Claude. За $20/мес получаете ассистента который сэкономит десятки часов в неделю.
+> 📌 Начните с ChatGPT или Claude. За $20/мес получаете ассистента для регулярной работы с файлами, текстом и кодом.
 
 ---
 
@@ -1067,7 +1069,7 @@ FDV (Fully Diluted Valuation) — рыночная цена × все токен
 |-----------|---------|------|
 | Cursor | AI-native IDE, лучшая интеграция AI в код | Бесплатно / от $20/мес |
 | GitHub Copilot | Автодополнение в любой IDE | от $10/мес |
-| Claude Code | Автономный агент — читает проект и пишет код | API-платежи |
+| Claude Code | Автономный агент — читает проект и пишет код | В Claude Pro или через отдельно оплачиваемый API |
 
 > 📌 Solidity, Rust, Foundry, SQL — Cursor и Copilot работают со всем стеком DeFi-разработки.
 
@@ -1078,7 +1080,7 @@ FDV (Fully Diluted Valuation) — рыночная цена × все токен
 | Инструмент | Стиль | Цена |
 |-----------|-------|------|
 | Midjourney | Лучшее качество, эстетика | от $10/мес |
-| DALL-E 3 | Точное следование тексту | В ChatGPT Plus |
+| Генерация изображений ChatGPT | Точное следование тексту | В ChatGPT Plus |
 | Ideogram | Текст на изображениях | Бесплатно |
 | Canva AI | Презентации, соцсети | Бесплатно |
 

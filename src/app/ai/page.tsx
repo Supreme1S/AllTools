@@ -6,6 +6,7 @@ import {
 import { AiPageClient } from "./AiPageClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ai" },
   title: "ИИ",
   description:
     "Нейросети и AI-сервисы: чаты, код, картинки, видео, голос — подобрано под задачи.",

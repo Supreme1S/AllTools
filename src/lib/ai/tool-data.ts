@@ -1,3 +1,4 @@
+import { getVerifiedAiPlan } from "@/lib/ai/verified-plans";
 import type { PlatformContent } from "@/lib/catalog/content/types";
 import type { Service } from "@/types";
 import { resolveOutboundUrl } from "@/lib/catalog/referral-lookup";
@@ -344,13 +345,13 @@ export function getCons(slug: string, _content: PlatformContent | null): string[
   const map: Record<string, string[]> = {
     openai: [
       "Периодические ошибки и галлюцинации — всегда проверяй важные факты",
-      "Бесплатный тир с рекламой и ограниченными лимитами",
+      "Бесплатный тариф с ограниченными лимитами",
       "Конфиденциальность: не загружай чувствительные данные в публичные чаты",
-      "DALL-E уступает Midjourney в художественном качестве",
+      "Качество генерации изображений зависит от задачи",
     ],
     claude: [
       "Нет генерации изображений — только текст и код",
-      "Медленнее конкурентов на сложных reasoning-задачах",
+      "Продолжительные задачи быстрее расходуют лимит",
       "Бесплатный тир имеет строгие лимиты на количество сообщений",
       "Claude Code требует подписку Pro ($20/мес) или выше",
     ],
@@ -399,17 +400,6 @@ export function getCons(slug: string, _content: PlatformContent | null): string[
 
 export function getPricingTiers(slug: string): { name: string; price: string; features: string[] }[] {
   const map: Record<string, { name: string; price: string; features: string[] }[]> = {
-    openai: [
-      { name: "Go", price: "$8/мес", features: ["GPT-6.5 Instant", "Без рекламы", "Веб-поиск", "Ограниченная DALL-E"] },
-      { name: "Plus", price: "$20/мес", features: ["GPT-6.5 Thinking", "Deep Research", "Sora видео", "Codex", "Расширенная память", "Кастомные GPTs"] },
-      { name: "Team", price: "$25/чел/мес", features: ["Всё как Plus", "Рабочее пространство", "Админ-панель", "Без обучения на данных"] },
-      { name: "Pro", price: "$200/мес", features: ["Unlimited GPT-6.5 Pro", "o1 Pro mode", "Максимум Deep Research", "Приоритетный доступ", "Есть льготный $100/мес"] },
-    ],
-    claude: [
-      { name: "Free", price: "Бесплатно", features: ["Claude Sonnet 5.2 (стандарт)", "Haiku 5.0 (ограниченно)", "iOS/Android", "Базовое использование"] },
-      { name: "Pro", price: "$20/мес", features: ["Расширенные лимиты", "Claude Code", "Веб-поиск", "Projects", "Google Workspace"] },
-      { name: "Max", price: "$100-200/мес", features: ["5x-20x Pro лимитов", "Приоритетный доступ", "Ранний доступ к фичам", "Claude Opus 5.5"] },
-    ],
     deepseek: [
       { name: "Веб-чат", price: "Бесплатно", features: ["V5 Flash + Thinking", "Веб-поиск", "Загрузка файлов", "Контекст 1M токенов"] },
       { name: "V5 Flash API", price: "$0.14/1M токенов", features: ["1M контекст", "384K output", "Thinking mode", "Tool calling"] },
@@ -457,11 +447,6 @@ export function getPricingTiers(slug: string): { name: string; price: string; fe
       { name: "Scale", price: "$299/мес", features: ["2M кредитов", "Priority support", "Макс. качество", "Для агентств"] },
       { name: "Enterprise", price: "$990/мес", features: ["8M кредитов", "Custom voices", "Выделенный сервер", "Интеграция под ключ"] },
     ],
-    gemini: [
-      { name: "Free", price: "Бесплатно", features: ["Gemini 4.0 Flash", "15 GB хранилища", "Базовые функции", "Интеграция с Workspace"] },
-      { name: "AI Plus", price: "$4.99/мес", features: ["400 GB", "2x Free лимиты", "Gemini Omni 2.0", "200 Flow кредитов"] },
-      { name: "AI Pro", price: "$19.99/мес (Google One)", features: ["Gemini 4.0 Pro", "5 TB хранилища", "1M контекст", "Deep Research", "Veo 4.0 видео"] },
-    ],
     "github-copilot": [
       { name: "Free", price: "Бесплатно", features: ["2000 completions/мес", "Базовый чат", "Auto mode"] },
       { name: "Pro", price: "$10/мес", features: ["$15 AI-кредитов", "Все модели", "Unlimited completions", "Agent mode"] },
@@ -469,10 +454,7 @@ export function getPricingTiers(slug: string): { name: string; price: string; fe
       { name: "Max", price: "$100/мес", features: ["$200 AI-кредитов", "Максимальные лимиты", "Для full-day разработки"] },
     ],
   };
-  return map[slug] ?? [
-    { name: "Бесплатно", price: "$0", features: ["Базовые функции", "Достаточно для ознакомления"] },
-    { name: "Платный", price: "от $10/мес", features: ["Расширенные возможности", "Коммерческое использование"] },
-  ];
+  return getVerifiedAiPlan(slug)?.tiers ?? map[slug] ?? [];
 }
 
 // ═══════ DEFAULT FALLBACKS ═══════

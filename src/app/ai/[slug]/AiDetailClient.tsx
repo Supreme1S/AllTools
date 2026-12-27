@@ -1,5 +1,7 @@
 "use client";
 
+import { AI_PLANS_CHECKED, getVerifiedAiPlan } from "@/lib/ai/verified-plans";
+
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -35,9 +37,12 @@ export function AiDetailClient({
   service: Service;
   content: PlatformContent | null;
 }) {
+  const verifiedPlan = getVerifiedAiPlan(service.slug);
+  const pricing = getPricingTiers(service.slug);
   const categoryId = classifyAiTool(service);
   const categoryLabel =
     AI_CATEGORIES.find((c) => c.id === categoryId)?.label ?? "ИИ";
+  const referral = lookupReferralUrl(service.domain) ?? service.referral_url;
   const outboundUrl =
     (service.domain ? lookupReferralUrl(service.domain) : null) ??
     (service.outbound_url ||
@@ -75,10 +80,10 @@ export function AiDetailClient({
             <a
               href={outboundUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel={referral === outboundUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"}
               className="header-link header-link-active"
             >
-              Открыть
+              {referral && referral === outboundUrl ? "Партнёрская ссылка" : "Открыть"}
               <ExternalLink size={16} />
             </a>
             {service.domain && (
@@ -122,8 +127,13 @@ export function AiDetailClient({
           <h3>Стоимость</h3>
         </div>
         <div className="ai-detail-card-body">
+          {verifiedPlan ? (
+            <p>Проверено {AI_PLANS_CHECKED} по <a href={verifiedPlan.source} target="_blank" rel="noopener noreferrer">официальным условиям</a>. Цены и доступность зависят от страны.</p>
+          ) : (
+            <p>Актуальную цену и условия уточняйте на сайте сервиса.</p>
+          )}
           <div className="ai-detail-pricing-grid">
-            {getPricingTiers(service.slug).map((tier, i) => (
+            {pricing.map((tier, i) => (
               <div key={i} className="ai-detail-pricing-card">
                 <div className="ai-detail-pricing-name">{tier.name}</div>
                 <div className="ai-detail-pricing-price">{tier.price}</div>

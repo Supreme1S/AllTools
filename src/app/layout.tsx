@@ -21,9 +21,6 @@ export const metadata: Metadata = {
     template: `%s — ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: "/favicon.svg",
   },
@@ -31,7 +28,6 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} — каталог крипто-сервисов`,
     description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
-    url: "/",
     locale: "ru_RU",
     type: "website",
     // Картинку превью отдаёт app/opengraph-image.tsx (PNG 1200×630).

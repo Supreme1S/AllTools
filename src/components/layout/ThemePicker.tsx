@@ -23,6 +23,7 @@ export function ThemePicker() {
   const [scheme, setScheme] = useState<ColorScheme>("dark");
   const [mounted, setMounted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const activeTheme = useMemo(() => getThemeById(active), [active]);
@@ -63,14 +64,6 @@ export function ThemePicker() {
     }, 220);
   }
 
-  function toggleMenu() {
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-    }
-    setMenuOpen((open) => !open);
-  }
-
   function pickTheme(id: SiteThemeId) {
     if (id === active) return;
     setActive(id);
@@ -100,6 +93,13 @@ export function ThemePicker() {
       onMouseEnter={openMenu}
       onMouseLeave={scheduleCloseMenu}
       onFocusCapture={openMenu}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          event.stopPropagation();
+          trigger.current?.focus();
+          setMenuOpen(false);
+        }
+      }}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
           scheduleCloseMenu();
@@ -124,21 +124,22 @@ export function ThemePicker() {
             type="button"
             className="theme-swatch theme-swatch-current theme-swatch-trigger"
             style={{ "--swatch-color": activeTheme.swatch } as React.CSSProperties}
-            aria-label="Текущая цветовая схема"
+            ref={trigger}
+            aria-label={`Цветовая схема: ${activeTheme.id}`}
             aria-expanded={menuOpen}
-            aria-haspopup="true"
-            onClick={toggleMenu}
+            onClick={openMenu}
           />
 
-          <div className="theme-picker-menu" role="group" aria-label="Выбор цветовой схемы">
+          <div className="theme-picker-menu" role="group" aria-label="Выбор цветовой схемы" inert={!menuOpen}>
             {menuThemes.map((theme) => (
               <button
                 key={theme.id}
                 type="button"
                 className="theme-swatch theme-swatch-option"
                 style={{ "--swatch-color": theme.swatch } as React.CSSProperties}
-                aria-label="Сменить цветовую схему"
+                aria-label={`Цветовая схема: ${theme.id}`}
                 onClick={() => {
+                  trigger.current?.focus();
                   pickTheme(theme.id);
                 }}
               />

@@ -1309,7 +1309,7 @@ export const TOP_PLATFORM_ENTRIES: TopPlatformEntry[] = [
     slug: "chatgpt",
     tier: "S",
     tier_rationale:
-      "Самый популярный AI-чат в мире — GPT-4o, генерация текста, кода и изображений. Бесплатный тариф покрывает большинство задач.",
+      "ИИ-помощник OpenAI: тексты, код, изображения и анализ файлов. Есть бесплатный тариф с лимитами.",
     category: C.AI,
   },
   {
@@ -1317,7 +1317,7 @@ export const TOP_PLATFORM_ENTRIES: TopPlatformEntry[] = [
     slug: "claude",
     tier: "S",
     tier_rationale:
-      "Лучший для длинных текстов, кода и аналитики. Sonnet — топ для разработчиков. Бесплатный тариф с высокими лимитами.",
+      "ИИ-помощник для текстов, документов и кода. Pro включает Claude Code.",
     category: C.AI,
   },
   {
@@ -1325,7 +1325,7 @@ export const TOP_PLATFORM_ENTRIES: TopPlatformEntry[] = [
     slug: "deepseek",
     tier: "A",
     tier_rationale:
-      "Бесплатный китайский AI — конкурент GPT-4o. Открытый исходный код, мощный в коде, контекст 1M токенов.",
+      "ИИ-чат для текстов и программирования. Условия чата и API различаются.",
     category: C.AI,
   },
   {
@@ -1333,7 +1333,7 @@ export const TOP_PLATFORM_ENTRIES: TopPlatformEntry[] = [
     slug: "gemini",
     tier: "A",
     tier_rationale:
-      "AI от Google — бесплатный Gemini 2.5 Pro, мультимодальный, интеграция с сервисами Google.",
+      "ИИ-помощник Google для работы с текстом, изображениями и источниками.",
     category: C.AI,
   },
   {

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useCallback, useMemo, useRef } from "react";
-import { ArrowLeft, ArrowRight, X, Sparkles } from "lucide-react";
+import { useState, useCallback, useMemo, useRef, useEffect } from "react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { resolveOutboundUrl } from "@/lib/catalog/referral-lookup";
 import {
   QUIZ_Q1,
@@ -14,20 +14,12 @@ import {
   type QuizResult,
 } from "@/lib/ai/config";
 import type { Service } from "@/types";
+import { editorialQuizResults } from "@/lib/ai/editorial-quiz";
 import { AiLogoCarousel } from "./AiLogoCarousel";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
 
-type Phase = "intro" | "questions" | "results" | "loading";
+type Phase = "intro" | "questions" | "results";
 type Step = 0 | 1 | 2; // 0=Q1, 1=Q2, 2=Q3
-
-const FALLBACK_RESULTS: QuizResult[] = [
-  {
-    name: "ChatGPT",
-    domain: "chat.openai.com",
-    slug: "openai",
-    why: "Универсальный старт — от текстов до кода. Бесплатный тир с GPT-4o справляется с большинством задач. Сервис подбора временно недоступен.",
-  },
-];
 
 export function AiQuiz({
   tools,
@@ -44,129 +36,66 @@ export function AiQuiz({
   const [pulse, setPulse] = useState(false);
   const [answers, setAnswers] = useState<Partial<QuizAnswers>>({});
   const [shortcutResults, setShortcutResults] = useState(false);
-  const [aiResults, setAiResults] = useState<QuizResult[] | null>(null);
-  const [aiError, setAiError] = useState(false);
-  const abortRef = useRef<AbortController | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const closing = useRef(false);
 
   const handleClose = useCallback(() => {
-    abortRef.current?.abort();
+    if (closing.current) return;
+    closing.current = true;
+    if (timer.current) clearTimeout(timer.current);
     setLeaving(true);
-    setTimeout(onClose, 450);
+    timer.current = setTimeout(onClose, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450);
   }, [onClose]);
 
-  const handleStart = useCallback(() => {
-    setPhase("questions");
+  useEffect(() => {
+    const opener = document.activeElement;
+    closeRef.current?.focus();
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
   }, []);
 
-  const handleBack = useCallback(() => {
-    abortRef.current?.abort();
-    if (phase === "loading") {
-      setPhase("questions");
-      setStep(2);
-      return;
+  useEffect(() => {
+    if (phase === "questions" || phase === "results") {
+      dialogRef.current?.querySelector<HTMLElement>(".quiz-slide-active h3")?.focus({ preventScroll: true });
     }
+  }, [phase, step]);
+
+  const handleBack = () => {
+    if (timer.current) { clearTimeout(timer.current); timer.current = null; }
+    setPulse(false);
     if (phase === "results") {
-      setShortcutResults(false);
-      setAiResults(null);
-      setAiError(false);
       setPhase("questions");
       setStep(shortcutResults ? 0 : 2);
+      setShortcutResults(false);
+    } else if (step === 0) setPhase("intro");
+    else setStep(step === 1 ? 0 : 1);
+  };
+
+  const handleAnswer = (stepId: string, optionId: string) => {
+    if (timer.current || closing.current) return;
+    setAnswers((prev) => ({ ...prev, [stepId]: optionId }));
+    if (stepId === "task" && optionId === "chat") {
+      setShortcutResults(true);
+      setPhase("results");
       return;
     }
-    if (step === 0) {
-      setPhase("intro");
-      return;
+    const next = () => {
+      timer.current = null;
+      setPulse(false);
+      if (stepId === "task") setStep(1);
+      else if (stepId === "q2") setStep(2);
+      else setPhase("results");
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) next();
+    else {
+      setPulse(true);
+      timer.current = setTimeout(next, 220);
     }
-    if (step === 1) {
-      setStep(0);
-      return;
-    }
-    setStep(1);
-  }, [step, phase, shortcutResults]);
-
-  const callAiPersonalize = useCallback(
-    (finalAnswers: QuizAnswers) => {
-      const controller = new AbortController();
-      abortRef.current = controller;
-
-      setPhase("loading");
-      setAiError(false);
-
-      // Send all tools — AI is smart enough to pick the right ones per task+budget
-      const categoryTools = tools
-        .map((t) => ({
-          name: t.name,
-          domain: t.domain,
-          slug: t.slug,
-          short_description: t.short_description,
-          image: t.image,
-        }))
-        .slice(0, 40); // keep prompt compact (~3000 tokens max)
-
-      fetch("/api/ai/personalize", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers: finalAnswers, tools: categoryTools }),
-        signal: controller.signal,
-      })
-        .then(async (res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          if (data.results?.length) {
-            setAiResults(data.results);
-            setPhase("results");
-          } else {
-            throw new Error("No results from AI");
-          }
-        })
-        .catch((err) => {
-          if (err.name === "AbortError") return;
-          console.error("AI personalize error:", err);
-          setAiError(true);
-          setPhase("results");
-        });
-    },
-    [tools],
-  );
-
-  const handleAnswer = useCallback(
-    (stepId: string, optionId: string) => {
-      setAnswers((prev) => ({ ...prev, [stepId]: optionId }));
-
-      if (stepId === "task") {
-        if (optionId === "chat") {
-          setShortcutResults(true);
-          setPhase("results");
-          return;
-        }
-        setPulse(true);
-        setTimeout(() => {
-          setStep(1);
-          setPulse(false);
-        }, 220);
-        return;
-      }
-
-      if (stepId === "q2") {
-        setPulse(true);
-        setTimeout(() => {
-          setStep(2);
-          setPulse(false);
-        }, 220);
-        return;
-      }
-
-      if (stepId === "budget") {
-        const finalAnswers = { ...answers, budget: optionId } as QuizAnswers;
-        setPulse(true);
-        setTimeout(() => {
-          setPulse(false);
-          callAiPersonalize(finalAnswers);
-        }, 220);
-      }
-    },
-    [answers, callAiPersonalize],
-  );
+  };
 
   const task = answers.task ?? "";
   const q2Config = task && task !== "chat" ? QUIZ_Q2[task] : null;
@@ -182,9 +111,7 @@ export function AiQuiz({
   const totalSteps = 3;
   const displayResults = shortcutResults
     ? SHORTCUT_RESULTS
-    : aiResults && aiResults.length > 0
-      ? aiResults
-      : FALLBACK_RESULTS;
+    : editorialQuizResults({ task, q2: answers.q2 ?? "", budget: answers.budget ?? "" });
   const taskLabel = QUIZ_CATEGORY_LABELS[task] ?? "";
 
   const toolMap = useMemo(() => {
@@ -207,20 +134,36 @@ export function AiQuiz({
     return tool?.image ?? r.image ?? null;
   };
 
-  const isAiPowered = !shortcutResults && aiResults && aiResults.length > 0;
-
   return (
     <div
       className={`ai-quiz-overlay${leaving ? " ai-quiz-overlay-leaving" : ""}`}
     >
       <div
         className={`ai-quiz-card${phase === "intro" ? " ai-quiz-card-intro" : ""}`}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Подбор ИИ"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") { event.preventDefault(); handleClose(); }
+          if (event.key !== "Tab") return;
+          const items = [...event.currentTarget.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href]',
+          )].filter((el) => !el.closest("[inert]") && !el.classList.contains("quiz-nav-back-top-hidden"));
+          const first = items[0], last = items[items.length - 1];
+          if (event.shiftKey && (document.activeElement === first || !items.includes(document.activeElement as HTMLElement))) {
+            event.preventDefault(); last?.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault(); first?.focus();
+          }
+        }}
       >
         {/* ── NAV TOP BAR ── */}
         <div className="quiz-nav-top">
           <button
             type="button"
             className={`quiz-nav-back-top${phase === "intro" ? " quiz-nav-back-top-hidden" : ""}`}
+            disabled={phase === "intro"}
             onClick={handleBack}
           >
             <ArrowLeft size={14} /> Назад
@@ -228,6 +171,7 @@ export function AiQuiz({
           <button
             type="button"
             className="quiz-nav-skip-top"
+            ref={closeRef}
             onClick={handleClose}
           >
             <X size={14} /> Закрыть
@@ -237,20 +181,20 @@ export function AiQuiz({
         <div className="quiz-stage">
           {/* ── INTRO ── */}
           <div
+            inert={phase !== "intro"}
             className={`quiz-slide${phase === "intro" ? " quiz-slide-active" : " quiz-slide-out"}`}
           >
             <AiLogoCarousel tools={tools} />
             <h3 className="quiz-intro-title">
-              Давайте подберем ИИ для ваших задач
+              Подберём ИИ для вашей задачи
             </h3>
             <p className="quiz-intro-desc">
-              Ответьте на несколько вопросов — AI-консультант подберёт
-              инструменты персонально под вас.
+              Ответьте на несколько вопросов. Покажем редакционную подборку по задаче и бюджету.
             </p>
             <button
               type="button"
               className="header-link header-link-active quiz-start-btn"
-              onClick={handleStart}
+              onClick={() => setPhase("questions")}
             >
               Подобрать
             </button>
@@ -259,6 +203,7 @@ export function AiQuiz({
           {/* ── QUESTIONS ── */}
           {currentStep && (
             <div
+              inert={phase !== "questions"}
               className={`quiz-slide${phase === "questions" ? " quiz-slide-active" : " quiz-slide-out"}${pulse ? " quiz-slide-pulse" : ""}`}
             >
               {step >= 1 && taskLabel && (
@@ -277,7 +222,7 @@ export function AiQuiz({
                   />
                 </div>
               </div>
-              <h3 className="quiz-question">{currentStep.question}</h3>
+              <h3 className="quiz-question" tabIndex={-1}>{currentStep.question}</h3>
               <div className="quiz-options">
                 {currentStep.options.map((opt) => (
                   <button
@@ -293,61 +238,17 @@ export function AiQuiz({
             </div>
           )}
 
-          {/* ── AI LOADING ── */}
-          <div
-            className={`quiz-slide${phase === "loading" ? " quiz-slide-active" : " quiz-slide-out"}`}
-          >
-            <div className="quiz-ai-loading">
-              <div className="quiz-ai-loading-ring">
-                <div className="quiz-ai-loading-ring-inner" />
-                <div className="quiz-ai-loading-ring-glow" />
-              </div>
-              <div className="quiz-ai-loading-text">
-                <p className="quiz-ai-loading-line">Ищу лучшие инструменты</p>
-                <p className="quiz-ai-loading-line">Анализирую каталог из сотен AI</p>
-                <p className="quiz-ai-loading-line">Сверяю с вашим бюджетом</p>
-                <p className="quiz-ai-loading-line">Учитываю вашу задачу</p>
-                <p className="quiz-ai-loading-line">Сравниваю тарифы и фичи</p>
-                <p className="quiz-ai-loading-line">Проверяю реальные цены</p>
-                <p className="quiz-ai-loading-line">Фильтрую по отзывам рынка</p>
-                <p className="quiz-ai-loading-line">Ищу скрытые возможности</p>
-                <p className="quiz-ai-loading-line">Подбираю топ-3 для вас</p>
-                <p className="quiz-ai-loading-line">Учитываю лимиты бесплатных</p>
-                <p className="quiz-ai-loading-line">Смотрю Pro и Enterprise</p>
-                <p className="quiz-ai-loading-line">Проверяю совместимость</p>
-                <p className="quiz-ai-loading-line">Ищу аналоги и замены</p>
-                <p className="quiz-ai-loading-line">Финальный отбор лучших</p>
-                <p className="quiz-ai-loading-line">Готовлю рекомендации</p>
-              </div>
-            </div>
-          </div>
-
           {/* ── RESULTS ── */}
           <div
+            inert={phase !== "results"}
             className={`quiz-slide${phase === "results" ? " quiz-slide-active" : " quiz-slide-out"}`}
           >
             <div className="quiz-results-title-row">
-              <h3 className="quiz-results-title">
-                {shortcutResults
-                  ? "Лучшие для общения — бесплатно"
-                  : isAiPowered
-                    ? "AI подобрал под вашу задачу"
-                    : aiError
-                      ? "Сервис временно недоступен"
-                      : ""}
+              <h3 className="quiz-results-title" tabIndex={-1}>
+                {shortcutResults ? "Бесплатные ИИ-чаты" : "Подборка под вашу задачу"}
               </h3>
-              {isAiPowered && (
-                <span className="quiz-ai-badge">
-                  <Sparkles size={12} /> AI
-                </span>
-              )}
             </div>
-            {aiError && (
-              <p className="quiz-error-msg">
-                AI-консультант не ответил. Показываем базовую рекомендацию.
-                Попробуйте ещё раз позже.
-              </p>
-            )}
+            {!shortcutResults && <p className="quiz-intro-desc">Лимиты и цены уточняйте у сервиса; они могут зависеть от страны.</p>}
             <div className="quiz-results-grid">
               {displayResults.slice(0, 3).map((r, i) => {
                 const tool =
@@ -362,7 +263,7 @@ export function AiQuiz({
                     key={r.slug}
                     href={
                       hasPage
-                        ? `/ai/${r.slug}`
+                        ? `/ai/${tool!.slug}`
                         : resolveOutboundUrl(r.domain, `https://${r.domain}`)
                     }
                     target={hasPage ? undefined : "_blank"}

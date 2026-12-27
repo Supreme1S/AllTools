@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import { AI_COMPARISON_PATH } from "@/lib/ai/verified-plans";
 import { ArrowRight, ArrowUpRight, ExternalLink, ChevronDown } from "lucide-react";
 import { SearchField } from "@/components/search/SearchField";
 import { resolveOutboundUrl } from "@/lib/catalog/referral-lookup";
@@ -23,11 +24,6 @@ import {
 } from "@/lib/ai/config";
 import type { Service } from "@/types";
 
-/** Persists across SPA navigations but resets on full page reload.
- *  true → quiz auto-opens (fresh visit / hard refresh)
- *  false → quiz stays closed (SPA navigation from detail page) */
-let quizAutoOpen = true;
-
 export function AiPageClient({
   tools,
   featured,
@@ -37,15 +33,16 @@ export function AiPageClient({
 }) {
   const [activeCategory, setActiveCategory] = useState<AiCategoryId>("all");
   const [search, setSearch] = useState("");
-  const [quizOpen, setQuizOpen] = useState(quizAutoOpen);
+  const [quizOpen, setQuizOpen] = useState(false);
   const [guidesOpen, setGuidesOpen] = useState(false);
   const [docsOpen, setDocsOpen] = useState(false);
 
   // Lock body scroll while quiz overlay is open
   useEffect(() => {
     if (quizOpen) {
+      const previousOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
-      return () => { document.body.style.overflow = ""; };
+      return () => { document.body.style.overflow = previousOverflow; };
     }
   }, [quizOpen]);
 
@@ -66,20 +63,17 @@ export function AiPageClient({
 
   const handleCloseQuiz = useCallback(() => {
     setQuizOpen(false);
-    quizAutoOpen = false;
   }, []);
 
   const handleOpenQuiz = useCallback(() => {
-    quizAutoOpen = true;
     setQuizOpen(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }, []);
 
   const handleOpenCatalogFromQuiz = useCallback(() => {
     setQuizOpen(false);
-    quizAutoOpen = false;
     setTimeout(() => {
-      catalogRef.current?.scrollIntoView({ behavior: "smooth" });
+      catalogRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }, 500);
   }, []);
 
@@ -95,10 +89,11 @@ export function AiPageClient({
         <div className="ai-hero-left">
           <h1 className="page-title ai-title">ИИ</h1>
           <p className="page-subtitle ai-subtitle">
-            Пошаговый старт разработки с ИИ, сравнение нейросетей под задачу, подбор IDE, покупка домена и хостинга, деплой, YouTube-гайды, официальная документация и каталог из 91+ ИИ-инструментов. Всё с ценами и ссылками — одна страница вместо десяти вкладок.
+            В каталоге {tools.length.toLocaleString("ru-RU")} инструментов. Подборки для кода, видео, аналитики и других задач, а также гайды и официальная документация.
           </p>
         </div>
         <div className="ai-hero-right">
+          <Link className="header-link" href={AI_COMPARISON_PATH}>ChatGPT Plus или Google AI Pro?</Link>
           <button type="button" className="header-link header-link-active ai-retake-btn" onClick={handleOpenQuiz}>
             Подобрать ИИ под задачу
           </button>

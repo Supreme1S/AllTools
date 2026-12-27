@@ -749,7 +749,8 @@ body {
   transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .theme-picker:hover .theme-swatch-scheme,
-.theme-picker-open .theme-swatch-scheme {
+.theme-picker-open .theme-swatch-scheme,
+.theme-swatch-scheme:focus-visible {
   opacity: 1;
   transform: scale(1);
   pointer-events: auto;
@@ -2933,6 +2934,9 @@ body {
   min-width: 0;
 }
 .ai-hero-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   flex-shrink: 0;
   padding-top: 4px;
 }
@@ -2956,7 +2960,7 @@ body {
 }
 @media (max-width: 640px) {
   .ai-hero { flex-direction: column; }
-  .ai-hero-right { padding-top: 0; }
+  .ai-hero-right { padding-top: 0; max-width: 100%; }
 }
 .ai-title { margin-bottom: 12px; }
 .ai-subtitle { max-width: none; }

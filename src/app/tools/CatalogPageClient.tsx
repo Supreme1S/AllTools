@@ -6,9 +6,10 @@ import { formatCategoryTabLabel } from "@/lib/catalog/category-labels";
 import { CatalogServiceCard } from "@/components/catalog/CatalogServiceCard";
 import { SearchField } from "@/components/search/SearchField";
 import { buildHaystack, expandQuery, haystackMatches } from "@/lib/search";
+import { russianPlural } from "@/lib/utils";
 import type { Service } from "@/types";
 
-const PAGE_SIZE = 10000;
+const PAGE_SIZE = 60;
 
 export function CatalogPageClient({
   services,
@@ -88,7 +89,7 @@ export function CatalogPageClient({
       <header className="catalog-hero">
         <h1 className="page-title">Каталог</h1>
         <p className="catalog-lead">
-          {totalCount} сервисов, собранных вручную. Без мусора и партнёрских подборок — только то, чем пользуюсь сам или проверил лично.
+          {totalCount.toLocaleString("ru-RU")} {russianPlural(totalCount, ["сервис", "сервиса", "сервисов"])}. Сравнивайте описания, категории и условия. Перед регистрацией проверьте актуальные условия на сайте сервиса.
         </p>
       </header>
 
@@ -98,6 +99,7 @@ export function CatalogPageClient({
           <button
             type="button"
             className={`tab ${activeCategory === null ? "tab-active" : ""}`}
+            aria-pressed={activeCategory === null}
             onClick={() => {
               setActiveCategory(null);
               setVisibleCount(PAGE_SIZE);
@@ -110,6 +112,7 @@ export function CatalogPageClient({
               key={cat}
               type="button"
               className={`tab ${activeCategory === cat ? "tab-active" : ""}`}
+              aria-pressed={activeCategory === cat}
               onClick={() => {
                 setActiveCategory(activeCategory === cat ? null : cat);
                 setVisibleCount(PAGE_SIZE);

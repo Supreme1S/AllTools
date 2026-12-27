@@ -35,3 +35,10 @@ export function getCustodyLabel(type: string): string {
   };
   return map[type] || type;
 }
+
+const ruPluralRules = new Intl.PluralRules("ru");
+
+export function russianPlural(n: number, [one, few, many]: readonly [string, string, string]) {
+  const form = ruPluralRules.select(n);
+  return form === "one" ? one : form === "few" ? few : many;
+}
