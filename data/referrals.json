@@ -201,10 +201,10 @@
       "note": "imported (GeeLark)"
     },
     "incogniton.com": {
-      "url": "https://app.geelark.com/#/register/?invite_code=supreme",
+      "url": "https://incogniton.com/ru/aff/402",
       "status": "ready",
-      "updatedAt": "2026-06-23T14:24:22.768Z",
-      "note": "imported (Incogniton)"
+      "updatedAt": "2026-12-28T00:00:00.000+03:00",
+      "note": "Retain existing Incogniton affiliate path"
     },
     "morelogin.com": {
       "url": "https://www.morelogin.com/?from=AAoWCgKZr2wS",
@@ -279,10 +279,10 @@
       "note": "imported (Webshare)"
     },
     "hydraproxy.com": {
-      "url": "https://dashboard.proxy.market/?ref=E000190824",
-      "status": "ready",
-      "updatedAt": "2026-06-23T14:24:22.768Z",
-      "note": "imported (HydraHeaders)"
+      "url": null,
+      "status": "pending",
+      "updatedAt": "2026-12-28T00:00:00.000+03:00",
+      "note": "Removed unrelated Proxy Market referral"
     },
     "proxyline.net": {
       "url": "https://proxyline.net?ref=205457",

@@ -5,7 +5,7 @@
     "crypton": 565,
     "maxy": 504,
     "overlap_internal": 80,
-    "with_referral": 51,
+    "with_referral": 49,
     "enriched": 0,
     "manual_exchange": 10,
     "manual_kyc": 0
@@ -6006,9 +6006,9 @@
       "image": "https://s3.crypton.xyz/tools/media/images/hydraHead.png",
       "description": null,
       "website_url": "https://hydraproxy.com/hydraheaders",
-      "referral_url": "https://dashboard.proxy.market/?ref=E000190824",
-      "outbound_url": "https://dashboard.proxy.market/?ref=E000190824",
-      "referral_status": "ready",
+      "referral_url": null,
+      "outbound_url": "https://hydraproxy.com/hydraheaders",
+      "referral_status": "pending",
       "sources": [
         "crypton"
       ],
@@ -6195,8 +6195,8 @@
       "image": "https://s3.crypton.xyz/tools/media/images/Incogniton_logo.png",
       "description": null,
       "website_url": "https://incogniton.com/ru/aff/402",
-      "referral_url": "https://app.geelark.com/#/register/?invite_code=supreme",
-      "outbound_url": "https://app.geelark.com/#/register/?invite_code=supreme",
+      "referral_url": "https://incogniton.com/ru/aff/402",
+      "outbound_url": "https://incogniton.com/ru/aff/402",
       "referral_status": "ready",
       "sources": [
         "crypton"
