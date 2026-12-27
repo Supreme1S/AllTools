@@ -2,22 +2,28 @@
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowUpRight, Scale, X } from "lucide-react";
 import { filterSearch } from "@/lib/search";
 import { SearchField } from "@/components/search/SearchField";
 import { CatalogServiceCard } from "@/components/catalog/CatalogServiceCard";
 import { AI_COMPARISON_PATH } from "@/lib/ai/verified-plans";
 import { AI_CATEGORIES, AI_RESOURCE_LINKS, classifyAiTool, type AiCategoryId } from "@/lib/ai/config";
-import { AI_PROFILES, AI_TASKS, type AiProfile, type AiTask } from "@/lib/ai/selector";
+import { AI_PROFILES, type AiProfile, type AiTask } from "@/lib/ai/selector";
 import type { Service } from "@/types";
 import { ProfileDetails } from "./ProfileDetails";
 import styles from "./ai-directory.module.css";
 
-const ACCESS_FILTERS = [
-  { id: "all", label: "Любой доступ" },
-  { id: "checked", label: "Проверенные условия" },
-  { id: "free", label: "Есть бесплатный доступ" },
-] as const;
+const PURPOSES = [
+  { id: "all", label: "Все" },
+  { id: "text", label: "Тексты", task: "text", category: "text" },
+  { id: "code", label: "Код", task: "code", category: "code" },
+  { id: "research", label: "Поиск и документы", task: "research", category: "chat" },
+  { id: "image", label: "Изображения", task: "image", category: "image" },
+  { id: "video", label: "Видео", task: "video", category: "video" },
+  { id: "audio", label: "Аудио и музыка", category: "audio" },
+  { id: "productivity", label: "Продуктивность", category: "productivity" },
+] as const satisfies readonly { id: string; label: string; task?: AiTask; category?: AiCategoryId }[];
+type Purpose = typeof PURPOSES[number]["id"];
 const CHUNK = 24;
 type Entry = { slug: string; name: string; domain: string; profile?: AiProfile; service?: Service };
 
@@ -26,9 +32,8 @@ function entryCategory({ service, profile }: Entry) {
 }
 
 export function AiPageClient({ tools }: { tools: Service[] }) {
-  const [task, setTask] = useState<AiTask | "all">("all");
-  const [category, setCategory] = useState<AiCategoryId>("all");
-  const [access, setAccess] = useState<"all" | "checked" | "free">("all");
+  const [purpose, setPurpose] = useState<Purpose>("all");
+  const [freeOnly, setFreeOnly] = useState(false);
   const [search, setSearch] = useState("");
   const [visible, setVisible] = useState(CHUNK);
   const [selected, setSelected] = useState<string[]>([]);
@@ -47,15 +52,12 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
   const selection = selected.map((slug) => entries.find((entry) => entry.slug === slug)).filter((entry): entry is Entry => Boolean(entry?.profile));
 
   const matches = useMemo(() => {
-    const chosen = AI_TASKS.find((option) => option.id === task);
+    const chosen = PURPOSES.find((item) => item.id === purpose);
     return filterSearch(entries.filter((entry) => {
-      const { profile } = entry;
-      const bucket = entryCategory(entry);
-      if (chosen && (profile ? !profile.tasks.includes(chosen.id) : !bucket || !(chosen.categories as readonly AiCategoryId[]).includes(bucket))) return false;
-      if (category !== "all" && bucket !== category) return false;
-      if (access === "checked" && !profile) return false;
-      if (access === "free" && !profile?.free) return false;
-      return true;
+      const match = chosen && "category" in chosen && (
+        entryCategory(entry) === chosen.category || ("task" in chosen && entry.profile?.tasks.includes(chosen.task))
+      );
+      return (purpose === "all" || match) && (!freeOnly || entry.profile?.free);
     }), search, ({ name }) => name, (entry) => {
       const { slug, domain, profile, service } = entry;
       return [
@@ -63,11 +65,10 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
         AI_CATEGORIES.find((c) => c.id === entryCategory(entry))?.label,
       ];
     });
-  }, [entries, search, task, category, access]);
+  }, [entries, search, purpose, freeOnly]);
 
-  function selectTask(next: AiTask | "all") {
-    setTask(next);
-    setCategory("all");
+  function selectPurpose(next: Purpose) {
+    setPurpose(next);
     setVisible(CHUNK);
   }
 
@@ -87,41 +88,31 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
     <div className={`page-wrap ai-page ${styles.directory}`}>
       <header className="catalog-hero">
         <h1 className="page-title">ИИ под вашу задачу</h1>
-        <p className="catalog-lead">Выберите задачу или сравните до трёх сервисов по тарифам, API и ограничениям.</p>
+        <p className="catalog-lead">Выберите задачу или нажмите на весы на карточках, чтобы сравнить до трёх сервисов.</p>
       </header>
 
       <section className="ai-catalog-section" aria-label="Каталог ИИ">
         <div className="catalog-toolbar">
-          <div className={styles.filterRows}>
+          <div className="catalog-tabs-stage">
             <div className="tab-bar tab-bar-scroll ai-tabs" role="group" aria-label="Задачи">
-              <button type="button" className={`tab ${task === "all" ? "tab-active" : ""}`} aria-pressed={task === "all"} onClick={() => selectTask("all")}>Все задачи</button>
-              {AI_TASKS.map(({ id, label, hint }) => (
-                <button type="button" className={`tab ${task === id ? "tab-active" : ""}`} key={id}
-                  title={hint} aria-pressed={task === id} onClick={() => selectTask(task === id ? "all" : id)}>{label}</button>
-              ))}
-            </div>
-            <div className="tab-bar tab-bar-scroll ai-tabs" role="group" aria-label="Категории сервисов">
-              {AI_CATEGORIES.map(({ id, label, hint }) => (
-                <button type="button" key={id} title={hint} className={`tab ${id === category ? "tab-active" : ""}`}
-                  aria-pressed={id === category} onClick={() => { setCategory(id); setTask("all"); setVisible(CHUNK); }}>{id === "all" ? "Все категории" : label}</button>
+              {PURPOSES.map(({ id, label }) => (
+                <button type="button" className={`tab ${purpose === id ? "tab-active" : ""}`} key={id}
+                  aria-pressed={purpose === id} onClick={() => selectPurpose(id)}>{label}</button>
               ))}
             </div>
           </div>
           <div className="catalog-search-stage">
             <SearchField className="catalog-search" value={search} onChange={(value) => { setSearch(value); setVisible(CHUNK); }}
-              ariaLabel="Поиск ИИ-сервисов" phrases={["ChatGPT", "Gemini", "Claude", "NotebookLM", "DeepSeek", "Runway"]} />
+              ariaLabel="Поиск ИИ-сервисов" placeholder="Поиск ИИ-сервисов" />
           </div>
         </div>
         <div className={styles.meta}>
-          <div className={`tab-bar ${styles.accessTabs}`} role="group" aria-label="Доступ">
-            {ACCESS_FILTERS.map(({ id, label }) => (
-              <button type="button" className={`tab ${access === id ? "tab-active" : ""}`} key={id}
-                aria-pressed={access === id} onClick={() => { setAccess(id); setVisible(CHUNK); }}>{label}</button>
-            ))}
-          </div>
+          <button type="button" className={`tab ${freeOnly ? "tab-active" : ""}`} aria-pressed={freeOnly}
+            title="Показываем только сервисы с подтверждённым бесплатным доступом"
+            onClick={() => { setFreeOnly(!freeOnly); setVisible(CHUNK); }}>Есть бесплатный доступ</button>
           <p role="status">Найдено: {matches.length}</p>
-          {(task !== "all" || category !== "all" || access !== "all" || search) &&
-            <button type="button" className={styles.textButton} onClick={() => { selectTask("all"); setAccess("all"); setSearch(""); }}>Сбросить фильтры</button>}
+          {(purpose !== "all" || freeOnly || search) &&
+            <button type="button" className={styles.textButton} onClick={() => { selectPurpose("all"); setFreeOnly(false); setSearch(""); }}>Сбросить фильтры</button>}
         </div>
         <div className="catalog-card-grid">
           {matches.slice(0, visible).map((entry, index) => {
@@ -136,12 +127,12 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
             if (!profile) return <div key={slug} className={styles.cardEntry}>{card}</div>;
             return <div key={slug} className={styles.cardEntry}>
               {card}
-              <div className={styles.cardActions}>
-                <button type="button" aria-label={`Сравнить ${name}`} aria-pressed={picked}
-                  className={`tab ${picked ? "tab-active" : ""}`} onClick={() => toggle(entry)}>
-                  {picked && <Check size={15} aria-hidden />}{picked ? "В сравнении" : "Сравнить"}
-                </button>
-              </div>
+              <button type="button" className={`tab ${styles.compareIcon} ${picked ? "tab-active" : ""}`}
+                aria-label={`Сравнить ${name}`} aria-pressed={picked}
+                title={picked ? "Убрать из сравнения" : "Добавить к сравнению"}
+                onClick={() => toggle(entry)}>
+                <Scale size={19} aria-hidden />
+              </button>
             </div>;
           })}
         </div>
@@ -160,9 +151,18 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
 
       <div role="status" className={styles.srOnly}>{announcement}</div>
       {selected.length > 0 && <aside className={styles.compareBar} aria-label="Выбранные для сравнения сервисы">
-        <span><strong>Сравнение · {selected.length}/3</strong><small>{announcement.startsWith("Можно сравнить") ? announcement : selected.length < 2 ? "Добавьте ещё один сервис" : selection.map(({ name }) => name).join(" · ")}</small></span>
-        <button type="button" className={styles.textButton} onClick={() => { setSelected([]); setAnnouncement("Сравнение очищено"); }}>Очистить</button>
-        <button type="button" className={styles.primary} disabled={selected.length < 2} onClick={() => compareRef.current?.showModal()}>Открыть</button>
+        <div className={styles.compareBarHeader}>
+          <strong><Scale size={17} aria-hidden /> Сравнение · {selected.length}/3</strong>
+          <div className={styles.compareBarActions}>
+            <button type="button" className={styles.textButton} onClick={() => { setSelected([]); setAnnouncement("Сравнение очищено"); }}>Очистить</button>
+            <button type="button" className={styles.primary} disabled={selected.length < 2} onClick={() => compareRef.current?.showModal()}>Открыть</button>
+          </div>
+        </div>
+        <ul className={styles.compareNames} aria-label="Выбранные сервисы">
+          {selection.map(({ slug, name }) => <li key={slug}>{name}</li>)}
+        </ul>
+        {selected.length === 1 && <small>Добавьте ещё один сервис</small>}
+        {announcement.startsWith("Можно сравнить") && <small>{announcement}</small>}
       </aside>}
       <dialog className={styles.compareDialog} ref={compareRef} aria-labelledby="ai-compare-dialog-heading">
         <div className={styles.dialogHead}>

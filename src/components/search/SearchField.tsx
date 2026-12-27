@@ -25,6 +25,7 @@ type SearchFieldProps = {
   className?: string;
   ariaLabel?: string;
   phrases?: readonly string[];
+  placeholder?: string;
 };
 
 export function SearchField({
@@ -34,11 +35,12 @@ export function SearchField({
   className,
   ariaLabel = "Поиск",
   phrases = SEARCH_DEMO_PHRASES,
+  placeholder,
 }: SearchFieldProps) {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [focused, setFocused] = useState(false);
-  const typewriter = useTypewriterPlaceholder(phrases, !focused && !value);
+  const typewriter = useTypewriterPlaceholder(phrases, !placeholder && !focused && !value);
 
   const expanded = focused || Boolean(value);
 
@@ -84,7 +86,7 @@ export function SearchField({
       </button>
 
       <div className="search-pill-body">
-        {!focused && !value && (
+        {!placeholder && !focused && !value && (
           <span className="search-pill-typewriter" aria-hidden>
             {typewriter}
             <span className="search-pill-caret" />
@@ -95,6 +97,7 @@ export function SearchField({
           ref={inputRef}
           id={inputId}
           type="search"
+          placeholder={placeholder}
           enterKeyHint="search"
           autoComplete="off"
           spellCheck={false}

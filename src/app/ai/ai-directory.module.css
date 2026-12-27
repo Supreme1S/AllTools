@@ -1,15 +1,29 @@
-.directory { padding-bottom: 112px; }
-.filterRows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; width: 100%; }
-.filterRows :global(.tab-bar) { margin: 0; min-width: 0; }
-@media (min-width: 768px) { .filterRows :global(.tab-bar) { flex-wrap: wrap; } }
+.directory { padding-bottom: 176px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0 16px; }
 .meta p { color: var(--c-text-dim); font-size: .85rem; margin: 0; }
-.meta .accessTabs { margin: 0; }
-.cardEntry { break-inside: avoid; }
-.cardEntry:has(.cardActions) { margin-bottom: 16px; }
-.cardEntry:has(.cardActions) :global(.catalog-card-shell) { margin-bottom: 6px; }
-.cardActions { display: flex; justify-content: flex-end; }
-.cardActions :global(.tab) { display: inline-flex; gap: 6px; align-items: center; min-height: 36px; }
+.cardEntry { position: relative; break-inside: avoid; }
+.cardEntry:has(.compareIcon) :global(.catalog-card-head) { padding-inline-end: 46px; }
+.cardEntry:has(.compareIcon) :global(.catalog-card-corner) { display: none; }
+.cardEntry .compareIcon {
+  position: absolute;
+  inset-block-start: 13px;
+  inset-inline-end: 13px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--c-text);
+  background: var(--c-card);
+}
+.cardEntry .compareIcon[aria-pressed="true"] {
+  color: var(--accent-text);
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 15%, var(--c-card));
+}
+.compareIcon:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .resources { margin-top: 20px; padding: 10px 0; }
 .sources { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; }
 .sources a { display: inline-flex; gap: 3px; align-items: center; text-decoration: underline; text-underline-offset: .2em; }
@@ -21,10 +35,13 @@
 .compareCard h3 { margin: 0; font-size: 1.03rem; font-weight: 700; }
 .resources summary { cursor: pointer; }
 .resources .sources { margin-top: 12px; }
-.compareBar { z-index: 20; position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(660px, calc(100% - 24px)); display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--c-divider); border-radius: 14px; background: var(--c-bg); box-shadow: 0 12px 36px #0005; }
-.compareBar > span { flex: 1; min-width: 0; }
-.compareBar strong { display: block; font-size: .9rem; }
-.compareBar small { display: block; opacity: .8; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.compareBar { z-index: 20; position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(660px, calc(100% - 24px)); display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--c-divider); border-radius: 14px; background: var(--c-bg); box-shadow: 0 12px 36px #0005; }
+.compareBarHeader, .compareBarActions { display: flex; align-items: center; gap: 10px; }
+.compareBarHeader { justify-content: space-between; flex-wrap: wrap; }
+.compareBar strong { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; }
+.compareBar small { display: block; opacity: .8; }
+.compareNames { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
+.compareNames li { border: 1px solid var(--c-divider); border-radius: 999px; padding: 3px 8px; font-size: .76rem; overflow-wrap: anywhere; max-width: 100%; }
 .compareDialog { position: fixed; inset: 0; margin: auto; width: min(960px, calc(100% - 24px)); max-width: none; max-height: 87vh; overflow: auto; padding: 18px; border-radius: 16px; background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-divider); }
 .compareDialog::backdrop { background: rgb(0 0 0 / .62); }
 .dialogHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 14px; }

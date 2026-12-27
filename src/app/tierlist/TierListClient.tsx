@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
 import { getCategoryLabel } from "@/lib/catalog/top-platforms";
-import { TIERLIST_CATEGORY_CRITERIA, TIERLIST_LABELS, TIERLIST_REVIEW_DATE, type TierlistTier } from "@/lib/catalog/tierlist-review";
+import { TIERLIST_CATEGORY_CRITERIA, TIERLIST_LABELS, type TierlistTier } from "@/lib/catalog/tierlist-review";
 import styles from "./tierlist.module.css";
 import { TIER_COLORS } from "@/lib/constants";
 import { cn, russianPlural } from "@/lib/utils";
@@ -30,11 +30,7 @@ export function TierListClient({
   );
 
   const [search, setSearch] = useState("");
-  const [reviewedOnly, setReviewedOnly] = useState(false);
-  const scopeTiers = reviewedOnly
-    ? tiers.map((entry) => ({ ...entry, services: entry.services.filter((service) => service.review.source) }))
-    : tiers;
-  const displayedTiers = scopeTiers.map((entry) => ({
+  const displayedTiers = tiers.map((entry) => ({
     ...entry,
     services: filterSearch(
       entry.services.filter((service) => !activeCategory || service.category === activeCategory),
@@ -69,13 +65,7 @@ export function TierListClient({
     )).map((entry) => entry.tier) : []));
   };
 
-  const totalServices = scopeTiers.reduce((s, t) => s + t.services.length, 0);
-
-  const reviewedCount = tiers.reduce((sum, tier) => sum + tier.services.filter((service) => service.review.source).length, 0);
-  const toggleReviewedOnly = () => {
-    if (!reviewedOnly) setOpenTiers(new Set(tiers.map((entry) => entry.tier)));
-    setReviewedOnly(!reviewedOnly);
-  };
+  const totalServices = tiers.reduce((s, t) => s + t.services.length, 0);
 
   return (
     <div className="page-wrap">
@@ -95,15 +85,6 @@ export function TierListClient({
         <SearchField value={search} onChange={updateSearch}
           ariaLabel="Поиск в тир-листе" phrases={["Bybit", "кошелёк", "ончейн-аналитика"]} />
       </div>
-      {reviewedCount > 0 && (
-        <div className={styles.reviewBar}>
-          <label className={styles.toggle}>
-            <input type="checkbox" checked={reviewedOnly} onChange={toggleReviewedOnly} />
-            Только с первоисточником ({reviewedCount})
-          </label>
-          <span>Обновлено <time dateTime={TIERLIST_REVIEW_DATE}>27 декабря 2026</time></span>
-        </div>
-      )}
       {/* Category filter tabs */}
       <div className="tab-bar tierlist-tab-bar" role="group" aria-label="Категории рейтинга">
         <button
@@ -115,7 +96,7 @@ export function TierListClient({
           Все ({totalServices})
         </button>
         {categories.map((cat) => {
-          const count = scopeTiers.reduce(
+          const count = tiers.reduce(
             (s, t) =>
               s +
               t.services.filter((svc) => svc.category === cat.key)
@@ -137,8 +118,8 @@ export function TierListClient({
         })}
       </div>
 
-      {(search.trim() || reviewedOnly || activeCategory) && <p className="section-search-summary" role="status">Найдено в тир-листе: {matchCount}</p>}
-      {matchCount === 0 && <p className="catalog-empty">Ничего не найдено. Измените запрос, категорию или снимите фильтр первоисточников.</p>}
+      {(search.trim() || activeCategory) && <p className="section-search-summary" role="status">Найдено в тир-листе: {matchCount}</p>}
+      {matchCount === 0 && <p className="catalog-empty">Ничего не найдено. Попробуйте другой запрос или выберите «Все».</p>}
       {displayedTiers.map((entry) => {
         const { services } = entry;
         const colors = TIER_COLORS[entry.tier];
