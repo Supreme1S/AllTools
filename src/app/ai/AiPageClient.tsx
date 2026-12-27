@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { useDirectoryView, updateView } from "@/hooks/useDirectoryView";
 import Link from "next/link";
 import { ArrowUpRight, Scale, X } from "lucide-react";
 import { filterSearch } from "@/lib/search";
@@ -32,11 +33,15 @@ function entryCategory({ service, profile }: Entry) {
 }
 
 export function AiPageClient({ tools }: { tools: Service[] }) {
-  const [purpose, setPurpose] = useState<Purpose>("all");
-  const [freeOnly, setFreeOnly] = useState(false);
-  const [search, setSearch] = useState("");
-  const [visible, setVisible] = useState(CHUNK);
-  const [selected, setSelected] = useState<string[]>([]);
+  const params = useDirectoryView();
+  const purpose = PURPOSES.find((item) => item.id === params.get("task"))?.id ?? "all";
+  const freeOnly = params.get("free") === "1";
+  const search = params.get("q") ?? "";
+  const count = Number(params.get("show"));
+  const visible = Number.isSafeInteger(count) ? Math.max(CHUNK, Math.min(count, tools.length + AI_PROFILES.length)) : CHUNK;
+  const selected = [...new Set(params.get("compare")?.split(","))]
+    .filter((slug) => AI_PROFILES.some((profile) => profile.slug === slug)).slice(0, 3);
+  const setSelected = (slugs: string[]) => updateView({ compare: slugs.join(",") });
   const [announcement, setAnnouncement] = useState("");
   const compareRef = useRef<HTMLDialogElement>(null);
 
@@ -68,18 +73,17 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
   }, [entries, search, purpose, freeOnly]);
 
   function selectPurpose(next: Purpose) {
-    setPurpose(next);
-    setVisible(CHUNK);
+    updateView({ task: next === "all" ? null : next, show: null });
   }
 
   function toggle(entry: Entry) {
     if (selected.includes(entry.slug)) {
-      setSelected((previous) => previous.filter((slug) => slug !== entry.slug));
+      setSelected(selected.filter((slug) => slug !== entry.slug));
       setAnnouncement(`${entry.name} убран из сравнения`);
     } else if (selected.length >= 3) {
       setAnnouncement("Можно сравнить не больше трёх сервисов. Сначала уберите один.");
     } else {
-      setSelected((previous) => [...previous, entry.slug]);
+      setSelected([...selected, entry.slug]);
       setAnnouncement(`${entry.name} добавлен к сравнению`);
     }
   }
@@ -102,18 +106,19 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
             </div>
           </div>
           <div className="catalog-search-stage">
-            <SearchField className="catalog-search" value={search} onChange={(value) => { setSearch(value); setVisible(CHUNK); }}
+            <SearchField className="catalog-search" value={search} onChange={(value) => { updateView({ q: value, show: null }); }}
               ariaLabel="Поиск ИИ-сервисов" placeholder="Поиск ИИ-сервисов" />
           </div>
         </div>
         <div className={styles.meta}>
           <button type="button" className={`tab ${freeOnly ? "tab-active" : ""}`} aria-pressed={freeOnly}
-            title="Показываем только сервисы с подтверждённым бесплатным доступом"
-            onClick={() => { setFreeOnly(!freeOnly); setVisible(CHUNK); }}>Есть бесплатный доступ</button>
+            title="Фильтр доступен для сервисов с заполненной карточкой сравнения"
+            onClick={() => { updateView({ free: freeOnly ? null : "1", show: null }); }}>Есть бесплатный доступ</button>
           <p role="status">Найдено: {matches.length}</p>
           {(purpose !== "all" || freeOnly || search) &&
-            <button type="button" className={styles.textButton} onClick={() => { selectPurpose("all"); setFreeOnly(false); setSearch(""); }}>Сбросить фильтры</button>}
+            <button type="button" className={styles.textButton} onClick={() => { updateView({ task: null, free: null, q: null, show: null }); }}>Сбросить фильтры</button>}
         </div>
+        {freeOnly && <p className="catalog-lead">Только сервисы с описанным бесплатным тарифом. Условия API смотрите отдельно.</p>}
         <div className="catalog-card-grid">
           {matches.slice(0, visible).map((entry, index) => {
             const { slug, name, domain, profile, service } = entry;
@@ -138,7 +143,7 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
         </div>
         {!matches.length && <p className="catalog-empty">Ничего не найдено. Попробуйте поменять задачу или очистить поиск.</p>}
         {visible < matches.length && <div className="catalog-load-more"><button type="button" className="catalog-load-more-btn"
-          onClick={() => setVisible((previous) => previous + CHUNK)}>Показать ещё {Math.min(CHUNK, matches.length - visible)}</button></div>}
+          onClick={() => updateView({ show: String(visible + CHUNK) })}>Показать ещё {Math.min(CHUNK, matches.length - visible)}</button></div>}
       </section>
 
       <details className={styles.resources}>
@@ -159,7 +164,12 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
           </div>
         </div>
         <ul className={styles.compareNames} aria-label="Выбранные сервисы">
-          {selection.map(({ slug, name }) => <li key={slug}>{name}</li>)}
+          {selection.map((entry) => (
+            <li key={entry.slug}>
+              <button type="button" aria-label={`Убрать ${entry.name} из сравнения`}
+                onClick={() => toggle(entry)}>{entry.name} <X size={14} aria-hidden /></button>
+            </li>
+          ))}
         </ul>
         {selected.length === 1 && <small>Добавьте ещё один сервис</small>}
         {announcement.startsWith("Можно сравнить") && <small>{announcement}</small>}
