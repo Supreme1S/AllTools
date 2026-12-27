@@ -21,7 +21,7 @@ export interface TokenTransfer {
 /** Сколько записей берём за раз и сколько страниц готовы пролистать. */
 const PAGE_SIZE = 1000;
 const MAX_PAGES = 2;
-const FETCH_TIMEOUT_MS = 12000;
+const FETCH_TIMEOUT_MS = 4500;
 
 interface RawTransfer {
   contractAddress?: string;
@@ -81,6 +81,41 @@ export interface TransferHistory {
   status: "read" | "limited" | "unavailable";
 }
 
+type ExplorerItem = {
+  from?: { hash?: string };
+  to?: { hash?: string };
+  token?: { address_hash?: string; decimals?: string; type?: string };
+  total?: { value?: string; decimals?: string };
+  timestamp?: string;
+  transaction_hash?: string;
+};
+
+// Last resort when the legacy endpoint is unavailable. A truncated page
+// provides evidence of receipts but cannot establish absence of activity.
+async function recentTransfers(host: string, address: string): Promise<TransferHistory> {
+  try {
+    const payload = await fetchJson(`${host}/api/v2/addresses/${address}/token-transfers?type=ERC-20&filter=to`) as {
+      items?: ExplorerItem[]; next_page_params?: unknown;
+    };
+    if (!Array.isArray(payload.items)) throw Error("Missing transfer list");
+    let partial = payload.next_page_params !== null;
+    const transfers: TokenTransfer[] = [];
+    for (const item of payload.items) {
+      const row = normalizeRow({
+        contractAddress: item.token?.address_hash, from: item.from?.hash, to: item.to?.hash,
+        value: item.total?.value, tokenDecimal: item.total?.decimals ?? item.token?.decimals,
+        timeStamp: String(Date.parse(item.timestamp ?? "") / 1000), hash: item.transaction_hash,
+      });
+      if (!row || row.to !== address.toLowerCase() || item.token?.type !== "ERC-20") partial = true;
+      else transfers.push(row);
+    }
+    if (!transfers.length && partial) throw Error("Incomplete transfer list");
+    return { transfers, status: partial ? "limited" : "read" };
+  } catch {
+    return { transfers: [], status: "unavailable" };
+  }
+}
+
 /**
  * Переводы токенов адреса, от старых к новым.
  *
@@ -124,6 +159,7 @@ export async function fetchTokenTransfers(
     if (rows === null && page === 1 && etherscanKey && chain.blockscout) {
       return fetchTokenTransfers(chain, address, null);
     }
+    if (rows === null && page === 1 && chain.blockscout) return recentTransfers(chain.blockscout, address);
     if (rows === null) return { transfers: collected, status: collected.length ? "limited" : "unavailable" };
 
     for (const row of rows) {

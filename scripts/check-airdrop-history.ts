@@ -23,6 +23,13 @@ test("empty, failed and mixed histories remain distinct", async (t) => {
   globalThis.fetch = async (input) => {
     const url = String(input);
     if (mode === "offline" || url.includes("etherscan.io")) throw Error("offline");
+    if (mode === "recent") {
+      if (!url.includes("/token-transfers?")) throw Error("old endpoint unavailable");
+      return Response.json({ items: [{
+        from: { hash: from }, to: { hash: to }, token: { address_hash: row.contractAddress, type: "ERC-20" },
+        total: { decimals: row.tokenDecimal, value: row.value }, timestamp: "2020-09-17T00:00:00Z",
+      }], next_page_params: { index: 1 } });
+    }
     if (url.includes("/api/v2/addresses/")) {
       return Response.json({ is_contract: mode === "mixed" && url.endsWith(from), name: "MerkleDistributor" });
     }
@@ -45,6 +52,10 @@ test("empty, failed and mixed histories remain distinct", async (t) => {
   assert.equal(ordinary.hits.length, 0);
   assert.ok(ordinary.excludedTokens?.includes("Uniswap"));
   assert.equal((await fetchTokenTransfers(EVM_CHAINS[0]!, to, "fixture")).status, "read");
+  mode = "recent";
+  const recent = await fetchTokenTransfers(EVM_CHAINS[0]!, to, null);
+  assert.equal(recent.status, "limited");
+  assert.equal(recent.transfers[0]?.value, BigInt(row.value));
   mode = "mixed";
   const mixed = await buildWalletReport([to]);
   assert.deepEqual(mixed.hits.map((hit) => [hit.kind, hit.amount]), [["candidate", 400]]);

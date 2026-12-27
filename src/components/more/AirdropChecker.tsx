@@ -548,7 +548,7 @@ export function AirdropChecker() {
                 <summary>Какие кампании не удалось проверить ({report.unavailableCampaigns.length})</summary>
                 <p>{report.unavailableCampaigns.join(", ")}</p>
               </details>}
-              {!isDemo && <p className="drop-fineprint">Охват: поддерживаемые EVM-сети, каталог известных токенов, не больше первых 2 000 записей на сеть и адрес. Solana, TON и другие не-EVM-сети не проверяются.</p>}
+              {!isDemo && <p className="drop-fineprint">Охват: поддерживаемые EVM-сети, каталог известных токенов, до 2 000 записей на сеть и адрес. Резервный источник возвращает последнюю страницу поступлений. Если есть продолжение, история отмечена как частичная. Solana, TON и другие не-EVM-сети не проверяются.</p>}
             </div>
           )}
 
