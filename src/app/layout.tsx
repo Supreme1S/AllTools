@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import { SITE_NAME } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -81,6 +82,7 @@ export default function RootLayout({
         <Header />
         <main className="flex flex-1 flex-col min-h-0">{children}</main>
         <Footer />
+        <SiteAnalytics />
       </body>
     </html>
   );

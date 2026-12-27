@@ -21,6 +21,7 @@
     "referrals:fix": "tsx scripts/fix-and-import-platforms-csv.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "2.0.1",
     "clsx": "^2.1.1",
     "geist": "^1.7.2",
     "lucide-react": "^1.21.0",
