@@ -180,6 +180,21 @@ export const TIERLIST_CATEGORY_CRITERIA: Readonly<Record<string, string>> = {
 // Local card placement has priority over inherited tiers; all other explicit placements
 // are supplied by the category review. New placements need a reader-facing reason.
 export const TIERLIST_PLACEMENTS: Readonly<Record<string, Placement>> = {
+  pendle: {
+    tier: "A",
+    scenario: "Управление доходностью в DeFi",
+    rationale: "Подходит тем, кто хочет отдельно управлять будущим доходом. Для простого размещения средств придётся дополнительно разбираться в сроках и ликвидности PT и YT.",
+  },
+  keplr: {
+    tier: "B",
+    scenario: "Переводы между сетями по IBC",
+    rationale: "Полезен опытным пользователям IBC, которым нужен ручной выбор канала. При обычном переводе внутри одной сети это преимущество не пригодится.",
+  },
+  onekey: {
+    tier: "B",
+    scenario: "Аппаратное хранение",
+    rationale: "Хороший вариант для редких подписей, если ищете устройство без аккумулятора. При выборе между версиями Pure важно не перепутать прошивки.",
+  },
   metamask: {
     tier: "A",
     scenario: "Подключение к dApps и работа с несколькими сетями",

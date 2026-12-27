@@ -840,7 +840,7 @@ export const TOP_PLATFORM_ENTRIES: TopPlatformEntry[] = [
     slug: "hydraheaders",
     tier: "C",
     tier_rationale:
-      "Нишевый прокси-сервис с ограниченным пулом IP. Полезен для узких задач, но не универсален.",
+      "Менеджер профилей для тестирования сайта с разными настройками прокси.",
     category: C.TOOLS,
   },
   {

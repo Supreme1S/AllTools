@@ -266,7 +266,7 @@ export const CRYPTO_TIER_FACTS: Record<string, CryptoTierFact> = {
   },
   onekey: {
     source: "https://help.onekey.so/en/articles/17673493-onekey-product-lineup-what-s-currently-available",
-    fact: "OneKey отдельно перечисляет доступные модели аппаратных кошельков.",
+    fact: "У OneKey Classic 1S Pure нет аккумулятора. Вариант BTC-Only поставляется с прошивкой для Bitcoin.",
     check: "Совместимость конкретной модели с сетью и приложением, способ подключения и порядок восстановления.",
   },
   tangem: {
