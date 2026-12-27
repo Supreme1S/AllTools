@@ -2,16 +2,18 @@
 
 import { SearchField } from "@/components/search/SearchField";
 import { filterSearch } from "@/lib/search";
-import { useState, useCallback } from "react";
-import { Sword, Gift, Calculator, Newspaper } from "lucide-react";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { Sword, Gift, Calculator, Newspaper, Fingerprint } from "lucide-react";
 import { TradingCalc } from "@/components/more/TradingCalc";
 import { ProjectBattle } from "@/components/more/ProjectBattle";
 import { CryptoNews } from "@/components/more/CryptoNews";
 import { AirdropChecker } from "@/components/more/AirdropChecker";
+import { SignalQuiz } from "@/components/more/SignalQuiz";
+import styles from "@/components/more/Playground.module.css";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/types";
 
-type TileId = "battle" | "drops" | "calc" | "news" | null;
+type TileId = "battle" | "drops" | "calc" | "news" | "quiz" | null;
 
 const BATTLE_TILES = [
   {
@@ -26,9 +28,9 @@ const BATTLE_TILES = [
   {
     id: "drops" as const,
     icon: Gift,
-    title: "Чекер аирдропов",
+    title: "История аирдропов",
     subtitle: "История раздач токенов по публичному адресу EVM-кошелька.",
-    keywords: "airdrop дроп раздача кошелек проверка eligibility",
+    keywords: "airdrop дроп раздача кошелек публичный адрес чекер демо wrapped",
     cardClass: "hub-card-drops",
     cardDelay: "0.32s",
   },
@@ -49,6 +51,15 @@ const BATTLE_TILES = [
     keywords: "рынок пресс релиз forklog incrypted beincrypto happycoin rss",
     cardClass: "hub-card-news",
     cardDelay: "0.52s",
+  },
+  {
+    id: "quiz" as const,
+    icon: Fingerprint,
+    title: "Криптодетектив",
+    subtitle: "Четыре дела: отличи сигнал от шума и проверь свою криптонасмотренность.",
+    keywords: "квиз тест викторина игра криптан мошенники скам риск детектив",
+    cardClass: styles.playTile,
+    cardDelay: "0.15s",
   },
 ];
 
@@ -114,6 +125,7 @@ function RevealSection({ id, tools }: { id: TileId; tools: Service[] }) {
         {id === "drops" && <AirdropChecker />}
         {id === "calc" && <TradingCalc />}
         {id === "news" && <CryptoNews />}
+        {id === "quiz" && <SignalQuiz />}
       </div>
     </div>
   );
@@ -125,9 +137,22 @@ export function MoreClient({ tools }: { tools: Service[] }) {
   const tiles = filterSearch(BATTLE_TILES, search, (tile) => tile.title, (tile) => [tile.subtitle, tile.keywords]);
   const shownTile = tiles.some((tile) => tile.id === activeTile) ? activeTile : null;
 
+  const region = useRef<HTMLDivElement>(null);
+  const jumpRequested = useRef(false);
   const openTile = useCallback((id: TileId) => {
-    setActiveTile((prev) => (prev === id ? null : id));
+    jumpRequested.current = id !== null;
+    setActiveTile(id);
   }, []);
+
+  useEffect(() => {
+    if (!shownTile || !jumpRequested.current || !region.current) return;
+    jumpRequested.current = false;
+    region.current.focus({ preventScroll: true });
+    region.current.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }, [shownTile]);
 
   return (
     <div className="page-wrap">
@@ -135,35 +160,28 @@ export function MoreClient({ tools }: { tools: Service[] }) {
 
       <div className="section-search">
         <SearchField value={search} onChange={setSearch}
-          onSubmit={() => { if (tiles.length === 1) setActiveTile(tiles[0].id); }}
-          ariaLabel="Поиск инструментов во вкладке Ещё" phrases={["калькулятор", "аирдроп", "новости"]} />
+          onSubmit={() => { if (tiles.length === 1) openTile(tiles[0].id); }}
+          ariaLabel="Поиск инструментов во вкладке Ещё" phrases={["аирдроп", "криптодетектив", "новости"]} />
       </div>
       {search.trim() && <p className="section-search-summary" role="status">Найдено инструментов: {tiles.length}</p>}
       {tiles.length === 0 && <p className="catalog-empty">В этой вкладке нет такого инструмента.</p>}
-      <div className="hub-grid more-hub-grid">
-        <div className="hub-row hub-row-top">
-          {tiles.slice(0, 2).map((tile) => (
-            <MoreHubTile
-              key={tile.id}
-              tile={tile}
-              isActive={shownTile === tile.id}
-              onClick={() => openTile(tile.id)}
-            />
-          ))}
-        </div>
-        <div className="hub-row hub-row-bottom">
-          {tiles.slice(2).map((tile) => (
-            <MoreHubTile
-              key={tile.id}
-              tile={tile}
-              isActive={shownTile === tile.id}
-              onClick={() => openTile(tile.id)}
-            />
-          ))}
-        </div>
+      <div className={cn("hub-grid more-hub-grid", styles.tileRows)}>
+        {Array.from({ length: Math.ceil(tiles.length / 2) }, (_, row) => (
+          <div key={row} className={cn("hub-row", row === 0 ? "hub-row-top" : "hub-row-bottom")}>
+            {tiles.slice(row * 2, row * 2 + 2).map((tile) => (
+              <MoreHubTile
+                key={tile.id}
+                tile={tile}
+                isActive={shownTile === tile.id}
+                onClick={() => openTile(shownTile === tile.id ? null : tile.id)}
+              />
+            ))}
+          </div>
+        ))}
       </div>
 
-      <div id="more-selected-tool" hidden={!shownTile} role="region" aria-labelledby={shownTile ? `more-tile-${shownTile}` : undefined}>
+      <div id="more-selected-tool" hidden={!shownTile} role="region" ref={region}
+        tabIndex={-1} className={styles.resultAnchor} aria-labelledby={shownTile ? `more-tile-${shownTile}` : undefined}>
         {shownTile && <RevealSection key={shownTile} id={shownTile} tools={tools} />}
       </div>
     </div>

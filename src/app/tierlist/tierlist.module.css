@@ -1,0 +1,71 @@
+.method {
+  border: 1px solid var(--c-border, #555);
+  border-radius: 0.9rem;
+  padding: 0.8rem 1rem;
+  margin-block: 0 1rem;
+  background: var(--c-surface, transparent);
+}
+.method summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.method div {
+  padding-top: 0.65rem;
+  line-height: 1.55;
+  max-width: 72ch;
+}
+.method p + p { margin-top: 0.45rem; }
+.reviewBar {
+  display: flex;
+  gap: 0.45rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--c-text-dim, inherit);
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.toggle input {
+  inline-size: 1rem;
+  block-size: 1rem;
+  accent-color: var(--c-accent, #69c4e3);
+}
+.card { min-width: 0; height: 100%; }
+.cardLink:hover, .source:hover { text-decoration: underline; }
+.method summary:focus-visible, .cardLink:focus-visible, .source:focus-visible, .toggle input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.review, .unreviewed {
+  display: grid;
+  gap: 0.45rem;
+  margin-block: 0.7rem 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.review p:last-child, .unreviewed { color: var(--c-text-dim, inherit); }
+.verified {
+  font-size: 0.76rem;
+  font-weight: 650;
+  color: var(--c-accent, #69c4e3);
+}
+.cardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+  margin-top: auto;
+  font-size: 0.78rem;
+}
+.source { display: inline-flex; gap: 0.15rem; align-items: center; }
+@media (max-width: 480px) {
+  .reviewBar { justify-content: flex-start; }
+}

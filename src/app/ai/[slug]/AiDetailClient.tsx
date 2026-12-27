@@ -20,6 +20,9 @@ import { classifyAiTool, AI_CATEGORIES } from "@/lib/ai/config";
 import { getServiceLink, SERVICE_STATUS } from "@/lib/catalog/service-link";
 import { getEditorialOverride } from "@/lib/catalog/editorial";
 import type { Service } from "@/types";
+import { AI_PROFILES } from "@/lib/ai/selector";
+import { resolveOutboundUrl } from "@/lib/catalog/referral-lookup";
+import { ProfileDetails } from "../ProfileDetails";
 import {
   getUseCases,
   getQuickStart,
@@ -38,15 +41,19 @@ export function AiDetailClient({
   service: Service;
   content: PlatformContent | null;
 }) {
+  const profile = AI_PROFILES.find((item) => item.slug === service.slug);
   const verifiedPlan = getVerifiedAiPlan(service.slug);
-  const pricing = getPricingTiers(service.slug);
-  const categoryId = classifyAiTool(service);
+  const pricing = verifiedPlan ? getPricingTiers(service.slug) : [];
+  const categoryId = profile?.category ?? classifyAiTool(service);
   const categoryLabel =
     AI_CATEGORIES.find((c) => c.id === categoryId)?.label ?? "ИИ";
   const revision = getEditorialOverride(service.slug);
-  const link = getServiceLink(service, getOutboundUrl(service.slug, service.domain));
+  const profileLink = profile && resolveOutboundUrl(profile.domain, profile.url);
+  const link = profile && profileLink && !service.editorial_status && !service.referral_url
+    ? { href: profileLink, label: profileLink === profile.url ? "Открыть сервис" : "Партнёрская ссылка", rel: profileLink === profile.url ? "noopener noreferrer" : "sponsored noopener noreferrer" }
+    : getServiceLink(service, getOutboundUrl(service.slug, service.domain));
   const description =
-    content?.long ?? service.long_description ?? service.short_description;
+    profile?.summary ?? content?.long ?? service.long_description ?? service.short_description;
 
   return (
     <div className="page-wrap ai-detail-page">
@@ -60,14 +67,14 @@ export function AiDetailClient({
         <div className="ai-detail-header-row">
           <div className="ai-detail-header-left">
             <ProtocolIcon
-              name={service.name}
+              name={profile?.name ?? service.name}
               image={service.image}
               domain={service.domain}
               size={56}
               className="ai-detail-header-icon"
             />
             <div className="ai-detail-header-text">
-              <h1 className="ai-detail-title">{service.name}</h1>
+              <h1 className="ai-detail-title">{profile?.name ?? service.name}</h1>
               <span className="catalog-card-category ai-detail-badge">
                 {categoryLabel}
               </span>
@@ -100,7 +107,13 @@ export function AiDetailClient({
         )}
       </header>
 
-      {revision && Boolean(content?.warnings?.length) && (
+      {profile && (
+        <section className="ai-detail-card ai-detail-full" aria-label="Тариф и ограничения">
+          <div className="ai-detail-card-head"><DollarSign size={18} /><h3>Тариф, API и доступность</h3></div>
+          <div className="ai-detail-card-body"><ProfileDetails profile={profile} /></div>
+        </section>
+      )}
+      {!profile && revision && Boolean(content?.warnings?.length) && (
         <div className="ai-detail-card ai-detail-full">
           <div className="ai-detail-card-head"><AlertTriangle size={18} /><h3>Ограничения</h3></div>
           <div className="ai-detail-card-body">
@@ -108,7 +121,7 @@ export function AiDetailClient({
           </div>
         </div>
       )}
-      {!revision && <>
+      {!profile && !revision && <>
       {/* 2. Возможности и задачи — merged use-cases + highlight */}
       <div className="ai-detail-card ai-detail-capabilities">
         <div className="ai-detail-card-head">
@@ -140,9 +153,9 @@ export function AiDetailClient({
           {verifiedPlan ? (
             <p>Проверено {AI_PLANS_CHECKED} по <a href={verifiedPlan.source} target="_blank" rel="noopener noreferrer">официальным условиям</a>. Цены и доступность зависят от страны.</p>
           ) : (
-            <p>Актуальную цену и условия уточняйте на сайте сервиса.</p>
+            <p>Актуальные тарифы, лимиты и страны для этой карточки пока не сверены. Уточните условия на официальном сайте сервиса.</p>
           )}
-          <div className="ai-detail-pricing-grid">
+          {pricing.length > 0 && <div className="ai-detail-pricing-grid">
             {pricing.map((tier, i) => (
               <div key={i} className="ai-detail-pricing-card">
                 <div className="ai-detail-pricing-name">{tier.name}</div>
@@ -157,7 +170,7 @@ export function AiDetailClient({
                 </ul>
               </div>
             ))}
-          </div>
+          </div>}
         </div>
       </div>
 
@@ -228,7 +241,7 @@ export function AiDetailClient({
 
       </>}
       {/* 7. Факты */}
-      {(content?.facts ?? []).length > 0 && (
+      {!profile && (content?.facts ?? []).length > 0 && (
         <div className="ai-detail-card ai-detail-full">
           <div className="ai-detail-card-head">
             <Zap size={18} />

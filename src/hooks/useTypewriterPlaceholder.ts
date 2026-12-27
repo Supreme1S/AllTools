@@ -19,6 +19,7 @@ export function useTypewriterPlaceholder(
       return;
     }
 
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let phraseIdx = 0;
     let timeout: ReturnType<typeof setTimeout>;
 
@@ -47,9 +48,24 @@ export function useTypewriterPlaceholder(
       }
     }
 
-    timeout = setTimeout(() => typePhrase(phrases[0], 0), 500);
+    function updateMotion() {
+      clearTimeout(timeout);
+      phraseIdx = 0;
+      if (motion.matches || document.hidden) {
+        setText(phrases[0]);
+        return;
+      }
+      timeout = setTimeout(() => typePhrase(phrases[0], 0), 500);
+    }
 
-    return () => clearTimeout(timeout);
+    updateMotion();
+    motion.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateMotion);
+    return () => {
+      clearTimeout(timeout);
+      motion.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateMotion);
+    };
   }, [active, phrases]);
 
   return text;

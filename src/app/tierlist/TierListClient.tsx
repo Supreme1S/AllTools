@@ -6,10 +6,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
-import { getTopPlatformMeta, getCategoryLabel } from "@/lib/catalog/top-platforms";
+import { getCategoryLabel } from "@/lib/catalog/top-platforms";
+import { TIERLIST_LABELS, TIERLIST_REVIEW_DATE, type TierlistTier } from "@/lib/catalog/tierlist-review";
+import styles from "./tierlist.module.css";
 import { TIER_COLORS } from "@/lib/constants";
 import { cn, russianPlural } from "@/lib/utils";
-import type { TierEntry } from "@/types";
 
 type CategoryFilter = {
   key: string;
@@ -19,11 +20,9 @@ type CategoryFilter = {
 export function TierListClient({
   tiers,
   categories,
-  labels,
 }: {
-  tiers: TierEntry[];
+  tiers: TierlistTier[];
   categories: CategoryFilter[];
-  labels: Record<string, string>;
 }) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [openTiers, setOpenTiers] = useState<Set<string>>(
@@ -31,15 +30,18 @@ export function TierListClient({
   );
 
   const [search, setSearch] = useState("");
-  const displayedTiers = tiers.map((entry) => ({
+  const [reviewedOnly, setReviewedOnly] = useState(false);
+  const scopeTiers = reviewedOnly
+    ? tiers.map((entry) => ({ ...entry, services: entry.services.filter((service) => service.review) }))
+    : tiers;
+  const displayedTiers = scopeTiers.map((entry) => ({
     ...entry,
     services: filterSearch(
-      entry.services.filter((service) => !activeCategory || getTopPlatformMeta(service.domain)?.category === activeCategory),
+      entry.services.filter((service) => !activeCategory || service.category === activeCategory),
       search,
       (service) => service.name,
       (service) => [
-        service.slug, service.domain, service.category, service.short_description,
-        getTopPlatformMeta(service.domain)?.tier_rationale,
+        service.slug, service.domain, getCategoryLabel(service.category), service.review?.fact, service.review?.check,
       ],
     ),
   })).filter((entry) => entry.services.length);
@@ -63,24 +65,44 @@ export function TierListClient({
     const nextCategory = category === activeCategory ? null : category;
     setActiveCategory(nextCategory);
     setOpenTiers(new Set(search.trim() ? tiers.map((entry) => entry.tier) : nextCategory ? tiers.filter((entry) => entry.services.some(
-      (service) => getTopPlatformMeta(service.domain)?.category === nextCategory,
+      (service) => service.category === nextCategory,
     )).map((entry) => entry.tier) : []));
   };
 
-  const totalServices = tiers.reduce((s, t) => s + t.services.length, 0);
+  const totalServices = scopeTiers.reduce((s, t) => s + t.services.length, 0);
+
+  const reviewedCount = tiers.reduce((sum, tier) => sum + tier.services.filter((service) => service.review).length, 0);
+  const toggleReviewedOnly = () => {
+    if (!reviewedOnly) setOpenTiers(new Set(tiers.map((entry) => entry.tier)));
+    setReviewedOnly(!reviewedOnly);
+  };
 
   return (
     <div className="page-wrap">
       <h1 className="page-title">Тир-лист</h1>
       <p className="page-subtitle">
-        Редакционный рейтинг от S до D: биржи, DeFi, кошельки,
-        инфраструктура и ИИ. Закрытые, сворачивающие работу и неподтверждённые
-        сервисы в рейтинг не входят. Уровень не гарантирует безопасность.
+        Редакционная подборка сервисов. Сравнивайте тиры внутри одной категории:
+        S у кошелька и S у биржи означают разные задачи, а не одинаковый уровень риска.
       </p>
+      <details className={styles.method}>
+        <summary>Как читать тир-лист</summary>
+        <div>
+          <p>Тиры обозначают, с каких вариантов редакция предлагает начать сравнение. Это не баллы, не аудит безопасности и не обещание доходности.</p>
+          <p>При выборе смотрите на подходящие функции, затраты и доступность, хранение средств и условия выхода. Для биржи проверяйте пару и регион, для DeFi — контракт и параметры залога, для ИИ — конкретную модель и тариф.</p>
+          <p>Пометка «Функции сверены» относится только к фактам под карточкой, а не ко всей площадке. Остальные позиции остаются в подборке без заявления о свежей проверке. Закрытые, сворачивающие работу и неподтверждённые в каталоге сервисы исключены.</p>
+        </div>
+      </details>
 
       <div className="section-search">
         <SearchField value={search} onChange={updateSearch}
           ariaLabel="Поиск в тир-листе" phrases={["Bybit", "кошелёк", "ончейн-аналитика"]} />
+      </div>
+      <div className={styles.reviewBar}>
+        <label className={styles.toggle}>
+          <input type="checkbox" checked={reviewedOnly} onChange={toggleReviewedOnly} />
+          Только с первоисточником ({reviewedCount})
+        </label>
+        <span>Сверено <time dateTime={TIERLIST_REVIEW_DATE}>27 декабря 2026</time></span>
       </div>
       {/* Category filter tabs */}
       <div className="tab-bar tierlist-tab-bar" role="group" aria-label="Категории рейтинга">
@@ -93,14 +115,14 @@ export function TierListClient({
           Все ({totalServices})
         </button>
         {categories.map((cat) => {
-          const count = tiers.reduce(
+          const count = scopeTiers.reduce(
             (s, t) =>
               s +
-              t.services.filter((svc) => getTopPlatformMeta(svc.domain)?.category === cat.key)
+              t.services.filter((svc) => svc.category === cat.key)
                 .length,
             0,
           );
-          if (count === 0) return null;
+          if (count === 0 && activeCategory !== cat.key) return null;
           return (
             <button
               type="button"
@@ -115,8 +137,8 @@ export function TierListClient({
         })}
       </div>
 
-      {search.trim() && <p className="section-search-summary" role="status">Найдено в тир-листе: {matchCount}</p>}
-      {matchCount === 0 && <p className="catalog-empty">Ничего не найдено в тир-листе. Попробуйте другой запрос или выберите «Все».</p>}
+      {(search.trim() || reviewedOnly || activeCategory) && <p className="section-search-summary" role="status">Найдено в тир-листе: {matchCount}</p>}
+      {matchCount === 0 && <p className="catalog-empty">Ничего не найдено. Измените запрос, категорию или снимите фильтр первоисточников.</p>}
       {displayedTiers.map((entry) => {
         const { services } = entry;
         const colors = TIER_COLORS[entry.tier];
@@ -150,10 +172,10 @@ export function TierListClient({
               </span>
               <span className="tier-info">
                 <span className="tier-name block">
-                  {labels[entry.tier] || entry.tier}
+                  {TIERLIST_LABELS[entry.tier].title}
                 </span>
                 <span className="tier-count block">
-                  {services.length} {russianPlural(services.length, ["сервис", "сервиса", "сервисов"])}
+                  {services.length} {russianPlural(services.length, ["сервис", "сервиса", "сервисов"])} · {TIERLIST_LABELS[entry.tier].detail}
                 </span>
               </span>
               <ChevronDown size={18} className="tier-chevron" aria-hidden />
@@ -165,55 +187,35 @@ export function TierListClient({
             >
               <div className="tier-body-clip">
               <div className="catalog-card-grid tierlist-grid">
-                {services.map((s, i) => {
-                  const meta = getTopPlatformMeta(s.domain);
-                  return (
-                    <Link
-                      key={s.id}
-                      href={`/tools/${s.slug}`}
-                      className={cn(
-                        "catalog-card-shell catalog-card-enter",
-                        `stagger-${Math.min(i + 1, 12)}`,
+                {services.map((service) => (
+                  <article key={service.id} className={cn("catalog-card tier-catalog-card", styles.card)}>
+                    <div className="catalog-card-head">
+                      <ProtocolIcon name={service.name} image={service.image} domain={service.domain} size={48} className="catalog-card-icon" />
+                      <div className="catalog-card-head-text">
+                        <h2 className="catalog-card-name">
+                          <Link href={`/tools/${service.slug}`} className={styles.cardLink}>{service.name}</Link>
+                        </h2>
+                        <p className="catalog-card-domain">{getCategoryLabel(service.category)}</p>
+                      </div>
+                    </div>
+                    {service.review ? (
+                      <div className={styles.review}>
+                        <span className={styles.verified}>Функции сверены</span>
+                        <p>{service.review.fact}</p>
+                        <p><strong>Перед выбором:</strong> {service.review.check}</p>
+                      </div>
+                    ) : (
+                      <p className={styles.unreviewed}>Редакционная позиция · свежая сверка не отмечена.</p>
+                    )}
+                    <div className={styles.cardFoot}>
+                      {service.review && (
+                        <a href={service.review.source} target="_blank" rel="noopener noreferrer" aria-label={`Первоисточник: ${service.name} (откроется в новой вкладке)`} className={styles.source}>
+                          Первоисточник <ArrowUpRight size={13} aria-hidden />
+                        </a>
                       )}
-                    >
-                      <article className="catalog-card tier-catalog-card">
-                          <div className="catalog-card-head">
-                            <ProtocolIcon
-                              name={s.name}
-                              image={s.image}
-                              domain={s.domain}
-                              size={52}
-                              className="catalog-card-icon"
-                            />
-                            <div className="catalog-card-head-text">
-                              <h2 className="catalog-card-name">{s.name}</h2>
-                              {meta?.category && (
-                                <p className="catalog-card-domain">
-                                  {getCategoryLabel(meta.category)}
-                                </p>
-                              )}
-                            </div>
-                            <ArrowUpRight
-                              size={18}
-                              className="catalog-card-corner"
-                              aria-hidden
-                            />
-                          </div>
-
-                          <p className="catalog-card-desc">
-                            {meta?.tier_rationale || s.short_description}
-                          </p>
-
-                          <div className="catalog-card-foot">
-                            <span className="catalog-card-category">
-                              {entry.tier}-тир
-                            </span>
-                            <span className="catalog-card-link">Подробнее</span>
-                          </div>
-                        </article>
-                    </Link>
-                  );
-                })}
+                    </div>
+                  </article>
+                ))}
               </div>
               </div>
             </div>

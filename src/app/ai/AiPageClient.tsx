@@ -1,495 +1,197 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState, useEffect } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { AI_COMPARISON_PATH } from "@/lib/ai/verified-plans";
-import { ArrowRight, ArrowUpRight, ExternalLink, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Check, Code2, Film, Image, Search, Type, X } from "lucide-react";
 import { filterSearch } from "@/lib/search";
 import { SearchField } from "@/components/search/SearchField";
-import { resolveOutboundUrl } from "@/lib/catalog/referral-lookup";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
-import { AiQuiz } from "@/components/ai/AiQuiz";
-import {
-  AI_CATEGORIES,
-  AI_IDE_TOOLS,
-  AI_RESOURCE_LINKS,
-  classifyAiTool,
-  DEPLOY_DOMAINS,
-  DEPLOY_HOSTING,
-  DEPLOY_INSPIRATION,
-  getAiCategoryCounts,
-  HOW_TO_START_STEPS,
-  MODEL_COMPARISONS,
-  YOUTUBE_GUIDES_ALL,
-  type AiCategoryId,
-} from "@/lib/ai/config";
+import { getServiceLink, SERVICE_STATUS } from "@/lib/catalog/service-link";
+import { resolveOutboundUrl } from "@/lib/catalog/referral-lookup";
+import { AI_COMPARISON_PATH } from "@/lib/ai/verified-plans";
+import { AI_CATEGORIES, AI_RESOURCE_LINKS, classifyAiTool, type AiCategoryId } from "@/lib/ai/config";
+import { AI_PROFILES, AI_SELECTOR_CHECKED, AI_TASKS, type AiProfile, type AiTask } from "@/lib/ai/selector";
 import type { Service } from "@/types";
+import { ProfileDetails } from "./ProfileDetails";
+import styles from "./ai-directory.module.css";
 
-export function AiPageClient({
-  tools,
-  featured,
-}: {
-  tools: Service[];
-  featured: Service[];
-}) {
-  const [activeCategory, setActiveCategory] = useState<AiCategoryId>("all");
+const taskIcons = { text: Type, code: Code2, research: Search, image: Image, video: Film };
+const CHUNK = 24;
+type Entry = { slug: string; name: string; domain: string; profile?: AiProfile; service?: Service };
+
+function entryCategory({ service, profile }: Entry) {
+  return profile?.category ?? (service ? classifyAiTool(service) : undefined);
+}
+
+function officialLink({ service, profile }: Entry) {
+  if (service?.editorial_status) return getServiceLink(service);
+  if (service?.referral_url && service.outbound_url) return { href: service.outbound_url, rel: "sponsored noopener noreferrer", label: "Партнёрская ссылка" };
+  if (!profile) return null;
+  const href = resolveOutboundUrl(profile.domain, profile.url);
+  return { href, rel: href === profile.url ? "noopener noreferrer" : "sponsored noopener noreferrer", label: href === profile.url ? "Открыть сервис" : "Партнёрская ссылка" };
+}
+
+export function AiPageClient({ tools }: { tools: Service[] }) {
+  const [task, setTask] = useState<AiTask | "all">("all");
+  const [category, setCategory] = useState<AiCategoryId>("all");
+  const [access, setAccess] = useState<"all" | "checked" | "free">("all");
   const [search, setSearch] = useState("");
-  const [quizOpen, setQuizOpen] = useState(false);
-  const [guidesOpen, setGuidesOpen] = useState(false);
-  const [docsOpen, setDocsOpen] = useState(false);
+  const [visible, setVisible] = useState(CHUNK);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [announcement, setAnnouncement] = useState("");
+  const compareRef = useRef<HTMLDialogElement>(null);
 
-  // Lock body scroll while quiz overlay is open
-  useEffect(() => {
-    if (quizOpen) {
-      const previousOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => { document.body.style.overflow = previousOverflow; };
+  const entries = useMemo<Entry[]>(() => {
+    const bySlug = new Map(tools.map((service) => [service.slug, service]));
+    const curated = AI_PROFILES.map((profile) => ({ slug: profile.slug, name: profile.name, domain: profile.domain, profile, service: bySlug.get(profile.slug) }));
+    const curatedSlugs = new Set(curated.map((entry) => entry.slug));
+    return [...curated, ...tools.filter((service) => !curatedSlugs.has(service.slug)).map((service) => ({
+      slug: service.slug, name: service.name, domain: service.domain, service,
+    }))];
+  }, [tools]);
+
+  const selection = selected.map((slug) => entries.find((entry) => entry.slug === slug)).filter((entry): entry is Entry => Boolean(entry?.profile));
+
+  const matches = useMemo(() => {
+    const chosen = AI_TASKS.find((option) => option.id === task);
+    return filterSearch(entries.filter((entry) => {
+      const { profile } = entry;
+      const bucket = entryCategory(entry);
+      if (chosen && (profile ? !profile.tasks.includes(chosen.id) : !bucket || !(chosen.categories as readonly AiCategoryId[]).includes(bucket))) return false;
+      if (category !== "all" && bucket !== category) return false;
+      if (access === "checked" && !profile) return false;
+      if (access === "free" && !profile?.free) return false;
+      return true;
+    }), search, ({ name }) => name, (entry) => {
+      const { slug, domain, profile, service } = entry;
+      return [
+        slug, domain, profile?.summary, profile?.models, profile?.plan, service?.short_description, service?.long_description,
+        AI_CATEGORIES.find((c) => c.id === entryCategory(entry))?.label,
+      ];
+    });
+  }, [entries, search, task, category, access]);
+
+  function selectTask(next: AiTask | "all") {
+    setTask(next);
+    setCategory("all");
+    setVisible(CHUNK);
+  }
+
+  function toggle(entry: Entry) {
+    if (selected.includes(entry.slug)) {
+      setSelected((previous) => previous.filter((slug) => slug !== entry.slug));
+      setAnnouncement(`${entry.name} убран из сравнения`);
+    } else if (selected.length >= 3) {
+      setAnnouncement("Можно сравнить не больше трёх сервисов. Сначала уберите один.");
+    } else {
+      setSelected((previous) => [...previous, entry.slug]);
+      setAnnouncement(`${entry.name} добавлен к сравнению`);
     }
-  }, [quizOpen]);
-
-  const catalogRef = useRef<HTMLElement>(null);
-
-  const categoryCounts = useMemo(() => getAiCategoryCounts(tools), [tools]);
-
-  const filtered = useMemo(() => filterSearch(
-    tools.filter((s) => activeCategory === "all" || classifyAiTool(s) === activeCategory),
-    search,
-    (s) => s.name,
-    (s) => [s.slug, s.domain, s.short_description, s.long_description, AI_CATEGORIES.find((c) => c.id === classifyAiTool(s))?.label],
-  ), [tools, activeCategory, search]);
-
-  const handleCloseQuiz = useCallback(() => {
-    setQuizOpen(false);
-  }, []);
-
-  const handleOpenQuiz = useCallback(() => {
-    setQuizOpen(true);
-    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-  }, []);
-
-  const handleOpenCatalogFromQuiz = useCallback(() => {
-    setQuizOpen(false);
-    setTimeout(() => {
-      catalogRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-    }, 500);
-  }, []);
+  }
 
   return (
-    <div className="page-wrap ai-page">
-      {/* QUIZ OVERLAY */}
-      {quizOpen && (
-        <AiQuiz tools={tools} onClose={handleCloseQuiz} openCatalog={handleOpenCatalogFromQuiz} />
-      )}
+    <div className={`page-wrap ai-page ${styles.directory}`}>
+      <header className={styles.hero}>
+        <div>
+          <p className={styles.eyebrow}>КАТАЛОГ НЕЙРОСЕТЕЙ</p>
+          <h1 className="page-title">ИИ под вашу задачу</h1>
+          <p className={styles.lead}>Выберите, что хотите сделать, и сравните до трёх сервисов по тарифам, API и ограничениям.</p>
+        </div>
+        <Link className={styles.guideLink} href={AI_COMPARISON_PATH}><BookOpen size={17} aria-hidden /> ChatGPT Plus или Google AI Pro? <ArrowRight size={16} aria-hidden /></Link>
+      </header>
 
-      {/* HERO */}
-      <div className="ai-hero">
-        <div className="ai-hero-left">
-          <h1 className="page-title ai-title">ИИ</h1>
-          <p className="page-subtitle ai-subtitle">
-            В каталоге {tools.length.toLocaleString("ru-RU")} инструментов. Подборки для кода, видео, аналитики и других задач, а также гайды и официальная документация.
-          </p>
-        </div>
-        <div className="ai-hero-right">
-          <Link className="header-link" href={AI_COMPARISON_PATH}>ChatGPT Plus или Google AI Pro?</Link>
-          <button type="button" className="header-link header-link-active ai-retake-btn" onClick={handleOpenQuiz}>
-            Подобрать ИИ под задачу
-          </button>
-        </div>
-      </div>
-
-      {/* 1. СРЕДА И ОБУЧЕНИЕ */}
-      <section className="ai-section" aria-labelledby="ai-learn-heading">
-        <div className="ai-section-head">
-          <h2 id="ai-learn-heading" className="ai-section-title">
-            Как начать разрабатывать
-          </h2>
-          <p className="ai-section-desc">
-            Пошаговые инструкции для старта — от выбора AI-модели до деплоя первого проекта.
-          </p>
-        </div>
-
-        {/* How to start — 3 steps */}
-        <div className="ai-howto-grid">
-          {HOW_TO_START_STEPS.map((s) => (
-            <div key={s.num} className="ai-howto-card">
-              <div className="ai-howto-num">{s.num}</div>
-              <div className="ai-howto-text">
-                <h3 className="ai-howto-title">{s.title}</h3>
-                <p className="ai-howto-body">{s.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+      <section className={styles.tasks} aria-label="Быстрый выбор по задаче">
+        {AI_TASKS.map(({ id, label, hint }) => {
+          const Icon = taskIcons[id];
+          return <button type="button" className={styles.task} key={id} aria-pressed={task === id} onClick={() => selectTask(task === id ? "all" : id)}>
+            <Icon size={21} aria-hidden /><strong>{label}</strong><span>{hint}</span>
+          </button>;
+        })}
       </section>
 
-      {/* 2. ВЫБОР AI ПОД ЗАДАЧУ */}
-      <section className="ai-section" aria-labelledby="ai-compare-heading">
-        <div className="ai-section-head">
-          <h2 id="ai-compare-heading" className="ai-section-title">
-            Выбор AI под задачу
-          </h2>
-          <p className="ai-section-desc">
-            Универсального ИИ не существует. Под каждую задачу — своя модель.
-          </p>
+      <section className={`ai-catalog-section ${styles.catalog}`} aria-labelledby="ai-directory-heading">
+        <h2 id="ai-directory-heading">Каталог</h2>
+        <div className={styles.filters}>
+          <div className={styles.search}>
+            <SearchField className="catalog-search" value={search} onChange={(value) => { setSearch(value); setVisible(CHUNK); }} ariaLabel="Поиск ИИ-сервисов" phrases={["ChatGPT", "Gemini", "Claude", "NotebookLM", "DeepSeek", "Runway"]} />
+          </div>
+          <label>Категория
+            <select aria-label="Категория" value={category} onChange={(event) => { setCategory(event.target.value as AiCategoryId); setTask("all"); setVisible(CHUNK); }}>
+              {AI_CATEGORIES.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+            </select>
+          </label>
+          <label>Доступ
+            <select aria-label="Доступ" value={access} onChange={(event) => { setAccess(event.target.value as typeof access); setVisible(CHUNK); }}>
+              <option value="all">Любой</option>
+              <option value="checked">С проверенными условиями</option>
+              <option value="free">Есть бесплатный доступ</option>
+            </select>
+          </label>
         </div>
-        <div className="ai-compare-grid">
-          {MODEL_COMPARISONS.map((m) => (
-            <div key={m.task} className="ai-compare-card">
-              <h3 className="ai-compare-task">{m.task}</h3>
-              <div className="ai-compare-row">
-                <div className="ai-compare-label">Лучший</div>
-                <div className="ai-compare-info">
-                  <div className="ai-compare-name">
-                    <ProtocolIcon name={m.best.name} domain={m.best.domain} size={44} priority />
-                    {m.best.name}
-                  </div>
-                  <div className="ai-compare-price">{m.best.price}</div>
-                  <p className="ai-compare-strength">{m.best.strength}</p>
+        <div className={styles.meta}>
+          <p role="status">Найдено: {matches.length}{task !== "all" && ` · ${AI_TASKS.find(({id}) => id === task)?.label}`}</p>
+          {(task !== "all" || category !== "all" || access !== "all" || search) && <button type="button" className={styles.textButton} onClick={() => { selectTask("all"); setAccess("all"); setSearch(""); }}>Сбросить фильтры</button>}
+        </div>
+        <div className={styles.grid}>
+          {matches.slice(0, visible).map((entry) => {
+            const { slug, name, domain, profile, service } = entry;
+            const picked = selected.includes(slug);
+            const outbound = officialLink(entry);
+            const detail = `/ai/${slug}`;
+            return (
+              <article className={styles.card} key={slug}>
+                <div className={styles.cardHead}>
+                  <ProtocolIcon name={name} image={service?.image} domain={domain} size={38} />
+                  <div><h3><Link href={detail}>{name}</Link></h3><span>{domain}</span></div>
                 </div>
-              </div>
-              <div className="ai-compare-row">
-                <div className="ai-compare-label ai-compare-label-budget">Бюджет</div>
-                <div className="ai-compare-info">
-                  <div className="ai-compare-name">
-                    <ProtocolIcon name={m.budget.name} domain={m.budget.domain} size={44} priority />
-                    {m.budget.name}
-                  </div>
-                  <div className="ai-compare-price">{m.budget.price}</div>
-                  <p className="ai-compare-strength">{m.budget.strength}</p>
+                <p>{profile?.summary ?? service?.short_description}</p>
+                <div className={styles.tags}>
+                  {profile ? <>
+                    <span>{profile.free ? "Есть бесплатный доступ" : "Платный"}</span>
+                    <time dateTime={AI_SELECTOR_CHECKED}>Проверено 27.12.2026</time>
+                  </> : service?.editorial_status ? <span>{SERVICE_STATUS[service.editorial_status]}</span> : null}
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. IDE для AI-разработки */}
-      <section className="ai-section" aria-labelledby="ai-ide-heading">
-        <div className="ai-section-head">
-          <h2 id="ai-ide-heading" className="ai-section-title">
-            IDE для AI-разработки
-          </h2>
-          <p className="ai-section-desc">
-            Среда, в которой ИИ-агент понимает ваш код и пишет его вместе с вами.
-          </p>
-        </div>
-
-        <div className="ai-ide-grid">
-          {AI_IDE_TOOLS.map((tool) => (
-            <a
-              key={tool.name}
-              href={resolveOutboundUrl(tool.domain, tool.url)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ai-ide-card"
-            >
-              <ProtocolIcon name={tool.name} domain={tool.domain} size={48} priority />
-              <span className="ai-ide-name">{tool.name}</span>
-              <span className="ai-ide-price">{tool.price}</span>
-              <ExternalLink size={14} className="ai-ide-icon" />
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. ДЕПЛОЙ В ПРОДАКШЕН */}
-      <section className="ai-section" aria-labelledby="ai-deploy-heading">
-        <div className="ai-section-head">
-          <h2 id="ai-deploy-heading" className="ai-section-title">
-            Как запустить проект
-          </h2>
-          <p className="ai-section-desc">
-            От домена до хостинга и дизайн-вдохновения. Для бэкенда —
-            VDS из{" "}
-            <Link href="/tools?q=vps" className="ai-inline-link">
-              каталога
-            </Link>
-            .
-          </p>
-        </div>
-
-        <div className="ai-deploy-columns">
-          <div className="ai-deploy-col">
-            <div className="ai-deploy-col-inner">
-            <h3 className="ai-subsection-title">Домены</h3>
-            <div className="ai-deploy-list">
-              {DEPLOY_DOMAINS.map((d) => (
-                <a
-                  key={d.name}
-                  href={resolveOutboundUrl(d.domain, d.url)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ai-deploy-card"
-                >
-                  <div className="ai-deploy-card-head">
-                    <span className="ai-deploy-name">
-                      <ProtocolIcon name={d.name} domain={d.domain} size={44} priority />
-                      {d.name}
-                    </span>
-                    <span className="ai-deploy-price">{d.price}</span>
-                  </div>
-                  <p className="ai-deploy-note">{d.note}</p>
-                </a>
-              ))}
-            </div>
-            </div>
-          </div>
-          <div className="ai-deploy-col">
-            <div className="ai-deploy-col-inner">
-            <h3 className="ai-subsection-title">Хостинг и деплой</h3>
-            <div className="ai-deploy-list">
-              {DEPLOY_HOSTING.map((d) => (
-                <a
-                  key={d.name}
-                  href={resolveOutboundUrl(d.domain, d.url)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ai-deploy-card"
-                >
-                  <div className="ai-deploy-card-head">
-                    <span className="ai-deploy-name">
-                      <ProtocolIcon name={d.name} domain={d.domain} size={44} priority />
-                      {d.name}
-                    </span>
-                    <span className="ai-deploy-price">{d.price}</span>
-                  </div>
-                  <p className="ai-deploy-note">{d.note}</p>
-                </a>
-              ))}
-            </div>
-            </div>
-          </div>
-          <div className="ai-deploy-col">
-            <div className="ai-deploy-col-inner">
-            <h3 className="ai-subsection-title">Дизайн-вдохновение</h3>
-            <div className="ai-deploy-list">
-              {DEPLOY_INSPIRATION.map((d) => (
-                <a
-                  key={d.name}
-                  href={resolveOutboundUrl(d.domain, d.url)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ai-deploy-card"
-                >
-                  <div className="ai-deploy-card-head">
-                    <span className="ai-deploy-name">
-                      <ProtocolIcon name={d.name} domain={d.domain} size={44} priority />
-                      {d.name}
-                    </span>
-                    <span className="ai-deploy-price">{d.price}</span>
-                  </div>
-                  <p className="ai-deploy-note">{d.note}</p>
-                </a>
-              ))}
-            </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Гайды и документация */}
-      <section className="ai-section" aria-labelledby="ai-guides-heading">
-        <div className="ai-section-head">
-          <h2 id="ai-guides-heading" className="ai-section-title">
-            Гайды и документация
-          </h2>
-          <p className="ai-section-desc">
-            Лучшие YouTube-гайды по ИИ-инструментам и официальная документация от создателей.
-          </p>
-        </div>
-
-        <div className={`ai-collapse-card${guidesOpen ? " ai-collapse-card-open" : ""}`}>
-          <button
-            type="button"
-            className="ai-collapse-trigger"
-            onClick={() => setGuidesOpen((v) => !v)}
-            aria-expanded={guidesOpen}
-          >
-            <div className="ai-collapse-trigger-info">
-              <div className="ai-collapse-trigger-title">YouTube-гайды</div>
-              <div className="ai-collapse-trigger-desc">Лучшие видео по ИИ-инструментам на 4 языках</div>
-            </div>
-            <span className="ai-collapse-trigger-count">{Object.values(YOUTUBE_GUIDES_ALL).reduce((s, g) => s + g.length, 0)} видео</span>
-            <ChevronDown
-              size={20}
-              className={`ai-collapse-chevron${guidesOpen ? " ai-collapse-chevron-open" : ""}`}
-            />
-          </button>
-          <div className={`ai-collapse-body-wrap${guidesOpen ? " ai-collapse-body-wrap-open" : ""}`}>
-            <div className="ai-collapse-clip">
-            <div className="ai-collapse-body">
-              <div className="ai-guides-grid">
-                {Object.entries(YOUTUBE_GUIDES_ALL).map(([lang, guides]) => (
-                  <div key={lang} className="ai-guides-lang-card">
-                    <div className="ai-guides-lang-header">
-                      <span className="ai-guides-lang-flag">
-                        {lang === "Русский" ? "🇷🇺" : lang === "English" ? "🇬🇧" : lang === "Español" ? "🇪🇸" : "🇨🇳"}
-                      </span>
-                      <span className="ai-guides-lang-name">{lang}</span>
-                    </div>
-                    <div className="ai-resource-row">
-                      {guides.map((g) => (
-                        <a
-                          key={g.label}
-                          href={g.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="ai-resource-link"
-                        >
-                          <span className="ai-resource-link-label">
-                            {g.label} <ExternalLink size={12} />
-                          </span>
-                          {g.note && <span className="ai-resource-link-note">{g.note}</span>}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            </div>
-          </div>
-        </div>
-
-        <div className={`ai-collapse-card${docsOpen ? " ai-collapse-card-open" : ""}`}>
-          <button
-            type="button"
-            className="ai-collapse-trigger"
-            onClick={() => setDocsOpen((v) => !v)}
-            aria-expanded={docsOpen}
-          >
-            <div className="ai-collapse-trigger-info">
-              <div className="ai-collapse-trigger-title">Официальная документация</div>
-              <div className="ai-collapse-trigger-desc">Первоисточники от создателей — Anthropic, OpenAI, Google, Cursor</div>
-            </div>
-            <span className="ai-collapse-trigger-count">{AI_RESOURCE_LINKS.length} ссылок</span>
-            <ChevronDown
-              size={20}
-              className={`ai-collapse-chevron${docsOpen ? " ai-collapse-chevron-open" : ""}`}
-            />
-          </button>
-          <div className={`ai-collapse-body-wrap${docsOpen ? " ai-collapse-body-wrap-open" : ""}`}>
-            <div className="ai-collapse-clip">
-            <div className="ai-collapse-body">
-              <div className="ai-resource-row">
-                {AI_RESOURCE_LINKS.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ai-resource-link"
-                  >
-                    {link.label}
-                    <ExternalLink size={12} />
-                  </a>
-                ))}
-              </div>
-            </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. КАТАЛОГ ИИ */}
-      <section
-        className="ai-section ai-catalog-section"
-        aria-labelledby="ai-catalog-heading"
-        ref={catalogRef}
-      >
-        <div className="ai-section-head">
-          <h2 id="ai-catalog-heading" className="ai-section-title">
-            Каталог ИИ
-          </h2>
-          <p className="ai-section-desc">
-            Все нейросети из AllTools — фильтр по задаче или поиск по названию.
-          </p>
-        </div>
-
-        <div className="catalog-toolbar">
-          <div className="tab-bar ai-tabs">
-            {AI_CATEGORIES.map((cat) => {
-              const count =
-                cat.id === "all"
-                  ? tools.length
-                  : categoryCounts[cat.id as Exclude<AiCategoryId, "all">];
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  className={`tab ${activeCategory === cat.id ? "tab-active" : ""}`}
-                  aria-pressed={activeCategory === cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
-                  title={cat.hint}
-                >
-                  {cat.label} ({count})
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="catalog-search-stage">
-            <SearchField
-              className="catalog-search"
-              value={search}
-              onChange={setSearch}
-              ariaLabel="Поиск ИИ-сервисов"
-              phrases={[
-                "ChatGPT",
-                "Claude",
-                "DeepSeek",
-                "Midjourney",
-                "Cursor",
-                "Perplexity",
-                "Gemini",
-                "Copilot",
-                "ElevenLabs",
-                "Suno",
-              ]}
-            />
-          </div>
-        </div>
-
-        {search.trim() && <p className="section-search-summary" role="status">Найдено среди ИИ-сервисов: {filtered.length}</p>}
-        <div className="catalog-card-grid">
-          {filtered.map((s, i) => (
-            <Link
-              key={s.id}
-              href={`/ai/${s.slug}`}
-              className={`catalog-card-shell catalog-card-enter stagger-${Math.min(i + 1, 12)}`}
-            >
-              <article className="catalog-card">
-                <div className="catalog-card-head">
-                  <ProtocolIcon
-                    name={s.name}
-                    image={s.image}
-                    domain={s.domain}
-                    size={52}
-                    className="catalog-card-icon"
-                    priority
-                  />
-                  <div className="catalog-card-head-text">
-                    <h2 className="catalog-card-name">{s.name}</h2>
-                    <p className="catalog-card-domain">{s.domain}</p>
-                  </div>
-                  <ArrowUpRight size={18} className="catalog-card-corner" aria-hidden />
-                </div>
-                <p className="catalog-card-desc">{s.short_description}</p>
-                <div className="catalog-card-foot">
-                  <span className="catalog-card-category">
-                    {AI_CATEGORIES.find((c) => c.id === classifyAiTool(s))?.label}
-                  </span>
-                  <span className="catalog-card-link">Подробнее</span>
+                <div className={styles.actions}>
+                  {profile ?
+                    <>
+                      <button type="button" aria-label={`Сравнить ${name}`} aria-pressed={picked} className={styles.compareButton} onClick={() => toggle(entry)}>{picked && <Check size={15} aria-hidden />}{picked ? "Добавлен" : "Сравнить"}</button>
+                      {outbound && <a href={outbound.href} target="_blank" rel={outbound.rel}>{outbound.label} <ArrowUpRight size={14} aria-hidden /></a>}
+                    </> :
+                    <Link href={detail}>Подробнее <ArrowRight size={15} aria-hidden /></Link>}
                 </div>
               </article>
-            </Link>
+            );
+          })}
+        </div>
+        {!matches.length && <p className={styles.empty}>Ничего не найдено. Попробуйте поменять задачу или очистить поиск.</p>}
+        {visible < matches.length && <button type="button" className={styles.loadMore} onClick={() => setVisible((previous) => previous + CHUNK)}>Показать ещё {Math.min(CHUNK, matches.length - visible)}</button>}
+      </section>
+
+      <details className={styles.resources}>
+        <summary>Официальная документация и гайд по тарифам</summary>
+        <div className={styles.sources}>
+          <Link href={AI_COMPARISON_PATH}>Сравнение ChatGPT Plus и Google AI Pro</Link>
+          {AI_RESOURCE_LINKS.map((resource) => <a key={resource.url} href={resource.label === "Cursor Docs" ? "https://docs.grok.com/build" : resource.url} target="_blank" rel="noopener noreferrer">{resource.label === "Cursor Docs" ? "Grok Build Docs" : resource.label} <ArrowUpRight size={13} aria-hidden /></a>)}
+        </div>
+      </details>
+
+      <div role="status" className={styles.srOnly}>{announcement}</div>
+      {selected.length > 0 && <aside className={styles.compareBar} aria-label="Выбранные для сравнения сервисы">
+        <span><strong>Сравнение · {selected.length}/3</strong><small>{announcement.startsWith("Можно сравнить") ? announcement : selected.length < 2 ? "Добавьте ещё один сервис" : selection.map(({ name }) => name).join(" · ")}</small></span>
+        <button type="button" className={styles.textButton} onClick={() => { setSelected([]); setAnnouncement("Сравнение очищено"); }}>Очистить</button>
+        <button type="button" className={styles.primary} disabled={selected.length < 2} onClick={() => compareRef.current?.showModal()}>Открыть</button>
+      </aside>}
+      <dialog className={styles.compareDialog} ref={compareRef} aria-labelledby="ai-compare-dialog-heading">
+        <div className={styles.dialogHead}>
+          <div><h2 id="ai-compare-dialog-heading">Сравнение ИИ-сервисов</h2><p>Цены указаны для США, если не сказано иначе. Лимиты и доступность могут отличаться.</p></div>
+          <button type="button" aria-label="Закрыть сравнение" onClick={() => compareRef.current?.close()}><X size={22} aria-hidden /></button>
+        </div>
+        <div className={styles.compareGrid}>
+          {selection.map(({ slug, profile }) => profile && (
+            <article key={slug} className={styles.compareCard}><h3>{profile.name}</h3><ProfileDetails profile={profile} /></article>
           ))}
         </div>
-
-        {filtered.length === 0 && (
-          <p className="ai-empty">Ничего не найдено — попробуй другой запрос.</p>
-        )}
-      </section>
+      </dialog>
     </div>
   );
 }

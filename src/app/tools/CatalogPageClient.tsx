@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import { formatCategoryTabLabel } from "@/lib/catalog/category-labels";
 import { CatalogServiceCard } from "@/components/catalog/CatalogServiceCard";
 import { SearchField } from "@/components/search/SearchField";
@@ -14,35 +14,35 @@ const PAGE_SIZE = 60;
 export function CatalogPageClient({
   services,
   categories,
-  initialSearch = "",
 }: {
   services: Service[];
   categories: string[];
-  initialSearch?: string;
 }) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [search, setSearch] = useState(initialSearch);
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const params = useSearchParams();
+  const search = params.get("q") ?? "";
+  const requestedCategory = params.get("category");
+  const activeCategory = requestedCategory && categories.includes(requestedCategory) ? requestedCategory : null;
+  const requestedCount = Number(params.get("show"));
+  const visibleCount = Number.isSafeInteger(requestedCount)
+    ? Math.max(PAGE_SIZE, Math.min(services.length, requestedCount))
+    : PAGE_SIZE;
 
-  useEffect(() => {
-    setSearch(searchParams.get("q") ?? initialSearch);
-  }, [searchParams, initialSearch]);
-
-  function updateSearch(next: string) {
-    setSearch(next);
-    setVisibleCount(PAGE_SIZE);
-    if (!next.trim() && searchParams.has("q")) commitSearch("");
+  function updateView(changes: Record<string, string | null>) {
+    const url = new URL(window.location.href);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    const next = url.pathname + url.search + url.hash;
+    if (next !== window.location.pathname + window.location.search + window.location.hash) {
+      // Keep the search, category and expanded list when the visitor opens a
+      // card and returns. Replace rather than adding a history entry per key.
+      window.history.replaceState(null, "", next);
+    }
   }
 
-  function commitSearch(raw?: string) {
-    const trimmed = (raw ?? search).trim();
-    const params = new URLSearchParams(searchParams.toString());
-    if (trimmed) params.set("q", trimmed);
-    else params.delete("q");
-    const qs = params.toString();
-    router.replace(qs ? `/tools?${qs}` : "/tools", { scroll: false });
+  function updateSearch(next: string) {
+    updateView({ q: next || null, show: null });
   }
 
   const categoryCounts = useMemo(() => {
@@ -108,10 +108,7 @@ export function CatalogPageClient({
             type="button"
             className={`tab ${activeCategory === null ? "tab-active" : ""}`}
             aria-pressed={activeCategory === null}
-            onClick={() => {
-              setActiveCategory(null);
-              setVisibleCount(PAGE_SIZE);
-            }}
+            onClick={() => updateView({ category: null, show: null })}
           >
             Все ({totalCount})
           </button>
@@ -121,10 +118,7 @@ export function CatalogPageClient({
               type="button"
               className={`tab ${activeCategory === cat ? "tab-active" : ""}`}
               aria-pressed={activeCategory === cat}
-              onClick={() => {
-                setActiveCategory(activeCategory === cat ? null : cat);
-                setVisibleCount(PAGE_SIZE);
-              }}
+              onClick={() => updateView({ category: activeCategory === cat ? null : cat, show: null })}
             >
               {formatCategoryTabLabel(cat, categoryCounts[cat] || 0)}
             </button>
@@ -137,13 +131,13 @@ export function CatalogPageClient({
             className="catalog-search"
             value={search}
             onChange={updateSearch}
-            onSubmit={commitSearch}
+            onSubmit={(next) => updateView({ q: next || null })}
             ariaLabel="Поиск в каталоге"
           />
         </div>
       </div>
 
-      {search.trim() && <p className="section-search-summary" role="status">Найдено в каталоге: {filtered.length}</p>}
+      {(search.trim() || activeCategory) && <p className="section-search-summary" role="status">Найдено в каталоге: {filtered.length}</p>}
       <div className="catalog-card-grid">
         {visible.map((s, i) => (
           <CatalogServiceCard key={s.id} service={s} index={i} />
@@ -155,7 +149,7 @@ export function CatalogPageClient({
           <button
             type="button"
             className="catalog-load-more-btn"
-            onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+            onClick={() => updateView({ show: String(Math.min(filtered.length, visibleCount + PAGE_SIZE)) })}
           >
             Показать ещё ({filtered.length - visibleCount})
           </button>

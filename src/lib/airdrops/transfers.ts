@@ -65,9 +65,18 @@ async function fetchJson(url: string): Promise<unknown> {
 }
 
 function readRows(payload: unknown): RawTransfer[] {
-  if (!payload || typeof payload !== "object") return [];
-  const result = (payload as { result?: unknown }).result;
-  return Array.isArray(result) ? (result as RawTransfer[]) : [];
+  if (!payload || typeof payload !== "object") throw new Error("Missing transfer response");
+  const { status, message, result } = payload as { status?: string; message?: string; result?: unknown };
+  if (Array.isArray(result) && (status !== "0" || /no transactions found/i.test(message ?? ""))) {
+    return result as RawTransfer[];
+  }
+  if ([message, result].some((value) => typeof value === "string" && /^no transactions found\.?$/i.test(value))) return [];
+  throw new Error("Explorer did not confirm transfer history");
+}
+
+export interface TransferHistory {
+  transfers: TokenTransfer[];
+  status: "read" | "limited" | "unavailable";
 }
 
 /**
@@ -81,14 +90,14 @@ export async function fetchTokenTransfers(
   chain: EvmChain,
   address: string,
   etherscanKey: string | null,
-): Promise<TokenTransfer[]> {
+): Promise<TransferHistory> {
   const base = etherscanKey
     ? `https://api.etherscan.io/v2/api?chainid=${chain.chainId}&apikey=${etherscanKey}`
     : chain.blockscout
       ? `${chain.blockscout}/api`
       : null;
 
-  if (!base) return [];
+  if (!base) return { transfers: [], status: "unavailable" };
 
   const collected: TokenTransfer[] = [];
 
@@ -108,15 +117,15 @@ export async function fetchTokenTransfers(
         if (attempt === 0) await new Promise((r) => setTimeout(r, 700));
       }
     }
-    if (rows === null) break;
+    if (rows === null) return { transfers: collected, status: collected.length ? "limited" : "unavailable" };
 
     for (const row of rows) {
       const normalized = normalizeRow(row);
       if (normalized) collected.push(normalized);
     }
 
-    if (rows.length < PAGE_SIZE) break;
+    if (rows.length < PAGE_SIZE) return { transfers: collected, status: "read" };
   }
 
-  return collected;
+  return { transfers: collected, status: "limited" };
 }

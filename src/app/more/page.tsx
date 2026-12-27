@@ -4,9 +4,9 @@ import { getAllServices } from "@/lib/catalog/queries";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/more" },
-  title: "Ещё — битва проектов, чекер аирдропов, калькулятор и новости",
+  title: "Ещё — история аирдропов, игры, калькулятор и новости",
   description:
-    "Турнир проектов, история раздач по EVM-кошелькам, калькулятор трейдера и лента криптоновостей.",
+    "История раздач по публичным EVM-адресам, игра «Криптодетектив», турнир проектов, калькулятор трейдера и криптоновости.",
 };
 
 export default async function MorePage() {

@@ -130,7 +130,10 @@ export interface WalletReport {
   chains: string[];
   /** Сети, которые не удалось прочитать — чтобы не выдавать пробел за ноль. */
   skippedChains: string[];
-  /** Раздачи вне EVM: их этот чекер не покрывает. */
+  /** A network is read only if every requested address responded without pagination cap. */
+  readChains: string[];
+  limitedChains: string[];
+  /** Записи каталога вне покрытия: без контракта, на другой сети или в непрочитанной истории. */
   unsupportedCount: number;
   checkedAt: string;
 }
@@ -278,18 +281,21 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
     jobs.map(async ({ chain, wallet }) => ({
       chain,
       wallet,
-      transfers: await fetchTokenTransfers(chain, wallet, etherscanKey),
+      ...(await fetchTokenTransfers(chain, wallet, etherscanKey)),
     })),
   );
 
-  // Пустая история неотличима от сбоя источника, поэтому такую сеть помечаем
-  // пропущенной, а не считаем, что раздач там не было. При нескольких кошельках
-  // сеть считается прочитанной, если хоть по одному из них что-то пришло.
-  const liveChains = perChain.filter((c) => c.transfers.length > 0);
-  const liveChainIds = new Set(liveChains.map((c) => c.chain.id));
-  const skippedChains = readableChains
-    .filter((c) => !liveChainIds.has(c.id))
-    .map((c) => c.title);
+  // Successful empty histories and failed sources are different; neither is a claim check.
+  // For a group of addresses one failed or truncated response makes that network partial.
+  const liveChains = perChain.filter(({ status }) => status !== "unavailable");
+  const liveChainIds = new Set(liveChains.map(({ chain }) => chain.id));
+  const readChains = readableChains.filter((chain) =>
+    perChain.filter((row) => row.chain.id === chain.id).every((row) => row.status === "read"),
+  ).map((chain) => chain.title);
+  const skippedChains = EVM_CHAINS.filter((chain) => !liveChainIds.has(chain.id)).map((chain) => chain.title);
+  const limitedChains = readableChains.filter((chain) =>
+    liveChainIds.has(chain.id) && !readChains.includes(chain.title),
+  ).map((chain) => chain.title);
 
   const receiptsByContract = indexReceipts(liveChains, wallets);
 
@@ -604,6 +610,8 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
     pricedAtDrop: hits.filter((h) => h.valueAtDrop !== null).length,
     chains: [...new Set(hits.map((h) => h.chainTitle))],
     skippedChains,
+    readChains,
+    limitedChains,
     unsupportedCount,
     checkedAt: new Date().toISOString(),
   };

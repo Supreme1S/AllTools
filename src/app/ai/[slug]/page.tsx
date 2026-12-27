@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getServiceBySlug } from "@/lib/catalog/queries";
 import { getPlatformContent } from "@/lib/catalog/content";
 import { AiDetailClient } from "./AiDetailClient";
+import { AI_PROFILES } from "@/lib/ai/selector";
 import type { Service } from "@/types";
 
 type Props = {
@@ -13,6 +14,13 @@ export const dynamicParams = true;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const profile = AI_PROFILES.find((item) => item.slug === slug);
+  if (profile) return {
+    alternates: { canonical: `/ai/${slug}` },
+    title: `${profile.name} — ИИ`,
+    description: profile.summary,
+  };
+
   // Try catalog first, then AI_CONTENT
   const catalogService = await getServiceBySlug(slug);
   const aiContent = getPlatformContent(slug);
@@ -43,30 +51,31 @@ export default async function AiDetailPage({ params }: Props) {
   // 2) Try AI_CONTENT (for tools not in catalog like claude, deepseek, etc.)
   const content = getPlatformContent(slug);
 
-  if (!catalogService && !content) notFound();
+  const profile = AI_PROFILES.find((item) => item.slug === slug);
+  if (!catalogService && !content && !profile) notFound();
 
   // Build a synthetic service if not in catalog but has content
   let service: Service | null = catalogService ?? null;
-  if (!service && content) {
+  if (!service && (content || profile)) {
     service = {
       id: slug,
       slug,
-      name: slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, " "),
-      domain: "",
+      name: profile?.name ?? slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, " "),
+      domain: profile?.domain ?? "",
       category: "Нейросети",
       subcategory: null,
-      website_url: "",
+      website_url: profile?.url ?? "",
       referral_url: null,
-      outbound_url: "",
+      outbound_url: profile?.url ?? "",
       image: null,
-      short_description: content.short,
-      long_description: content.long,
-      detail_tagline: content.tagline,
+      short_description: profile?.summary ?? content?.short ?? "",
+      long_description: profile?.summary ?? content?.long ?? "",
+      detail_tagline: content?.tagline,
       detail_insights: [
-        { kind: "highlight", text: content.highlight },
-        ...(content.facts ?? []).map((t) => ({ kind: "fact" as const, text: t })),
-        ...(content.tips ?? []).map((t) => ({ kind: "tip" as const, text: t })),
-        ...(content.warnings ?? []).map((t) => ({ kind: "warning" as const, text: t })),
+        ...(content ? [{ kind: "highlight" as const, text: content.highlight }] : []),
+        ...(content?.facts ?? []).map((t) => ({ kind: "fact" as const, text: t })),
+        ...(content?.tips ?? []).map((t) => ({ kind: "tip" as const, text: t })),
+        ...(content?.warnings ?? []).map((t) => ({ kind: "warning" as const, text: t })),
       ],
       custody_type: "",
       supports_fiat: false,

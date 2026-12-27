@@ -13,22 +13,14 @@ export const metadata: Metadata = {
     "Биржи, DeFi, кошельки, AI и инфра — в одном каталоге. Человечные описания и прямые ссылки.",
 };
 
-export default async function ToolsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string }>;
-}) {
-  const { q } = await searchParams;
+export default async function ToolsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  await searchParams;
   const services = await getAllServices();
   const categories = getSortedCategories(services);
 
   return (
     <Suspense fallback={null}>
-      <CatalogPageClient
-        services={services}
-        categories={categories}
-        initialSearch={q ?? ""}
-      />
+      <CatalogPageClient services={services} categories={categories} />
     </Suspense>
   );
 }

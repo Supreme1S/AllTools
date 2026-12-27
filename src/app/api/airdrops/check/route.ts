@@ -11,11 +11,26 @@ export async function GET(request: NextRequest) {
     request.nextUrl.searchParams.get("address") ??
     "";
 
-  const addresses = raw
-    .split(",")
-    .map((a) => a.trim())
-    .filter(Boolean);
+  return createReport(raw.split(","));
+}
 
+export async function POST(request: NextRequest) {
+  try {
+    const body: unknown = await request.json();
+    if (!body || typeof body !== "object" || !("addresses" in body) || !Array.isArray(body.addresses)) {
+      return NextResponse.json({ error: "Нужен список публичных EVM-адресов" }, { status: 400 });
+    }
+    return createReport(body.addresses);
+  } catch {
+    return NextResponse.json({ error: "Не удалось прочитать список адресов" }, { status: 400 });
+  }
+}
+
+async function createReport(raw: unknown[]) {
+  if (!raw.every((a): a is string => typeof a === "string")) {
+    return NextResponse.json({ error: "Нужен список публичных EVM-адресов" }, { status: 400 });
+  }
+  const addresses = raw.map((a) => a.trim()).filter(Boolean);
   if (addresses.length === 0 || !addresses.every(isEvmAddress)) {
     return NextResponse.json(
       { error: "Нужен EVM-адрес вида 0x… из 42 символов" },
@@ -31,7 +46,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    return NextResponse.json(await buildWalletReport(addresses));
+    return NextResponse.json(await buildWalletReport(addresses), { headers: { "Cache-Control": "no-store" } });
   } catch {
     return NextResponse.json(
       { error: "Источники данных не ответили, попробуйте ещё раз" },

@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import {
-  getAiServices,
-  getFeaturedAiServices,
-} from "@/lib/ai/queries";
+import { getAiServices } from "@/lib/ai/queries";
 import { AiPageClient } from "./AiPageClient";
 
 export const metadata: Metadata = {
@@ -13,10 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default async function AiPage() {
-  const [tools, featured] = await Promise.all([
-    getAiServices(),
-    getFeaturedAiServices(),
-  ]);
-
-  return <AiPageClient tools={tools} featured={featured} />;
+  const tools = await getAiServices();
+  return <AiPageClient tools={tools} />;
 }
