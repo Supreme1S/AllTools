@@ -2,7 +2,7 @@
 
 import { SearchField } from "@/components/search/SearchField";
 import { filterSearch } from "@/lib/search";
-import { useState } from "react";
+import { useDirectoryView, updateView } from "@/hooks/useDirectoryView";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, GraduationCap, TrendingUp, Zap } from "lucide-react";
 import { cn, russianPlural } from "@/lib/utils";
@@ -55,12 +55,12 @@ export function GuidesClient({
   resources: TrainingResource[];
   guides: Guide[];
 }) {
-  const [activeCategory, setActiveCategory] = useState<CategoryId | null>(null);
-  const [openLevels, setOpenLevels] = useState<Set<LevelId>>(
-    () => new Set<LevelId>(),
-  );
-
-  const [search, setSearch] = useState("");
+  const params = useDirectoryView();
+  const activeCategory = ALL_CATEGORIES.find((item) => item.key === params.get("category"))?.key ?? null;
+  const search = params.get("q") ?? "";
+  const expanded = params.get("levels")?.split(",") ?? [];
+  const openLevels = new Set<LevelId>(LEVEL_ORDER.filter((id) => expanded.includes(id)));
+  const setOpenLevels = (next: Set<LevelId>) => updateView({ levels: Array.from(next).join(",") });
   const publishedGuides = guides.filter((guide) => guide.published);
   const levelMatches = filterSearch(
     resources.filter((resource) => !activeCategory || resource.category === activeCategory),
@@ -76,21 +76,19 @@ export function GuidesClient({
   );
   const matchCount = levelMatches.length + guideMatches.length;
   const updateSearch = (value: string) => {
-    setSearch(value);
+    updateView({ q: value });
     if (value.trim()) setOpenLevels(new Set(LEVEL_ORDER));
   };
 
   const toggleLevel = (level: LevelId) => {
-    setOpenLevels((prev) => {
-      const next = new Set(prev);
-      if (next.has(level)) next.delete(level);
-      else next.add(level);
-      return next;
-    });
+    const next = new Set(openLevels);
+    if (next.has(level)) next.delete(level);
+    else next.add(level);
+    setOpenLevels(next);
   };
 
   const chooseCategory = (category: CategoryId | null) => {
-    setActiveCategory(category);
+    updateView({ category: category });
     if (search.trim()) setOpenLevels(new Set(LEVEL_ORDER));
     else if (category) {
       setOpenLevels(new Set(resources.filter((r) => r.category === category).map((r) => r.level)));

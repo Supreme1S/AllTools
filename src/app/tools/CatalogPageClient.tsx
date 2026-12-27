@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
+import { updateView } from "@/hooks/useDirectoryView";
 import { formatCategoryTabLabel } from "@/lib/catalog/category-labels";
 import { CatalogServiceCard } from "@/components/catalog/CatalogServiceCard";
 import { SearchField } from "@/components/search/SearchField";
@@ -26,20 +27,6 @@ export function CatalogPageClient({
   const visibleCount = Number.isSafeInteger(requestedCount)
     ? Math.max(PAGE_SIZE, Math.min(services.length, requestedCount))
     : PAGE_SIZE;
-
-  function updateView(changes: Record<string, string | null>) {
-    const url = new URL(window.location.href);
-    for (const [key, value] of Object.entries(changes)) {
-      if (value) url.searchParams.set(key, value);
-      else url.searchParams.delete(key);
-    }
-    const next = url.pathname + url.search + url.hash;
-    if (next !== window.location.pathname + window.location.search + window.location.hash) {
-      // Keep the search, category and expanded list when the visitor opens a
-      // card and returns. Replace rather than adding a history entry per key.
-      window.history.replaceState(null, "", next);
-    }
-  }
 
   function updateSearch(next: string) {
     updateView({ q: next || null, show: null });

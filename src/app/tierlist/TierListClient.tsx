@@ -2,7 +2,7 @@
 
 import { SearchField } from "@/components/search/SearchField";
 import { filterSearch } from "@/lib/search";
-import { useState } from "react";
+import { useDirectoryView, updateView } from "@/hooks/useDirectoryView";
 import Link from "next/link";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
@@ -24,12 +24,12 @@ export function TierListClient({
   tiers: TierlistTier[];
   categories: CategoryFilter[];
 }) {
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [openTiers, setOpenTiers] = useState<Set<string>>(
-    () => new Set<string>(),
-  );
-
-  const [search, setSearch] = useState("");
+  const params = useDirectoryView();
+  const activeCategory = categories.find((item) => item.key === params.get("category"))?.key ?? null;
+  const search = params.get("q") ?? "";
+  const expanded = params.get("tiers")?.split(",") ?? [];
+  const openTiers = new Set<string>(tiers.map((entry) => entry.tier).filter((id) => expanded.includes(id)));
+  const setOpenTiers = (next: Set<string>) => updateView({ tiers: Array.from(next).join(",") });
   const displayedTiers = tiers.map((entry) => ({
     ...entry,
     services: filterSearch(
@@ -37,29 +37,27 @@ export function TierListClient({
       search,
       (service) => service.name,
       (service) => [
-        service.slug, service.domain, getCategoryLabel(service.category), service.review.fact, service.review.check, service.review.scenario,
+        service.slug, service.domain, getCategoryLabel(service.category), service.review.fact, service.review.check, service.review.scenario, service.rationale,
       ],
     ),
   })).filter((entry) => entry.services.length);
   const matchCount = displayedTiers.reduce((count, entry) => count + entry.services.length, 0);
 
   const updateSearch = (value: string) => {
-    setSearch(value);
+    updateView({ q: value });
     if (value.trim()) setOpenTiers(new Set(tiers.map((entry) => entry.tier)));
   };
 
   const toggleTier = (tier: string) => {
-    setOpenTiers((prev) => {
-      const next = new Set(prev);
-      if (next.has(tier)) next.delete(tier);
-      else next.add(tier);
-      return next;
-    });
+    const next = new Set(openTiers);
+    if (next.has(tier)) next.delete(tier);
+    else next.add(tier);
+    setOpenTiers(next);
   };
 
   const selectCategory = (category: string | null) => {
     const nextCategory = category === activeCategory ? null : category;
-    setActiveCategory(nextCategory);
+    updateView({ category: nextCategory });
     setOpenTiers(new Set(search.trim() ? tiers.map((entry) => entry.tier) : nextCategory ? tiers.filter((entry) => entry.services.some(
       (service) => service.category === nextCategory,
     )).map((entry) => entry.tier) : []));

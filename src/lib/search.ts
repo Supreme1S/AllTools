@@ -104,7 +104,7 @@ export function expandQuery(rawQuery: string): string[][] {
   const words = normalizeSearchText(rawQuery).split(" ").filter(Boolean);
   return [...new Set(words)].map((word) => [
     word,
-    ...(SYNONYMS[word] ?? []).map(normalizeSearchText),
+    ...(Object.hasOwn(SYNONYMS, word) ? SYNONYMS[word]! : []).map(normalizeSearchText),
   ]);
 }
 
