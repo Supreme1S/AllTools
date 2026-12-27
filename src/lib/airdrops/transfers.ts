@@ -34,7 +34,7 @@ interface RawTransfer {
 }
 
 function normalizeRow(row: RawTransfer): TokenTransfer | null {
-  if (!row.contractAddress || !row.to || !row.from || row.value === undefined) return null;
+  if (!row.tokenDecimal || !row.timeStamp || !row.contractAddress || !row.to || !row.from || row.value === undefined) return null;
   let value: bigint;
   try {
     value = BigInt(row.value);
@@ -43,6 +43,8 @@ function normalizeRow(row: RawTransfer): TokenTransfer | null {
   }
   const decimals = Number(row.tokenDecimal);
   const timestamp = Number(row.timeStamp);
+  if (value < 0n || !Number.isInteger(decimals) || decimals < 0 || decimals > 255 ||
+      !Number.isSafeInteger(timestamp) || timestamp <= 0 || timestamp > Date.now() / 1000 + 300) return null;
   return {
     contract: row.contractAddress.toLowerCase(),
     from: row.from.toLowerCase(),
@@ -99,6 +101,7 @@ export async function fetchTokenTransfers(
 
   if (!base) return { transfers: [], status: "unavailable" };
 
+  let partial = false;
   const collected: TokenTransfer[] = [];
 
   for (let page = 1; page <= MAX_PAGES; page++) {
@@ -117,14 +120,19 @@ export async function fetchTokenTransfers(
         if (attempt === 0) await new Promise((r) => setTimeout(r, 700));
       }
     }
+    // Never splice two providers' pages. Retry only an unavailable first page.
+    if (rows === null && page === 1 && etherscanKey && chain.blockscout) {
+      return fetchTokenTransfers(chain, address, null);
+    }
     if (rows === null) return { transfers: collected, status: collected.length ? "limited" : "unavailable" };
 
     for (const row of rows) {
       const normalized = normalizeRow(row);
       if (normalized) collected.push(normalized);
+      else partial = true;
     }
 
-    if (rows.length < PAGE_SIZE) return { transfers: collected, status: "read" };
+    if (rows.length < PAGE_SIZE) return { transfers: collected, status: partial ? "limited" : "read" };
   }
 
   return { transfers: collected, status: "limited" };

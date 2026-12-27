@@ -6,7 +6,7 @@ function demoHit(id: string, name: string, token: string, chainTitle: string, re
     wave: 1, waveCount: 1, amount, transfers: 1, laterAmount: 0,
     tranches: [{ receivedAt, amount, price, value: amount * price }],
     athPrice: peak, valueAtHigh: amount * peak, valueAtDrop: amount * price,
-    kind: "claim", wallets: [], stillHolding: false, txHash: "",
+    kind: "demo", wallets: [], stillHolding: false, txHash: "",
   };
 }
 

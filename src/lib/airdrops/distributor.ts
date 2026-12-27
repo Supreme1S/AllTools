@@ -104,6 +104,11 @@ export function isDistributor(
   if (cached) return cached;
 
   const pending = probe(chain, contract, sender);
+  // Don't pin negative results after transient explorer failures.
+  if (cache.size >= 512) cache.clear();
   cache.set(key, pending);
+  void pending.then((found) => {
+    if (!found && cache.get(key) === pending) cache.delete(key);
+  });
   return pending;
 }

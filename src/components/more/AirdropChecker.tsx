@@ -216,7 +216,7 @@ function Distribution({ hits, total }: { hits: WalletReport["hits"]; total: numb
       {rest.length > 0 &&
         row(
           "rest",
-          `Ещё ${rest.length} ${plural(rest.length, "раздача", "раздачи", "раздач")}`,
+          `Ещё ${rest.length} ${plural(rest.length, "совпадение", "совпадения", "совпадений")}`,
           "суммарно",
           restValue,
         )}
@@ -370,7 +370,7 @@ export function AirdropChecker() {
     if (!report || mode !== "live" || !hasHits) return;
     const text = [
       "История раздач · AllTools",
-      `Совпадений с каталогом: ${report.hits.length}. Сумма по справочным историческим пикам: ${formatDollar(report.totalValueAtHigh)}.`,
+      `Возможных раздач без подтверждения клейма: ${report.hits.length}. Сумма по справочным историческим пикам: ${formatDollar(report.totalValueAtHigh)}.`,
       "Расчёт не показывает доход или право на получение. Адрес не включён.",
       "https://alltools.tools/more",
     ].join("\n");
@@ -394,7 +394,7 @@ export function AirdropChecker() {
       <div className="more-section-head">
         <h2 className="more-section-title">История аирдропов</h2>
         <p className="more-section-desc">
-          История известных раздач на проверяемых сетях: что пришло, когда и сколько это стоило по оценке сервиса. Нужен только публичный адрес.
+          Ищем переводы от вероятных раздатчиков. Нужен только публичный адрес. Подтвердить клейм по одному переводу нельзя.
         </p>
       </div>
 
@@ -504,7 +504,7 @@ export function AirdropChecker() {
             <div className="drop-slide drop-slide-hero">
               {hasHits ? (
                 <>
-                  <span className={styles.kicker}>{report.hits.length} {plural(report.hits.length, "совпадение", "совпадения", "совпадений")} в истории переводов</span>
+                  <span className={styles.kicker}>{report.hits.length} {plural(report.hits.length, "совпадение", "совпадения", "совпадений")} {isDemo ? "в учебном примере" : "с вероятными раздатчиками · клеймы не подтверждены"}</span>
                   <span className="drop-total-value" aria-hidden>{formatDollar(counter)}</span>
                   <span className="sr-only">{formatDollar(report.totalValueAtHigh)}</span>
                   <span className="drop-total-label">Сумма по справочным пикам цен, не выручка</span>
@@ -535,14 +535,19 @@ export function AirdropChecker() {
                   <li><b>Ответили полностью в пределах запроса:</b> {report.readChains.join(", ") || "нет"}</li>
                   <li><b>Частичная история или лимит записей:</b> {report.limitedChains.join(", ") || "нет"}</li>
                   <li><b>История недоступна:</b> {report.skippedChains.join(", ") || "нет"}</li>
-                  <li><b>Записей каталога вне покрытия:</b> {report.unsupportedCount}</li>
+                  <li><b>Не удалось классифицировать:</b> {report.unsupportedCount}</li>
                 </ul>
               )}
               <p className="drop-fineprint">
-                Совпадение означает, что найден перевод известного токена в окне раздачи либо от вероятного раздатчика.
+                Сверяем сеть, контракт токена и признаки раздатчика у отправителя. Проверяем до 18 отправителей по парам «сеть и токен» на отчёт. Одного совпадения по дате недостаточно.
                 Это не подтверждает, что перевод был клеймом: покупка или обычный перевод могут выглядеть так же.
                 Оценки по историческим ценам приблизительны; право на получение, текущая стоимость и прибыль не проверяются.
               </p>
+              {!!report.excludedTokens?.length && <p className="drop-fineprint">Есть переводы без достаточных признаков раздачи. В сумму не включены: {report.excludedTokens.join(", ")}.</p>}
+              {!!report.unavailableCampaigns?.length && <details className="drop-fineprint">
+                <summary>Какие кампании не удалось проверить ({report.unavailableCampaigns.length})</summary>
+                <p>{report.unavailableCampaigns.join(", ")}</p>
+              </details>}
               {!isDemo && <p className="drop-fineprint">Охват: поддерживаемые EVM-сети, каталог известных токенов, не больше первых 2 000 записей на сеть и адрес. Solana, TON и другие не-EVM-сети не проверяются.</p>}
             </div>
           )}
@@ -554,7 +559,7 @@ export function AirdropChecker() {
                 {(() => {
                   const years = new Set(report.hits.map((h) => h.receivedAt.slice(0, 4))).size;
                   const parts = report.hits.reduce((sum, h) => sum + h.tranches.length, 0);
-                  const base = `${report.hits.length} ${plural(report.hits.length, "раздача", "раздачи", "раздач")} за ${years} ${plural(years, "год", "года", "лет")}`;
+                  const base = `${report.hits.length} ${plural(report.hits.length, "совпадение", "совпадения", "совпадений")} за ${years} ${plural(years, "год", "года", "лет")}`;
                   return parts > report.hits.length
                     ? `${base}, ${parts} ${plural(parts, "приход", "прихода", "приходов")}`
                     : base;
@@ -574,7 +579,7 @@ export function AirdropChecker() {
               <span className="drop-slide-icon">🥇</span>
               <h3 className="drop-slide-title">Крупнейшие совпадения</h3>
               {report.hits.length === 0 ? (
-                <p className="drop-empty">По этому адресу раздач не нашлось.</p>
+                <p className="drop-empty">В доступной истории нет совпадений.</p>
               ) : (
                 <div className="drop-top3-list">
                   {report.hits.slice(0, 5).map((hit, i) => {
@@ -619,7 +624,7 @@ export function AirdropChecker() {
               <span className="drop-slide-icon">🧩</span>
               <h3 className="drop-slide-title">Из чего сложилась сумма</h3>
               <p className="drop-missed-note">
-                Доля каждой раздачи в вашем же итоге по пикам — без сравнения с чужими кошельками
+                Доля каждого совпадения в вашем же итоге по пикам — без сравнения с чужими кошельками
               </p>
               <Distribution hits={report.hits} total={report.totalValueAtHigh} />
             </div>
@@ -634,15 +639,15 @@ export function AirdropChecker() {
                 </div>
                 <div className="drop-card-figures">
                   <div className="drop-card-figure">
-                    <span className="drop-card-figure-label">Совпадений</span>
-                    <span className="drop-card-figure-value">{report.hits.length || "—"}</span>
+                    <span className="drop-card-figure-label">Возможных раздач</span>
+                    <span className="drop-card-figure-value">{noSources ? "—" : report.hits.length}</span>
                   </div>
                   <div className="drop-card-figure">
                     <span className="drop-card-figure-label">Оценка по пикам</span>
                     <span className="drop-card-figure-value">{hasHits ? formatDollar(report.totalValueAtHigh) : "—"}</span>
                   </div>
                 </div>
-                <p className="drop-fineprint">{isDemo ? "Вымышленные данные, не пользовательский отчёт." : "Не выручка и не право на получение. Адреса в карточке нет."}</p>
+                <p className="drop-fineprint">{isDemo ? "Вымышленные данные, не пользовательский отчёт." : noSources ? "История недоступна. Проверить раздачи не удалось." : "Клеймы не подтверждены. Оценка по пикам не показывает выручку."}</p>
               </div>
 
               {!isDemo && hasHits && (

@@ -36,7 +36,7 @@ export interface AirdropRecord {
 }
 
 /** Как классифицирован приход токена. */
-export type HitKind = "claim" | "later";
+export type HitKind = "candidate" | "demo";
 
 /** Один приход раздачи: раздачи часто выдают частями с разницей в месяцы. */
 export interface Tranche {
@@ -135,6 +135,8 @@ export interface WalletReport {
   limitedChains: string[];
   /** Записи каталога вне покрытия: без контракта, на другой сети или в непрочитанной истории. */
   unsupportedCount: number;
+  excludedTokens?: string[];
+  unavailableCampaigns?: string[];
   checkedAt: string;
 }
 
@@ -232,8 +234,7 @@ interface Receipts {
  * и если складывать их вместе, то перевод токена между сетями считается
  * дважды: на кошельке-трейдере ZRO так вырастал со 179 штук до 56 666.
  *
- * Ключ при этом не привязан к полю chain из справочника — оно местами врёт
- * (MODE записан на Ethereum, ZRO на «layerzero»), а адрес контракта надёжнее.
+ * При сопоставлении проверяем цепочку, даже если в справочнике сеть устарела.
  */
 function indexReceipts(
   perChain: { chain: EvmChain; wallet: string; transfers: TokenTransfer[] }[],
@@ -303,35 +304,21 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
   const missed: MissedAirdrop[] = [];
   const laterOnly: LaterOnly[] = [];
   const holdingChecks: { hit: AirdropHit; chain: EvmChain; contract: string }[] = [];
-  let unsupportedCount = 0;
+  const unavailableCampaigns: string[] = [];
   let checked = 0;
 
-  /**
-   * Отправители, которых стоит проверить на раздатчика.
-   *
-   * Дат всех волн у нас нет, поэтому поздние раунды выпадали из окон. Но волну
-   * видно по отправителю: он рассылает токен сотням адресов. Проверяем только
-   * тех, чьи приходы не попали ни в одно известное окно, — остальные и так
-   * засчитаны, а лишние запросы к обозревателю ни к чему.
-   */
+  // A date match alone is insufficient. Probe senders even inside a known wave.
+  const excluded = new Set<string>();
   const senderProbe = new Map<string, { chain: EvmChain; contract: string; sender: string; amount: number }>();
 
   for (const drop of airdrops) {
     if (!drop.contract) continue;
-    const entries = receiptsByContract.get(drop.contract.toLowerCase());
+    const entries = receiptsByContract.get(drop.contract.toLowerCase())?.filter((e) => e.chain.id === drop.chain);
     if (!entries) continue;
-
-    const dates = [drop.date, ...(drop.waves ?? [])]
-      .map((d) => new Date(d).getTime())
-      .filter((t) => Number.isFinite(t));
 
     for (const entry of entries) {
       for (const transfer of entry.transfers) {
-        const inKnownWave = dates.some(
-          (start) => transfer.timestamp >= start && transfer.timestamp - start <= CLAIM_WINDOW_MS,
-        );
-        if (inKnownWave) continue;
-
+        if (!entry.chain.blockscout || !transfer.timestamp) continue;
         const key = `${entry.chain.id}:${drop.contract.toLowerCase()}:${transfer.from}`;
         // Взвешиваем по деньгам, а не по числу токенов: 225 OP стоят
         // дороже 6 500 ZK, и сортировка по штукам выкидывала волны OP
@@ -360,18 +347,24 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
 
   for (const drop of airdrops) {
     if (!drop.contract) {
-      unsupportedCount++;
+      unavailableCampaigns.push(drop.name);
       continue;
     }
 
-    const perChainReceipts = receiptsByContract.get(drop.contract.toLowerCase());
+    const receipts = receiptsByContract.get(drop.contract.toLowerCase())?.filter((e) => e.chain.id === drop.chain);
+    const perChainReceipts = receipts?.map((entry) => {
+      const transfers = entry.transfers.filter((tx) =>
+        tx.timestamp > 0 && distributors.has(`${entry.chain.id}:${tx.contract}:${tx.from}`));
+      return { chain: entry.chain, transfers, wallets: new Set(transfers.map((tx) => tx.to)) };
+    }).filter((entry) => entry.transfers.length > 0);
+    if (receipts?.length && !perChainReceipts?.length) excluded.add(drop.name);
 
     if (!perChainReceipts || perChainReceipts.length === 0) {
       // Токена не видели. Отличаем «не участвовал» от «не смогли посмотреть»:
       // если объявленная сеть не прочиталась, промахом это считать нельзя.
       const declared = getChain(drop.chain);
-      if (!declared || !liveChainIds.has(declared.id)) {
-        unsupportedCount++;
+      if (!declared || !readChains.includes(declared.title) || excluded.has(drop.name)) {
+        unavailableCampaigns.push(drop.name);
         continue;
       }
       checked++;
@@ -398,7 +391,7 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
 
     checked++;
 
-    // Приходы от подтверждённых раздатчиков — тоже волны, просто их даты
+    // Приходы от вероятных раздатчиков — тоже волны, просто их даты
     // в справочнике не записаны. Собираем их в отдельные окна и добавляем
     // к известным: так поздние раунды перестают теряться, а даты при этом
     // берутся из цепочки, а не выдумываются.
@@ -487,9 +480,7 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
     }
 
     if (perWave.size === 0) {
-      // Токен на кошельке есть, но ни в одно окно волны он не попал —
-      // это покупка, бридж или перевод. В попадания такое класть нельзя:
-      // список забивался строками «получено 0, стоит $0».
+      if (!anyLater || !Number.isFinite(laterFirst)) continue;
       laterOnly.push({
         id: drop.id,
         name: drop.name,
@@ -497,7 +488,7 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
         chainTitle: laterChain.title,
         airdropDate: drop.date,
         amount: anyLater,
-        receivedAt: new Date(Number.isFinite(laterFirst) ? laterFirst : Date.now()).toISOString(),
+        receivedAt: new Date(laterFirst).toISOString(),
       });
       continue;
     }
@@ -534,11 +525,11 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
             value: null,
           })),
         athPrice: drop.athPrice,
-        wallets: [...best.wallets],
+        wallets: [...new Set(best.claimed.map((tx) => tx.to))],
         // Заполняется ниже одним заходом: последовательные RPC-вызовы
         // в этом цикле добавляли по секунде на каждое попадание.
         stillHolding: false,
-        kind: "claim",
+        kind: "candidate",
         txHash: best.firstHash,
       };
 
@@ -612,7 +603,9 @@ export async function buildWalletReport(addresses: string[]): Promise<WalletRepo
     skippedChains,
     readChains,
     limitedChains,
-    unsupportedCount,
+    unsupportedCount: unavailableCampaigns.length,
+    unavailableCampaigns,
+    excludedTokens: [...excluded],
     checkedAt: new Date().toISOString(),
   };
 }
