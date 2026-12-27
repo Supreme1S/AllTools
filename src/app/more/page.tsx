@@ -4,9 +4,9 @@ import { getAllServices } from "@/lib/catalog/queries";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/more" },
-  title: "Ещё — FAQ, битва проектов, чекер дропов, калькулятор",
+  title: "Ещё — битва проектов, чекер аирдропов, калькулятор и новости",
   description:
-    "FAQ по платформе, битва проектов (king of the hill), чекер аирдропов (Wrapped-формат), калькулятор трейдера и новости индустрии.",
+    "Турнир проектов, история раздач по EVM-кошелькам, калькулятор трейдера и лента криптоновостей.",
 };
 
 export default async function MorePage() {

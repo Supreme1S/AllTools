@@ -371,6 +371,7 @@ export function ProjectBattle({ tools }: { tools: Service[] }) {
     setWinnerSide(side);
     setFights((prev) => [...prev, { winner, loser, round: queue.length }]);
 
+    const advanceDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
     advanceTimer.current = setTimeout(() => {
       const winners = [...nextRound, winner];
       const nextCursor = cursor + 2;
@@ -390,7 +391,7 @@ export function ProjectBattle({ tools }: { tools: Service[] }) {
         setCursor(0);
       }
       setWinnerSide(null);
-    }, 420);
+    }, advanceDelay);
   };
 
   const topHall = useMemo(
@@ -406,9 +407,9 @@ export function ProjectBattle({ tools }: { tools: Service[] }) {
   const isAirdrop = category === "airdrops";
 
   const tabs = (
-    <div className="tab-bar more-battle-tabs">
+    <div className="tab-bar more-battle-tabs" role="group" aria-label="Категории турнира">
       {CATEGORIES.map((cat) => (
-        <button key={cat.id} type="button" className={cn("tab", category === cat.id && "tab-active")}
+        <button key={cat.id} type="button" aria-pressed={category === cat.id} className={cn("tab", category === cat.id && "tab-active")}
           onClick={() => setCategory(cat.id)}>
           {cat.label}
         </button>
@@ -467,10 +468,10 @@ export function ProjectBattle({ tools }: { tools: Service[] }) {
             <div className="battle-progress-head">
               <span className="battle-round">{roundLabel(queue.length)}</span>
               <span className="battle-counter">
-                бой {done + 1} из {totalFights}
+                Бой {Math.min(done + (winnerSide ? 0 : 1), totalFights)} из {totalFights}
               </span>
             </div>
-            <div className="battle-progress-track">
+            <div className="battle-progress-track" role="progressbar" aria-label="Завершённые бои" aria-valuenow={done} aria-valuemax={totalFights}>
               <div className="battle-progress-fill" style={{ width: `${(done / totalFights) * 100}%` }} />
             </div>
           </div>

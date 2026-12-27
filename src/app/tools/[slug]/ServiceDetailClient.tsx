@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
 import { formatDate } from "@/lib/utils";
-import { lookupReferralUrl } from "@/lib/catalog/referral-lookup";
+import { getServiceLink, SERVICE_STATUS } from "@/lib/catalog/service-link";
 import { IMPACT_COLORS } from "@/lib/constants";
 import type { InsightKind, Service, ServiceEvent } from "@/types";
 
@@ -78,12 +78,10 @@ export function ServiceDetailClient({
   service: Service;
   events: ServiceEvent[];
 }) {
-  const referral = lookupReferralUrl(service.domain) ?? service.referral_url;
-  const outbound =
-    (service.domain ? lookupReferralUrl(service.domain) : null) ??
-    (service.outbound_url ||
-    service.website_url);
-  const insights = service.detail_insights ?? [];
+  const link = getServiceLink(service);
+  const insights = (service.detail_insights ?? []).filter((insight) =>
+    insight.text !== (service.long_description || service.short_description),
+  );
   const insightGroups = groupInsightsByKind(insights);
 
   return (
@@ -105,6 +103,7 @@ export function ServiceDetailClient({
           <div className="service-detail-header-text">
             <h1 className="service-detail-title">{service.name}</h1>
             <p className="service-detail-domain">{service.domain}</p>
+            {service.editorial_status && <span className="catalog-card-badge">{SERVICE_STATUS[service.editorial_status]}</span>}
             <p className="service-detail-overview">
               {service.long_description || service.short_description}
             </p>
@@ -112,16 +111,19 @@ export function ServiceDetailClient({
         </div>
 
         <div className="service-detail-header-panel">
-          {outbound && (
+          {link && (
             <a
-              href={outbound}
+              href={link.href}
               target="_blank"
-              rel={referral === outbound ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+              rel={link.rel}
               className="service-detail-cta"
             >
               <ExternalLink size={16} aria-hidden />
-              {referral && referral === outbound ? "Партнёрская ссылка" : "Открыть платформу"}
+              {link.label}
             </a>
+          )}
+          {service.editorial_source && service.editorial_source !== link?.href && (
+            <a href={service.editorial_source} target="_blank" rel="noopener noreferrer">Источник</a>
           )}
         </div>
       </header>

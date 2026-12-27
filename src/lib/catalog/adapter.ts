@@ -1,3 +1,4 @@
+import { getEditorialOverride } from "@/lib/catalog/editorial";
 import type { CatalogTool } from "@/lib/catalog/types";
 import { normalizeCategoryKey } from "@/lib/catalog/category-labels";
 import { buildLongDescription, buildShortDescription } from "@/lib/catalog/descriptions";
@@ -16,44 +17,37 @@ function inferCustody(tool: CatalogTool): string {
   return "hybrid";
 }
 
-function inferFiat(tool: CatalogTool): boolean {
-  const cat = (tool.category ?? "").toLowerCase();
-  return (
-    cat.includes("cex") ||
-    cat.includes("карт") ||
-    cat.includes("платеж") ||
-    cat.includes("card")
-  );
-}
-
-function inferP2p(tool: CatalogTool): boolean {
-  const cat = (tool.category ?? "").toLowerCase();
-  return cat.includes("cex");
-}
-
 export function catalogToolToService(tool: CatalogTool): Service {
   const syncedAt = new Date().toISOString();
-  const short_description = buildShortDescription(tool);
+  const revision = getEditorialOverride(tool.slug);
+  const effectiveCategory = revision?.category ?? tool.category;
+  const overrideOutbound = revision?.href === null || Boolean(revision?.linkLabel && revision.href);
+  const websiteUrl = revision?.href === undefined ? tool.website_url : (revision.href ?? "");
+  const short_description = revision?.content.short ?? buildShortDescription(tool);
   const deepDive = buildProtocolDeepDive(tool);
   return {
     id: tool.id,
     slug: tool.slug,
-    name: resolveDisplayName(tool.name, tool.domain),
+    name: revision?.title ?? resolveDisplayName(tool.name, tool.domain),
     domain: tool.domain,
-    category: normalizeCategoryKey(tool.category) ?? "Прочее",
+    category: normalizeCategoryKey(effectiveCategory) ?? "Прочее",
     subcategory: tool.enrichment?.category ?? null,
-    website_url: tool.website_url,
-    referral_url: tool.referral_url,
-    outbound_url: tool.outbound_url,
+    website_url: websiteUrl,
+    referral_url: overrideOutbound || revision?.status ? null : tool.referral_url,
+    outbound_url: revision?.href === undefined ? tool.outbound_url : overrideOutbound || revision?.status
+      ? websiteUrl : (tool.referral_url ?? websiteUrl),
+    editorial_status: revision?.status,
+    editorial_link_label: revision?.linkLabel,
+    editorial_source: revision?.source,
     referral_status: tool.referral_status,
     image: resolveProtocolIconUrl(tool.image ?? tool.enrichment?.logo, tool.domain),
     short_description,
-    long_description: buildLongDescription(tool),
+    long_description: revision?.content.long ?? buildLongDescription(tool),
     detail_tagline: deepDive.tagline,
     detail_insights: deepDive.insights,
-    custody_type: inferCustody(tool),
-    supports_fiat: inferFiat(tool),
-    supports_p2p: inferP2p(tool),
+    custody_type: revision?.category || revision?.status ? "" : inferCustody(tool),
+    supports_fiat: null, // Category alone does not establish fiat or regional availability.
+    supports_p2p: null,
     sources: tool.sources,
     top_rank: getTopPlatformMeta(tool.domain)?.rank ?? null,
     tvl_usd: tool.enrichment?.tvl ?? null,

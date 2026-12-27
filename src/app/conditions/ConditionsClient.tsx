@@ -2,9 +2,9 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { ExternalLink, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { getCategoryLabel, getCustodyLabel } from "@/lib/utils";
-import { lookupReferralUrl } from "@/lib/catalog/referral-lookup";
+import { getServiceLink } from "@/lib/catalog/service-link";
 import type { Service } from "@/types";
 
 type SortKey = "name" | "category" | "custody_type";
@@ -85,34 +85,24 @@ export function ConditionsClient({ services }: { services: Service[] }) {
                 <td>{getCategoryLabel(s.category)}</td>
                 <td>{getCustodyLabel(s.custody_type)}</td>
                 <td>
-                  {s.supports_fiat ? (
+                  {s.supports_fiat == null ? "—" : s.supports_fiat ? (
                     <span className="badge-yes">Да</span>
                   ) : (
                     <span className="badge-no">Нет</span>
                   )}
                 </td>
                 <td>
-                  {s.supports_p2p ? (
+                  {s.supports_p2p == null ? "—" : s.supports_p2p ? (
                     <span className="badge-yes">Да</span>
                   ) : (
                     <span className="badge-no">Нет</span>
                   )}
                 </td>
                 <td>
-                  {s.website_url && (
-                    <a
-                      href={
-                        (s.domain ? lookupReferralUrl(s.domain) : null) ??
-                        (s.outbound_url ||
-                        s.website_url)
-                      }
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="external-link"
-                    >
-                      <ExternalLink size={13} />
-                    </a>
-                  )}
+                  {(() => {
+                    const link = getServiceLink(s);
+                    return link ? <a href={link.href} target="_blank" rel={link.rel}>{link.label}</a> : "—";
+                  })()}
                 </td>
               </tr>
             ))}

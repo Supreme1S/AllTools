@@ -35,7 +35,7 @@ export async function getAiServicesByCategory(
 }
 
 export async function getFeaturedAiServices(): Promise<Service[]> {
-  const tools = await getAiServices();
+  const tools = (await getAiServices()).filter((tool) => !tool.editorial_status);
   const featured = tools
     .filter((s) => featuredRank(s.domain) < 999)
     .sort((a, b) => featuredRank(a.domain) - featuredRank(b.domain));

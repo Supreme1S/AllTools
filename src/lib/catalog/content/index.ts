@@ -1,3 +1,4 @@
+import { getEditorialOverride } from "@/lib/catalog/editorial";
 import { getVerifiedAiPlan } from "@/lib/ai/verified-plans";
 import type { CatalogTool } from "@/lib/catalog/types";
 import { AI_CONTENT } from "@/lib/catalog/content/ai/ai-content";
@@ -24,7 +25,7 @@ const REGISTRY: Record<string, PlatformContent> = {
 };
 
 export function getPlatformContent(slug: string): PlatformContent | null {
-  return getVerifiedAiPlan(slug)?.content ?? REGISTRY[slug] ?? null;
+  return getEditorialOverride(slug)?.content ?? getVerifiedAiPlan(slug)?.content ?? REGISTRY[slug] ?? null;
 }
 
 export function hasPlatformContent(slug: string): boolean {

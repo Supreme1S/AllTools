@@ -8,13 +8,13 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  return getAllGuides().map((g) => ({ slug: g.slug }));
+  return getAllGuides().filter((g) => g.published).map((g) => ({ slug: g.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
-  if (!guide) return { title: "Гайд не найден" };
+  if (!guide?.published) return { title: "Гайд не найден" };
   return {
     alternates: { canonical: `/guides/${guide.slug}` },
     title: guide.title,
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GuideDetailPage({ params }: Props) {
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
-  if (!guide) notFound();
+  if (!guide?.published) notFound();
 
   return <GuideDetailClient guide={guide} />;
 }

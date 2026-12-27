@@ -1117,7 +1117,7 @@ export const TOP_PLATFORM_ENTRIES: TopPlatformEntry[] = [
     slug: "cursor",
     tier: "A",
     tier_rationale:
-      "Лучшая AI-IDE для разработки: контекст всего проекта, автодополнение на уровне файлов, агентный режим. Меняет процесс разработки. Требует подписки Pro.",
+      "Grok Build (бывший Cursor) объединяет редактор, облачных агентов и терминальный режим. Перед использованием проверьте доступность и лимиты тарифов.",
     category: C.AI,
   },
   {
@@ -1125,7 +1125,7 @@ export const TOP_PLATFORM_ENTRIES: TopPlatformEntry[] = [
     slug: "claude",
     tier: "A",
     tier_rationale:
-      "Лучшая модель для генерации кода и длинного контекста. 200K-токенное окно, артефакты, MCP-интеграции. Специализация на reasoning.",
+      "Подходит для работы с текстом, кодом и документами. Доступ к Claude Code и лимиты зависят от тарифа.",
     category: C.AI,
   },
   {
@@ -1397,7 +1397,7 @@ export const TOP_PLATFORM_ENTRIES: TopPlatformEntry[] = [
     slug: "suno-ai",
     tier: "A",
     tier_rationale:
-      "Генерация музыки по тексту — от попсы до симфонии. Бесплатный тариф, v4 с улучшенным качеством.",
+      "Генерация музыки по тексту. Условия коммерческого использования и лимиты смотрите в текущем тарифе.",
     category: C.AI,
   },
   {
@@ -1413,7 +1413,7 @@ export const TOP_PLATFORM_ENTRIES: TopPlatformEntry[] = [
     slug: "cursor",
     tier: "S",
     tier_rationale:
-      "IDE с AI — VS Code форк с Claude/GPT интеграцией. Agent режим для мультифайловых правок. Стандарт AI-разработки.",
+      "Grok Build (бывший Cursor) поддерживает работу агента с несколькими файлами, терминалом и проверками проекта.",
     category: C.AI,
   },
   {
@@ -1421,7 +1421,7 @@ export const TOP_PLATFORM_ENTRIES: TopPlatformEntry[] = [
     slug: "github-copilot",
     tier: "S",
     tier_rationale:
-      "AI-автодополнение от GitHub — встроен в IDE, контекст проекта. Бесплатно для open-source. Стандарт индустрии.",
+      "Помощник GitHub для работы с кодом и редактором. Лимиты и доступность функций зависят от тарифа.",
     category: C.AI,
   },
   {

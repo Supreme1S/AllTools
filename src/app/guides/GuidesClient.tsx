@@ -57,6 +57,13 @@ export function GuidesClient({
     });
   };
 
+  const chooseCategory = (category: CategoryId | null) => {
+    setActiveCategory(category);
+    if (category) {
+      setOpenLevels(new Set(resources.filter((r) => r.category === category).map((r) => r.level)));
+    }
+  };
+
   const getCategoryCount = (key: CategoryId) =>
     resources.filter((r) => r.category === key).length;
 
@@ -78,7 +85,9 @@ export function GuidesClient({
       <div className="tab-bar tierlist-tab-bar">
         <button
           className={cn("tab", !activeCategory && "tab-active")}
-          onClick={() => setActiveCategory(null)}
+          type="button"
+          aria-pressed={!activeCategory}
+          onClick={() => chooseCategory(null)}
         >
           Все ({totalResources})
         </button>
@@ -86,9 +95,9 @@ export function GuidesClient({
           <button
             key={cat.key}
             className={cn("tab", activeCategory === cat.key && "tab-active")}
-            onClick={() =>
-              setActiveCategory(activeCategory === cat.key ? null : cat.key)
-            }
+            type="button"
+            aria-pressed={activeCategory === cat.key}
+            onClick={() => chooseCategory(activeCategory === cat.key ? null : cat.key)}
           >
             {cat.label} ({getCategoryCount(cat.key)})
           </button>
@@ -97,16 +106,12 @@ export function GuidesClient({
 
       {/* Tier-cards — 1:1 as TierListClient */}
       {LEVEL_ORDER.map((level) => {
-        const levelResources = resources.filter((r) => r.level === level);
+        const levelResources = resources.filter((r) => r.level === level && (!activeCategory || r.category === activeCategory));
         if (levelResources.length === 0) return null;
 
         const colors = LEVEL_COLORS[level];
         const isOpen = openLevels.has(level);
         const Icon = LEVEL_ICONS[LEVEL_SYMBOLS[level]];
-
-        const visible = activeCategory
-          ? levelResources.filter((r) => r.category === activeCategory).length
-          : levelResources.length;
 
         return (
           <div
@@ -120,39 +125,31 @@ export function GuidesClient({
               } as React.CSSProperties
             }
           >
-            <div className="tier-header" onClick={() => toggleLevel(level)}>
+            <button type="button" className="tier-header" style={{ width: "100%", textAlign: "start" }}
+              aria-expanded={isOpen} aria-controls={`guide-level-${level}`} onClick={() => toggleLevel(level)}>
               <span className="tier-letter">
-                <Icon size={64} strokeWidth={1} />
+                <Icon size={64} strokeWidth={1} aria-hidden />
               </span>
-              <div className="tier-info">
-                <div className="tier-name">
+              <span className="tier-info">
+                <span className="tier-name" style={{ display: "block" }}>
                   {LEVEL_LABELS[level]} — {LEVEL_DESCRIPTIONS[level]}
-                </div>
-                <div className="tier-count">
-                  {activeCategory
-                    ? `${visible} из ${levelResources.length}`
-                    : `${levelResources.length} ${russianPlural(levelResources.length, ["ресурс", "ресурса", "ресурсов"])}`}
-                </div>
-              </div>
-              <ChevronDown size={18} className="tier-chevron" />
-            </div>
-            <div className={cn("tier-body", isOpen && "tier-body-open")}>
+                </span>
+                <span className="tier-count">
+                  {levelResources.length} {russianPlural(levelResources.length, ["ресурс", "ресурса", "ресурсов"])}
+                </span>
+              </span>
+              <ChevronDown size={18} className="tier-chevron" aria-hidden />
+            </button>
+            <div id={`guide-level-${level}`} className={cn("tier-body", isOpen && "tier-body-open")} inert={!isOpen}>
               <div className="tier-body-clip">
               <div className="catalog-card-grid tierlist-grid">
-                {levelResources.map((r, i) => {
-                  const isDimmed =
-                    activeCategory !== null && r.category !== activeCategory;
-                  return (
+                {levelResources.map((r) => (
                     <a
                       key={r.id}
-                      href={isDimmed ? "#" : r.url}
-                      target={isDimmed ? undefined : "_blank"}
-                      rel={isDimmed ? undefined : "noopener noreferrer"}
-                    className={cn(
-                      "catalog-card-shell",
-                      isDimmed && "tier-card-dimmed",
-                    )}
-                      onClick={isDimmed ? (e) => e.preventDefault() : undefined}
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="catalog-card-shell"
                     >
                       <article className="catalog-card tier-catalog-card">
                         <div className="catalog-card-head">
@@ -195,8 +192,7 @@ export function GuidesClient({
                         </div>
                       </article>
                     </a>
-                  );
-                })}
+                  ))}
               </div>
               </div>
             </div>

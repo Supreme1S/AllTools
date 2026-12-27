@@ -17,7 +17,8 @@ import {
 import { ProtocolIcon } from "@/components/ProtocolIcon";
 import type { PlatformContent } from "@/lib/catalog/content/types";
 import { classifyAiTool, AI_CATEGORIES } from "@/lib/ai/config";
-import { lookupReferralUrl } from "@/lib/catalog/referral-lookup";
+import { getServiceLink, SERVICE_STATUS } from "@/lib/catalog/service-link";
+import { getEditorialOverride } from "@/lib/catalog/editorial";
 import type { Service } from "@/types";
 import {
   getUseCases,
@@ -42,12 +43,8 @@ export function AiDetailClient({
   const categoryId = classifyAiTool(service);
   const categoryLabel =
     AI_CATEGORIES.find((c) => c.id === categoryId)?.label ?? "ИИ";
-  const referral = lookupReferralUrl(service.domain) ?? service.referral_url;
-  const outboundUrl =
-    (service.domain ? lookupReferralUrl(service.domain) : null) ??
-    (service.outbound_url ||
-    service.website_url ||
-    getOutboundUrl(service.slug, service.domain));
+  const revision = getEditorialOverride(service.slug);
+  const link = getServiceLink(service, getOutboundUrl(service.slug, service.domain));
   const description =
     content?.long ?? service.long_description ?? service.short_description;
 
@@ -77,15 +74,19 @@ export function AiDetailClient({
             </div>
           </div>
           <div className="ai-detail-header-right">
-            <a
-              href={outboundUrl}
+            {link && <a
+              href={link.href}
               target="_blank"
-              rel={referral === outboundUrl ? "sponsored noopener noreferrer" : "noopener noreferrer"}
+              rel={link.rel}
               className="header-link header-link-active"
             >
-              {referral && referral === outboundUrl ? "Партнёрская ссылка" : "Открыть"}
+              {link.label}
               <ExternalLink size={16} />
-            </a>
+            </a>}
+            {service.editorial_status && <span className="catalog-card-badge">{SERVICE_STATUS[service.editorial_status]}</span>}
+            {service.editorial_source && service.editorial_source !== link?.href && (
+              <a href={service.editorial_source} target="_blank" rel="noopener noreferrer">Источник</a>
+            )}
             {service.domain && (
               <p className="ai-detail-domain">{service.domain}</p>
             )}
@@ -99,6 +100,15 @@ export function AiDetailClient({
         )}
       </header>
 
+      {revision && Boolean(content?.warnings?.length) && (
+        <div className="ai-detail-card ai-detail-full">
+          <div className="ai-detail-card-head"><AlertTriangle size={18} /><h3>Ограничения</h3></div>
+          <div className="ai-detail-card-body">
+            <ul className="ai-detail-list">{content?.warnings?.map((warning) => <li key={warning}>{warning}</li>)}</ul>
+          </div>
+        </div>
+      )}
+      {!revision && <>
       {/* 2. Возможности и задачи — merged use-cases + highlight */}
       <div className="ai-detail-card ai-detail-capabilities">
         <div className="ai-detail-card-head">
@@ -216,6 +226,7 @@ export function AiDetailClient({
         </div>
       </div>
 
+      </>}
       {/* 7. Факты */}
       {(content?.facts ?? []).length > 0 && (
         <div className="ai-detail-card ai-detail-full">

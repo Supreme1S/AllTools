@@ -21,7 +21,6 @@ const openAI = {
 
 const plans = {
   chatgpt: openAI,
-  openai: openAI,
   gemini: {
     source: "https://one.google.com/intl/en_us/about/google-ai-plans/",
     tiers: [

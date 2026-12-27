@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
+import { SERVICE_STATUS } from "@/lib/catalog/service-link";
 import type { Service } from "@/types";
 
 /** Сколько карточек анимируем на входе — примерно один экран на широком мониторе. */
@@ -40,6 +41,7 @@ export function CatalogServiceCard({
           <div className="catalog-card-head-text">
             <h2 className="catalog-card-name">{service.name}</h2>
             <p className="catalog-card-domain">{service.domain}</p>
+            {service.editorial_status && <span className="catalog-card-badge">{SERVICE_STATUS[service.editorial_status]}</span>}
           </div>
           <ArrowUpRight size={18} className="catalog-card-corner" aria-hidden />
         </div>

@@ -71,12 +71,12 @@ export function CryptoNews() {
       <div className="more-section-head">
         <h2 className="more-section-title">Новости</h2>
         <p className="more-section-desc">
-          Лента открытых русскоязычных изданий — заголовки ведут к первоисточнику
+          Лента русскоязычных изданий. Ссылки открывают статьи на сайтах редакций.
         </p>
       </div>
 
       {status === "error" && (
-        <div className="news-empty">
+        <div className="news-empty" role="status">
           <p>Ленту не удалось загрузить — источники не ответили.</p>
           <button type="button" className="battle-restart" onClick={() => { setStatus("loading"); setReloadKey((k) => k + 1); }}>
             <RefreshCw size={15} strokeWidth={2.2} />
@@ -86,7 +86,7 @@ export function CryptoNews() {
       )}
 
       {status === "loading" && (
-        <ul className="news-list">
+        <ul className="news-list" aria-label="Загрузка новостей" aria-busy="true">
           {Array.from({ length: 6 }, (_, i) => (
             <li key={i} className="news-card news-card-skeleton" aria-hidden>
               <div className="news-skeleton-line news-skeleton-meta" />
@@ -100,14 +100,15 @@ export function CryptoNews() {
       {status === "ready" && (
         <>
           {activeSources.length > 1 && (
-            <div className="tab-bar news-tabs">
-              <button type="button" className={cn("tab", !source && "tab-active")} onClick={() => setSource(null)}>
+            <div className="tab-bar news-tabs" role="group" aria-label="Источники новостей">
+              <button type="button" aria-pressed={!source} className={cn("tab", !source && "tab-active")} onClick={() => setSource(null)}>
                 Все ({data?.items.length ?? 0})
               </button>
               {activeSources.map((s) => (
                 <button
                   key={s.id}
                   type="button"
+                  aria-pressed={source === s.id}
                   className={cn("tab", source === s.id && "tab-active")}
                   onClick={() => setSource(source === s.id ? null : s.id)}
                 >

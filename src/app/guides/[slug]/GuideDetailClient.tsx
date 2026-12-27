@@ -22,12 +22,14 @@ function parseInline(text: string): React.ReactNode {
       // `code`
       parts.push(<code key={match.index}>{match[4]}</code>);
     } else if (match[5]) {
-      // [text](url)
-      parts.push(
-        <a key={match.index} href={match[7]} target="_blank" rel="noopener noreferrer">
-          {match[6]}
-        </a>
-      );
+      const href = match[7];
+      if (href.startsWith("/") && !href.startsWith("//") && !href.includes("\\")) {
+        parts.push(<Link key={match.index} href={href}>{match[6]}</Link>);
+      } else if (href.startsWith("https://")) {
+        parts.push(<a key={match.index} href={href} target="_blank" rel="noopener noreferrer">{match[6]}</a>);
+      } else {
+        parts.push(match[6]);
+      }
     }
     lastIdx = regex.lastIndex;
   }
@@ -134,7 +136,7 @@ function renderMarkdown(md: string): React.ReactNode[] {
     if (trimmed.startsWith("# ")) {
       flushList();
       elements.push(
-        <h1 key={`h1-${elements.length}`}>{parseInline(trimmed.slice(2))}</h1>
+        <h2 key={`h2-${elements.length}`}>{parseInline(trimmed.slice(2))}</h2>
       );
       continue;
     }
@@ -186,7 +188,7 @@ function renderMarkdown(md: string): React.ReactNode[] {
             <thead>
               <tr>
                 {headerRow.map((cell, ci) => (
-                  <th key={ci} style={{ textAlign: alignments[ci] as "left" | "center" | "right" }}>
+                  <th scope="col" key={ci} style={{ textAlign: alignments[ci] as "left" | "center" | "right" }}>
                     {parseInline(cell)}
                   </th>
                 ))}
@@ -235,12 +237,14 @@ function renderMarkdown(md: string): React.ReactNode[] {
 
     // --- Lists ---
     if (trimmed.startsWith("- ")) {
+      if (inList && listOrdered) flushList();
       listItems.push(trimmed.slice(2));
       inList = true;
       listOrdered = false;
       continue;
     }
     if (/^\d+\.\s/.test(trimmed)) {
+      if (inList && !listOrdered) flushList();
       listItems.push(trimmed.replace(/^\d+\.\s/, ""));
       inList = true;
       listOrdered = true;

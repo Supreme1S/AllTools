@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { readCatalogSnapshot } from "@/lib/catalog/storage";
-import type { CatalogTool } from "@/lib/catalog/types";
+import { catalogToolToService } from "@/lib/catalog/adapter";
+import { getServiceLink } from "@/lib/catalog/service-link";
+import type { Service } from "@/types";
 
 export const dynamic = "force-dynamic";
 
-function toPublicTool(tool: CatalogTool) {
+function toPublicTool(tool: Service) {
+  const link = getServiceLink(tool);
   return {
     id: tool.id,
     slug: tool.slug,
@@ -12,10 +15,11 @@ function toPublicTool(tool: CatalogTool) {
     domain: tool.domain,
     category: tool.category,
     image: tool.image,
-    description: tool.description,
+    description: tool.short_description,
     website_url: tool.website_url,
-    outbound_url: tool.outbound_url,
-    has_referral: Boolean(tool.referral_url),
+    outbound_url: link?.href ?? "",
+    has_referral: Boolean(link?.rel.startsWith("sponsored ")),
+    editorial_status: tool.editorial_status,
   };
 }
 
@@ -24,7 +28,7 @@ export async function GET(request: Request) {
   if (!snapshot) {
     return NextResponse.json(
       {
-        error: "Catalog not synced yet. Run `npm run sync:catalog`.",
+        error: "Каталог пока недоступен.",
       },
       { status: 404 },
     );
@@ -35,7 +39,8 @@ export async function GET(request: Request) {
   const category = searchParams.get("category")?.toLowerCase().trim() ?? "";
   const withReferral = searchParams.get("with_referral") === "1";
 
-  let items = snapshot.tools;
+  const published = snapshot.tools.map(catalogToolToService).map(toPublicTool);
+  let items = published;
 
   if (q) {
     items = items.filter(
@@ -52,13 +57,13 @@ export async function GET(request: Request) {
   }
 
   if (withReferral) {
-    items = items.filter((tool) => tool.referral_url);
+    items = items.filter((tool) => tool.has_referral);
   }
 
   return NextResponse.json({
     syncedAt: snapshot.syncedAt,
-    stats: snapshot.stats,
+    stats: { ...snapshot.stats, with_referral: published.filter((tool) => tool.has_referral).length },
     count: items.length,
-    items: items.map(toPublicTool),
+    items,
   });
 }

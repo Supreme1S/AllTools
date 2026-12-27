@@ -442,7 +442,7 @@ export function AirdropChecker() {
       <div className="more-section-head">
         <h2 className="more-section-title">Чекер аирдропов</h2>
         <p className="more-section-desc">
-          История раздач по EVM-кошелькам: что приходило, когда и сколько это стоило
+          История известных раздач на проверяемых сетях: что пришло, когда и сколько это стоило по оценке сервиса. Нужен только публичный адрес.
         </p>
       </div>
 
@@ -455,6 +455,9 @@ export function AirdropChecker() {
                 <input
                   type="text"
                   className="drop-input"
+                  aria-label={`Публичный адрес кошелька ${i + 1}`}
+                  aria-invalid={Boolean(error) || undefined}
+                  aria-describedby={error ? "airdrop-check-error" : undefined}
                   placeholder={i === 0 ? "0x…" : "ещё один адрес"}
                   value={value}
                   onChange={(e) =>
@@ -483,7 +486,7 @@ export function AirdropChecker() {
                   <button
                     type="button"
                     className="drop-wallet-remove"
-                    aria-label="Убрать адрес"
+                    aria-label={`Убрать адрес ${i + 1}`}
                     onClick={() => setInputs((prev) => prev.filter((_, j) => j !== i))}
                   >
                     <X size={15} strokeWidth={2.4} />
@@ -509,7 +512,7 @@ export function AirdropChecker() {
             </button>
           </div>
 
-          {error && <p className="drop-error">{error}</p>}
+          {error && <p className="drop-error" role="alert" id="airdrop-check-error">{error}</p>}
 
           <div className="drop-demo-wallets">
             <span className="drop-demo-label">Примеры:</span>

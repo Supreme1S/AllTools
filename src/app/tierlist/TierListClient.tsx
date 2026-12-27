@@ -37,21 +37,32 @@ export function TierListClient({
     });
   };
 
+  const selectCategory = (category: string | null) => {
+    const nextCategory = category === activeCategory ? null : category;
+    setActiveCategory(nextCategory);
+    setOpenTiers(new Set(nextCategory ? tiers.filter((entry) => entry.services.some(
+      (service) => getTopPlatformMeta(service.domain)?.category === nextCategory,
+    )).map((entry) => entry.tier) : []));
+  };
+
   const totalServices = tiers.reduce((s, t) => s + t.services.length, 0);
 
   return (
     <div className="page-wrap">
       <h1 className="page-title">Тир-лист</h1>
       <p className="page-subtitle">
-        Приоритетные площадки по уровням S–D: биржи, DeFi, кошельки,
-        инфраструктура и AI — с индивидуальным обоснованием каждой позиции.
+        Редакционный рейтинг от S до D: биржи, DeFi, кошельки,
+        инфраструктура и ИИ. Закрытые, сворачивающие работу и неподтверждённые
+        сервисы в рейтинг не входят. Уровень не гарантирует безопасность.
       </p>
 
       {/* Category filter tabs */}
-      <div className="tab-bar tierlist-tab-bar">
+      <div className="tab-bar tierlist-tab-bar" role="group" aria-label="Категории рейтинга">
         <button
+          type="button"
+          aria-pressed={!activeCategory}
           className={cn("tab", !activeCategory && "tab-active")}
-          onClick={() => setActiveCategory(null)}
+          onClick={() => selectCategory(null)}
         >
           Все ({totalServices})
         </button>
@@ -63,13 +74,14 @@ export function TierListClient({
                 .length,
             0,
           );
+          if (count === 0) return null;
           return (
             <button
+              type="button"
               key={cat.key}
+              aria-pressed={activeCategory === cat.key}
               className={cn("tab", activeCategory === cat.key && "tab-active")}
-              onClick={() =>
-                setActiveCategory(activeCategory === cat.key ? null : cat.key)
-              }
+              onClick={() => selectCategory(cat.key)}
             >
               {cat.label} ({count})
             </button>
@@ -79,15 +91,13 @@ export function TierListClient({
 
       {/* Tiers S/A/B/C/D */}
       {tiers.map((entry) => {
-        if (entry.services.length === 0) return null;
+        const services = activeCategory
+          ? entry.services.filter((s) => getTopPlatformMeta(s.domain)?.category === activeCategory)
+          : entry.services;
+        if (services.length === 0) return null;
         const colors = TIER_COLORS[entry.tier];
         const isOpen = openTiers.has(entry.tier);
-
-        const visible = activeCategory
-          ? entry.services.filter(
-              (s) => getTopPlatformMeta(s.domain)?.category === activeCategory,
-            ).length
-          : entry.services.length;
+        const panelId = `tier-services-${entry.tier}`;
 
         return (
           <div
@@ -99,8 +109,11 @@ export function TierListClient({
               "--tier-glow": colors.glow,
             } as React.CSSProperties}
           >
-            <div
-              className="tier-header"
+            <button
+              type="button"
+              className="tier-header w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2"
+              aria-expanded={isOpen}
+              aria-controls={panelId}
               onClick={() => toggleTier(entry.tier)}
             >
               <span
@@ -111,35 +124,33 @@ export function TierListClient({
               >
                 {entry.tier}
               </span>
-              <div className="tier-info">
-                <div className="tier-name">
+              <span className="tier-info">
+                <span className="tier-name block">
                   {labels[entry.tier] || entry.tier}
-                </div>
-                <div className="tier-count">
-                  {activeCategory
-                    ? `${visible} из ${entry.services.length}`
-                    : `${entry.services.length} ${russianPlural(entry.services.length, ["сервис", "сервиса", "сервисов"])}`}
-                </div>
-              </div>
-              <ChevronDown size={18} className="tier-chevron" />
-            </div>
-            <div className={cn("tier-body", isOpen && "tier-body-open")}>
+                </span>
+                <span className="tier-count block">
+                  {services.length} {russianPlural(services.length, ["сервис", "сервиса", "сервисов"])}
+                </span>
+              </span>
+              <ChevronDown size={18} className="tier-chevron" aria-hidden />
+            </button>
+            <div
+              id={panelId}
+              className={cn("tier-body", isOpen && "tier-body-open")}
+              inert={!isOpen}
+            >
               <div className="tier-body-clip">
               <div className="catalog-card-grid tierlist-grid">
-                {entry.services.map((s, i) => {
+                {services.map((s, i) => {
                   const meta = getTopPlatformMeta(s.domain);
-                  const isDimmed =
-                    activeCategory !== null && meta?.category !== activeCategory;
                   return (
                     <Link
                       key={s.id}
-                      href={isDimmed ? "#" : `/tools/${s.slug}`}
+                      href={`/tools/${s.slug}`}
                       className={cn(
                         "catalog-card-shell catalog-card-enter",
                         `stagger-${Math.min(i + 1, 12)}`,
-                        isDimmed && "tier-card-dimmed",
                       )}
-                      onClick={isDimmed ? (e) => e.preventDefault() : undefined}
                     >
                       <article className="catalog-card tier-catalog-card">
                           <div className="catalog-card-head">

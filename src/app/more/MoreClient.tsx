@@ -16,7 +16,7 @@ const BATTLE_TILES = [
     id: "battle" as const,
     icon: Sword,
     title: "Битва",
-    subtitle: "16 участников: голосуй и выбери чемпиона.",
+    subtitle: "Турнир на выбывание: голосуйте и выберите чемпиона.",
     cardClass: "hub-card-battle",
     cardDelay: "0.2s",
   },
@@ -24,7 +24,7 @@ const BATTLE_TILES = [
     id: "drops" as const,
     icon: Gift,
     title: "Чекер аирдропов",
-    subtitle: "История раздач по EVM-кошельку.",
+    subtitle: "История раздач токенов по публичному адресу EVM-кошелька.",
     cardClass: "hub-card-drops",
     cardDelay: "0.32s",
   },
@@ -58,12 +58,15 @@ function MoreHubTile({
   return (
     <button
       type="button"
+      id={`more-tile-${tile.id}`}
+      aria-expanded={isActive}
+      aria-controls="more-selected-tool"
       className={cn("hub-card", tile.cardClass, isActive && "hub-card-active")}
       onClick={onClick}
       style={{ width: "100%", textAlign: "left" }}
     >
       <span className="hub-arrow">
-        <tile.icon size={20} strokeWidth={2.2} />
+        <tile.icon size={20} strokeWidth={2.2} aria-hidden />
       </span>
 
       <div className="hub-card-body">
@@ -144,7 +147,9 @@ export function MoreClient({ tools }: { tools: Service[] }) {
         </div>
       </div>
 
-      {activeTile && <RevealSection id={activeTile} tools={tools} />}
+      <div id="more-selected-tool" hidden={!activeTile} role="region" aria-labelledby={activeTile ? `more-tile-${activeTile}` : undefined}>
+        {activeTile && <RevealSection key={activeTile} id={activeTile} tools={tools} />}
+      </div>
     </div>
   );
 }

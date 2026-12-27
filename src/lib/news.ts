@@ -59,11 +59,13 @@ const ENTITIES: Record<string, string> = {
 
 function decodeEntities(value: string): string {
   return value.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (whole, code: string) => {
-    if (code.startsWith("#x") || code.startsWith("#X")) {
-      return String.fromCodePoint(parseInt(code.slice(2), 16));
-    }
     if (code.startsWith("#")) {
-      return String.fromCodePoint(parseInt(code.slice(1), 10));
+      const match = code.match(/^#(?:x([0-9a-f]+)|([0-9]+))$/i);
+      if (!match) return whole;
+      const point = match[1] ? parseInt(match[1], 16) : parseInt(match[2], 10);
+      return point > 0 && point <= 0x10ffff && !(point >= 0xd800 && point <= 0xdfff)
+        ? String.fromCodePoint(point)
+        : "\uFFFD";
     }
     return ENTITIES[code.toLowerCase()] ?? whole;
   });
@@ -121,13 +123,15 @@ export function parseFeed(xml: string, source: NewsSource): NewsItem[] {
     const published = tag(block, "pubDate");
     const date = published ? new Date(published) : new Date(NaN);
 
+    // A missing date is not evidence that a story was published today.
+    if (!Number.isFinite(date.getTime())) continue;
     items.push({
-      id: tag(block, "guid") ?? link,
+      id: `${source.id}:${tag(block, "guid") ?? link}`,
       title: clip(toPlainText(title), 160),
       link,
       summary: clip(toPlainText(rawDescription), 180),
       image: firstImage(rawDescription) ?? firstImage(content),
-      publishedAt: Number.isNaN(date.getTime()) ? new Date().toISOString() : date.toISOString(),
+      publishedAt: date.toISOString(),
       sourceId: source.id,
       sourceTitle: source.title,
     });

@@ -9,13 +9,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tierlist" },
   title: "Тир-лист",
   description:
-    "Лучшие площадки по уровням S/A/B/C/D — биржи, DeFi, кошельки, аналитика, инфраструктура и AI.",
+    "Редакционный рейтинг по уровням от S до D: биржи, DeFi, кошельки, аналитика, инфраструктура и ИИ.",
 };
 
 function assignTiers(services: Service[]): TierEntry[] {
   const tiered: Record<string, Service[]> = { S: [], A: [], B: [], C: [], D: [] };
 
   for (const service of services) {
+    if (service.editorial_status) continue;
     const meta = getTopPlatformMeta(service.domain);
     if (!meta) continue;
     tiered[meta.tier].push(service);
@@ -40,10 +41,10 @@ function assignTiers(services: Service[]): TierEntry[] {
 }
 
 const TIER_LABELS: Record<string, string> = {
-  S: "Отраслевые бенчмарки — без компромиссов по безопасности, ликвидности и UX",
-  A: "Превосходные площадки с малозначительными оговорками",
+  S: "Лидеры в своих категориях, но не без рисков",
+  A: "Сильные площадки с отдельными ограничениями",
   B: "Надёжные решения с осознанными компромиссами",
-  C: "Средний эшелон — для специфических задач, требует вдумчивого подхода",
+  C: "Площадки для отдельных задач: прежде чем пользоваться, проверьте условия",
   D: "Нишевые инструменты и зона риска",
 };
 
