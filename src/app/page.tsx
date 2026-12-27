@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAllServices } from "@/lib/catalog/queries";
+import { getDirectoryServices } from "@/lib/catalog/queries";
 import HomeClient from "./HomeClient";
 
 export const metadata: Metadata = {
@@ -7,6 +7,6 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const services = await getAllServices();
+  const services = await getDirectoryServices();
   return <HomeClient catalogCount={services.length} />;
 }

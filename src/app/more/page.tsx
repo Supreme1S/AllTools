@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MoreClient } from "./MoreClient";
-import { getAllServices } from "@/lib/catalog/queries";
+import { getDirectoryServices } from "@/lib/catalog/queries";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/more" },
@@ -10,6 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default async function MorePage() {
-  const tools = await getAllServices();
+  const tools = await getDirectoryServices();
   return <MoreClient tools={tools} />;
 }

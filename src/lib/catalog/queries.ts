@@ -58,6 +58,18 @@ export async function getAllServices(): Promise<Service[]> {
   return services;
 }
 
+// Hide only known aliases with identical destinations. Keep both detail
+// URLs available to bookmarks, sitemaps and previously indexed pages.
+export async function getDirectoryServices(): Promise<Service[]> {
+  const services = await getAllServices();
+  const bySlug = new Map(services.map((service) => [service.slug, service]));
+  const aliases = new Map([["adspower", "ads-power"], ["octobrowser", "octo-browser"]]);
+  return services.filter(({ slug, outbound_url }) => {
+    const canonical = aliases.get(slug);
+    return !canonical || !outbound_url || bySlug.get(canonical)?.outbound_url !== outbound_url;
+  });
+}
+
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
   const snapshot = await getSnapshot();
   if (!snapshot) return null;

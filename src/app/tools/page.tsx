@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
-  getAllServices,
+  getDirectoryServices,
   getSortedCategories,
 } from "@/lib/catalog/queries";
 import { CatalogPageClient } from "./CatalogPageClient";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default async function ToolsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await searchParams;
-  const services = await getAllServices();
+  const services = await getDirectoryServices();
   const categories = getSortedCategories(services);
 
   return (

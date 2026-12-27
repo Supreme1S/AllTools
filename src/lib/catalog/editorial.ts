@@ -29,7 +29,32 @@ function entry(
   };
 }
 
+const octo = entry(
+  "Браузер с отдельными профилями для разных проектов.",
+  "Стоимость подписки зависит от числа профилей и участников команды. Если нужна автоматизация, проверьте доступ к API на выбранном тарифе.",
+  { title: "Octo Browser", category: "Инструменты", source: "https://octobrowser.net/pricing/" },
+);
+const adsPower = entry(
+  "Браузер для команд, которые ведут несколько рабочих аккаунтов.",
+  "Разделяет сессии по профилям. Для каждого проекта можно использовать отдельное окружение браузера.",
+  { title: "AdsPower", category: "Инструменты", source: "https://www.adspower.com/" },
+);
+
 const editorial: Readonly<Record<string, EditorialOverride>> = {
+  "octo-browser": octo,
+  octobrowser: octo,
+  "ads-power": adsPower,
+  adspower: adsPower,
+  google: entry(
+    "Управляемые блокчейн-ноды для разработчиков приложений.",
+    "Blockchain Node Engine в Google Cloud позволяет развернуть выделенную ноду и обращаться к блокчейну из приложения. В документации есть инструкция для Ethereum.",
+    { title: "Google Cloud Blockchain Node Engine", href: "https://docs.cloud.google.com/blockchain-node-engine/docs/overview", linkLabel: "Открыть документацию" },
+  ),
+  predict: entry(
+    "Рынок прогнозов на BNB Chain.",
+    "На Predict можно смотреть рынки по политике, криптовалютам и спорту. У каждого вопроса свои условия определения результата.",
+    { title: "Predict", source: "https://docs.predict.fun/" },
+  ),
   "ambire-wallet": entry(
     "Смарт-кошелёк для Ethereum и совместимых сетей.",
     "Ambire поддерживает пакетные операции и гибкую оплату сетевых комиссий. Перед использованием проверьте сеть и настройте способ восстановления.",
