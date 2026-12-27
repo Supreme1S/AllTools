@@ -1,7 +1,5 @@
 "use client";
 
-import { SearchField } from "@/components/search/SearchField";
-import { filterSearch } from "@/lib/search";
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Sword, Gift, Calculator, Newspaper } from "lucide-react";
 import { TradingCalc } from "@/components/more/TradingCalc";
@@ -20,7 +18,6 @@ const BATTLE_TILES = [
     icon: Sword,
     title: "Битва",
     subtitle: "Турнир на выбывание: голосуйте и выберите чемпиона.",
-    keywords: "батл соревнование голосование сравнить проекты",
     cardClass: "hub-card-battle",
     cardDelay: "0.2s",
   },
@@ -29,7 +26,6 @@ const BATTLE_TILES = [
     icon: Gift,
     title: "История аирдропов",
     subtitle: "История раздач токенов по публичному адресу EVM-кошелька.",
-    keywords: "airdrop дроп раздача кошелек публичный адрес чекер демо wrapped",
     cardClass: "hub-card-drops",
     cardDelay: "0.32s",
   },
@@ -38,7 +34,6 @@ const BATTLE_TILES = [
     icon: Calculator,
     title: "Калькулятор",
     subtitle: "Торговый калькулятор: риск, доля прибыльных сделок и доходность.",
-    keywords: "расчёт сделки rr p&l pnl профит депозит матожидание",
     cardClass: "hub-card-calc",
     cardDelay: "0.42s",
   },
@@ -47,7 +42,6 @@ const BATTLE_TILES = [
     icon: Newspaper,
     title: "Новости",
     subtitle: "Лента русскоязычных криптоизданий.",
-    keywords: "рынок пресс релиз forklog incrypted beincrypto happycoin rss",
     cardClass: "hub-card-news",
     cardDelay: "0.52s",
   },
@@ -122,9 +116,8 @@ function RevealSection({ id, tools }: { id: TileId; tools: Service[] }) {
 
 export function MoreClient({ tools }: { tools: Service[] }) {
   const [activeTile, setActiveTile] = useState<TileId>(null);
-  const [search, setSearch] = useState("");
-  const tiles = filterSearch(BATTLE_TILES, search, (tile) => tile.title, (tile) => [tile.subtitle, tile.keywords]);
-  const shownTile = tiles.some((tile) => tile.id === activeTile) ? activeTile : null;
+  const tiles = BATTLE_TILES;
+  const shownTile = activeTile;
 
   const region = useRef<HTMLDivElement>(null);
   const jumpRequested = useRef(false);
@@ -147,13 +140,6 @@ export function MoreClient({ tools }: { tools: Service[] }) {
     <div className="page-wrap">
       <h1 className="page-title">Ещё</h1>
 
-      <div className="section-search">
-        <SearchField value={search} onChange={setSearch}
-          onSubmit={() => { if (tiles.length === 1) openTile(tiles[0].id); }}
-          ariaLabel="Поиск инструментов во вкладке Ещё" phrases={["аирдроп", "калькулятор", "новости"]} />
-      </div>
-      {search.trim() && <p className="section-search-summary" role="status">Найдено инструментов: {tiles.length}</p>}
-      {tiles.length === 0 && <p className="catalog-empty">В этой вкладке нет такого инструмента.</p>}
       <div className={cn("hub-grid more-hub-grid", styles.tileRows)}>
         {Array.from({ length: Math.ceil(tiles.length / 2) }, (_, row) => (
           <div key={row} className={cn("hub-row", row === 0 ? "hub-row-top" : "hub-row-bottom")}>
