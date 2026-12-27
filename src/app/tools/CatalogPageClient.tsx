@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { formatCategoryTabLabel } from "@/lib/catalog/category-labels";
 import { CatalogServiceCard } from "@/components/catalog/CatalogServiceCard";
 import { SearchField } from "@/components/search/SearchField";
-import { buildHaystack, expandQuery, haystackMatches } from "@/lib/search";
+import { buildHaystack, expandQuery, haystackMatches, normalizeSearchText } from "@/lib/search";
 import { russianPlural } from "@/lib/utils";
 import type { Service } from "@/types";
 
@@ -33,6 +33,7 @@ export function CatalogPageClient({
   function updateSearch(next: string) {
     setSearch(next);
     setVisibleCount(PAGE_SIZE);
+    if (!next.trim() && searchParams.has("q")) commitSearch("");
   }
 
   function commitSearch(raw?: string) {
@@ -74,11 +75,18 @@ export function CatalogPageClient({
 
   const filtered = useMemo(() => {
     const variants = expandQuery(search);
-    return services.filter((s, i) => {
+    const matches = services.filter((s, i) => {
       if (activeCategory && s.category !== activeCategory) return false;
       if (variants.length === 0) return true;
       return haystackMatches(searchIndex[i]!, variants);
     });
+    if (!variants.length) return matches;
+    const query = normalizeSearchText(search);
+    const rank = (s: Service) => {
+      const title = normalizeSearchText(s.name);
+      return title === query ? 3 : title.startsWith(query) ? 2 : haystackMatches(title, variants) ? 1 : 0;
+    };
+    return matches.sort((a, b) => rank(b) - rank(a));
   }, [services, searchIndex, activeCategory, search]);
 
   const visible = filtered.slice(0, visibleCount);
@@ -135,6 +143,7 @@ export function CatalogPageClient({
         </div>
       </div>
 
+      {search.trim() && <p className="section-search-summary" role="status">Найдено в каталоге: {filtered.length}</p>}
       <div className="catalog-card-grid">
         {visible.map((s, i) => (
           <CatalogServiceCard key={s.id} service={s} index={i} />

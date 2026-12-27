@@ -48,6 +48,7 @@ export function SearchField({
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.nativeEvent.isComposing) return;
     if (e.key === "Enter") {
       e.preventDefault();
       onSubmit?.(value.trim());

@@ -4,6 +4,7 @@ import { useCallback, useMemo, useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { AI_COMPARISON_PATH } from "@/lib/ai/verified-plans";
 import { ArrowRight, ArrowUpRight, ExternalLink, ChevronDown } from "lucide-react";
+import { filterSearch } from "@/lib/search";
 import { SearchField } from "@/components/search/SearchField";
 import { resolveOutboundUrl } from "@/lib/catalog/referral-lookup";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
@@ -50,16 +51,12 @@ export function AiPageClient({
 
   const categoryCounts = useMemo(() => getAiCategoryCounts(tools), [tools]);
 
-  const filtered = useMemo(() => {
-    return tools.filter((s) => {
-      if (activeCategory !== "all" && classifyAiTool(s) !== activeCategory) {
-        return false;
-      }
-      if (!search.trim()) return true;
-      const q = search.toLowerCase();
-      return s.name.toLowerCase().includes(q);
-    });
-  }, [tools, activeCategory, search]);
+  const filtered = useMemo(() => filterSearch(
+    tools.filter((s) => activeCategory === "all" || classifyAiTool(s) === activeCategory),
+    search,
+    (s) => s.name,
+    (s) => [s.slug, s.domain, s.short_description, s.long_description, AI_CATEGORIES.find((c) => c.id === classifyAiTool(s))?.label],
+  ), [tools, activeCategory, search]);
 
   const handleCloseQuiz = useCallback(() => {
     setQuizOpen(false);
@@ -421,6 +418,7 @@ export function AiPageClient({
                   key={cat.id}
                   type="button"
                   className={`tab ${activeCategory === cat.id ? "tab-active" : ""}`}
+                  aria-pressed={activeCategory === cat.id}
                   onClick={() => setActiveCategory(cat.id)}
                   title={cat.hint}
                 >
@@ -452,6 +450,7 @@ export function AiPageClient({
           </div>
         </div>
 
+        {search.trim() && <p className="section-search-summary" role="status">Найдено среди ИИ-сервисов: {filtered.length}</p>}
         <div className="catalog-card-grid">
           {filtered.map((s, i) => (
             <Link

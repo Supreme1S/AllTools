@@ -1,19 +1,13 @@
-/**
- * Поиск по каталогу.
- *
- * Решает три проблемы простого `includes()`:
- *  1. «кошелек» без ё не находил «кошелёк» — а в текстах он везде с ё;
- *  2. «бинанс» кириллицей не находил Binance;
- *  3. искали только по короткому описанию, минуя основной разбор.
- */
+// Shared text matching. The caller determines which section is searched.
 
 /** Приводит строку к виду, пригодному для сравнения: нижний регистр, ё→е, схлопнутые пробелы. */
 export function normalizeSearchText(value: string): string {
   return value
+    .normalize("NFKC")
     .toLowerCase()
     .replace(/ё/g, "е")
     .replace(/[«»"'`]/g, "")
-    .replace(/\s+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 }
 
@@ -52,6 +46,23 @@ const SYNONYMS: Record<string, string[]> = {
   бинанс: ["binance"],
   байбит: ["bybit"],
   бибит: ["bybit"],
+  чатгпт: ["chatgpt"],
+  чатгптплюс: ["chatgpt plus"],
+  джемини: ["gemini"],
+  гемини: ["gemini"],
+  клод: ["claude"],
+  дипсик: ["deepseek"],
+  курсор: ["cursor", "grok build"],
+  миджорни: ["midjourney"],
+  копайлот: ["copilot"],
+  про: ["pro"],
+  плюс: ["plus"],
+  эирдроп: ["airdrop", "аирдроп", "раздача"],
+  дропы: ["airdrop", "аирдроп", "раздача"],
+  аирдроп: ["airdrop", "эйрдроп", "раздача"],
+  расчет: ["калькулятор", "рассчитать"],
+  новость: ["новости", "лента"],
+  крипта: ["крипто", "криптовалюты"],
   окх: ["okx"],
   юнисвап: ["uniswap"],
   юнисват: ["uniswap"],
@@ -88,48 +99,47 @@ const SYNONYMS: Record<string, string[]> = {
   тон: ["ton"],
 };
 
-/**
- * Разворачивает запрос в набор строк для поиска: сам запрос плюс синонимы.
- * Синоним подхватывается и когда пользователь набрал слово целиком,
- * и когда оно является частью запроса («кошелек ledger»).
- */
-export function expandQuery(rawQuery: string): string[] {
-  const q = normalizeSearchText(rawQuery);
-  if (!q) return [];
-
-  const variants = new Set<string>([q]);
-  const words = q.split(" ").filter(Boolean);
-
-  for (const key of Object.keys(SYNONYMS)) {
-    const matchedWholeWord = words.includes(key);
-    const matchedPrefix = words.some((w) => w.length >= 3 && key.startsWith(w));
-    if (matchedWholeWord || q.includes(key) || matchedPrefix) {
-      for (const alt of SYNONYMS[key]!) variants.add(normalizeSearchText(alt));
-    }
-  }
-
-  return [...variants];
+/** Each word must match; synonyms replace that word rather than broadening the whole query. */
+export function expandQuery(rawQuery: string): string[][] {
+  const words = normalizeSearchText(rawQuery).split(" ").filter(Boolean);
+  return [...new Set(words)].map((word) => [
+    word,
+    ...(SYNONYMS[word] ?? []).map(normalizeSearchText),
+  ]);
 }
 
-/**
- * Склеивает поля в одну нормализованную строку.
- * Считается один раз на элемент — не на каждое нажатие клавиши.
- */
 export function buildHaystack(fields: (string | null | undefined)[]): string {
   return normalizeSearchText(fields.filter(Boolean).join(" "));
 }
 
-/** Совпадает ли уже нормализованная строка с любым из вариантов запроса. */
-export function haystackMatches(haystack: string, variants: string[]): boolean {
-  if (variants.length === 0) return true;
-  if (!haystack) return false;
-  return variants.some((v) => haystack.includes(v));
+function hasTerm(haystack: string, word: string): boolean {
+  // Avoid matching «AI» inside unrelated terms like «chain».
+  if (word.length <= 2) return ` ${haystack} `.includes(` ${word} `);
+  return haystack.includes(word);
 }
 
-/**
- * Совпадает ли набор полей с запросом. Удобно для разовых проверок;
- * для списков используй buildHaystack + expandQuery + haystackMatches.
- */
+export function haystackMatches(haystack: string, groups: string[][]): boolean {
+  return groups.every((alternatives) => alternatives.some((word) => hasTerm(haystack, word)));
+}
+
 export function matchesSearch(fields: (string | null | undefined)[], rawQuery: string): boolean {
   return haystackMatches(buildHaystack(fields), expandQuery(rawQuery));
+}
+
+/** Return only matches, with title matches above incidental matches in descriptions. */
+export function filterSearch<T>(
+  items: readonly T[],
+  rawQuery: string,
+  title: (item: T) => string,
+  fields: (item: T) => (string | null | undefined)[],
+): T[] {
+  const groups = expandQuery(rawQuery);
+  if (!groups.length) return [...items];
+  const query = normalizeSearchText(rawQuery);
+  return items.flatMap((item) => {
+    const name = normalizeSearchText(title(item));
+    if (!haystackMatches(buildHaystack([name, ...fields(item)]), groups)) return [];
+    const rank = name === query ? 3 : name.startsWith(query) ? 2 : haystackMatches(name, groups) ? 1 : 0;
+    return [{ item, rank }];
+  }).sort((a, b) => b.rank - a.rank).map(({ item }) => item);
 }

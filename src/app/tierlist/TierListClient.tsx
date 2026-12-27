@@ -1,5 +1,7 @@
 "use client";
 
+import { SearchField } from "@/components/search/SearchField";
+import { filterSearch } from "@/lib/search";
 import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
@@ -28,6 +30,26 @@ export function TierListClient({
     () => new Set<string>(),
   );
 
+  const [search, setSearch] = useState("");
+  const displayedTiers = tiers.map((entry) => ({
+    ...entry,
+    services: filterSearch(
+      entry.services.filter((service) => !activeCategory || getTopPlatformMeta(service.domain)?.category === activeCategory),
+      search,
+      (service) => service.name,
+      (service) => [
+        service.slug, service.domain, service.category, service.short_description,
+        getTopPlatformMeta(service.domain)?.tier_rationale,
+      ],
+    ),
+  })).filter((entry) => entry.services.length);
+  const matchCount = displayedTiers.reduce((count, entry) => count + entry.services.length, 0);
+
+  const updateSearch = (value: string) => {
+    setSearch(value);
+    if (value.trim()) setOpenTiers(new Set(tiers.map((entry) => entry.tier)));
+  };
+
   const toggleTier = (tier: string) => {
     setOpenTiers((prev) => {
       const next = new Set(prev);
@@ -40,7 +62,7 @@ export function TierListClient({
   const selectCategory = (category: string | null) => {
     const nextCategory = category === activeCategory ? null : category;
     setActiveCategory(nextCategory);
-    setOpenTiers(new Set(nextCategory ? tiers.filter((entry) => entry.services.some(
+    setOpenTiers(new Set(search.trim() ? tiers.map((entry) => entry.tier) : nextCategory ? tiers.filter((entry) => entry.services.some(
       (service) => getTopPlatformMeta(service.domain)?.category === nextCategory,
     )).map((entry) => entry.tier) : []));
   };
@@ -56,6 +78,10 @@ export function TierListClient({
         сервисы в рейтинг не входят. Уровень не гарантирует безопасность.
       </p>
 
+      <div className="section-search">
+        <SearchField value={search} onChange={updateSearch}
+          ariaLabel="Поиск в тир-листе" phrases={["Bybit", "кошелёк", "ончейн-аналитика"]} />
+      </div>
       {/* Category filter tabs */}
       <div className="tab-bar tierlist-tab-bar" role="group" aria-label="Категории рейтинга">
         <button
@@ -89,12 +115,10 @@ export function TierListClient({
         })}
       </div>
 
-      {/* Tiers S/A/B/C/D */}
-      {tiers.map((entry) => {
-        const services = activeCategory
-          ? entry.services.filter((s) => getTopPlatformMeta(s.domain)?.category === activeCategory)
-          : entry.services;
-        if (services.length === 0) return null;
+      {search.trim() && <p className="section-search-summary" role="status">Найдено в тир-листе: {matchCount}</p>}
+      {matchCount === 0 && <p className="catalog-empty">Ничего не найдено в тир-листе. Попробуйте другой запрос или выберите «Все».</p>}
+      {displayedTiers.map((entry) => {
+        const { services } = entry;
         const colors = TIER_COLORS[entry.tier];
         const isOpen = openTiers.has(entry.tier);
         const panelId = `tier-services-${entry.tier}`;

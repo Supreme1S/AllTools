@@ -1,5 +1,7 @@
 "use client";
 
+import { SearchField } from "@/components/search/SearchField";
+import { filterSearch } from "@/lib/search";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, GraduationCap, TrendingUp, Zap } from "lucide-react";
@@ -36,6 +38,16 @@ const ALL_CATEGORIES: { key: CategoryId; label: string }[] = [
   { key: "trading", label: "Тактики" },
 ];
 
+const GUIDE_TOPICS: Record<string, CategoryId[]> = {
+  "chatgpt-plus-vs-google-ai-pro": ["ai"],
+  "koshelki-bezopasnost": ["crypto", "security"],
+  "cex-vs-dex": ["crypto", "trading", "defi"],
+  "kripto-mosty-gid": ["defi", "security"],
+  "taktiki-defi-2026": ["defi", "trading"],
+  "kak-otsenit-token": ["analytics", "trading", "crypto"],
+  "ai-instrumenty-gid": ["ai"],
+};
+
 export function GuidesClient({
   resources,
   guides,
@@ -48,6 +60,26 @@ export function GuidesClient({
     () => new Set<LevelId>(),
   );
 
+  const [search, setSearch] = useState("");
+  const publishedGuides = guides.filter((guide) => guide.published);
+  const levelMatches = filterSearch(
+    resources.filter((resource) => !activeCategory || resource.category === activeCategory),
+    search,
+    (resource) => resource.title,
+    (resource) => [resource.domain, resource.description, CATEGORY_LABELS[resource.category], LEVEL_LABELS[resource.level]],
+  );
+  const guideMatches = filterSearch(
+    publishedGuides.filter((guide) => !activeCategory || GUIDE_TOPICS[guide.slug]?.includes(activeCategory)),
+    search,
+    (guide) => guide.title,
+    (guide) => [guide.excerpt, guide.content_md, ...(GUIDE_TOPICS[guide.slug] ?? []).map((key) => CATEGORY_LABELS[key])],
+  );
+  const matchCount = levelMatches.length + guideMatches.length;
+  const updateSearch = (value: string) => {
+    setSearch(value);
+    if (value.trim()) setOpenLevels(new Set(LEVEL_ORDER));
+  };
+
   const toggleLevel = (level: LevelId) => {
     setOpenLevels((prev) => {
       const next = new Set(prev);
@@ -59,19 +91,21 @@ export function GuidesClient({
 
   const chooseCategory = (category: CategoryId | null) => {
     setActiveCategory(category);
-    if (category) {
+    if (search.trim()) setOpenLevels(new Set(LEVEL_ORDER));
+    else if (category) {
       setOpenLevels(new Set(resources.filter((r) => r.category === category).map((r) => r.level)));
     }
   };
 
   const getCategoryCount = (key: CategoryId) =>
-    resources.filter((r) => r.category === key).length;
+    resources.filter((r) => r.category === key).length
+    + publishedGuides.filter((guide) => GUIDE_TOPICS[guide.slug]?.includes(key)).length;
 
   const visibleCategories = ALL_CATEGORIES.filter(
     (cat) => getCategoryCount(cat.key) > 0,
   );
 
-  const totalResources = resources.length;
+  const totalResources = resources.length + publishedGuides.length;
 
   return (
     <div className="page-wrap">
@@ -81,6 +115,10 @@ export function GuidesClient({
         стратегий DeFi и разработки с ИИ.
       </p>
 
+      <div className="section-search">
+        <SearchField value={search} onChange={updateSearch}
+          ariaLabel="Поиск в гайдах" phrases={["холодный кошелёк", "фандинг", "ChatGPT"]} />
+      </div>
       {/* Category filter tabs — 1:1 as TierListClient */}
       <div className="tab-bar tierlist-tab-bar">
         <button
@@ -104,9 +142,11 @@ export function GuidesClient({
         ))}
       </div>
 
+      {search.trim() && <p className="section-search-summary" role="status">Найдено в гайдах: {matchCount}</p>}
+      {matchCount === 0 && <p className="catalog-empty">Здесь ничего не найдено. Попробуйте другой запрос или выберите «Все».</p>}
       {/* Tier-cards — 1:1 as TierListClient */}
       {LEVEL_ORDER.map((level) => {
-        const levelResources = resources.filter((r) => r.level === level && (!activeCategory || r.category === activeCategory));
+        const levelResources = levelMatches.filter((r) => r.level === level);
         if (levelResources.length === 0) return null;
 
         const colors = LEVEL_COLORS[level];
@@ -201,14 +241,13 @@ export function GuidesClient({
       })}
 
       {/* Our Guides section */}
+      {guideMatches.length > 0 && <>
       <div className="section-head" style={{ marginTop: 32 }}>
         <span className="section-head-title">Наши гайды</span>
         <div className="section-head-line" />
       </div>
       <div className="catalog-card-grid">
-        {guides
-          .filter((g) => g.published)
-          .map((guide) => (
+        {guideMatches.map((guide) => (
             <Link
               key={guide.id}
               href={`/guides/${guide.slug}`}
@@ -221,6 +260,7 @@ export function GuidesClient({
             </Link>
           ))}
       </div>
+      </>}
     </div>
   );
 }

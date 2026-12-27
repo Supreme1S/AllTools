@@ -1651,7 +1651,7 @@ body {
 }
 
 /* Hover — wider pill */
-.search-pill:hover {
+.search-pill:not(.search-pill-expanded):not(.search-pill-has-value):hover {
   width: min(620px, 100%);
   padding-right: 18px;
   border-color: var(--c-border-strong);
@@ -6333,4 +6333,21 @@ a.news-card:hover .news-arrow {
   .hub-bg-shimmer {
     animation: none !important;
   }
+}
+
+
+/* Local search stays with the section it filters. */
+.section-search {
+  display: flex;
+  justify-content: flex-start;
+  min-width: 0;
+  margin: 0 0 14px;
+}
+.section-search .search-pill {
+  max-width: 100%;
+}
+.section-search-summary {
+  margin: 10px 0 14px;
+  font-size: 13px;
+  color: rgb(var(--c-fg-rgb) / 0.72);
 }
