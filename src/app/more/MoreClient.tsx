@@ -3,17 +3,16 @@
 import { SearchField } from "@/components/search/SearchField";
 import { filterSearch } from "@/lib/search";
 import { useState, useCallback, useEffect, useRef } from "react";
-import { Sword, Gift, Calculator, Newspaper, Fingerprint } from "lucide-react";
+import { Sword, Gift, Calculator, Newspaper } from "lucide-react";
 import { TradingCalc } from "@/components/more/TradingCalc";
 import { ProjectBattle } from "@/components/more/ProjectBattle";
 import { CryptoNews } from "@/components/more/CryptoNews";
 import { AirdropChecker } from "@/components/more/AirdropChecker";
-import { SignalQuiz } from "@/components/more/SignalQuiz";
 import styles from "@/components/more/Playground.module.css";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/types";
 
-type TileId = "battle" | "drops" | "calc" | "news" | "quiz" | null;
+type TileId = "battle" | "drops" | "calc" | "news" | null;
 
 const BATTLE_TILES = [
   {
@@ -51,15 +50,6 @@ const BATTLE_TILES = [
     keywords: "рынок пресс релиз forklog incrypted beincrypto happycoin rss",
     cardClass: "hub-card-news",
     cardDelay: "0.52s",
-  },
-  {
-    id: "quiz" as const,
-    icon: Fingerprint,
-    title: "Криптодетектив",
-    subtitle: "Четыре дела: отличи сигнал от шума и проверь свою криптонасмотренность.",
-    keywords: "квиз тест викторина игра криптан мошенники скам риск детектив",
-    cardClass: styles.playTile,
-    cardDelay: "0.15s",
   },
 ];
 
@@ -125,7 +115,6 @@ function RevealSection({ id, tools }: { id: TileId; tools: Service[] }) {
         {id === "drops" && <AirdropChecker />}
         {id === "calc" && <TradingCalc />}
         {id === "news" && <CryptoNews />}
-        {id === "quiz" && <SignalQuiz />}
       </div>
     </div>
   );
@@ -161,7 +150,7 @@ export function MoreClient({ tools }: { tools: Service[] }) {
       <div className="section-search">
         <SearchField value={search} onChange={setSearch}
           onSubmit={() => { if (tiles.length === 1) openTile(tiles[0].id); }}
-          ariaLabel="Поиск инструментов во вкладке Ещё" phrases={["аирдроп", "криптодетектив", "новости"]} />
+          ariaLabel="Поиск инструментов во вкладке Ещё" phrases={["аирдроп", "калькулятор", "новости"]} />
       </div>
       {search.trim() && <p className="section-search-summary" role="status">Найдено инструментов: {tiles.length}</p>}
       {tiles.length === 0 && <p className="catalog-empty">В этой вкладке нет такого инструмента.</p>}
