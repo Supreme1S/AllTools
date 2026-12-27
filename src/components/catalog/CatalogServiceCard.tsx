@@ -10,9 +10,11 @@ const ENTRANCE_ANIMATED_COUNT = 24;
 export function CatalogServiceCard({
   service,
   index,
+  href,
 }: {
-  service: Service;
+  service: Pick<Service, "slug" | "name" | "domain" | "image" | "short_description" | "category" | "editorial_status">;
   index: number;
+  href?: string;
 }) {
   // Анимируем появление только у карточек первого экрана.
   // Раньше класс висел на всех — в каталоге это 883 элемента, которые
@@ -22,7 +24,7 @@ export function CatalogServiceCard({
 
   return (
     <Link
-      href={`/tools/${service.slug}`}
+      href={href ?? `/tools/${service.slug}`}
       className={
         animateEntrance
           ? `catalog-card-shell catalog-card-enter stagger-${Math.min(index + 1, 12)}`

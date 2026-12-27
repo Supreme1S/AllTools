@@ -1,18 +1,32 @@
+import { TIER_EDGE_REASONS } from "./tierlist-edge-reasons";
 import { CATEGORY_KEYS as C } from "./category-labels";
 import { getTopPlatformMeta, type TopPlatformMeta } from "./top-platforms";
 import type { Service } from "@/types";
 
 export const TIERLIST_REVIEW_DATE = "2026-12-27";
 
-type Review = {
-  source: `https://${string}`;
+export type TierCode = TopPlatformMeta["tier"];
+export type TierReview = {
+  source?: `https://${string}`;
+  exclude?: boolean;
+  name?: string;
   fact: string;
   check: string;
   category?: string;
+  tier?: TierCode;
+  reason?: string;
+  rationale?: string;
+  scenario?: string;
+};
+
+type Placement = {
+  tier: TierCode;
+  rationale: string;
+  scenario?: string;
 };
 
 // Public documentation verifies product features, not a platform's safety or tier.
-export const TIERLIST_REVIEWS: Record<string, Review> = {
+export const TIERLIST_REVIEWS: Record<string, TierReview> = {
   binance: {
     source: "https://www.binance.com/en/proof-of-reserves",
     fact: "Публикует подтверждение резервов для перечисленных активов.",
@@ -134,21 +148,104 @@ export const TIERLIST_REVIEWS: Record<string, Review> = {
 
 export type TierlistService = Pick<Service, "id" | "slug" | "name" | "domain" | "image"> & {
   category: string;
-  review?: Review;
+  review: TierReview;
+  rationale?: string;
 };
 
-export type TierlistTier = { tier: TopPlatformMeta["tier"]; services: TierlistService[] };
+export type TierlistTier = { tier: TierCode; services: TierlistService[] };
 export type TierlistLabel = { title: string; detail: string };
 
-export const TIERLIST_LABELS: Record<TierlistTier["tier"], TierlistLabel> = {
-  S: { title: "Точка отсчёта", detail: "Первый вариант для сравнения внутри категории." },
-  A: { title: "Сильная альтернатива", detail: "Хороший вариант для распространённых задач в категории." },
-  B: { title: "Для конкретного сценария", detail: "Стоит сравнить, если нужны именно его функции." },
-  C: { title: "Узкая специализация", detail: "Вариант для отдельной задачи, а не выбор по умолчанию." },
-  D: { title: "Вне основного списка", detail: "Нишевые варианты: сначала проверьте назначение и условия." },
+const TIER_ORDER: readonly TierCode[] = ["S", "A", "B", "C", "D"];
+
+export const TIERLIST_LABELS: Record<TierCode, TierlistLabel> = {
+  S: { title: "Точка отсчёта", detail: "С чего начать сравнение в типовой задаче." },
+  A: { title: "Сильный выбор", detail: "Подходит, если важна именно эта возможность." },
+  B: { title: "Для отдельной задачи", detail: "Полезен в конкретном сценарии." },
+  C: { title: "Узкая специализация", detail: "Подходит при более строгих условиях." },
+  D: { title: "Не для большинства задач", detail: "Здесь важнее понять ограничения, чем смотреть на букву." },
 };
 
-export function buildTierlist(services: Service[]): TierlistTier[] {
+export const TIERLIST_CATEGORY_CRITERIA: Readonly<Record<string, string>> = {
+  [C.CEX]: "Сравниваем наличие нужных рынков, условия ввода и вывода, комиссии и ограничения по стране.",
+  [C.DEX]: "Спот, агрегаторы и фьючерсы решают разные задачи. Сравниваем маршрут, ликвидность и полную стоимость сделки в своём рынке.",
+  [C.DEFI]: "Смотрим на задачу протокола, состав залога, комиссии и возможность выйти из позиции. Ставка сама по себе место не определяет.",
+  [C.WALLETS]: "Не сравниваем мобильный кошелёк с устройством для холодного хранения напрямую. Важны сети, проверка подписей и восстановление доступа.",
+  [C.TOOLS]: "Сравниваем пригодность для задачи, условия тарифа, экспорт данных и поддержку.",
+  [C.ANALYTICS]: "Смотрим на покрытие данных, способ их расчёта, частоту обновления и возможность перепроверить результат.",
+  [C.SERVICES]: "Для конкретной задачи важны проверяемый результат, поддерживаемые сети и условия использования.",
+  [C.AI]: "Сравниваем инструменты одного назначения: чат, код, поиск и медиа. Учитываем тариф, доступ к модели и способ запуска.",
+  [C.WEB3]: "Смотрим на назначение, поддерживаемые сети, ограничения и способ выхода. Тир не заменяет проверку рисков моста или сети.",
+};
+
+// Local card placement has priority over inherited tiers; all other explicit placements
+// are supplied by the category review. New placements need a reader-facing reason.
+export const TIERLIST_PLACEMENTS: Readonly<Record<string, Placement>> = {
+  metamask: {
+    tier: "A",
+    scenario: "Подключение к dApps и работа с несколькими сетями",
+    rationale: "Сильный вариант для регулярной работы с dApps. Не заменяет аппаратное хранение или командное управление.",
+  },
+  ledger: {
+    tier: "S",
+    scenario: "Аппаратное хранение",
+    rationale: "Точка отсчёта, если нужны отдельное устройство для подписи и проверка операции на его экране.",
+  },
+  trezor: {
+    tier: "S",
+    scenario: "Аппаратное хранение",
+    rationale: "Второй вариант для сравнения аппаратных кошельков: смотрите на восстановление и поддержку активов у выбранной модели.",
+  },
+  "trust-wallet": {
+    tier: "S",
+    scenario: "Мобильный мультичейн",
+    rationale: "Точка отсчёта для работы с несколькими сетями с телефона. Для хранения с отдельным устройством сравнивайте аппаратные кошельки.",
+  },
+  phantom: {
+    tier: "A",
+    scenario: "Solana и поддерживаемые сети",
+    rationale: "Сравнивайте для Solana-сценариев и подходящих сетей; поддержка сетей в приложении и интеграциях различается.",
+  },
+  rabby: {
+    tier: "A",
+    scenario: "Работа с EVM-приложениями",
+    rationale: "Сильный вариант для EVM-задач, но не универсальная замена кошельку для всех сетей.",
+  },
+  safe: {
+    tier: "A",
+    scenario: "Командное управление активами",
+    rationale: "Вариант для распределения прав между подписантами; для одиночного мобильного кошелька обычно избыточен.",
+  },
+  "stable-diffusion": {
+    tier: "A",
+    scenario: "Локальная генерация изображений",
+    rationale: "Подходит, когда важны локальный запуск и контроль рабочего процесса. Это не готовый браузерный редактор.",
+  },
+};
+
+const TIERLIST_DISPLAY_NAMES: Readonly<Record<string, string>> = {
+  metamask: "MetaMask",
+  pro: "edgeX",
+  argent: "Ready (бывший Argent)",
+};
+
+function own<T>(record: Readonly<Record<string, T>>, key: string): T | undefined {
+  return Object.hasOwn(record, key) ? record[key] : undefined;
+}
+
+function resolvePlacement(slug: string, meta: TopPlatformMeta, review: TierReview) {
+  const local = own(TIERLIST_PLACEMENTS, slug);
+  const reviewReason = review.rationale || review.reason;
+  return {
+    tier: local?.tier ?? (reviewReason ? review.tier : undefined) ?? meta.tier,
+    rationale: local?.rationale ?? reviewReason ?? own(TIER_EDGE_REASONS, slug),
+    scenario: local?.scenario ?? review.scenario,
+  };
+}
+
+export function buildTierlist(
+  services: Service[],
+  additionalReviews: Readonly<Record<string, TierReview>> = {},
+): TierlistTier[] {
   const members = new Map<string, { service: Service; meta: TopPlatformMeta }>();
   for (const service of services) {
     if (service.editorial_status) continue;
@@ -160,14 +257,22 @@ export function buildTierlist(services: Service[]): TierlistTier[] {
     }
   }
 
-  return (Object.keys(TIERLIST_LABELS) as TierlistTier["tier"][]).map((tier) => ({
+  const tiers = new Map<TierCode, TierlistService[]>(TIER_ORDER.map((tier) => [tier, []]));
+  for (const { service: { id, slug, name, domain, image, short_description }, meta } of members.values()) {
+    const review = own(additionalReviews, slug) ?? own(TIERLIST_REVIEWS, slug) ?? { fact: short_description, check: "" };
+    if (review.exclude) continue;
+    const placement = resolvePlacement(slug, meta, review);
+    tiers.get(placement.tier)!.push({
+      id, slug, name: review.name || own(TIERLIST_DISPLAY_NAMES, slug) || name, domain, image,
+      category: review.category ?? meta.category,
+      review: { ...review, scenario: placement.scenario },
+      rationale: placement.rationale,
+    });
+  }
+
+  // There is no numerical ranking within a tier.
+  return TIER_ORDER.map((tier) => ({
     tier,
-    services: [...members.values()]
-      .filter(({ meta }) => meta.tier === tier)
-      .sort((a, b) => a.meta.order - b.meta.order)
-      .map(({ service: { id, slug, name, domain, image }, meta }) => {
-        const review = Object.hasOwn(TIERLIST_REVIEWS, slug) ? TIERLIST_REVIEWS[slug] : undefined;
-        return { id, slug, name, domain, image, category: review?.category ?? meta.category, review };
-      }),
+    services: tiers.get(tier)!.sort((a, b) => a.name.localeCompare(b.name, "ru")),
   }));
 }

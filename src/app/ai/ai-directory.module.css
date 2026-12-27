@@ -1,79 +1,24 @@
-.directory {
-  padding-bottom: 112px;
-}
-.hero {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-bottom: 22px;
-}
-.eyebrow {
-  color: var(--color-accent);
-  letter-spacing: .12em;
-  font-size: .73rem;
-  font-weight: 720;
-  margin: 0 0 8px;
-}
-.lead {
-  color: var(--c-muted, var(--c-text));
-  margin: 10px 0 0;
-  max-width: 62ch;
-}
-.guideLink { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-size: .9rem; }
-.tasks {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0,1fr));
-  gap: 10px;
-}
-.task, .card, .resources, .compareCard {
-  border: 1px solid var(--c-divider);
-  background: color-mix(in srgb, var(--c-bg) 96%, var(--c-text));
-  border-radius: 15px;
-}
-.task {
-  display: grid;
-  text-align: left;
-  min-height: 104px;
-  align-content: start;
-  gap: 6px;
-  padding: 13px 15px;
-  cursor: pointer;
-}
-.task svg { color: var(--color-accent); margin-bottom: 4px; }
-.task strong { font-size: .96rem; }
-.task span { font-size: .82rem; opacity: .8; }
-.task:hover, .task[aria-pressed="true"], .compareButton[aria-pressed="true"] { border-color: var(--color-accent); background: color-mix(in srgb, var(--c-bg) 90%, var(--color-accent)); }
-.catalog { margin: 25px 0; }
-.catalog h2, .dialogHead h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); font-weight: 730; margin: 0 0 12px; }
-.filters { display: grid; grid-template-columns: minmax(0,1fr) repeat(2, minmax(160px,.30fr)); gap: 12px; align-items: end; }
-.search { min-width: 0; }
-.filters label { display: grid; gap: 3px; font-size: .79rem; }
-.filters select { min-width: 0; min-height: 44px; margin: 0; border: 1px solid var(--c-divider); background: var(--c-bg); color: var(--c-text); padding: 6px 9px; border-radius: 10px; font-size: .9rem; }
-.meta { display: flex; justify-content: space-between; gap: 8px; min-height: 35px; margin: 7px 0; align-items: center; font-size: .85rem; }
-.meta p { opacity: .83; margin: 0; }
-.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
-.card { display: flex; flex-direction: column; min-width: 0; gap: 10px; padding: 15px; }
-.cardHead { display: flex; gap: 10px; align-items: center; }
-.cardHead h3, .compareCard h3 { margin: 0; font-size: 1.03rem; font-weight: 700; }
-.cardHead span { font-size: .76rem; opacity: .78; overflow-wrap: anywhere; }
-.card p { font-size: .9rem; margin: 0 0 3px; }
-.tags, .sources, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; }
-.tags { margin-top: auto; }
-.tags > * { font-size: .71rem; padding: 3px 7px; border-radius: 5px; background: color-mix(in srgb, var(--c-bg) 88%, var(--c-text)); }
-.actions a, .sources a, .guideLink { text-decoration: underline; text-underline-offset: .2em; }
-.actions a, .sources a { display: inline-flex; gap: 3px; align-items: center; font-size: .82rem; }
-.compareButton, .loadMore, .primary, .dialogHead button {
-  min-height: 42px; border: 1px solid var(--c-divider); border-radius: 9px; padding: 6px 10px; font-size: .85rem; cursor: pointer;
-}
-.compareButton { display: inline-flex; align-items: center; gap: 5px; }
+.directory { padding-bottom: 112px; }
+.filterRows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; width: 100%; }
+.filterRows :global(.tab-bar) { margin: 0; min-width: 0; }
+@media (min-width: 768px) { .filterRows :global(.tab-bar) { flex-wrap: wrap; } }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0 16px; }
+.meta p { color: var(--c-text-dim); font-size: .85rem; margin: 0; }
+.meta .accessTabs { margin: 0; }
+.cardEntry { break-inside: avoid; }
+.cardEntry:has(.cardActions) { margin-bottom: 16px; }
+.cardEntry:has(.cardActions) :global(.catalog-card-shell) { margin-bottom: 6px; }
+.cardActions { display: flex; justify-content: flex-end; }
+.cardActions :global(.tab) { display: inline-flex; gap: 6px; align-items: center; min-height: 36px; }
+.resources { margin-top: 20px; padding: 10px 0; }
+.sources { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; }
+.sources a { display: inline-flex; gap: 3px; align-items: center; text-decoration: underline; text-underline-offset: .2em; }
 .textButton { text-decoration: underline; padding: 6px 0; cursor: pointer; font-size: .82rem; }
-.primary { font-weight: 700; background: color-mix(in srgb, var(--c-bg) 83%, var(--color-accent)); border-color: var(--color-accent); }
+.primary, .dialogHead button { min-height: 42px; border: 1px solid var(--c-divider); border-radius: 9px; padding: 6px 10px; font-size: .85rem; cursor: pointer; }
+.primary { font-weight: 700; border-color: var(--color-accent); }
 .primary:disabled { opacity: .58; cursor: not-allowed; }
-.loadMore { margin-top: 16px; }
-.empty { padding: 13px 0; }
-.resources { padding: 12px 16px; }
+.dialogHead h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); font-weight: 730; margin: 0 0 12px; }
+.compareCard h3 { margin: 0; font-size: 1.03rem; font-weight: 700; }
 .resources summary { cursor: pointer; }
 .resources .sources { margin-top: 12px; }
 .compareBar { z-index: 20; position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(660px, calc(100% - 24px)); display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--c-divider); border-radius: 14px; background: var(--c-bg); box-shadow: 0 12px 36px #0005; }
@@ -92,18 +37,8 @@
 .sources { font-size: .77rem; }
 .sources span { opacity: .81; }
 .srOnly { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
-@media (max-width: 860px) {
-  .tasks { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
+
 @media (max-width: 540px) {
-  .hero { gap: 8px; margin-bottom: 12px; }
-  .tasks { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
-  .task { min-height: 82px; padding: 8px 10px; gap: 4px; }
-  .task svg { width: 17px; height: 17px; margin-bottom: 1px; }
-  .filters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
-  .search { grid-column: span 2; }
-  .grid { grid-template-columns: 1fr; }
   .compareGrid { grid-template-columns: 1fr; }
   .compareDialog { padding: 12px; }
 }

@@ -2,33 +2,27 @@
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, Check, Code2, Film, Image, Search, Type, X } from "lucide-react";
+import { ArrowUpRight, Check, X } from "lucide-react";
 import { filterSearch } from "@/lib/search";
 import { SearchField } from "@/components/search/SearchField";
-import { ProtocolIcon } from "@/components/ProtocolIcon";
-import { getServiceLink, SERVICE_STATUS } from "@/lib/catalog/service-link";
-import { resolveOutboundUrl } from "@/lib/catalog/referral-lookup";
+import { CatalogServiceCard } from "@/components/catalog/CatalogServiceCard";
 import { AI_COMPARISON_PATH } from "@/lib/ai/verified-plans";
 import { AI_CATEGORIES, AI_RESOURCE_LINKS, classifyAiTool, type AiCategoryId } from "@/lib/ai/config";
-import { AI_PROFILES, AI_SELECTOR_CHECKED, AI_TASKS, type AiProfile, type AiTask } from "@/lib/ai/selector";
+import { AI_PROFILES, AI_TASKS, type AiProfile, type AiTask } from "@/lib/ai/selector";
 import type { Service } from "@/types";
 import { ProfileDetails } from "./ProfileDetails";
 import styles from "./ai-directory.module.css";
 
-const taskIcons = { text: Type, code: Code2, research: Search, image: Image, video: Film };
+const ACCESS_FILTERS = [
+  { id: "all", label: "Любой доступ" },
+  { id: "checked", label: "Проверенные условия" },
+  { id: "free", label: "Есть бесплатный доступ" },
+] as const;
 const CHUNK = 24;
 type Entry = { slug: string; name: string; domain: string; profile?: AiProfile; service?: Service };
 
 function entryCategory({ service, profile }: Entry) {
   return profile?.category ?? (service ? classifyAiTool(service) : undefined);
-}
-
-function officialLink({ service, profile }: Entry) {
-  if (service?.editorial_status) return getServiceLink(service);
-  if (service?.referral_url && service.outbound_url) return { href: service.outbound_url, rel: "sponsored noopener noreferrer", label: "Партнёрская ссылка" };
-  if (!profile) return null;
-  const href = resolveOutboundUrl(profile.domain, profile.url);
-  return { href, rel: href === profile.url ? "noopener noreferrer" : "sponsored noopener noreferrer", label: href === profile.url ? "Открыть сервис" : "Партнёрская ссылка" };
 }
 
 export function AiPageClient({ tools }: { tools: Service[] }) {
@@ -91,80 +85,69 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
 
   return (
     <div className={`page-wrap ai-page ${styles.directory}`}>
-      <header className={styles.hero}>
-        <div>
-          <p className={styles.eyebrow}>КАТАЛОГ НЕЙРОСЕТЕЙ</p>
-          <h1 className="page-title">ИИ под вашу задачу</h1>
-          <p className={styles.lead}>Выберите, что хотите сделать, и сравните до трёх сервисов по тарифам, API и ограничениям.</p>
-        </div>
-        <Link className={styles.guideLink} href={AI_COMPARISON_PATH}><BookOpen size={17} aria-hidden /> ChatGPT Plus или Google AI Pro? <ArrowRight size={16} aria-hidden /></Link>
+      <header className="catalog-hero">
+        <h1 className="page-title">ИИ под вашу задачу</h1>
+        <p className="catalog-lead">Выберите задачу или сравните до трёх сервисов по тарифам, API и ограничениям.</p>
       </header>
 
-      <section className={styles.tasks} aria-label="Быстрый выбор по задаче">
-        {AI_TASKS.map(({ id, label, hint }) => {
-          const Icon = taskIcons[id];
-          return <button type="button" className={styles.task} key={id} aria-pressed={task === id} onClick={() => selectTask(task === id ? "all" : id)}>
-            <Icon size={21} aria-hidden /><strong>{label}</strong><span>{hint}</span>
-          </button>;
-        })}
-      </section>
-
-      <section className={`ai-catalog-section ${styles.catalog}`} aria-labelledby="ai-directory-heading">
-        <h2 id="ai-directory-heading">Каталог</h2>
-        <div className={styles.filters}>
-          <div className={styles.search}>
-            <SearchField className="catalog-search" value={search} onChange={(value) => { setSearch(value); setVisible(CHUNK); }} ariaLabel="Поиск ИИ-сервисов" phrases={["ChatGPT", "Gemini", "Claude", "NotebookLM", "DeepSeek", "Runway"]} />
+      <section className="ai-catalog-section" aria-label="Каталог ИИ">
+        <div className="catalog-toolbar">
+          <div className={styles.filterRows}>
+            <div className="tab-bar tab-bar-scroll ai-tabs" role="group" aria-label="Задачи">
+              <button type="button" className={`tab ${task === "all" ? "tab-active" : ""}`} aria-pressed={task === "all"} onClick={() => selectTask("all")}>Все задачи</button>
+              {AI_TASKS.map(({ id, label, hint }) => (
+                <button type="button" className={`tab ${task === id ? "tab-active" : ""}`} key={id}
+                  title={hint} aria-pressed={task === id} onClick={() => selectTask(task === id ? "all" : id)}>{label}</button>
+              ))}
+            </div>
+            <div className="tab-bar tab-bar-scroll ai-tabs" role="group" aria-label="Категории сервисов">
+              {AI_CATEGORIES.map(({ id, label, hint }) => (
+                <button type="button" key={id} title={hint} className={`tab ${id === category ? "tab-active" : ""}`}
+                  aria-pressed={id === category} onClick={() => { setCategory(id); setTask("all"); setVisible(CHUNK); }}>{id === "all" ? "Все категории" : label}</button>
+              ))}
+            </div>
           </div>
-          <label>Категория
-            <select aria-label="Категория" value={category} onChange={(event) => { setCategory(event.target.value as AiCategoryId); setTask("all"); setVisible(CHUNK); }}>
-              {AI_CATEGORIES.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
-            </select>
-          </label>
-          <label>Доступ
-            <select aria-label="Доступ" value={access} onChange={(event) => { setAccess(event.target.value as typeof access); setVisible(CHUNK); }}>
-              <option value="all">Любой</option>
-              <option value="checked">С проверенными условиями</option>
-              <option value="free">Есть бесплатный доступ</option>
-            </select>
-          </label>
+          <div className="catalog-search-stage">
+            <SearchField className="catalog-search" value={search} onChange={(value) => { setSearch(value); setVisible(CHUNK); }}
+              ariaLabel="Поиск ИИ-сервисов" phrases={["ChatGPT", "Gemini", "Claude", "NotebookLM", "DeepSeek", "Runway"]} />
+          </div>
         </div>
         <div className={styles.meta}>
-          <p role="status">Найдено: {matches.length}{task !== "all" && ` · ${AI_TASKS.find(({id}) => id === task)?.label}`}</p>
-          {(task !== "all" || category !== "all" || access !== "all" || search) && <button type="button" className={styles.textButton} onClick={() => { selectTask("all"); setAccess("all"); setSearch(""); }}>Сбросить фильтры</button>}
+          <div className={`tab-bar ${styles.accessTabs}`} role="group" aria-label="Доступ">
+            {ACCESS_FILTERS.map(({ id, label }) => (
+              <button type="button" className={`tab ${access === id ? "tab-active" : ""}`} key={id}
+                aria-pressed={access === id} onClick={() => { setAccess(id); setVisible(CHUNK); }}>{label}</button>
+            ))}
+          </div>
+          <p role="status">Найдено: {matches.length}</p>
+          {(task !== "all" || category !== "all" || access !== "all" || search) &&
+            <button type="button" className={styles.textButton} onClick={() => { selectTask("all"); setAccess("all"); setSearch(""); }}>Сбросить фильтры</button>}
         </div>
-        <div className={styles.grid}>
-          {matches.slice(0, visible).map((entry) => {
+        <div className="catalog-card-grid">
+          {matches.slice(0, visible).map((entry, index) => {
             const { slug, name, domain, profile, service } = entry;
             const picked = selected.includes(slug);
-            const outbound = officialLink(entry);
-            const detail = `/ai/${slug}`;
-            return (
-              <article className={styles.card} key={slug}>
-                <div className={styles.cardHead}>
-                  <ProtocolIcon name={name} image={service?.image} domain={domain} size={38} />
-                  <div><h3><Link href={detail}>{name}</Link></h3><span>{domain}</span></div>
-                </div>
-                <p>{profile?.summary ?? service?.short_description}</p>
-                <div className={styles.tags}>
-                  {profile ? <>
-                    <span>{profile.free ? "Есть бесплатный доступ" : "Платный"}</span>
-                    <time dateTime={AI_SELECTOR_CHECKED}>Проверено 27.12.2026</time>
-                  </> : service?.editorial_status ? <span>{SERVICE_STATUS[service.editorial_status]}</span> : null}
-                </div>
-                <div className={styles.actions}>
-                  {profile ?
-                    <>
-                      <button type="button" aria-label={`Сравнить ${name}`} aria-pressed={picked} className={styles.compareButton} onClick={() => toggle(entry)}>{picked && <Check size={15} aria-hidden />}{picked ? "Добавлен" : "Сравнить"}</button>
-                      {outbound && <a href={outbound.href} target="_blank" rel={outbound.rel}>{outbound.label} <ArrowUpRight size={14} aria-hidden /></a>}
-                    </> :
-                    <Link href={detail}>Подробнее <ArrowRight size={15} aria-hidden /></Link>}
-                </div>
-              </article>
-            );
+            const card = <CatalogServiceCard index={index} href={`/ai/${slug}`} service={{
+              slug, name, domain, image: service?.image ?? null,
+              short_description: profile?.summary ?? service?.short_description ?? "",
+              category: AI_CATEGORIES.find((c) => c.id === entryCategory(entry))?.label ?? "ИИ",
+              editorial_status: service?.editorial_status,
+            }} />;
+            if (!profile) return <div key={slug} className={styles.cardEntry}>{card}</div>;
+            return <div key={slug} className={styles.cardEntry}>
+              {card}
+              <div className={styles.cardActions}>
+                <button type="button" aria-label={`Сравнить ${name}`} aria-pressed={picked}
+                  className={`tab ${picked ? "tab-active" : ""}`} onClick={() => toggle(entry)}>
+                  {picked && <Check size={15} aria-hidden />}{picked ? "В сравнении" : "Сравнить"}
+                </button>
+              </div>
+            </div>;
           })}
         </div>
-        {!matches.length && <p className={styles.empty}>Ничего не найдено. Попробуйте поменять задачу или очистить поиск.</p>}
-        {visible < matches.length && <button type="button" className={styles.loadMore} onClick={() => setVisible((previous) => previous + CHUNK)}>Показать ещё {Math.min(CHUNK, matches.length - visible)}</button>}
+        {!matches.length && <p className="catalog-empty">Ничего не найдено. Попробуйте поменять задачу или очистить поиск.</p>}
+        {visible < matches.length && <div className="catalog-load-more"><button type="button" className="catalog-load-more-btn"
+          onClick={() => setVisible((previous) => previous + CHUNK)}>Показать ещё {Math.min(CHUNK, matches.length - visible)}</button></div>}
       </section>
 
       <details className={styles.resources}>

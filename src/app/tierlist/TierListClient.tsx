@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
 import { getCategoryLabel } from "@/lib/catalog/top-platforms";
-import { TIERLIST_LABELS, TIERLIST_REVIEW_DATE, type TierlistTier } from "@/lib/catalog/tierlist-review";
+import { TIERLIST_CATEGORY_CRITERIA, TIERLIST_LABELS, TIERLIST_REVIEW_DATE, type TierlistTier } from "@/lib/catalog/tierlist-review";
 import styles from "./tierlist.module.css";
 import { TIER_COLORS } from "@/lib/constants";
 import { cn, russianPlural } from "@/lib/utils";
@@ -32,7 +32,7 @@ export function TierListClient({
   const [search, setSearch] = useState("");
   const [reviewedOnly, setReviewedOnly] = useState(false);
   const scopeTiers = reviewedOnly
-    ? tiers.map((entry) => ({ ...entry, services: entry.services.filter((service) => service.review) }))
+    ? tiers.map((entry) => ({ ...entry, services: entry.services.filter((service) => service.review.source) }))
     : tiers;
   const displayedTiers = scopeTiers.map((entry) => ({
     ...entry,
@@ -41,7 +41,7 @@ export function TierListClient({
       search,
       (service) => service.name,
       (service) => [
-        service.slug, service.domain, getCategoryLabel(service.category), service.review?.fact, service.review?.check,
+        service.slug, service.domain, getCategoryLabel(service.category), service.review.fact, service.review.check, service.review.scenario,
       ],
     ),
   })).filter((entry) => entry.services.length);
@@ -71,7 +71,7 @@ export function TierListClient({
 
   const totalServices = scopeTiers.reduce((s, t) => s + t.services.length, 0);
 
-  const reviewedCount = tiers.reduce((sum, tier) => sum + tier.services.filter((service) => service.review).length, 0);
+  const reviewedCount = tiers.reduce((sum, tier) => sum + tier.services.filter((service) => service.review.source).length, 0);
   const toggleReviewedOnly = () => {
     if (!reviewedOnly) setOpenTiers(new Set(tiers.map((entry) => entry.tier)));
     setReviewedOnly(!reviewedOnly);
@@ -81,15 +81,13 @@ export function TierListClient({
     <div className="page-wrap">
       <h1 className="page-title">Тир-лист</h1>
       <p className="page-subtitle">
-        Редакционная подборка сервисов. Сравнивайте тиры внутри одной категории:
-        S у кошелька и S у биржи означают разные задачи, а не одинаковый уровень риска.
+        Тиры — оценка AllTools внутри одной задачи: S — точка отсчёта, A — сильная альтернатива,
+        B–D — всё более узкие варианты. Это не рейтинг безопасности. Внутри тира карточки идут по алфавиту.
       </p>
       <details className={styles.method}>
         <summary>Как читать тир-лист</summary>
         <div>
-          <p>Тиры обозначают, с каких вариантов редакция предлагает начать сравнение. Это не баллы, не аудит безопасности и не обещание доходности.</p>
-          <p>При выборе смотрите на подходящие функции, затраты и доступность, хранение средств и условия выхода. Для биржи проверяйте пару и регион, для DeFi — контракт и параметры залога, для ИИ — конкретную модель и тариф.</p>
-          <p>Пометка «Функции сверены» относится только к фактам под карточкой, а не ко всей площадке. Остальные позиции остаются в подборке без заявления о свежей проверке. Закрытые, сворачивающие работу и неподтверждённые в каталоге сервисы исключены.</p>
+          <p>{activeCategory ? TIERLIST_CATEGORY_CRITERIA[activeCategory] : "Выберите категорию, чтобы увидеть, на что смотреть при сравнении. Низкий тир не означает, что сервис ненадёжен; высокий не гарантирует безопасность."}</p>
         </div>
       </details>
 
@@ -97,13 +95,15 @@ export function TierListClient({
         <SearchField value={search} onChange={updateSearch}
           ariaLabel="Поиск в тир-листе" phrases={["Bybit", "кошелёк", "ончейн-аналитика"]} />
       </div>
-      <div className={styles.reviewBar}>
-        <label className={styles.toggle}>
-          <input type="checkbox" checked={reviewedOnly} onChange={toggleReviewedOnly} />
-          Только с первоисточником ({reviewedCount})
-        </label>
-        <span>Сверено <time dateTime={TIERLIST_REVIEW_DATE}>27 декабря 2026</time></span>
-      </div>
+      {reviewedCount > 0 && (
+        <div className={styles.reviewBar}>
+          <label className={styles.toggle}>
+            <input type="checkbox" checked={reviewedOnly} onChange={toggleReviewedOnly} />
+            Только с первоисточником ({reviewedCount})
+          </label>
+          <span>Обновлено <time dateTime={TIERLIST_REVIEW_DATE}>27 декабря 2026</time></span>
+        </div>
+      )}
       {/* Category filter tabs */}
       <div className="tab-bar tierlist-tab-bar" role="group" aria-label="Категории рейтинга">
         <button
@@ -195,25 +195,25 @@ export function TierListClient({
                         <h2 className="catalog-card-name">
                           <Link href={`/tools/${service.slug}`} className={styles.cardLink}>{service.name}</Link>
                         </h2>
-                        <p className="catalog-card-domain">{getCategoryLabel(service.category)}</p>
+                        <p className="catalog-card-domain">{service.review.scenario || getCategoryLabel(service.category)}</p>
                       </div>
                     </div>
-                    {service.review ? (
-                      <div className={styles.review}>
-                        <span className={styles.verified}>Функции сверены</span>
-                        <p>{service.review.fact}</p>
+                    <div className={styles.review}>
+                      <p>{service.review.fact}</p>
+                      {service.rationale && (
+                        <p><strong>Почему {entry.tier}:</strong> {service.rationale}</p>
+                      )}
+                      {service.review.check && (
                         <p><strong>Перед выбором:</strong> {service.review.check}</p>
-                      </div>
-                    ) : (
-                      <p className={styles.unreviewed}>Редакционная позиция · свежая сверка не отмечена.</p>
-                    )}
-                    <div className={styles.cardFoot}>
-                      {service.review && (
+                      )}
+                    </div>
+                    {service.review.source && (
+                      <div className={styles.cardFoot}>
                         <a href={service.review.source} target="_blank" rel="noopener noreferrer" aria-label={`Первоисточник: ${service.name} (откроется в новой вкладке)`} className={styles.source}>
                           Первоисточник <ArrowUpRight size={13} aria-hidden />
                         </a>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </article>
                 ))}
               </div>

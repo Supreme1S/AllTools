@@ -44,19 +44,14 @@
   outline-offset: 3px;
   border-radius: 3px;
 }
-.review, .unreviewed {
+.review {
   display: grid;
   gap: 0.45rem;
   margin-block: 0.7rem 0.8rem;
   font-size: 0.85rem;
   line-height: 1.45;
 }
-.review p:last-child, .unreviewed { color: var(--c-text-dim, inherit); }
-.verified {
-  font-size: 0.76rem;
-  font-weight: 650;
-  color: var(--c-accent, #69c4e3);
-}
+.review p + p { color: var(--c-text-dim, inherit); }
 .cardFoot {
   display: flex;
   flex-wrap: wrap;
