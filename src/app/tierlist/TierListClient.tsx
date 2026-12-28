@@ -1,5 +1,7 @@
 "use client";
 
+import { FavoriteButton, FavoriteFilter, FavoritesHint, useFavorites } from "@/components/catalog/Favorites";
+import favoriteStyles from "@/components/catalog/Favorites.module.css";
 import { SearchField } from "@/components/search/SearchField";
 import { filterSearch } from "@/lib/search";
 import { useDirectoryView, updateView } from "@/hooks/useDirectoryView";
@@ -30,10 +32,13 @@ export function TierListClient({
   const expanded = params.get("tiers")?.split(",") ?? [];
   const openTiers = new Set<string>(tiers.map((entry) => entry.tier).filter((id) => expanded.includes(id)));
   const setOpenTiers = (next: Set<string>) => updateView({ tiers: Array.from(next).join(",") });
+  const favorites = useFavorites();
+  const savedOnly = params.get("saved") === "1";
+  const savedCount = tiers.reduce((sum, group) => sum + group.services.filter((s) => favorites.has(s.slug)).length, 0);
   const displayedTiers = tiers.map((entry) => ({
     ...entry,
     services: filterSearch(
-      entry.services.filter((service) => !activeCategory || service.category === activeCategory),
+      entry.services.filter((service) => (!savedOnly || favorites.has(service.slug)) && (!activeCategory || service.category === activeCategory)),
       search,
       (service) => service.name,
       (service) => [
@@ -67,7 +72,11 @@ export function TierListClient({
 
   return (
     <div className="page-wrap">
-      <h1 className="page-title">Тир-лист</h1>
+      <div className={favoriteStyles.title}>
+        <h1 className="page-title">Тир-лист</h1>
+        <FavoriteFilter count={savedCount} active={savedOnly} reset={{ tiers: savedOnly ? null : tiers.map((t) => t.tier).join(",") }} />
+      </div>
+      {savedOnly && <FavoritesHint count={savedCount} section />}
       <p className="page-subtitle">
         Тиры — оценка AllTools внутри одной задачи: S — точка отсчёта, A — сильная альтернатива,
         B–D — всё более узкие варианты. Это не рейтинг безопасности. Внутри тира карточки идут по алфавиту.
@@ -117,7 +126,7 @@ export function TierListClient({
       </div>
 
       {(search.trim() || activeCategory) && <p className="section-search-summary" role="status">Найдено в тир-листе: {matchCount}</p>}
-      {matchCount === 0 && <p className="catalog-empty">Ничего не найдено. Попробуйте другой запрос или выберите «Все».</p>}
+      {matchCount === 0 && (!savedOnly || savedCount > 0) && <p className="catalog-empty">Ничего не найдено. Попробуйте другой запрос или выберите «Все».</p>}
       {displayedTiers.map((entry) => {
         const { services } = entry;
         const colors = TIER_COLORS[entry.tier];
@@ -186,13 +195,14 @@ export function TierListClient({
                         <p><strong>Перед выбором:</strong> {service.review.check}</p>
                       )}
                     </div>
-                    {service.review.source && (
-                      <div className={styles.cardFoot}>
+                    <div className={styles.cardFoot}>
+                      <FavoriteButton mode="tier" slug={service.slug} name={service.name} />
+                      {service.review.source && (
                         <a href={service.review.source} target="_blank" rel="noopener noreferrer" aria-label={`Первоисточник: ${service.name} (откроется в новой вкладке)`} className={styles.source}>
                           Первоисточник <ArrowUpRight size={13} aria-hidden />
                         </a>
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </article>
                 ))}
               </div>

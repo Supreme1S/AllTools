@@ -1,5 +1,7 @@
 "use client";
 
+import { FavoriteFilter, FavoritesHint, useFavorites } from "@/components/catalog/Favorites";
+import favoriteStyles from "@/components/catalog/Favorites.module.css";
 import { useMemo, useRef, useState } from "react";
 import { useDirectoryView, updateView } from "@/hooks/useDirectoryView";
 import Link from "next/link";
@@ -56,9 +58,13 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
 
   const selection = selected.map((slug) => entries.find((entry) => entry.slug === slug)).filter((entry): entry is Entry => Boolean(entry?.profile));
 
+  const favorites = useFavorites();
+  const savedOnly = params.get("saved") === "1";
+  const savedCount = entries.filter((entry) => favorites.has(entry.slug)).length;
   const matches = useMemo(() => {
     const chosen = PURPOSES.find((item) => item.id === purpose);
     return filterSearch(entries.filter((entry) => {
+      if (savedOnly && !favorites.has(entry.slug)) return false;
       const match = chosen && "category" in chosen && (
         entryCategory(entry) === chosen.category || ("task" in chosen && entry.profile?.tasks.includes(chosen.task))
       );
@@ -70,7 +76,7 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
         AI_CATEGORIES.find((c) => c.id === entryCategory(entry))?.label,
       ];
     });
-  }, [entries, search, purpose, freeOnly]);
+  }, [entries, search, purpose, freeOnly, savedOnly, favorites]);
 
   function selectPurpose(next: Purpose) {
     updateView({ task: next === "all" ? null : next, show: null });
@@ -91,7 +97,10 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
   return (
     <div className={`page-wrap ai-page ${styles.directory}`}>
       <header className="catalog-hero">
-        <h1 className="page-title">ИИ под вашу задачу</h1>
+        <div className={favoriteStyles.title}>
+          <h1 className="page-title">ИИ под вашу задачу</h1>
+          <FavoriteFilter count={savedCount} active={savedOnly} />
+        </div>
         <p className="catalog-lead">Выберите задачу или нажмите на весы на карточках, чтобы сравнить до трёх сервисов.</p>
       </header>
 
@@ -118,6 +127,7 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
           {(purpose !== "all" || freeOnly || search) &&
             <button type="button" className={styles.textButton} onClick={() => { updateView({ task: null, free: null, q: null, show: null }); }}>Сбросить фильтры</button>}
         </div>
+        {savedOnly && <FavoritesHint section count={savedCount} />}
         {freeOnly && <p className="catalog-lead">Только сервисы с описанным бесплатным тарифом. Условия API смотрите отдельно.</p>}
         <div className="catalog-card-grid">
           {matches.slice(0, visible).map((entry, index) => {
@@ -141,7 +151,7 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
             </div>;
           })}
         </div>
-        {!matches.length && <p className="catalog-empty">Ничего не найдено. Попробуйте поменять задачу или очистить поиск.</p>}
+        {!matches.length && (!savedOnly || savedCount > 0) && <p className="catalog-empty">Ничего не найдено. Попробуйте поменять задачу или очистить поиск.</p>}
         {visible < matches.length && <div className="catalog-load-more"><button type="button" className="catalog-load-more-btn"
           onClick={() => updateView({ show: String(visible + CHUNK) })}>Показать ещё {Math.min(CHUNK, matches.length - visible)}</button></div>}
       </section>

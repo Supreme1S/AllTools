@@ -1,5 +1,7 @@
 "use client";
 
+import { FavoriteFilter, FavoritesHint, useFavorites } from "@/components/catalog/Favorites";
+import favoriteStyles from "@/components/catalog/Favorites.module.css";
 import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { updateView } from "@/hooks/useDirectoryView";
@@ -13,13 +15,19 @@ import type { Service } from "@/types";
 const PAGE_SIZE = 60;
 
 export function CatalogPageClient({
-  services,
+  services: directory,
+  extra,
   categories,
 }: {
   services: Service[];
+  extra: Pick<Service, "id" | "slug" | "category" | "image" | "name" | "domain" | "short_description" | "long_description" | "subcategory" | "detail_tagline">[];
   categories: string[];
 }) {
   const params = useSearchParams();
+  const favorites = useFavorites();
+  const savedOnly = params.get("saved") === "1";
+  const saved = useMemo(() => [...directory, ...extra].filter((s) => favorites.has(s.slug)), [directory, extra, favorites]);
+  const services = savedOnly ? saved : directory;
   const search = params.get("q") ?? "";
   const requestedCategory = params.get("category");
   const activeCategory = requestedCategory && categories.includes(requestedCategory) ? requestedCategory : null;
@@ -69,7 +77,7 @@ export function CatalogPageClient({
     });
     if (!variants.length) return matches;
     const query = normalizeSearchText(search);
-    const rank = (s: Service) => {
+    const rank = (s: Pick<Service, "name">) => {
       const title = normalizeSearchText(s.name);
       return title === query ? 3 : title.startsWith(query) ? 2 : haystackMatches(title, variants) ? 1 : 0;
     };
@@ -82,10 +90,13 @@ export function CatalogPageClient({
   return (
     <div className="page-wrap catalog-page">
       <header className="catalog-hero">
-        <h1 className="page-title">Каталог</h1>
-        <p className="catalog-lead">
+        <div className={favoriteStyles.title}>
+          <h1 className="page-title">Каталог</h1>
+          <FavoriteFilter count={saved.length} active={savedOnly} />
+        </div>
+        {savedOnly ? <FavoritesHint count={saved.length} /> : <p className="catalog-lead">
           {totalCount.toLocaleString("ru-RU")} {russianPlural(totalCount, ["сервис", "сервиса", "сервисов"])}. Сравнивайте описания, категории и условия. Перед регистрацией проверьте актуальные условия на сайте сервиса.
-        </p>
+        </p>}
       </header>
 
       <div className="catalog-toolbar">
@@ -127,7 +138,7 @@ export function CatalogPageClient({
       {(search.trim() || activeCategory) && <p className="section-search-summary" role="status">Найдено в каталоге: {filtered.length}</p>}
       <div className="catalog-card-grid">
         {visible.map((s, i) => (
-          <CatalogServiceCard key={s.id} service={s} index={i} />
+          <CatalogServiceCard key={s.id} service={s} index={i} href={savedOnly && s.category === "Нейросети" ? `/ai/${s.slug}` : undefined} />
         ))}
       </div>
 
@@ -143,7 +154,7 @@ export function CatalogPageClient({
         </div>
       )}
 
-      {filtered.length === 0 && (
+      {filtered.length === 0 && (!savedOnly || saved.length > 0) && (
         <p className="catalog-empty">
           Ничего не нашлось — попробуй другой запрос или сбрось фильтр.
         </p>
