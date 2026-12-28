@@ -44,21 +44,26 @@ export function Comparison({ ids, close }: { ids: string; close: () => void }) {
       {items.some((s) => s.plan) && <p>Цены для США, если не указано иное. Лимиты и доступность зависят от аккаунта.</p>}
       {!mixed && items.some((s) => s.tier) && <p>Тир отражает мнение AllTools и не гарантирует безопасность.</p>}
     </div>
-    <div className={styles.matrix} data-count={items.length}>
-      <div className={styles.names}>
-        {items.map((s) => <Link key={s.slug} href={s.href} onClick={close}>{s.name}<small>{s.domain}</small></Link>)}
-      </div>
-      {rows.map(([key, label]) => <section key={key} className={styles.row}>
-        <h3>{label}</h3>
-        {items.map((s) => <p key={s.slug}><strong>{s.name}</strong>{s[key] || <span>Нет данных</span>}</p>)}
-      </section>)}
-      <section className={styles.row}>
-        <h3>Карточки и источники</h3>
-        {items.map((s) => <p key={s.slug}>
-          <Link href={s.href} onClick={close}>{s.name}</Link>
-          {s.sources.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
-        </p>)}
-      </section>
+    <div className={styles.matrix} tabIndex={0} role="region" aria-label="Сравнение проектов">
+      <table>
+        <thead><tr>
+          <th scope="col">Характеристика</th>
+          {items.map((s) => <th key={s.slug} scope="col"><Link href={s.href} onClick={close}>{s.name}<small>{s.domain}</small></Link></th>)}
+        </tr></thead>
+        <tbody>
+          {rows.map(([key, label]) => <tr key={key}>
+            <th scope="row">{label}</th>
+            {items.map((s) => <td key={s.slug}>{s[key] || <span>Нет данных</span>}</td>)}
+          </tr>)}
+          <tr>
+            <th scope="row">Карточки и источники</th>
+            {items.map((s) => <td key={s.slug}>
+              <Link href={s.href} onClick={close}>{s.name}</Link>
+              {s.sources.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
+            </td>)}
+          </tr>
+        </tbody>
+      </table>
     </div>
   </>;
 }

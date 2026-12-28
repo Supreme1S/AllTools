@@ -81,7 +81,7 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
           <h1 className="page-title">ИИ под вашу задачу</h1>
           <FavoriteFilter count={savedCount} active={savedOnly} />
         </div>
-        <p className="catalog-lead">Выберите задачу или нажмите на весы на карточках, чтобы сравнить до трёх сервисов.</p>
+        <p className="catalog-lead">Выберите задачу или нажмите на весы на карточках, чтобы сравнить до 10 сервисов.</p>
       </header>
 
       <section className="ai-catalog-section" aria-label="Каталог ИИ">

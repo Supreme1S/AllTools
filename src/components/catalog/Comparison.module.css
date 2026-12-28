@@ -4,22 +4,18 @@ button.tier { width: 44px; height: 44px; padding: 0; border-radius: 50%; }
 .head { position: sticky; top: -18px; z-index: 4; background: var(--c-bg); align-items: center; min-height: 56px; }
 .head h2 { margin: 0; }
 .notes { font-size: .85rem; color: var(--c-text-muted); margin-bottom: 12px; }
-.matrix { --cols: repeat(2, minmax(0, 1fr)); overflow-wrap: anywhere; }
-.matrix[data-count="3"] { --cols: repeat(3, minmax(0, 1fr)); }
-.names, .row { display: grid; grid-template-columns: var(--cols); gap: 8px 18px; }
-.names { position: sticky; top: 38px; background: var(--c-bg); border-bottom: 1px solid var(--c-divider); padding: 10px 0; font-weight: 700; }
-.names small { display: block; font-weight: 400; color: var(--c-text-dim); }
-.row { padding: 12px 0; border-bottom: 1px solid var(--c-divider); }
-.row h3 { grid-column: 1 / -1; color: var(--accent-text); font-size: .83rem; font-weight: 650; }
-.row p { font-size: .9rem; line-height: 1.5; margin: 0; }
-.row p span { color: var(--c-text-dim); }
-.row strong { display: none; }
-.row a { display: block; width: fit-content; padding: 4px 0; text-decoration: underline; text-underline-offset: .2em; }
-.names a:hover { color: var(--accent-text); }
+.matrix { overflow: auto; max-height: 62dvh; isolation: isolate; }
+.matrix table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+.matrix :is(th, td) { min-width: 210px; padding: 12px 14px; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--c-divider); font-size: .9rem; line-height: 1.5; }
+.matrix th { background: var(--c-bg); position: sticky; }
+.matrix thead th { top: 0; z-index: 2; }
+.matrix tr > th:first-child { left: 0; min-width: clamp(110px, 30vw, 172px); width: clamp(110px, 30vw, 172px); border-right: 1px solid var(--c-divider); color: var(--accent-text); font-size: .83rem; }
+.matrix thead th:first-child { z-index: 3; }
+.matrix small, .matrix span { color: var(--c-text-dim); display: block; font-weight: 400; }
+.matrix td a { display: block; padding: 4px 0; text-decoration: underline; text-underline-offset: .2em; }
+.matrix a:hover { color: var(--accent-text); }
 @media (max-width: 680px) {
-  .names { display: none; }
-  .row { grid-template-columns: 1fr; gap: 12px; }
-  .row strong { display: block; font-size: .84rem; }
+  .matrix :is(th, td) { min-width: 155px; padding: 10px 8px; }
   .space { min-height: 245px; }
 }
 @media (max-width: 540px) { .head { top: -12px; } }

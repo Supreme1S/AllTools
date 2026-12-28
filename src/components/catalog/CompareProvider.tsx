@@ -8,6 +8,7 @@ import styles from "@/app/ai/ai-directory.module.css";
 import ui from "./Comparison.module.css";
 
 type Choice = { slug: string; name: string };
+const LIMIT = 10;
 const key = "alltools:compare:v1";
 const Context = createContext<{ selected: Choice[]; toggle: (item: Choice) => void } | null>(null);
 
@@ -15,7 +16,7 @@ function restore(): Choice[] {
   try {
     const data: unknown = JSON.parse(sessionStorage.getItem(key) || "[]");
     if (!Array.isArray(data)) return [];
-    return data.filter((s) => typeof s?.slug === "string" && typeof s.name === "string" && s.slug.length <= 160).slice(0, 3);
+    return data.filter((s) => typeof s?.slug === "string" && typeof s.name === "string" && s.slug.length <= 160).slice(0, LIMIT);
   } catch { return []; }
 }
 
@@ -47,7 +48,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Import old AI comparison links once. Back should not undo newer picks.
     const url = new URL(location.href);
-    const ids = [...new Set(url.searchParams.get("compare")?.split(","))].filter(Boolean).slice(0, 3);
+    const ids = [...new Set(url.searchParams.get("compare")?.split(","))].filter(Boolean).slice(0, LIMIT);
     setSelected(restore());
     if (!ids.length || url.pathname !== "/ai") return;
     const controller = new AbortController();
@@ -73,7 +74,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
   function toggle(item: Choice) {
     const rest = selected.filter((entry) => entry.slug !== item.slug);
     if (rest.length < selected.length) change(rest, `${item.name} убран из сравнения`);
-    else if (selected.length >= 3) setMessage("Можно сравнить до трёх сервисов. Уберите один из списка.");
+    else if (selected.length >= LIMIT) setMessage("Можно сравнить до 10 сервисов. Уберите один из списка.");
     else change([...selected, item], `${item.name} добавлен к сравнению`);
   }
 
@@ -84,7 +85,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
       <div className={ui.space} aria-hidden />
       <aside className={styles.compareBar} aria-label="Выбранные для сравнения сервисы">
         <div className={styles.compareBarHeader}>
-          <strong><Scale size={17} aria-hidden /> Сравнение · {selected.length}/3</strong>
+          <strong><Scale size={17} aria-hidden /> Сравнение · {selected.length}/{LIMIT}</strong>
           <div className={styles.compareBarActions}>
             <button type="button" className={styles.textButton} onClick={() => change([], "Сравнение очищено")}>Очистить</button>
             <button type="button" className={styles.primary} disabled={selected.length < 2}
