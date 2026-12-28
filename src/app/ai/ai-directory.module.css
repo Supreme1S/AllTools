@@ -1,4 +1,4 @@
-.directory { padding-bottom: 176px; }
+.directory { padding-bottom: 24px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0 16px; }
 .meta p { color: var(--c-text-dim); font-size: .85rem; margin: 0; }
 .cardEntry { position: relative; break-inside: avoid; }
@@ -40,11 +40,11 @@
 .compareBarHeader { justify-content: space-between; flex-wrap: wrap; }
 .compareBar strong { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; }
 .compareBar small { display: block; opacity: .8; }
-.compareNames { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
+.compareNames { max-height: 23dvh; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
 .compareNames li { border: 1px solid var(--c-divider); border-radius: 999px; font-size: .76rem; overflow-wrap: anywhere; max-width: 100%; }
-.compareNames button { display: flex; align-items: center; gap: 5px; padding: 5px 9px; min-height: 32px; border-radius: inherit; cursor: pointer; }
+.compareNames button { max-width: 100%; overflow-wrap: anywhere; display: flex; align-items: center; gap: 5px; padding: 5px 9px; min-height: 32px; border-radius: inherit; cursor: pointer; }
 .compareNames button:is(:hover, :focus-visible) { color: var(--color-accent); }
-.compareDialog { position: fixed; inset: 0; margin: auto; width: min(960px, calc(100% - 24px)); max-width: none; max-height: 87vh; overflow: auto; padding: 18px; border-radius: 16px; background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-divider); }
+.compareDialog { position: fixed; inset: 0; margin: auto; width: min(960px, calc(100% - 24px)); max-width: none; max-height: 87dvh; overscroll-behavior: contain; overflow: auto; padding: 18px; border-radius: 16px; background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-divider); }
 .compareDialog::backdrop { background: rgb(0 0 0 / .62); }
 .dialogHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
 .dialogHead p { font-size: .85rem; margin: 0; opacity: .8; }

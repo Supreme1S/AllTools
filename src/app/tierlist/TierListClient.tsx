@@ -1,5 +1,6 @@
 "use client";
 
+import { CompareButton } from "@/components/catalog/CompareProvider";
 import { FavoriteButton, FavoriteFilter, FavoritesHint, useFavorites } from "@/components/catalog/Favorites";
 import favoriteStyles from "@/components/catalog/Favorites.module.css";
 import { SearchField } from "@/components/search/SearchField";
@@ -197,6 +198,7 @@ export function TierListClient({
                     </div>
                     <div className={styles.cardFoot}>
                       <FavoriteButton mode="tier" slug={service.slug} name={service.name} />
+                      <CompareButton mode="tier" slug={service.slug} name={service.name} />
                       {service.review.source && (
                         <a href={service.review.source} target="_blank" rel="noopener noreferrer" aria-label={`Первоисточник: ${service.name} (откроется в новой вкладке)`} className={styles.source}>
                           Первоисточник <ArrowUpRight size={13} aria-hidden />

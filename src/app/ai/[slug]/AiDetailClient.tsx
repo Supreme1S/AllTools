@@ -1,5 +1,6 @@
 "use client";
 
+import { CompareButton } from "@/components/catalog/CompareProvider";
 import { FavoriteButton } from "@/components/catalog/Favorites";
 import { AI_PLANS_CHECKED, getVerifiedAiPlan } from "@/lib/ai/verified-plans";
 
@@ -83,6 +84,7 @@ export function AiDetailClient({
           </div>
           <div className="ai-detail-header-right">
             <FavoriteButton mode="detail" slug={service.slug} name={profile?.name ?? service.name} />
+            <CompareButton mode="detail" slug={service.slug} name={profile?.name ?? service.name} />
             {link && <a
               href={link.href}
               target="_blank"

@@ -1,7 +1,8 @@
+import { CompareButton } from "@/components/catalog/CompareProvider";
+import compareStyles from "@/app/ai/ai-directory.module.css";
 import { FavoriteButton } from "@/components/catalog/Favorites";
 import favoriteStyles from "./Favorites.module.css";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
 import { SERVICE_STATUS } from "@/lib/catalog/service-link";
 import type { Service } from "@/types";
@@ -26,11 +27,11 @@ export function CatalogServiceCard({
 
   return (
     <div
-      className={
+      className={compareStyles.cardEntry + " " + (
         animateEntrance
           ? `catalog-card-shell catalog-card-enter stagger-${Math.min(index + 1, 12)}`
           : "catalog-card-shell"
-      }
+      )}
     >
       <Link href={href ?? `/tools/${service.slug}`} className={favoriteStyles.link}>
       <article className="catalog-card">
@@ -47,7 +48,6 @@ export function CatalogServiceCard({
             <p className="catalog-card-domain">{service.domain}</p>
             {service.editorial_status && <span className="catalog-card-badge">{SERVICE_STATUS[service.editorial_status]}</span>}
           </div>
-          <ArrowUpRight size={18} className="catalog-card-corner" aria-hidden />
         </div>
 
         <p className="catalog-card-desc">{service.short_description}</p>
@@ -57,6 +57,7 @@ export function CatalogServiceCard({
         </div>
       </article>
       </Link>
+      <CompareButton slug={service.slug} name={service.name} />
       <FavoriteButton slug={service.slug} name={service.name} />
     </div>
   );

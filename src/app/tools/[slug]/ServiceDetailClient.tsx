@@ -1,5 +1,6 @@
 "use client";
 
+import { CompareButton } from "@/components/catalog/CompareProvider";
 import { FavoriteButton } from "@/components/catalog/Favorites";
 import Link from "next/link";
 import {
@@ -113,6 +114,7 @@ export function ServiceDetailClient({
 
         <div className="service-detail-header-panel">
             <FavoriteButton mode="detail" slug={service.slug} name={service.name} />
+            <CompareButton mode="detail" slug={service.slug} name={service.name} />
           {link && (
             <a
               href={link.href}

@@ -1,3 +1,4 @@
+import { CompareProvider } from "@/components/catalog/CompareProvider";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
@@ -76,7 +77,7 @@ export default function RootLayout({
         </svg>
 
         <Header />
-        <main className="flex flex-1 flex-col min-h-0">{children}</main>
+        <main className="flex flex-1 flex-col min-h-0"><CompareProvider>{children}</CompareProvider></main>
         <Footer />
         <SiteAnalytics />
       </body>

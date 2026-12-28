@@ -2,10 +2,10 @@
 
 import { FavoriteFilter, FavoritesHint, useFavorites } from "@/components/catalog/Favorites";
 import favoriteStyles from "@/components/catalog/Favorites.module.css";
-import { useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import { useDirectoryView, updateView } from "@/hooks/useDirectoryView";
 import Link from "next/link";
-import { ArrowUpRight, Scale, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { filterSearch } from "@/lib/search";
 import { SearchField } from "@/components/search/SearchField";
 import { CatalogServiceCard } from "@/components/catalog/CatalogServiceCard";
@@ -13,7 +13,6 @@ import { AI_COMPARISON_PATH } from "@/lib/ai/verified-plans";
 import { AI_CATEGORIES, AI_RESOURCE_LINKS, classifyAiTool, type AiCategoryId } from "@/lib/ai/config";
 import { AI_PROFILES, type AiProfile, type AiTask } from "@/lib/ai/selector";
 import type { Service } from "@/types";
-import { ProfileDetails } from "./ProfileDetails";
 import styles from "./ai-directory.module.css";
 
 const PURPOSES = [
@@ -41,12 +40,6 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
   const search = params.get("q") ?? "";
   const count = Number(params.get("show"));
   const visible = Number.isSafeInteger(count) ? Math.max(CHUNK, Math.min(count, tools.length + AI_PROFILES.length)) : CHUNK;
-  const selected = [...new Set(params.get("compare")?.split(","))]
-    .filter((slug) => AI_PROFILES.some((profile) => profile.slug === slug)).slice(0, 3);
-  const setSelected = (slugs: string[]) => updateView({ compare: slugs.join(",") });
-  const [announcement, setAnnouncement] = useState("");
-  const compareRef = useRef<HTMLDialogElement>(null);
-
   const entries = useMemo<Entry[]>(() => {
     const bySlug = new Map(tools.map((service) => [service.slug, service]));
     const curated = AI_PROFILES.map((profile) => ({ slug: profile.slug, name: profile.name, domain: profile.domain, profile, service: bySlug.get(profile.slug) }));
@@ -56,7 +49,6 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
     }))];
   }, [tools]);
 
-  const selection = selected.map((slug) => entries.find((entry) => entry.slug === slug)).filter((entry): entry is Entry => Boolean(entry?.profile));
 
   const favorites = useFavorites();
   const savedOnly = params.get("saved") === "1";
@@ -80,18 +72,6 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
 
   function selectPurpose(next: Purpose) {
     updateView({ task: next === "all" ? null : next, show: null });
-  }
-
-  function toggle(entry: Entry) {
-    if (selected.includes(entry.slug)) {
-      setSelected(selected.filter((slug) => slug !== entry.slug));
-      setAnnouncement(`${entry.name} убран из сравнения`);
-    } else if (selected.length >= 3) {
-      setAnnouncement("Можно сравнить не больше трёх сервисов. Сначала уберите один.");
-    } else {
-      setSelected([...selected, entry.slug]);
-      setAnnouncement(`${entry.name} добавлен к сравнению`);
-    }
   }
 
   return (
@@ -121,7 +101,7 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
         </div>
         <div className={styles.meta}>
           <button type="button" className={`tab ${freeOnly ? "tab-active" : ""}`} aria-pressed={freeOnly}
-            title="Фильтр доступен для сервисов с заполненной карточкой сравнения"
+            title="Только сервисы с подтверждённым бесплатным доступом"
             onClick={() => { updateView({ free: freeOnly ? null : "1", show: null }); }}>Есть бесплатный доступ</button>
           <p role="status">Найдено: {matches.length}</p>
           {(purpose !== "all" || freeOnly || search) &&
@@ -132,23 +112,12 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
         <div className="catalog-card-grid">
           {matches.slice(0, visible).map((entry, index) => {
             const { slug, name, domain, profile, service } = entry;
-            const picked = selected.includes(slug);
-            const card = <CatalogServiceCard index={index} href={`/ai/${slug}`} service={{
+            return <CatalogServiceCard key={slug} index={index} href={`/ai/${slug}`} service={{
               slug, name, domain, image: service?.image ?? null,
               short_description: profile?.summary ?? service?.short_description ?? "",
               category: AI_CATEGORIES.find((c) => c.id === entryCategory(entry))?.label ?? "ИИ",
               editorial_status: service?.editorial_status,
             }} />;
-            if (!profile) return <div key={slug} className={styles.cardEntry}>{card}</div>;
-            return <div key={slug} className={styles.cardEntry}>
-              {card}
-              <button type="button" className={`tab ${styles.compareIcon} ${picked ? "tab-active" : ""}`}
-                aria-label={`Сравнить ${name}`} aria-pressed={picked}
-                title={picked ? "Убрать из сравнения" : "Добавить к сравнению"}
-                onClick={() => toggle(entry)}>
-                <Scale size={19} aria-hidden />
-              </button>
-            </div>;
           })}
         </div>
         {!matches.length && (!savedOnly || savedCount > 0) && <p className="catalog-empty">Ничего не найдено. Попробуйте поменять задачу или очистить поиск.</p>}
@@ -164,37 +133,6 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
         </div>
       </details>
 
-      <div role="status" className={styles.srOnly}>{announcement}</div>
-      {selected.length > 0 && <aside className={styles.compareBar} aria-label="Выбранные для сравнения сервисы">
-        <div className={styles.compareBarHeader}>
-          <strong><Scale size={17} aria-hidden /> Сравнение · {selected.length}/3</strong>
-          <div className={styles.compareBarActions}>
-            <button type="button" className={styles.textButton} onClick={() => { setSelected([]); setAnnouncement("Сравнение очищено"); }}>Очистить</button>
-            <button type="button" className={styles.primary} disabled={selected.length < 2} onClick={() => compareRef.current?.showModal()}>Открыть</button>
-          </div>
-        </div>
-        <ul className={styles.compareNames} aria-label="Выбранные сервисы">
-          {selection.map((entry) => (
-            <li key={entry.slug}>
-              <button type="button" aria-label={`Убрать ${entry.name} из сравнения`}
-                onClick={() => toggle(entry)}>{entry.name} <X size={14} aria-hidden /></button>
-            </li>
-          ))}
-        </ul>
-        {selected.length === 1 && <small>Добавьте ещё один сервис</small>}
-        {announcement.startsWith("Можно сравнить") && <small>{announcement}</small>}
-      </aside>}
-      <dialog className={styles.compareDialog} ref={compareRef} aria-labelledby="ai-compare-dialog-heading">
-        <div className={styles.dialogHead}>
-          <div><h2 id="ai-compare-dialog-heading">Сравнение ИИ-сервисов</h2><p>Цены указаны для США, если не сказано иначе. Лимиты и доступность могут отличаться.</p></div>
-          <button type="button" aria-label="Закрыть сравнение" onClick={() => compareRef.current?.close()}><X size={22} aria-hidden /></button>
-        </div>
-        <div className={styles.compareGrid}>
-          {selection.map(({ slug, profile }) => profile && (
-            <article key={slug} className={styles.compareCard}><h3>{profile.name}</h3><ProfileDetails profile={profile} /></article>
-          ))}
-        </div>
-      </dialog>
     </div>
   );
 }
