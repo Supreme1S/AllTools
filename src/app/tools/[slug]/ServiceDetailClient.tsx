@@ -1,5 +1,6 @@
 "use client";
 
+import { FavoriteButton } from "@/components/catalog/Favorites";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -111,6 +112,7 @@ export function ServiceDetailClient({
         </div>
 
         <div className="service-detail-header-panel">
+            <FavoriteButton mode="detail" slug={service.slug} name={service.name} />
           {link && (
             <a
               href={link.href}

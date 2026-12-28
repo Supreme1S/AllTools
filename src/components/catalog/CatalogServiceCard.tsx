@@ -1,3 +1,5 @@
+import { FavoriteButton } from "@/components/catalog/Favorites";
+import favoriteStyles from "./Favorites.module.css";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ProtocolIcon } from "@/components/ProtocolIcon";
@@ -23,14 +25,14 @@ export function CatalogServiceCard({
   const animateEntrance = index < ENTRANCE_ANIMATED_COUNT;
 
   return (
-    <Link
-      href={href ?? `/tools/${service.slug}`}
+    <div
       className={
         animateEntrance
           ? `catalog-card-shell catalog-card-enter stagger-${Math.min(index + 1, 12)}`
           : "catalog-card-shell"
       }
     >
+      <Link href={href ?? `/tools/${service.slug}`} className={favoriteStyles.link}>
       <article className="catalog-card">
         <div className="catalog-card-head">
           <ProtocolIcon
@@ -52,9 +54,10 @@ export function CatalogServiceCard({
 
         <div className="catalog-card-foot">
           <span className="catalog-card-category">{service.category}</span>
-          <span className="catalog-card-link">Подробнее</span>
         </div>
       </article>
-    </Link>
+      </Link>
+      <FavoriteButton slug={service.slug} name={service.name} />
+    </div>
   );
 }
