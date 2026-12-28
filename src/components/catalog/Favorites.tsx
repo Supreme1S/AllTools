@@ -23,12 +23,18 @@ function notify() {
 
 function read() {
   if (temporary) return;
+  let raw: string | null;
   try {
-    const raw = localStorage.getItem(key);
+    raw = localStorage.getItem(key);
+  } catch {
+    temporary = true;
+    return;
+  }
+  try {
     const data: unknown = raw ? JSON.parse(raw) : [];
     saved = new Set(Array.isArray(data) ? data.filter((s) => typeof s === "string").map(canonical) : []);
   } catch {
-    temporary = true;
+    saved = empty;
   }
 }
 
@@ -105,9 +111,10 @@ function useTemporary() {
 
 export function FavoritesHint({ count, section = false }: { count: number; section?: boolean }) {
   const limited = useTemporary();
-  return <p className="section-search-summary" role="status">
+  return <div className="section-search-summary" role="status">
     {!count && (section ? "В этом разделе пока нет избранного. " : "Здесь пока пусто. ")}
-    {!count && "Снимите фильтр и нажмите на звезду у нужного сервиса. "}
+    {!count && "Чтобы добавить сервис, вернитесь к списку и нажмите на звезду. "}
     {limited ? "Хранилище недоступно. Изменения действуют до перезагрузки." : "Избранное хранится в этом браузере."}
-  </p>;
+    {!count && <button type="button" className={styles.returnButton} onClick={() => updateView({ saved: null, show: null })}>К списку</button>}
+  </div>;
 }

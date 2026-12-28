@@ -110,7 +110,7 @@ export function CatalogPageClient({
           >
             Все ({totalCount})
           </button>
-          {categories.map((cat) => (
+          {categories.filter((cat) => !savedOnly || categoryCounts[cat] || cat === activeCategory).map((cat) => (
             <button
               key={cat}
               type="button"
