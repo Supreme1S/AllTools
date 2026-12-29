@@ -1,5 +1,7 @@
 "use client";
 
+import { Learning, Save } from "./Learning";
+import styles from "./learning.module.css";
 import { SearchField } from "@/components/search/SearchField";
 import { filterSearch } from "@/lib/search";
 import { useDirectoryView, updateView } from "@/hooks/useDirectoryView";
@@ -113,6 +115,8 @@ export function GuidesClient({
         стратегий DeFi и разработки с ИИ.
       </p>
 
+      <Learning guides={publishedGuides} resources={resources} />
+      {!(["path","saved"].includes(params.get("view")??"")) && <>
       <div className="section-search">
         <SearchField value={search} onChange={updateSearch}
           ariaLabel="Поиск в гайдах" phrases={["холодный кошелёк", "фандинг", "ChatGPT"]} />
@@ -182,8 +186,7 @@ export function GuidesClient({
               <div className="tier-body-clip">
               <div className="catalog-card-grid tierlist-grid">
                 {levelResources.map((r) => (
-                    <a
-                      key={r.id}
+                    <div className={styles.entry} key={r.id}><a
                       href={r.url}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -229,7 +232,7 @@ export function GuidesClient({
                           <span className="catalog-card-link">Перейти</span>
                         </div>
                       </article>
-                    </a>
+                    </a><Save id={r.id} title={r.title}/></div>
                   ))}
               </div>
               </div>
@@ -246,8 +249,7 @@ export function GuidesClient({
       </div>
       <div className="catalog-card-grid">
         {guideMatches.map((guide) => (
-            <Link
-              key={guide.id}
+            <div key={guide.id} className={styles.entry}><Link
               href={`/guides/${guide.slug}`}
               className="catalog-card-shell"
             >
@@ -255,9 +257,10 @@ export function GuidesClient({
                 <h2 className={cn("catalog-card-name", guide.title === "FAQ — как пользоваться AllTools" && "catalog-card-name-faq")}>{guide.title}</h2>
                 <p className="catalog-card-desc">{guide.excerpt}</p>
               </article>
-            </Link>
+            </Link><Save id={guide.slug} title={guide.title}/></div>
           ))}
       </div>
+      </>}
       </>}
     </div>
   );
