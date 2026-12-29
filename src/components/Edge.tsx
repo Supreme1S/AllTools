@@ -4,19 +4,14 @@ import { usePathname } from "next/navigation";
 
 // Remap only the last 40 CSS pixels. The sampling slope approaches zero
 // at the bottom, stretching the source into vertical streaks.
-const bands = Array.from({ length: 12 }, (_, i) => {
-  const t = (i + 0.5) / 12;
-  return {
-    name: "strip" + i,
-    y: (100 * i) / 12 + "%",
-    color: "rgb(128," + Math.round(128 - 77 * t * t) + ",0)",
-  };
+const bands = Array.from({ length: 8 }, (_, i) => {
+  const t = (i + 0.5) / 8;
+  return { name: "at-strip-" + i, offset: Math.round(20 * t * t), y: i * 5 };
 });
 
 export function Edge() {
   const path = usePathname();
-  const edge = useRef<HTMLDivElement>(null),
-    map = useRef<SVGFEDisplacementMapElement>(null);
+  const edge = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const root = document.documentElement;
@@ -31,7 +26,7 @@ export function Edge() {
       stamp = performance.now();
     const setSpeed = (v: boolean) => {
       fast = v;
-      map.current?.setAttribute("scale", v ? "67" : "64");
+      node.toggleAttribute("data-fast", v);
     };
     setSpeed(false);
     function draw() {
@@ -46,8 +41,9 @@ export function Edge() {
         clearTimeout(timer);
         timer = window.setTimeout(() => setSpeed(false), 160);
       }
-      node.style.opacity = String(
-        Math.min(1, Math.max(0, (max - scrollY) / 80)),
+      node.style.setProperty(
+        "--edge-alpha",
+        String(Math.min(1, Math.max(0, (max - scrollY) / 80))),
       );
       button.hidden = scrollY < innerHeight * 0.8;
       root.style.setProperty(
@@ -81,48 +77,25 @@ export function Edge() {
         style={{ position: "fixed" }}
       >
         <defs>
-          <filter
-            id="at-gravity"
-            x="0%"
-            y="0%"
-            width="100%"
-            height="100%"
-            colorInterpolationFilters="sRGB"
-          >
-            {bands.map((b) => (
-              <feFlood
-                key={b.name}
-                result={b.name}
-                x="0%"
-                y={b.y}
-                width="100%"
-                height="9.5%"
-                floodColor={b.color}
-              />
-            ))}
-            <feMerge>
-              {bands.map((b) => (
-                <feMergeNode key={b.name} in={b.name} />
-              ))}
-            </feMerge>
-            <feGaussianBlur
-              stdDeviation="0 1.65"
-              edgeMode="duplicate"
-              result="lens"
-            />
-            <feDisplacementMap
-              ref={map}
-              in="SourceGraphic"
-              in2="lens"
-              scale="64"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-            <feGaussianBlur stdDeviation="0.35 0.65" />
-          </filter>
+          {bands.map((b) => (
+            <filter key={b.name} id={b.name} colorInterpolationFilters="sRGB">
+              <feOffset dx="0" dy={b.offset} />
+              <feGaussianBlur stdDeviation={"0.25 " + (0.35 + b.offset / 8)} />
+            </filter>
+          ))}
         </defs>
       </svg>
-      <div ref={edge} className="at-edge" aria-hidden="true" />
+      <div ref={edge} className="at-edge" aria-hidden="true">
+        {bands.map((b) => (
+          <i
+            key={b.name}
+            style={{
+              backdropFilter: "url(#" + b.name + ")",
+              clipPath: "inset(" + b.y + "px 0 " + (35 - b.y) + "px 0)",
+            }}
+          />
+        ))}
+      </div>
       {path.startsWith("/guides/") && (
         <div className="at-read" aria-hidden="true" />
       )}
