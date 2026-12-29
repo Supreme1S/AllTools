@@ -1,7 +1,7 @@
 "use client";
 
 import { Count } from "@/components/Motion";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Scale, X } from "lucide-react";
 import { Comparison } from "./Comparison";
@@ -38,9 +38,13 @@ export function CompareButton({ slug, name, mode = "card" }: Choice & { mode?: "
   </button>;
 }
 
+const subscribeHydration = () => () => {};
+
 export function CompareProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [selected, setSelected] = useState<Choice[]>([]);
+  const hydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
+  const [choices, setSelected] = useState<Choice[]>(restore);
+  const selected = hydrated ? choices : [];
   const [message, setMessage] = useState("");
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -50,7 +54,6 @@ export function CompareProvider({ children }: { children: ReactNode }) {
     // Import old AI comparison links once. Back should not undo newer picks.
     const url = new URL(location.href);
     const ids = [...new Set(url.searchParams.get("compare")?.split(","))].filter(Boolean).slice(0, LIMIT);
-    setSelected(restore());
     if (!ids.length || url.pathname !== "/ai") return;
     const controller = new AbortController();
     fetch("/api/comparison?ids=" + encodeURIComponent(ids.join(",")), { signal: controller.signal })
