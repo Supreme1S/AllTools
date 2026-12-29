@@ -1,16 +1,15 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
-import { Sword, Gift, Calculator, Newspaper } from "lucide-react";
+import { Sword, Calculator, Newspaper } from "lucide-react";
 import { TradingCalc } from "@/components/more/TradingCalc";
 import { ProjectBattle } from "@/components/more/ProjectBattle";
 import { CryptoNews } from "@/components/more/CryptoNews";
-import { AirdropChecker } from "@/components/more/AirdropChecker";
 import styles from "@/components/more/Playground.module.css";
 import { cn } from "@/lib/utils";
 import type { Service } from "@/types";
 
-type TileId = "battle" | "drops" | "calc" | "news" | null;
+type TileId = "battle" | "calc" | "news" | null;
 
 const BATTLE_TILES = [
   {
@@ -20,14 +19,6 @@ const BATTLE_TILES = [
     subtitle: "Турнир на выбывание: голосуйте и выберите чемпиона.",
     cardClass: "hub-card-battle",
     cardDelay: "0.2s",
-  },
-  {
-    id: "drops" as const,
-    icon: Gift,
-    title: "История аирдропов",
-    subtitle: "История раздач токенов по публичному адресу EVM-кошелька.",
-    cardClass: "hub-card-drops",
-    cardDelay: "0.32s",
   },
   {
     id: "calc" as const,
@@ -106,7 +97,6 @@ function RevealSection({ id, tools }: { id: TileId; tools: Service[] }) {
     <div className="more-reveal" key={id}>
       <div className="more-reveal-inner">
         {id === "battle" && <ProjectBattle tools={tools} />}
-        {id === "drops" && <AirdropChecker />}
         {id === "calc" && <TradingCalc />}
         {id === "news" && <CryptoNews />}
       </div>

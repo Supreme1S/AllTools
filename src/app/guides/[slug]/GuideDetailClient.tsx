@@ -272,7 +272,7 @@ export function GuideDetailClient({ guide }: { guide: Guide }) {
     <div className="page-wrap">
       <Link href="/guides" className="back-link">
         <ArrowLeft size={15} />
-        Все гайды
+        К обучению
       </Link>
 
       <div className="guide-detail-header">

@@ -107,7 +107,7 @@ export function GuidesClient({
 
   return (
     <div className="page-wrap">
-      <h1 className="page-title">Гайды</h1>
+      <h1 className="page-title">Обучение</h1>
       <p className="page-subtitle">
         Три уровня обучения: от первого кошелька до
         стратегий DeFi и разработки с ИИ.

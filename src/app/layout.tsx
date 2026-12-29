@@ -13,7 +13,7 @@ const geistSans = GeistSans;
 const geistMono = GeistMono;
 
 const SITE_DESCRIPTION =
-  "Каталог крипто-сервисов: биржи, кошельки, DeFi, ИИ и инфраструктура. Тир-лист, разборы и гайды — с акцентом на практику и риски.";
+  "Каталог крипто-сервисов: биржи, кошельки, DeFi, ИИ и инфраструктура. Тир-лист, разборы и обучение — с акцентом на практику и риски.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

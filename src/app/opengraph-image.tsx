@@ -26,7 +26,7 @@ export default async function Image() {
           Каталог крипто-сервисов: биржи, кошельки, DeFi, ИИ и инфраструктура
         </div>
         <div style={{ marginTop: 40, fontSize: 30, color: "#52525b" }}>
-          Тир-лист · разборы · гайды
+          Тир-лист · разборы · обучение
         </div>
       </div>
     ),

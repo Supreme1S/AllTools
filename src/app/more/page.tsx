@@ -4,9 +4,9 @@ import { getDirectoryServices } from "@/lib/catalog/queries";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/more" },
-  title: "Ещё — история аирдропов, турнир, калькулятор и новости",
+  title: "Ещё — турнир, калькулятор и новости",
   description:
-    "История раздач по публичным EVM-адресам, турнир проектов, калькулятор трейдера и криптоновости.",
+    "Турнир проектов, калькулятор трейдера и криптоновости.",
 };
 
 export default async function MorePage() {
