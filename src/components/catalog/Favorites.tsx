@@ -1,5 +1,6 @@
 "use client";
 
+import { Count } from "@/components/Motion";
 import { useSyncExternalStore } from "react";
 import { Star } from "lucide-react";
 import { updateView } from "@/hooks/useDirectoryView";
@@ -84,7 +85,7 @@ export function FavoriteButton({ slug, name, mode = "card" }: {
   const added = useFavorites().has(id);
   const action = added ? "Убрать из избранного" : "Добавить в избранное";
   return <button type="button" className={mode === "detail" ? `tab ${styles.filter}` : `${styles.star} ${styles[mode]}`}
-    aria-label={`${action}: ${name}`} aria-pressed={added} title={action}
+    aria-label={`${action}: ${name}`} aria-pressed={added} data-tip={action}
     onClick={() => toggle(id)}>
     <Star size={18} fill={added ? "currentColor" : "none"} aria-hidden />
     {mode === "detail" && (added ? "В избранном" : "В избранное")}
@@ -100,7 +101,7 @@ export function FavoriteFilter({ count, active, reset = {} }: {
   return <button type="button" className={`tab ${styles.filter} ${active ? "tab-active" : ""}`}
     aria-pressed={active} onClick={() => updateView({ ...reset, saved: active ? null : "1", show: null })}>
     <Star size={16} fill={active ? "currentColor" : "none"} aria-hidden />
-    <span aria-live="polite">Избранное ({count})</span>
+    <span aria-live="polite">Избранное (<Count value={count} />)</span>
     {limited && count > 0 && <small>Только до перезагрузки</small>}
   </button>;
 }

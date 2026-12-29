@@ -1,5 +1,6 @@
 "use client";
 
+import { Count,useReflow } from "@/components/Motion";
 import { FavoriteFilter, FavoritesHint, useFavorites } from "@/components/catalog/Favorites";
 import favoriteStyles from "@/components/catalog/Favorites.module.css";
 import { useMemo } from "react";
@@ -34,6 +35,7 @@ function entryCategory({ service, profile }: Entry) {
 }
 
 export function AiPageClient({ tools }: { tools: Service[] }) {
+  useReflow();
   const params = useDirectoryView();
   const purpose = PURPOSES.find((item) => item.id === params.get("task"))?.id ?? "all";
   const freeOnly = params.get("free") === "1";
@@ -103,7 +105,7 @@ export function AiPageClient({ tools }: { tools: Service[] }) {
           <button type="button" className={`tab ${freeOnly ? "tab-active" : ""}`} aria-pressed={freeOnly}
             title="Только сервисы с подтверждённым бесплатным доступом"
             onClick={() => { updateView({ free: freeOnly ? null : "1", show: null }); }}>Есть бесплатный доступ</button>
-          <p role="status">Найдено: {matches.length}</p>
+          <p role="status">Найдено: <Count value={matches.length} /></p>
           {(purpose !== "all" || freeOnly || search) &&
             <button type="button" className={styles.textButton} onClick={() => { updateView({ task: null, free: null, q: null, show: null }); }}>Сбросить фильтры</button>}
         </div>

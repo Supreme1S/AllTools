@@ -1,5 +1,6 @@
 "use client";
 
+import { Count,useReflow } from "@/components/Motion";
 import { FavoriteFilter, FavoritesHint, useFavorites } from "@/components/catalog/Favorites";
 import favoriteStyles from "@/components/catalog/Favorites.module.css";
 import { useMemo } from "react";
@@ -23,6 +24,7 @@ export function CatalogPageClient({
   extra: Pick<Service, "id" | "slug" | "category" | "image" | "name" | "domain" | "short_description" | "long_description" | "subcategory" | "detail_tagline">[];
   categories: string[];
 }) {
+  useReflow();
   const params = useSearchParams();
   const favorites = useFavorites();
   const savedOnly = params.get("saved") === "1";
@@ -135,7 +137,7 @@ export function CatalogPageClient({
         </div>
       </div>
 
-      {(search.trim() || activeCategory) && <p className="section-search-summary" role="status">Найдено в каталоге: {filtered.length}</p>}
+      {(search.trim() || activeCategory) && <p className="section-search-summary" role="status">Найдено в каталоге: <Count value={filtered.length} /></p>}
       <div className="catalog-card-grid">
         {visible.map((s, i) => (
           <CatalogServiceCard key={s.id} service={s} index={i} href={savedOnly && s.category === "Нейросети" ? `/ai/${s.slug}` : undefined} />

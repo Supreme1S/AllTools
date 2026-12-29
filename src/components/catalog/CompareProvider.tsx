@@ -1,5 +1,6 @@
 "use client";
 
+import { Count } from "@/components/Motion";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Scale, X } from "lucide-react";
@@ -31,7 +32,7 @@ export function CompareButton({ slug, name, mode = "card" }: Choice & { mode?: "
   const active = state.selected.some((entry) => entry.slug === id);
   const title = active ? "Убрать из сравнения" : "Добавить к сравнению";
   return <button type="button" className={`tab ${mode === "card" ? styles.compareIcon : ui[mode]} ${active ? "tab-active" : ""}`}
-    aria-label={`Сравнить ${name}`} aria-pressed={active} title={title}
+    aria-label={`Сравнить ${name}`} aria-pressed={active} data-tip={title}
     onClick={() => state.toggle({ slug: id, name })}>
     <Scale size={19} aria-hidden />{mode === "detail" && (active ? "В сравнении" : "Сравнить")}
   </button>;
@@ -85,7 +86,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
       <div className={ui.space} aria-hidden />
       <aside className={styles.compareBar} aria-label="Выбранные для сравнения сервисы">
         <div className={styles.compareBarHeader}>
-          <strong><Scale size={17} aria-hidden /> Сравнение · {selected.length}/{LIMIT}</strong>
+          <strong><Scale size={17} aria-hidden /> Сравнение · <Count value={selected.length} />/{LIMIT}</strong>
           <div className={styles.compareBarActions}>
             <button type="button" className={styles.textButton} onClick={() => change([], "Сравнение очищено")}>Очистить</button>
             <button type="button" className={styles.primary} disabled={selected.length < 2}

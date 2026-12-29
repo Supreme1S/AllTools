@@ -1,3 +1,4 @@
+import { Motion } from "@/components/Motion";
 import { Edge } from "@/components/Edge";
 import { CompareProvider } from "@/components/catalog/CompareProvider";
 import type { Metadata } from "next";
@@ -80,7 +81,7 @@ export default function RootLayout({
 
         <Header />
         <main className="flex flex-1 flex-col min-h-0"><CompareProvider>{children}</CompareProvider></main>
-        <Footer /><Edge />
+        <Footer /><Edge /><Motion />
         <SiteAnalytics />
       </body>
     </html>
