@@ -1,3 +1,4 @@
+import { Edge } from "@/components/Edge";
 import { CompareProvider } from "@/components/catalog/CompareProvider";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
@@ -8,6 +9,7 @@ import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import { SITE_NAME } from "@/lib/constants";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
+import "./motion.css";
 
 const geistSans = GeistSans;
 const geistMono = GeistMono;
@@ -78,7 +80,7 @@ export default function RootLayout({
 
         <Header />
         <main className="flex flex-1 flex-col min-h-0"><CompareProvider>{children}</CompareProvider></main>
-        <Footer />
+        <Footer /><Edge />
         <SiteAnalytics />
       </body>
     </html>
